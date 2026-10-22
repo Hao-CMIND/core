@@ -224,10 +224,12 @@
       @filter-change="(value) => getUsers(value)"
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
 import CMultiSelect from '@/coreui/components/CMultiSelect.vue'
@@ -3425,5 +3427,333 @@ const getUsers = async (name = '') => {
     })
 }
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CMultiSelect',
+    note: '最外層是 CFormControlWrapper（inheritAttrs: false）且未綁定 $attrs，因此 class、style 等額外屬性不會套用到任何元素；元件只讀取 aria-label、aria-labelledby（套用在 role="combobox" 的容器）與 aria-describedby（轉傳給 CFormControlWrapper）。元件內含一個隱藏的原生 <select>（id、name、required 套用於此），選取結果會同步到其中。沒有 modelValue／v-model，選取結果透過 change 事件取得。',
+    props: [
+      {
+        name: 'allowCreateOptions',
+        type: 'boolean',
+        default: 'false',
+        desc: '允許在搜尋框輸入文字後按 Enter 建立新選項：value 為「小寫並把空白換成 -」的字串（重複時加 -1、-2…），label 為搜尋框內已轉成小寫的文字，並標記 custom: true；找不到任何符合選項時，下拉清單會顯示這個待建立的項目。'
+      },
+      {
+        name: 'ariaCleanerLabel',
+        type: 'string',
+        default: "'Clear all selections'",
+        desc: '清除全部按鈕的 aria-label。'
+      },
+      {
+        name: 'ariaIndicatorLabel',
+        type: 'string',
+        default: "'Toggle dropdown'",
+        desc: '展開／收合指示按鈕的 aria-label。'
+      },
+      {
+        name: 'ariaSearchLabel',
+        type: 'string',
+        default: "'Search options'",
+        desc: '搜尋輸入框的 aria-label。'
+      },
+      {
+        name: 'ariaTagDeleteLabel',
+        type: 'string',
+        default: "'Remove'",
+        desc: '標籤（tags）刪除按鈕 aria-label 的前綴，實際為「前綴 + 空白 + 選項 label」。'
+      },
+      {
+        name: 'cleaner',
+        type: 'boolean',
+        default: 'true',
+        desc: '有選取項目且未 disabled 時顯示清除全部按鈕；點擊後取消所有選取，但被停用（disabled）的已選項目會保留。'
+      },
+      {
+        name: 'clearSearchOnSelect',
+        type: 'boolean',
+        default: 'false',
+        desc: '多選時，選取（或取消）選項後清空搜尋字串並重新聚焦搜尋框；建立的自訂選項不論此設定都會清空搜尋字串。'
+      },
+      {
+        name: 'container',
+        type: 'string | HTMLElement',
+        default: "'body'",
+        desc: 'teleport 為 true 時，下拉清單搬移到的目標（選擇器字串或元素）；teleport 為 false 時無作用。'
+      },
+      {
+        name: 'deselectAllLabel',
+        type: 'string',
+        default: "'Deselect all'",
+        desc: '全選按鈕在「已全部選取」且不是過濾狀態時顯示的文字。'
+      },
+      {
+        name: 'deselectFilteredLabel',
+        type: 'string',
+        default: "'Deselect filtered'",
+        desc: '全選按鈕在 selectAllMode="filtered"、搜尋過濾生效且已全部選取時顯示的文字。'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        desc: '停用元件：無法開啟下拉、輸入搜尋或移除已選項目，不顯示清除按鈕。'
+      },
+      {
+        name: 'feedback',
+        type: 'string',
+        desc: '一般回饋文字；只有在 valid 或 invalid 為 true 時才會顯示（由 CFormControlWrapper 渲染）。'
+      },
+      {
+        name: 'feedbackInvalid',
+        type: 'string',
+        desc: '無效狀態的回饋文字；有值就會顯示（不需要搭配 invalid 才渲染，樣式為無效）。'
+      },
+      {
+        name: 'feedbackValid',
+        type: 'string',
+        desc: '有效狀態的回饋文字；有值就會顯示（不需要搭配 valid 才渲染，樣式為有效）。'
+      },
+      {
+        name: 'hideSelectAllOnSearchNoResults',
+        type: 'boolean',
+        default: 'true',
+        desc: '搜尋沒有任何結果時隱藏預設的全選按鈕；設為 false 則仍顯示。使用 header slot 時不受影響（slot 一律渲染）。'
+      },
+      {
+        name: 'id',
+        type: 'string',
+        desc: '隱藏原生 select 的 id、label 的 for 與搜尋框 id（search-{id}）；未提供時使用 useId() 產生。'
+      },
+      {
+        name: 'invalid',
+        type: 'boolean',
+        default: 'false',
+        desc: '套用無效樣式（is-invalid），並傳給 CFormControlWrapper 以顯示 feedback／feedbackInvalid。'
+      },
+      {
+        name: 'label',
+        type: 'string',
+        desc: '元件上方的標籤文字。'
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        desc: '在選項清單上覆蓋載入中遮罩（CElementCover），常搭配 search="external" 非同步載入。'
+      },
+      {
+        name: 'multiple',
+        type: 'boolean',
+        default: 'true',
+        desc: '是否多選；設為 false 為單選：選取後關閉下拉，選取項顯示為搜尋框的 placeholder（search 為 false 時顯示為文字），且不顯示全選按鈕、群組勾選與 selectionLimit。'
+      },
+      {
+        name: 'name',
+        type: 'string',
+        desc: '隱藏原生 select 的 name 屬性。'
+      },
+      {
+        name: 'options',
+        type: '({ value: string | number, label: string, disabled?: boolean, selected?: boolean } | { label: string, options: Option[], disabled?: boolean })[]',
+        default: '[]',
+        desc: '選項清單。一般選項以 label 顯示、value 作為識別值（必須存在，沒有 value 的物件會被視為群組），disabled 為 true 時無法選取，selected 為 true 時作為初始選取（未被 value prop 覆蓋時）；含 options 陣列的物件為群組（label 為群組標題，disabled 會傳遞給底下所有選項）。搜尋只比對 label（不分大小寫、包含即符合）。'
+      },
+      {
+        name: 'optionsGroupsSelectable',
+        type: 'boolean',
+        default: 'false',
+        desc: '群組標題可點擊，一次選取或取消該群組內所有未停用的選項；只在多選（multiple）、未停用的群組且 optionsGroupsStyle 為 \'checkbox\' 時生效。'
+      },
+      {
+        name: 'optionsGroupsStyle',
+        type: "'checkbox' | 'text'",
+        default: "'checkbox'",
+        desc: '群組標題樣式；\'checkbox\' 顯示可勾選方塊（搭配 optionsGroupsSelectable 才可點擊），\'text\' 為純文字。'
+      },
+      {
+        name: 'optionsMaxHeight',
+        type: 'number | string',
+        default: "'auto'",
+        desc: '選項清單的最大高度，直接設定為 style max-height 並使清單可捲動（overflow: scroll）；為 \'auto\' 時不限制。使用字串並帶單位（如 \'200px\'）最保險。'
+      },
+      {
+        name: 'optionsStyle',
+        type: "'checkbox' | 'text'",
+        default: "'checkbox'",
+        desc: '選項樣式；\'checkbox\' 在每個選項前顯示勾選方塊，\'text\' 為純文字（以高亮表示選取）。'
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        default: "'Select...'",
+        desc: '尚未選取任何項目時顯示的提示文字（有搜尋框時為搜尋框 placeholder，無搜尋時為 span 文字）。'
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        default: 'false',
+        desc: '隱藏原生 select 的 required 屬性。'
+      },
+      {
+        name: 'resetSelectionOnOptionsChange',
+        type: 'boolean',
+        default: 'false',
+        desc: 'options 內容變動時清空目前選取（清空本身會觸發 change，參數為空陣列）。注意：判斷依據包含 value prop 的變動，value 改變時也會一併清空。'
+      },
+      {
+        name: 'search',
+        type: "boolean | 'external' | 'global' | { external?: boolean, global?: boolean }",
+        default: 'true',
+        desc: "搜尋模式。true 顯示搜尋框並內建過濾；false 不顯示搜尋框（輸入群組改為可 Tab 聚焦）；'external'（或 external: true）不在元件內過濾 options（僅過濾自訂建立的選項），改由外部依 filterChange 更新 options；'global'（或 global: true）在頁面上按下字元、Backspace、Delete 時自動聚焦搜尋框。"
+      },
+      {
+        name: 'searchNoResultsLabel',
+        type: 'string',
+        default: "'no items'",
+        desc: '沒有任何可顯示選項時，清單內顯示的文字。'
+      },
+      {
+        name: 'selectAll',
+        type: 'boolean',
+        default: 'true',
+        desc: '多選時在下拉清單頂部顯示全選按鈕；設為 false 隱藏（提供 header slot 時仍會渲染 slot）。'
+      },
+      {
+        name: 'selectAllLabel',
+        type: 'string',
+        default: "'Select all'",
+        desc: '全選按鈕在尚未全部選取且不是過濾狀態時顯示的文字。'
+      },
+      {
+        name: 'selectAllMode',
+        type: "'all' | 'filtered'",
+        default: "'all'",
+        desc: "全選按鈕作用範圍：'all' 對所有未停用的選項；'filtered' 只對目前搜尋過濾後的結果，且過濾生效時按鈕文字改用 selectFilteredLabel／deselectFilteredLabel。"
+      },
+      {
+        name: 'selectAllStyle',
+        type: "'checkbox' | 'text'",
+        default: "'checkbox'",
+        desc: "全選按鈕樣式；'checkbox' 顯示可表示全選／部分選取的方塊，'text' 為純文字按鈕。"
+      },
+      {
+        name: 'selectFilteredLabel',
+        type: 'string',
+        default: "'Select filtered'",
+        desc: '全選按鈕在 selectAllMode="filtered"、搜尋過濾生效且尚未全部選取時顯示的文字。'
+      },
+      {
+        name: 'selectionLimit',
+        type: 'number | null',
+        default: 'null',
+        desc: '多選時最多可選取的數量；達到上限後再選取新項目不會加入並觸發 selectionLimit 事件，全選／群組選取則只會補到上限為止。null 表示不限制。'
+      },
+      {
+        name: 'selectionType',
+        type: "'tags' | 'counter' | 'text'",
+        default: "'tags'",
+        desc: "已選項目的呈現方式（僅多選）：'tags' 顯示可刪除的標籤；'counter' 顯示「數量 + selectionTypeCounterText」；'text' 以逗號串接 label。"
+      },
+      {
+        name: 'selectionTypeCounterText',
+        type: 'string',
+        default: "'item(s) selected'",
+        desc: "selectionType 為 'counter' 時接在數量後面的文字。"
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'lg'",
+        desc: '元件尺寸，套用 form-multi-select-{size} 樣式。'
+      },
+      {
+        name: 'teleport',
+        type: 'boolean',
+        default: 'false',
+        desc: '把下拉清單 teleport 到 container 指定的位置，最小寬度會設為輸入群組寬度；適合避免被父層 overflow 裁切。'
+      },
+      {
+        name: 'text',
+        type: 'string',
+        desc: '元件下方的說明文字。'
+      },
+      {
+        name: 'tooltipFeedback',
+        type: 'boolean',
+        default: 'false',
+        desc: '回饋訊息改用浮動提示（tooltip）樣式顯示。'
+      },
+      {
+        name: 'valid',
+        type: 'boolean',
+        default: 'false',
+        desc: '套用有效樣式（is-valid），並傳給 CFormControlWrapper 以顯示 feedback。'
+      },
+      {
+        name: 'value',
+        type: 'string | number | (string | number)[]',
+        desc: '非 v-model 的受控選取值，依選項的 value 比對：傳入陣列時，陣列內的選項會被選取、陣列外的選項會被取消選取（空陣列等於清空）；傳入單一值時只會選取符合的選項，不會取消其他已選項。選取變動會透過 change 事件回報，但不會有 update:value，使用者操作後需自行以 change 更新。'
+      },
+      {
+        name: 'virtualScroller',
+        type: 'boolean',
+        default: 'false',
+        desc: '改用 CVirtualScroller 渲染選項清單，適合大量選項。'
+      },
+      {
+        name: 'visible',
+        type: 'boolean',
+        default: 'false',
+        desc: '控制下拉清單顯示（含初次掛載時）；prop 變 true 開啟、變 false 關閉。非 v-model，使用者操作造成的開關需監聽 show／hide 事件。'
+      },
+      {
+        name: 'visibleItems',
+        type: 'number',
+        default: '10',
+        desc: '啟用 virtualScroller 時，清單同時可見的選項數量。'
+      }
+    ],
+    events: [
+      {
+        name: 'change',
+        args: '(selected: { value: string | number, label: string, disabled?: boolean, custom?: boolean }[])',
+        desc: '選取結果改變時觸發（使用者操作、全選、清除、建立選項，以及 value／options 的 selected 同步造成的變動都會），參數為目前所有已選取的選項物件陣列；單選時最多一筆。'
+      },
+      {
+        name: 'filterChange',
+        args: '(value: string)',
+        desc: '搜尋框輸入內容時觸發，參數為輸入的原始字串（未轉小寫）；搭配 search="external" 取得關鍵字以載入資料。'
+      },
+      {
+        name: 'selectionLimit',
+        args: '(limit: number)',
+        desc: '多選時嘗試選取超過 selectionLimit 時觸發，參數為 selectionLimit 的值。'
+      },
+      {
+        name: 'show',
+        desc: '下拉清單展開時觸發。'
+      },
+      {
+        name: 'hide',
+        desc: '下拉清單關閉時觸發（包含單選選取後、按 Esc、點擊元件外部、Tab 離開等情況）。'
+      }
+    ],
+    slots: [
+      {
+        name: 'header',
+        desc: 'Scoped slot，取代下拉清單頂部的預設全選按鈕（提供後不論 multiple、selectAll 一律渲染，點擊 slot 區域不會關閉清單）。slot props：{ state: { selected: number（已選數量）, total: number（所有未停用選項數量）, filtered: number（過濾後未停用選項數量）, filteredSelected: number（過濾結果中已選數量） }, actions: { selectAll(), deselectAll(), selectFiltered(), deselectFiltered() } }。'
+      },
+      {
+        name: 'options',
+        desc: 'Scoped slot，slot props：{ option }（option 為選項物件，含 value、label 等欄位），自訂單一選項的內容。'
+      },
+      {
+        name: 'options-groups',
+        desc: 'Scoped slot，slot props：{ option }（option 為群組物件，含 label 與 options），自訂群組標題的內容。'
+      }
+    ]
+  }
+]
 
 </script>
