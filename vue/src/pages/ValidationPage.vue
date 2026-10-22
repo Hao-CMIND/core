@@ -374,10 +374,12 @@
       </CCol>
     </CForm>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CForm from '@/coreui/components/CForm.vue'
 import CCol from '@/coreui/components/CCol.vue'
@@ -1074,5 +1076,84 @@ const handleSubmitTooltip01 = (event) => {
   validatedTooltip01.value = true
 }
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CForm',
+    note: '原生屬性與事件（如 novalidate、@submit）會落在 <form> 元素上。',
+    props: [
+      {
+        name: 'validated',
+        type: 'boolean',
+        default: 'false',
+        desc: '加上 was-validated class，啟用瀏覽器原生驗證的 :valid / :invalid 樣式。'
+      }
+    ]
+  },
+  {
+    name: 'CFormFeedback',
+    props: [
+      { name: 'as', type: 'string', default: "'div'", desc: '渲染回饋訊息所用的 HTML 標籤。' },
+      {
+        name: 'invalid',
+        type: 'boolean',
+        default: 'false',
+        desc: '套用無效回饋樣式（invalid-feedback；搭配 tooltip 時為 invalid-tooltip）。'
+      },
+      {
+        name: 'tooltip',
+        type: 'boolean',
+        default: 'false',
+        desc: '改用 tooltip 樣式（invalid-tooltip / valid-tooltip）。'
+      },
+      {
+        name: 'valid',
+        type: 'boolean',
+        default: 'false',
+        desc: '套用有效回饋樣式（valid-feedback；搭配 tooltip 時為 valid-tooltip）。'
+      }
+    ]
+  },
+  {
+    name: 'CFormControlValidation',
+    note: '此元件設定 inheritAttrs: false，傳入的原生屬性不會套用到任何元素。通常由 CFormInput 等表單元件內部使用。',
+    props: [
+      {
+        name: 'describedby',
+        type: 'string',
+        desc: '作為無效回饋（feedback 為 invalid 時，以及 feedbackInvalid）的 id，供控制項的 aria-describedby 對應。'
+      },
+      {
+        name: 'feedback',
+        type: 'string',
+        desc: '通用回饋文字，僅在 valid 或 invalid 為 true 時顯示；invalid 為 true 時套用 invalid-feedback，valid 為 true 時套用 valid-feedback。'
+      },
+      { name: 'feedbackInvalid', type: 'string', desc: '無效回饋文字，有值就會渲染（invalid-feedback）。' },
+      { name: 'feedbackValid', type: 'string', desc: '有效回饋文字，有值就會渲染（valid-feedback）。' },
+      {
+        name: 'invalid',
+        type: 'boolean',
+        default: 'false',
+        desc: '搭配 feedback 使用，為 true 時 feedback 以無效樣式顯示。'
+      },
+      { name: 'tooltipFeedback', type: 'boolean', default: 'false', desc: '回饋訊息改用 tooltip 樣式。' },
+      {
+        name: 'valid',
+        type: 'boolean',
+        default: 'false',
+        desc: '搭配 feedback 使用，為 true 時 feedback 以有效樣式顯示。'
+      }
+    ],
+    slots: [
+      { name: 'feedback', desc: '取代 feedback 的內容；仍需設定 feedback prop，且 valid 或 invalid 為 true 才會顯示。' },
+      {
+        name: 'feedbackInvalid',
+        desc: '取代 feedbackInvalid 的內容；有此 slot 時即使沒有 feedbackInvalid prop 也會渲染。'
+      },
+      { name: 'feedbackValid', desc: '取代 feedbackValid 的內容；有此 slot 時即使沒有 feedbackValid prop 也會渲染。' }
+    ]
+  }
+]
 
 </script>

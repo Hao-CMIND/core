@@ -46,10 +46,12 @@
       read-only
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CForm from '@/coreui/components/CForm.vue'
 import CPasswordInput from '@/coreui/components/CPasswordInput.vue'
@@ -175,5 +177,92 @@ const example4PugCode = `<template lang="pug">
 <script setup>
 import { CPasswordInput } from '@coreui/vue-pro'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CPasswordInput',
+    note: '此元件設定 inheritAttrs: false，其餘屬性（如 placeholder、name、aria-describedby）與 class 套用在 <input>；aria-describedby 為字串時會作為 text 與無效回饋的 id。',
+    props: [
+      {
+        name: 'ariaLabelToggler',
+        type: 'string',
+        default: "'Toggle password visibility'",
+        desc: '顯示／隱藏密碼按鈕的 aria-label。'
+      },
+      {
+        name: 'delay',
+        type: 'boolean | number',
+        default: 'false',
+        desc: '延遲回寫 v-model 與觸發 change；true 為 500 毫秒，數字為指定毫秒，false 則即時。'
+      },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用控制項。' },
+      {
+        name: 'feedback',
+        type: 'string',
+        desc: '通用回饋文字，僅在 valid 或 invalid 為 true 時顯示；invalid 為 true 時套用 invalid-feedback，valid 為 true 時套用 valid-feedback。'
+      },
+      {
+        name: 'feedbackInvalid',
+        type: 'string',
+        desc: '無效回饋文字，有值就會渲染（invalid-feedback），由 CSS 依控制項是否為 is-invalid 決定顯示。'
+      },
+      {
+        name: 'feedbackValid',
+        type: 'string',
+        desc: '有效回饋文字，有值就會渲染（valid-feedback），由 CSS 依控制項是否為 is-valid 決定顯示。'
+      },
+      {
+        name: 'floatingClassName',
+        type: 'string',
+        desc: '浮動標籤容器的額外 class；設定 floatingLabel 時會一併加上 form-password。'
+      },
+      {
+        name: 'floatingLabel',
+        type: 'string',
+        desc: '浮動標籤文字；設定後控制項與標籤會包在 form-floating 容器內（標籤置於控制項之後）。同時有 label 時，標籤文字優先使用 label slot 或 label prop。'
+      },
+      { name: 'id', type: 'string', desc: '設定在控制項的 id，並作為標籤的 for。' },
+      { name: 'invalid', type: 'boolean', default: 'false', desc: '標示為無效狀態，控制項加上 is-invalid class。' },
+      { name: 'label', type: 'string', desc: '控制項上方的標籤文字（label.form-label）。' },
+      { name: 'readOnly', type: 'boolean', default: 'false', desc: '設為唯讀。' },
+      {
+        name: 'showPassword',
+        type: 'boolean',
+        default: 'false',
+        desc: '初始是否顯示密碼明文；只作為初始值，之後變更此 prop 不會同步。'
+      },
+      { name: 'size', type: "'sm' | 'lg'", desc: '輸入框尺寸，套用 form-control-{size} class（程式未限制可用值）。' },
+      {
+        name: 'text',
+        type: 'string',
+        desc: '控制項下方的說明文字（form-text）；若有設定 aria-describedby 屬性，會作為其 id。'
+      },
+      {
+        name: 'tooltipFeedback',
+        type: 'boolean',
+        default: 'false',
+        desc: '回饋訊息改用 tooltip 樣式（invalid-tooltip / valid-tooltip）。'
+      },
+      { name: 'valid', type: 'boolean', default: 'false', desc: '標示為有效狀態，控制項加上 is-valid class。' },
+      { name: 'value', type: 'string', desc: '輸入框初始值；未提供 modelValue 時使用。' }
+    ],
+    models: [
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: '密碼值（string）；每次輸入內容改變就更新，若設定 delay 則延遲後才回傳。'
+      }
+    ],
+    events: [
+      {
+        name: 'change',
+        args: '(value: string)',
+        desc: '輸入值改變時觸發（並非原生 change 事件，參數為字串值），與 update:modelValue 同時觸發，同樣受 delay 影響。'
+      }
+    ]
+  }
+]
 
 </script>

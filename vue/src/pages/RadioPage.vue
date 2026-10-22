@@ -185,10 +185,12 @@
       label="Radio"
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CFormCheck from '@/coreui/components/CFormCheck.vue'
 
@@ -607,5 +609,94 @@ const example9PugCode = `<template lang="pug">
 <script setup>
 import { CFormCheck } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CFormCheck',
+    note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled、style 等）套用在 <input>；class 例外，會套在外層容器（有 label 時為 div.form-check，hitArea 為 full 時為 <label>），沒有 label 或使用 button 時 class 不會生效。',
+    props: [
+      {
+        name: 'button',
+        type: 'object',
+        desc: '傳給 CButton 的 props（如 color、variant）；設定後 input 改用 btn-check class，標籤渲染為 CButton（as="label"），且只有 label prop 或 label slot 有內容時才渲染標籤。'
+      },
+      { name: 'falseValue', type: 'string', desc: '取消勾選時 v-model 的值；需與 trueValue 同時設定才生效。' },
+      {
+        name: 'feedback',
+        type: 'string',
+        desc: '通用回饋文字，僅在 valid 或 invalid 為 true 時顯示；invalid 為 true 時套用 invalid-feedback，valid 為 true 時套用 valid-feedback。'
+      },
+      {
+        name: 'feedbackInvalid',
+        type: 'string',
+        desc: '無效回饋文字，有值就會渲染（invalid-feedback），由 CSS 依控制項是否為 is-invalid 決定顯示。'
+      },
+      {
+        name: 'feedbackValid',
+        type: 'string',
+        desc: '有效回饋文字，有值就會渲染（valid-feedback），由 CSS 依控制項是否為 is-valid 決定顯示。'
+      },
+      {
+        name: 'hitArea',
+        type: "'full'",
+        desc: "設為 'full' 且有 label 時，改以 <label> 包住 input 與文字，整個區域都可點擊（input 加上 me-2）。"
+      },
+      { name: 'id', type: 'string', desc: '設定在 input 的 id，並作為標籤的 for。' },
+      {
+        name: 'indeterminate',
+        type: 'boolean',
+        default: 'false',
+        desc: '設定 input 的 indeterminate（不確定）狀態。'
+      },
+      { name: 'inline', type: 'boolean', default: 'false', desc: '行內排列（form-check-inline）。' },
+      {
+        name: 'invalid',
+        type: 'boolean',
+        default: 'false',
+        desc: '標示為無效狀態，容器與 input 加上 is-invalid class。'
+      },
+      { name: 'label', type: 'string', desc: '標籤文字；有 label 時才會以 div.form-check 包住 input 與標籤。' },
+      {
+        name: 'reverse',
+        type: 'boolean',
+        default: 'false',
+        desc: '反向排列，控制項在標籤右側（form-check-reverse）。'
+      },
+      {
+        name: 'tooltipFeedback',
+        type: 'boolean',
+        default: 'false',
+        desc: '回饋訊息改用 tooltip 樣式（invalid-tooltip / valid-tooltip）。'
+      },
+      { name: 'trueValue', type: 'string', desc: '勾選時 v-model 的值；需與 falseValue 同時設定才生效。' },
+      {
+        name: 'type',
+        type: 'string',
+        default: "'checkbox'",
+        desc: "input 的 type，通常為 'checkbox' 或 'radio'。"
+      },
+      {
+        name: 'valid',
+        type: 'boolean',
+        default: 'false',
+        desc: '標示為有效狀態，容器與 input 加上 is-valid class。'
+      },
+      { name: 'value', type: 'string', desc: 'input 的 value；與 v-model 的互動方式見 v-model 說明。' }
+    ],
+    models: [
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: '勾選狀態，型別為 boolean | string | string[]。同時設定 trueValue 與 falseValue：回傳這兩個值之一；未設定 value：回傳 boolean（是否勾選）；設定 value 且 modelValue 為陣列：回傳加入或移除該 value 後的新陣列；設定 value 且 modelValue 為字串或未定義：勾選回傳 value、取消回傳 undefined（modelValue 為 boolean 時不會觸發更新）。'
+      }
+    ],
+    events: [
+      { name: 'change', args: '(event: Event)', desc: 'input 的 change 事件，先於 update:modelValue 觸發。' }
+    ],
+    slots: [ { name: 'label', desc: '自訂標籤內容，取代 label prop；使用 button 時為 CButton 的內容。' } ]
+  }
+]
 
 </script>

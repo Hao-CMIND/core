@@ -28,10 +28,12 @@
       disabled
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CFormSwitch from '@/coreui/components/CFormSwitch.vue'
 
 // ---- example code: generated verbatim from doc/switch.md; do not edit by hand ----
@@ -111,5 +113,48 @@ const example3PugCode = `<template lang="pug">
 <script setup>
 import { CFormSwitch } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CFormSwitch',
+    note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled 等）與 class 套用在 <input>。',
+    props: [
+      { name: 'id', type: 'string', desc: '設定在 input 的 id，並作為標籤的 for。' },
+      {
+        name: 'invalid',
+        type: 'boolean',
+        default: 'false',
+        desc: '標示為無效狀態，容器與 input 加上 is-invalid class。'
+      },
+      { name: 'label', type: 'string', desc: '標籤文字。' },
+      {
+        name: 'reverse',
+        type: 'boolean',
+        default: 'false',
+        desc: '反向排列，開關在標籤右側（form-check-reverse）。'
+      },
+      { name: 'size', type: "'lg' | 'xl'", desc: '開關尺寸，套用 form-switch-{size} class；未設定為預設尺寸。' },
+      { name: 'type', type: 'string', default: "'checkbox'", desc: 'input 的 type。' },
+      {
+        name: 'valid',
+        type: 'boolean',
+        default: 'false',
+        desc: '標示為有效狀態，容器與 input 加上 is-valid class。'
+      }
+    ],
+    models: [
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: '開關狀態（boolean | string），change 時回傳 input 的 checked（boolean）；modelValue 為真值時 input 才會被設為已勾選。'
+      }
+    ],
+    events: [
+      { name: 'change', args: '(event: Event)', desc: 'input 的 change 事件，先於 update:modelValue 觸發。' }
+    ]
+  }
+]
 
 </script>

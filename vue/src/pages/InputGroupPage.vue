@@ -279,10 +279,12 @@
       >
     </CInputGroup>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CInputGroup from '@/coreui/components/CInputGroup.vue'
 import CInputGroupText from '@/coreui/components/CInputGroupText.vue'
 import CFormInput from '@/coreui/components/CFormInput.vue'
@@ -926,5 +928,17 @@ const example11PugCode = `<template lang="pug">
 <script setup>
 import { CInputGroup, CInputGroupText, CFormInput, CButton } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CInputGroup',
+    props: [ { name: 'size', type: "'sm' | 'lg'", desc: '輸入群組尺寸，套用 input-group-{size} class。' } ]
+  },
+  {
+    name: 'CInputGroupText',
+    props: [ { name: 'as', type: 'string', default: "'span'", desc: '渲染的 HTML 標籤。' } ]
+  }
+]
 
 </script>
