@@ -577,10 +577,12 @@
       </CContainer>
     </CNavbar>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import signetImg from '@/assets/coreui-signet.svg'
 import { ref } from 'vue'
 import CNavbar from '@/coreui/components/CNavbar.vue'
@@ -2190,5 +2192,51 @@ import {
 import { ref } from 'vue'
 const visibleOffcanvas2 = ref(false)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CNavbar',
+    props: [
+      { name: 'as', type: 'string', default: "'nav'", desc: '要渲染的 HTML 標籤。' },
+      {
+        name: 'color',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '導覽列背景色，套用 bg-{color} class。'
+      },
+      {
+        name: 'colorScheme',
+        type: "'dark' | 'light'",
+        desc: '導覽列配色主題，以 data-theme 屬性套用到根元素。'
+      },
+      {
+        name: 'container',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'fluid'",
+        desc: '在導覽列內層包一個容器 div：true 為 container，字串為 container-{值}；未設定則不包。'
+      },
+      {
+        name: 'expand',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'",
+        desc: '導覽列展開的響應式斷點：true 為 navbar-expand（永遠展開），字串為 navbar-expand-{值}。'
+      },
+      {
+        name: 'placement',
+        type: "'fixed-top' | 'fixed-bottom' | 'sticky-top'",
+        desc: '導覽列定位方式，直接作為 class 套用。'
+      }
+    ]
+  },
+  {
+    name: 'CNavbarBrand',
+    props: [
+      { name: 'as', type: 'string', default: "'a'", desc: '要渲染的 HTML 標籤。' },
+      { name: 'href', type: 'string', desc: '連結網址，作為 href 屬性輸出。' }
+    ]
+  },
+  {
+    name: 'CNavbarNav',
+    props: [{ name: 'as', type: 'string', default: "'ul'", desc: '要渲染的 HTML 標籤。' }]
+  }
+]
 
 </script>

@@ -108,10 +108,12 @@
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import reactImg from '@/assets/react.jpg'
 import angularImg from '@/assets/angular.jpg'
@@ -354,5 +356,78 @@ const example6PugCode = `<template lang="pug">
 <script setup>
 import { CCarousel, CCarouselCaption, CCarouselItem } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CCarousel',
+    props: [
+      { name: 'controls', type: 'boolean', default: 'false', desc: '是否顯示上一張／下一張控制按鈕。' },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '是否套用深色主題（data-theme="dark"），用於控制按鈕、指示器與說明文字。' },
+      { name: 'index', type: 'number', default: '0', desc: '初始顯示的投影片索引（從 0 開始）；僅在元件建立時讀取，之後變更不會切換投影片。' },
+      { name: 'indicators', type: 'boolean', default: 'false', desc: '是否顯示底部的投影片指示器。' },
+      {
+        name: 'interval',
+        type: 'number | boolean',
+        default: '5000',
+        desc: '自動切換的間隔毫秒數；傳入 false 則不自動切換。個別 CCarouselItem 的 interval 可覆寫此值。'
+      },
+      {
+        name: 'pause',
+        type: "'hover' | boolean",
+        default: "'hover'",
+        desc: '為真值時，滑鼠移入輪播會暫停自動切換，移出後恢復；設為 false 則不暫停。'
+      },
+      {
+        name: 'transition',
+        type: "'slide' | 'crossfade'",
+        default: "'slide'",
+        desc: '切換動畫：slide 為滑動，crossfade 為淡入淡出。'
+      },
+      { name: 'touch', type: 'boolean', default: 'true', desc: '是否支援在觸控裝置上以左右滑動切換投影片。' },
+      {
+        name: 'wrap',
+        type: 'boolean',
+        default: 'true',
+        desc: '自動切換到最後一張後是否繼續循環；設為 false 時自動切換會停在最後一張（手動按鈕與指示器仍可循環）。'
+      }
+    ],
+    events: [
+      {
+        name: 'slide',
+        args: '(index: number, direction: string)',
+        desc: '切換動畫開始時觸發；direction 為 next 或 prev。'
+      },
+      {
+        name: 'slid',
+        args: '(index: number, direction: string)',
+        desc: '切換動畫結束時觸發；direction 為 next 或 prev。'
+      }
+    ]
+  },
+  {
+    name: 'CCarouselItem',
+    props: [
+      {
+        name: 'active',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否為目前顯示的投影片；由 CCarousel 依目前索引自動設定，手動設定會被覆寫。'
+      },
+      {
+        name: 'direction',
+        type: "'next' | 'prev'",
+        default: "'next'",
+        desc: '切換方向；由 CCarousel 自動設定，手動設定會被覆寫。'
+      },
+      {
+        name: 'interval',
+        type: 'number | boolean',
+        default: 'false',
+        desc: '此投影片顯示的自動切換間隔毫秒數；未設定（false）時沿用 CCarousel 的 interval。'
+      }
+    ]
+  }
+]
 
 </script>

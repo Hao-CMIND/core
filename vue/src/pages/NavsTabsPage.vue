@@ -407,10 +407,12 @@
       </CTabPane>
     </CTabContent>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CNav from '@/coreui/components/CNav.vue'
 import CNavItem from '@/coreui/components/CNavItem.vue'
@@ -1314,5 +1316,56 @@ import { CNav, CNavItem, CNavLink, CTabContent, CTabPane } from '@coreui/vue'
 import { ref } from 'vue'
 const tabPanePillsActiveKey = ref(1)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CNav',
+    props: [
+      { name: 'as', type: 'string', default: "'ul'", desc: '要渲染的 HTML 標籤。' },
+      {
+        name: 'layout',
+        type: "'fill' | 'justified'",
+        desc: '排列方式：fill 依內容撐滿整列，justified 等寬撐滿整列。'
+      },
+      {
+        name: 'variant',
+        type: "'enclosed' | 'enclosed-pills' | 'pills' | 'tabs' | 'underline' | 'underline-border'",
+        desc: '導覽樣式；enclosed-pills 會同時套用 nav-enclosed 與 nav-enclosed-pills。'
+      }
+    ]
+  },
+  {
+    name: 'CNavItem',
+    note: 'inheritAttrs 為 false：根元素（as，預設 li）只會套用 class prop；其餘屬性與事件不會落在 li，僅在有設定 href 時才轉給內層的 CNavLink（a），沒有 href 時會被丟棄。active、disabled 同樣只在有 href 時才傳給 CNavLink。',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '是否為啟用狀態；僅在設定 href 時傳給內層 CNavLink。' },
+      { name: 'as', type: 'string', default: "'li'", desc: '根元素的 HTML 標籤。' },
+      { name: 'class', type: 'string', desc: '附加在 nav-item 根元素上的 class。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '是否停用；僅在設定 href 時傳給內層 CNavLink。' },
+      { name: 'href', type: 'string', desc: '設定後會在 nav-item 內自動渲染 CNavLink，並以 default slot 作為連結內容；未設定則 default slot 直接渲染在 nav-item 內。' }
+    ]
+  },
+  {
+    name: 'CNavLink',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '是否為啟用狀態，套用 active class 與 aria-current="page"。' },
+      { name: 'as', type: 'string', default: "'a'", desc: '要渲染的 HTML 標籤。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '是否停用，套用 disabled class；as 為 a 時另加 aria-disabled 並移出 Tab 順序。' },
+      { name: 'href', type: 'string', desc: '連結網址；值為空字串或 # 時點擊會阻止預設跳轉。' }
+    ]
+  },
+  {
+    name: 'CTabPane',
+    props: [
+      { name: 'transition', type: 'boolean', default: 'true', desc: '切換時是否使用淡入淡出動畫。' },
+      { name: 'visible', type: 'boolean', default: 'false', desc: '是否顯示此分頁面板，由父層自行控制。' }
+    ],
+    events: [
+      { name: 'show', desc: '面板開始顯示時觸發。' },
+      { name: 'hide', desc: '面板開始隱藏時觸發。' }
+    ]
+  }
+]
 
 </script>

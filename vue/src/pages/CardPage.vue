@@ -756,10 +756,12 @@
       </CCol>
     </CRow>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import CCard from '@/coreui/components/CCard.vue'
 import CCardImage from '@/coreui/components/CCardImage.vue'
@@ -2465,5 +2467,60 @@ import {
   CCardFooter,
 } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CCard',
+    props: [
+      {
+        name: 'color',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '卡片背景色，套用 bg-{color} class；不會自動調整文字顏色。'
+      },
+      {
+        name: 'textBgColor',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '卡片背景色，套用 text-bg-{color} class，文字顏色會自動搭配背景對比。'
+      },
+      {
+        name: 'textColor',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'primary-emphasis' | 'secondary-emphasis' | 'success-emphasis' | 'danger-emphasis' | 'warning-emphasis' | 'info-emphasis' | 'light-emphasis' | 'body' | 'body-emphasis' | 'body-secondary' | 'body-tertiary' | 'black' | 'black-50' | 'white' | 'white-50'",
+        desc: '卡片文字顏色，套用 text-{color} class。'
+      }
+    ]
+  },
+  {
+    name: 'CCardHeader',
+    props: [{ name: 'as', type: 'string', default: "'div'", desc: '要渲染的 HTML 標籤。' }]
+  },
+  {
+    name: 'CCardImage',
+    props: [
+      { name: 'as', type: 'string', default: "'img'", desc: '要渲染的 HTML 標籤。' },
+      {
+        name: 'orientation',
+        type: "'top' | 'bottom'",
+        desc: '圖片位置：top 套用 card-img-top、bottom 套用 card-img-bottom；未設定時套用 card-img。'
+      }
+    ]
+  },
+  {
+    name: 'CCardLink',
+    props: [{ name: 'href', type: 'string', default: "'#'", desc: '連結網址；值為 # 時點擊會阻止預設跳轉。' }]
+  },
+  {
+    name: 'CCardSubtitle',
+    props: [{ name: 'as', type: 'string', default: "'h6'", desc: '要渲染的 HTML 標籤。' }]
+  },
+  {
+    name: 'CCardText',
+    props: [{ name: 'as', type: 'string', default: "'p'", desc: '要渲染的 HTML 標籤。' }]
+  },
+  {
+    name: 'CCardTitle',
+    props: [{ name: 'as', type: 'string', default: "'h5'", desc: '要渲染的 HTML 標籤。' }]
+  }
+]
 
 </script>
