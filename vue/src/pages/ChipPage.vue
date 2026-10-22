@@ -60,7 +60,7 @@
         John Doe
       </CChip>
       <CChip color="secondary">
-        <CAvatar src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80" />
+        <CAvatar :src="avatar1" />
         Jane Smith
       </CChip>
       <CChip color="success">
@@ -174,6 +174,7 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import avatar1 from '@/assets/1.jpg'
 import { ref, computed } from 'vue'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
 import CChip from '@/coreui/components/CChip.vue'

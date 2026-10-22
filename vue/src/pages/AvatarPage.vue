@@ -1,9 +1,9 @@
 <template>
   <h2 id="image-avatars">Image avatars</h2>
   <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CAvatar src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80" />
-    <CAvatar src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80" />
-    <CAvatar src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=80&h=80" />
+    <CAvatar :src="avatar1" />
+    <CAvatar :src="avatar2" />
+    <CAvatar :src="avatar3" />
   </TestDocCard>
   <h2 id="letter-avatars">Letter avatars</h2>
   <TestDocCard :code="example2Code" :pug-code="example2PugCode">
@@ -66,13 +66,16 @@
   </TestDocCard>
   <h2 id="avatars-with-status">Avatars with status</h2>
   <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CAvatar src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80" status="success" />
+    <CAvatar :src="avatar1" status="success" />
     <CAvatar color="secondary" status="danger">CUI</CAvatar>
   </TestDocCard>
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import avatar1 from '@/assets/1.jpg'
+import avatar2 from '@/assets/2.jpg'
+import avatar3 from '@/assets/3.jpg'
 import CAvatar from '@/coreui/components/CAvatar.vue'
 
 // ---- example code: generated verbatim from doc/avatar.md; do not edit by hand ----

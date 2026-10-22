@@ -389,7 +389,7 @@
     </CModal>
   </TestDocCard>
   <h3 id="tooltips-and-popovers">Tooltips and popovers</h3>
-  <TestDocCard :missing="['v-c-popover']" :code="example8Code" :pug-code="example8PugCode">
+  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
     <CButton
       color="primary"
       @click="
@@ -749,10 +749,8 @@ import CModalBody from '@/coreui/components/CModalBody.vue'
 import CModalFooter from '@/coreui/components/CModalFooter.vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CLink from '@/coreui/components/CLink.vue'
+import { vCPopover } from '@/coreui/directives/vcPopover.js'
 import { vCTooltip } from '@/coreui/directives/vcTooltip.js'
-// MISSING component/directive "vcpopover" (not in src/coreui): @coreui/vue
-// v-c-popover does not exist locally: inert placeholder so the template resolves it (no popover is shown)
-const vCPopover = {}
 
 // example 2
 const visibleLiveDemo = ref(false)

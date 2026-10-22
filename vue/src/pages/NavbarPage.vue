@@ -52,7 +52,7 @@
     <CNavbar color-scheme="light" class="bg-light">
       <CContainer fluid>
         <CNavbarBrand href="#">
-          <img :src="'/assets/brand/coreui-signet.svg'" alt="" width="22" height="24" />
+          <img :src="signetImg" alt="" width="22" height="24" />
         </CNavbarBrand>
       </CContainer>
     </CNavbar>
@@ -62,7 +62,7 @@
       <CContainer fluid>
         <CNavbarBrand href="#">
           <img
-            :src="'/assets/brand/coreui-signet.svg'"
+            :src="signetImg"
             alt=""
             width="22"
             height="24"
@@ -581,6 +581,7 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import signetImg from '@/assets/coreui-signet.svg'
 import { ref } from 'vue'
 import CNavbar from '@/coreui/components/CNavbar.vue'
 import CContainer from '@/coreui/components/CContainer.vue'

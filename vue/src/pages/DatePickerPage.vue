@@ -357,9 +357,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import { ref } from 'vue'
+import { format, parse } from 'date-fns'
+import { es } from 'date-fns/locale'
 import CDatePicker from '@/coreui/components/CDatePicker.vue'
-// UNAVAILABLE module (not installed): import { format, parse } from 'date-fns'
-// UNAVAILABLE module (not installed): import { es } from 'date-fns/locale'
 
 // example 2
 const vDate = ref(new Date(2022, 2, 1))
@@ -389,114 +389,6 @@ const disableWeekends = (date) => {
 
 // example 21
 const containerRef = ref(null)
-
-// local replacement for the not-installed `date-fns` (`format`, `parse`) and `date-fns/locale` (`es`).
-// Only the tokens used by the examples are supported: yyyy yy MMMM MMM dd h mm ss a Io RRRR
-const es = { code: 'es-ES' }
-const FNS_TOKENS = /yyyy|yy|MMMM|MMM|dd|Io|RRRR|mm|ss|h|a/g
-const fnsLocale = (options) => options?.locale?.code ?? 'en-US'
-const fnsMonths = (locale, month) =>
-  Array.from({ length: 12 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { month }).format(new Date(2000, i, 1)),
-  )
-const fnsEscape = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const fnsOrdinal = (n, locale) =>
-  locale.startsWith('es')
-    ? `${n}º`
-    : `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`
-const fnsMonday = (date) => {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
-  return d
-}
-const fnsIsoWeek = (date) => {
-  const thursday = fnsMonday(date)
-  thursday.setDate(thursday.getDate() + 3)
-  const week1 = fnsMonday(new Date(thursday.getFullYear(), 0, 4))
-  return {
-    week: 1 + Math.round((thursday - week1) / 864e5 / 7),
-    year: thursday.getFullYear(),
-  }
-}
-const format = (date, pattern, options) => {
-  const locale = fnsLocale(options)
-  const { week, year } = fnsIsoWeek(date)
-  const pad = (n, len = 2) => String(n).padStart(len, '0')
-  const values = {
-    yyyy: () => pad(date.getFullYear(), 4),
-    yy: () => pad(date.getFullYear() % 100),
-    MMMM: () => fnsMonths(locale, 'long')[date.getMonth()],
-    MMM: () => fnsMonths(locale, 'short')[date.getMonth()],
-    dd: () => pad(date.getDate()),
-    h: () => String(date.getHours() % 12 || 12),
-    mm: () => pad(date.getMinutes()),
-    ss: () => pad(date.getSeconds()),
-    a: () => (date.getHours() < 12 ? 'AM' : 'PM'),
-    Io: () => fnsOrdinal(week, locale),
-    RRRR: () => String(year),
-  }
-  return pattern.replace(FNS_TOKENS, (token) => values[token]())
-}
-const parse = (text, pattern, reference = new Date(), options) => {
-  const locale = fnsLocale(options)
-  const names = { MMMM: fnsMonths(locale, 'long'), MMM: fnsMonths(locale, 'short') }
-  const tokens = []
-  let source = ''
-  let last = 0
-  for (const match of pattern.matchAll(FNS_TOKENS)) {
-    const token = match[0]
-    source += fnsEscape(pattern.slice(last, match.index))
-    last = match.index + token.length
-    tokens.push(token)
-    source +=
-      token === 'yyyy' || token === 'RRRR'
-        ? '(\\d{4})'
-        : token === 'MMMM' || token === 'MMM'
-          ? `(${names[token].map(fnsEscape).join('|')})`
-          : token === 'a'
-            ? '(AM|PM)'
-            : token === 'Io'
-              ? '(\\d{1,2})(?:st|nd|rd|th|º)'
-              : '(\\d{1,2})'
-  }
-  source += fnsEscape(pattern.slice(last))
-  const found = new RegExp(`^\\s*${source}\\s*$`, 'i').exec(String(text))
-  const invalid = new Date(Number.NaN)
-  if (!found) return invalid
-
-  let year = reference.getFullYear()
-  let month = 0
-  let day = 1
-  let hours = 0
-  let minutes = 0
-  let seconds = 0
-  let pm = false
-  let week = null
-  tokens.forEach((token, i) => {
-    const value = found[i + 1]
-    if (token === 'yyyy' || token === 'RRRR') year = Number(value)
-    else if (token === 'yy') {
-      const rangeEnd = reference.getFullYear() + 50
-      year = Number(value) + Math.floor(rangeEnd / 100) * 100 - (Number(value) >= rangeEnd % 100 ? 100 : 0)
-    } else if (token === 'MMMM' || token === 'MMM')
-      month = names[token].findIndex((name) => name.toLowerCase() === value.toLowerCase())
-    else if (token === 'dd') day = Number(value)
-    else if (token === 'h') hours = Number(value) % 12
-    else if (token === 'mm') minutes = Number(value)
-    else if (token === 'ss') seconds = Number(value)
-    else if (token === 'a') pm = value.toUpperCase() === 'PM'
-    else if (token === 'Io') week = Number(value)
-  })
-  if (pm) hours += 12
-
-  if (week !== null) {
-    const monday = fnsMonday(new Date(year, 0, 4))
-    monday.setDate(monday.getDate() + (week - 1) * 7)
-    return monday
-  }
-  const result = new Date(year, month, day, hours, minutes, seconds)
-  return result.getMonth() === month && result.getDate() === day ? result : invalid
-}
 
 // ---- example code: generated verbatim from doc/date-picker.md; do not edit by hand ----
 const example1Code = `<template>

@@ -1,8 +1,68 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :missing="['v-c-placeholder']" :code="example1Code" :pug-code="example1PugCode"></TestDocCard>
+  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+    <div class="d-flex justify-content-around">
+      <CCard style="width: 18rem">
+        <CCardImage orientation="top" :src="vueImg" />
+        <CCardBody>
+          <CCardTitle>Card title</CCardTitle>
+          <CCardText>
+            Some quick example text to build on the card title and make up the bulk of the card's
+            content.
+          </CCardText>
+          <CButton color="primary" href="#">Go somewhere</CButton>
+        </CCardBody>
+      </CCard>
+      <CCard style="width: 18rem">
+        <CCardImage
+          as="svg"
+          orientation="top"
+          width="100%"
+          height="162"
+          role="img"
+          aria-label="Placeholder"
+          preserveAspectRatio="xMidYMid slice"
+          focusable="false"
+        >
+          <title>Placeholder</title><rect width="100%" height="100%" fill="#868e96"></rect>
+        </CCardImage>
+        <CCardBody>
+          <CCardTitle v-c-placeholder="{ animation: 'glow', xs: 7 }">
+            <CPlaceholder :xs="6" />
+          </CCardTitle>
+          <CCardText v-c-placeholder="{ animation: 'glow' }">
+            <CPlaceholder :xs="7" />
+            <CPlaceholder :xs="4" />
+            <CPlaceholder :xs="4" />
+            <CPlaceholder :xs="6" />
+            <CPlaceholder :xs="8" />
+          </CCardText>
+          <CButton
+            v-c-placeholder="{ xs: 6 }"
+            color="primary"
+            aria-hidden="true"
+            disabled
+            href="#"
+            tabindex="-1"
+          ></CButton>
+        </CCardBody>
+      </CCard>
+    </div>
+  </TestDocCard>
   <h2 id="how-it-works">How it works</h2>
-  <TestDocCard :missing="['v-c-placeholder']" :code="example2Code" :pug-code="example2PugCode"></TestDocCard>
+  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+    <p aria-hidden="true">
+      <CPlaceholder :xs="6" />
+    </p>
+    <CButton
+      v-c-placeholder="{ xs: 4 }"
+      color="primary"
+      aria-hidden="true"
+      disabled
+      href="#"
+      tabindex="-1"
+    ></CButton>
+  </TestDocCard>
   <h3 id="width">Width</h3>
   <TestDocCard :code="example3Code" :pug-code="example3PugCode">
     <CPlaceholder :xs="6" />
@@ -42,7 +102,15 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import vueImg from '@/assets/vue.jpg'
+import CCard from '@/coreui/components/CCard.vue'
+import CCardImage from '@/coreui/components/CCardImage.vue'
+import CCardBody from '@/coreui/components/CCardBody.vue'
+import CCardTitle from '@/coreui/components/CCardTitle.vue'
+import CCardText from '@/coreui/components/CCardText.vue'
+import CButton from '@/coreui/components/CButton.vue'
 import CPlaceholder from '@/coreui/components/CPlaceholder.vue'
+import { vCPlaceholder } from '@/coreui/directives/vcPlaceholder.js'
 
 // ---- example code: generated verbatim from doc/placeholder.md; do not edit by hand ----
 const example1Code = `<template>

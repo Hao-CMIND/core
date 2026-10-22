@@ -131,7 +131,7 @@
               class="w-100 d-flex gap-2 p-1 align-items-center"
               variant="ghost"
             >
-              <CAvatar shape="rounded" size="md" :src="'/assets/img/avatars/7.jpg'" />
+              <CAvatar shape="rounded" size="md" :src="avatar1" />
               <div class="small text-start d-sidebar-narrow-none">
                 <div class="fw-semibold">Lena Scaffold</div>
                 <div>lena@acme.com</div>
@@ -140,7 +140,7 @@
             </CDropdownToggle>
             <CDropdownMenu class="w-100">
               <div class="d-flex gap-2 px-2">
-                <CAvatar shape="rounded" size="md" :src="'/assets/img/avatars/7.jpg'" />
+                <CAvatar shape="rounded" size="md" :src="avatar1" />
                 <div class="small text-start">
                   <div class="fw-semibold">Lena Scaffold</div>
                   <div>lena@acme.com</div>
@@ -515,6 +515,7 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import avatar1 from '@/assets/1.jpg'
 import { ref } from 'vue'
 import { cilAccountLogout, cilCloudDownload, cilCreditCard, cilMinus, cilOptions, cilPlus, cilPuzzle, cilSettings, cilSidebarClose, cilSidebarOpen, cilSpeedometer, cilUser, cilCart, cilLayers, cilFolder, cilChevronCircleDownAlt, cilChevronCircleUpAlt } from '@coreui/icons'
 import CAvatar from '@/coreui/components/CAvatar.vue'

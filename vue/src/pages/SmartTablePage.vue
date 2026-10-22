@@ -269,6 +269,9 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import avatar1 from '@/assets/1.jpg'
+import avatar2 from '@/assets/2.jpg'
+import avatar3 from '@/assets/3.jpg'
 import { ref, computed, h, watch, onMounted } from 'vue'
 import { cilInfo } from '@coreui/icons'
 import CAvatar from '@/coreui/components/CAvatar.vue'
@@ -1305,8 +1308,9 @@ async function getUsers10() {
     loading10.value = false
   }
 }
-// md uses /assets/img/avatars/N.jpg which does not exist locally: online placeholder avatars in the live demo
-const avatarUrl = (file) => `https://i.pravatar.cc/64?img=${parseInt(file, 10) || 1}`
+// md uses /assets/img/avatars/N.jpg: only 1.jpg-3.jpg exist locally, so they are reused
+const avatarImages = [avatar1, avatar2, avatar3]
+const avatarUrl = (file) => avatarImages[((parseInt(file, 10) || 1) - 1) % avatarImages.length]
 
 // ---- example code: generated verbatim from doc/smart-table.md; do not edit by hand ----
 const example1Code = `<script setup>

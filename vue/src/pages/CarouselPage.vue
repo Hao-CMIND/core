@@ -4,13 +4,13 @@
   <TestDocCard :code="example1Code" :pug-code="example1PugCode">
     <CCarousel>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
@@ -18,13 +18,13 @@
   <TestDocCard :code="example2Code" :pug-code="example2PugCode">
     <CCarousel controls>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
@@ -32,13 +32,13 @@
   <TestDocCard :code="example3Code" :pug-code="example3PugCode">
     <CCarousel controls indicators>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
@@ -46,21 +46,21 @@
   <TestDocCard :code="example4Code" :pug-code="example4PugCode">
     <CCarousel controls indicators>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>First slide label</h5>
           <p>Some representative placeholder content for the first slide.</p>
         </CCarouselCaption>
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>Second slide label</h5>
           <p>Some representative placeholder content for the second slide.</p>
         </CCarouselCaption>
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>Third slide label</h5>
           <p>Some representative placeholder content for the third slide.</p>
@@ -72,13 +72,13 @@
   <TestDocCard :code="example5Code" :pug-code="example5PugCode">
     <CCarousel controls indicators transition="crossfade">
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
@@ -86,21 +86,21 @@
   <TestDocCard :code="example6Code" :pug-code="example6PugCode">
     <CCarousel controls indicators dark>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/vue.jpg'" alt="slide 1" />
+        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>First slide label</h5>
           <p>Some representative placeholder content for the first slide.</p>
         </CCarouselCaption>
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/react.jpg'" alt="slide 2" />
+        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>Second slide label</h5>
           <p>Some representative placeholder content for the second slide.</p>
         </CCarouselCaption>
       </CCarouselItem>
       <CCarouselItem>
-        <img class="d-block w-100" :src="'/assets/img/angular.jpg'" alt="slide 3" />
+        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
         <CCarouselCaption class="d-none d-md-block">
           <h5>Third slide label</h5>
           <p>Some representative placeholder content for the third slide.</p>
@@ -112,6 +112,9 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import vueImg from '@/assets/vue.jpg'
+import reactImg from '@/assets/react.jpg'
+import angularImg from '@/assets/angular.jpg'
 import CCarousel from '@/coreui/components/CCarousel.vue'
 import CCarouselItem from '@/coreui/components/CCarouselItem.vue'
 import CCarouselCaption from '@/coreui/components/CCarouselCaption.vue'

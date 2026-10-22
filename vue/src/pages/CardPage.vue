@@ -2,7 +2,7 @@
   <h2 id="example">Example</h2>
   <TestDocCard :code="example1Code" :pug-code="example1PugCode">
     <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="placeholderImg" />
+      <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
         <CCardTitle>Card title</CCardTitle>
         <CCardText
@@ -38,7 +38,7 @@
   <h3 id="images">Images</h3>
   <TestDocCard :code="example4Code" :pug-code="example4PugCode">
     <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="placeholderImg" />
+      <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
         <CCardText
           >Some quick example text to build on the card title and make up the bulk of the card's
@@ -80,7 +80,7 @@
   <h3 id="kitchen-sink">Kitchen sink</h3>
   <TestDocCard :code="example8Code" :pug-code="example8PugCode">
     <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="placeholderImg" />
+      <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
         <CCardTitle>Card title</CCardTitle>
         <CCardText
@@ -272,7 +272,7 @@
   <h3 id="image-caps">Image caps</h3>
   <TestDocCard :code="example19Code" :pug-code="example19PugCode">
     <CCard class="mb-3">
-      <CCardImage orientation="top" :src="placeholderImg" />
+      <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
         <CCardTitle>Card title</CCardTitle>
         <CCardText
@@ -291,13 +291,13 @@
         >
         <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
       </CCardBody>
-      <CCardImage orientation="bottom" :src="placeholderImg" />
+      <CCardImage orientation="bottom" :src="vueImg" />
     </CCard>
   </TestDocCard>
   <h3 id="image-overlays">Image overlays</h3>
   <TestDocCard :code="example20Code" :pug-code="example20PugCode">
     <CCard class="mb-3 bg-dark text-white">
-      <CCardImage :src="overlayBgImg" />
+      <CCardImage :src="vueImg" />
       <CCardImageOverlay>
         <CCardTitle>Card title</CCardTitle>
         <CCardText
@@ -313,7 +313,7 @@
     <CCard class="mb-3" style="max-width: 540px">
       <CRow class="g-0">
         <CCol :md="4">
-          <CImage class="rounded-start" fluid :src="horizontalImg" />
+          <CImage class="rounded-start" fluid :src="vueImg" />
         </CCol>
         <CCol :md="8">
           <CCardBody>
@@ -451,7 +451,7 @@
   <TestDocCard :code="example26Code" :pug-code="example26PugCode">
     <CCardGroup>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -462,7 +462,7 @@
         </CCardBody>
       </CCard>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -473,7 +473,7 @@
         </CCardBody>
       </CCard>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -489,7 +489,7 @@
   <TestDocCard :code="example27Code" :pug-code="example27PugCode">
     <CCardGroup>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -500,7 +500,7 @@
         <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
       </CCard>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -511,7 +511,7 @@
         <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
       </CCard>
       <CCard>
-        <CCardImage orientation="top" :src="placeholderImg" />
+        <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
           <CCardTitle>Card title</CCardTitle>
           <CCardText
@@ -529,7 +529,7 @@
     <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }">
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -544,7 +544,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -559,7 +559,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -574,7 +574,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -593,7 +593,7 @@
     <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -608,7 +608,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -623,7 +623,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -638,7 +638,7 @@
       </CCol>
       <CCol xs>
         <CCard>
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -657,7 +657,7 @@
     <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -669,7 +669,7 @@
       </CCol>
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -681,7 +681,7 @@
       </CCol>
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -694,7 +694,7 @@
       </CCol>
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -710,7 +710,7 @@
     <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -725,7 +725,7 @@
       </CCol>
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -740,7 +740,7 @@
       </CCol>
       <CCol xs>
         <CCard class="h-100">
-          <CCardImage orientation="top" :src="placeholderImg" />
+          <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
             <CCardTitle>Card title</CCardTitle>
             <CCardText
@@ -760,6 +760,7 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import vueImg from '@/assets/vue.jpg'
 import CCard from '@/coreui/components/CCard.vue'
 import CCardImage from '@/coreui/components/CCardImage.vue'
 import CCardBody from '@/coreui/components/CCardBody.vue'
@@ -780,16 +781,6 @@ import CNavLink from '@/coreui/components/CNavLink.vue'
 import CCardImageOverlay from '@/coreui/components/CCardImageOverlay.vue'
 import CImage from '@/coreui/components/CImage.vue'
 import CCardGroup from '@/coreui/components/CCardGroup.vue'
-
-// local placeholder images (/assets/img/vue.jpg does not exist locally)
-const placeholderImg =
-  'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22286%22%20height%3D%22180%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20286%20180%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22286%22%20height%3D%22180%22%20fill%3D%22%23868e96%22%3E%3C%2Frect%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23dee2e6%22%20dy%3D%22.3em%22%20text-anchor%3D%22middle%22%20font-size%3D%2216%22%3EImage%20cap%3C%2Ftext%3E%3C%2Fsvg%3E'
-
-const overlayBgImg =
-  'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22500%22%20height%3D%22250%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22500%22%20height%3D%22250%22%20fill%3D%22%23343a40%22%3E%3C%2Frect%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%236c757d%22%20dy%3D%22.3em%22%20text-anchor%3D%22middle%22%20font-size%3D%2220%22%3ECard%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'
-
-const horizontalImg =
-  'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22200%22%20height%3D%22250%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20250%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22200%22%20height%3D%22250%22%20fill%3D%22%23868e96%22%3E%3C%2Frect%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23dee2e6%22%20dy%3D%22.3em%22%20text-anchor%3D%22middle%22%20font-size%3D%2216%22%3EImage%3C%2Ftext%3E%3C%2Fsvg%3E'
 
 // ---- example code: generated verbatim from doc/card.md; do not edit by hand ----
 const example1Code = `<template>

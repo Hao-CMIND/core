@@ -15,7 +15,18 @@
     </CPopover>
   </TestDocCard>
   <h3 id="directive">Directive</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode" :missing="['v-c-popover']"></TestDocCard>
+  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+    <CButton
+      v-c-popover="{
+        header: 'Popover title',
+        content: 'And here\’s some amazing content. It’s very engaging. Right?',
+        placement: 'right',
+      }"
+      color="danger"
+      size="lg"
+      >Click to toggle popover</CButton
+    >
+  </TestDocCard>
   <h3 id="four-directions">Four directions</h3>
   <h4 id="four-directions-component">Component</h4>
   <TestDocCard :code="example3Code" :pug-code="example3PugCode">
@@ -41,7 +52,40 @@
     </CPopover>
   </TestDocCard>
   <h4 id="four-directions-directive">Directive</h4>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode" :missing="['v-c-popover']"></TestDocCard>
+  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+    <CButton
+      v-c-popover="{
+        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
+        placement: 'top',
+      }"
+      color="secondary"
+      >Popover on top</CButton
+    >
+    <CButton
+      v-c-popover="{
+        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
+        placement: 'right',
+      }"
+      color="secondary"
+      >Popover on right</CButton
+    >
+    <CButton
+      v-c-popover="{
+        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
+        placement: 'bottom',
+      }"
+      color="secondary"
+      >Popover on bottom</CButton
+    >
+    <CButton
+      v-c-popover="{
+        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
+        placement: 'left',
+      }"
+      color="secondary"
+      >Popover on left</CButton
+    >
+  </TestDocCard>
   <h3 id="custom-popovers">Custom popovers</h3>
   <TestDocCard :code="example5Code" :pug-code="example5PugCode">
     <CPopover
@@ -72,7 +116,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import CPopover from '@/coreui/components/CPopover.vue'
 import CButton from '@/coreui/components/CButton.vue'
-// MISSING component/directive "vcpopover" (not in src/coreui): @coreui/vue
+import { vCPopover } from '@/coreui/directives/vcPopover.js'
 
 // example 5
 const customPopoverStyle = {

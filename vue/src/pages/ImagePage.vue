@@ -1,33 +1,34 @@
 <template>
   <h2 id="responsive-images">Responsive images</h2>
   <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CImage fluid :src="'/assets/img/vue.jpg'" />
+    <CImage fluid :src="vueImg" />
   </TestDocCard>
   <h2 id="image-thumbnails">Image thumbnails</h2>
   <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CImage rounded thumbnail :src="'/assets/img/vue400.jpg'" width="200" height="200" />
+    <CImage rounded thumbnail :src="vueImg" width="200" height="200" />
   </TestDocCard>
   <h2 id="aligning-images">Aligning images</h2>
   <TestDocCard :code="example3Code" :pug-code="example3PugCode">
     <div class="clearfix">
-      <CImage align="start" rounded :src="'/assets/img/vue400.jpg'" width="200" height="200" />
-      <CImage align="end" rounded :src="'/assets/img/vue400.jpg'" width="200" height="200" />
+      <CImage align="start" rounded :src="vueImg" width="200" height="200" />
+      <CImage align="end" rounded :src="vueImg" width="200" height="200" />
     </div>
   </TestDocCard>
   <TestDocCard :code="example4Code" :pug-code="example4PugCode">
     <div class="clearfix">
-      <CImage align="center" rounded :src="'/assets/img/vue400.jpg'" width="200" height="200" />
+      <CImage align="center" rounded :src="vueImg" width="200" height="200" />
     </div>
   </TestDocCard>
   <TestDocCard :code="example5Code" :pug-code="example5PugCode">
     <div class="text-center">
-      <CImage rounded :src="'/assets/img/vue400.jpg'" width="200" height="200" />
+      <CImage rounded :src="vueImg" width="200" height="200" />
     </div>
   </TestDocCard>
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import vueImg from '@/assets/vue.jpg'
 import CImage from '@/coreui/components/CImage.vue'
 
 // ---- example code: generated verbatim from doc/image.md; do not edit by hand ----
