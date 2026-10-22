@@ -913,10 +913,12 @@
       </CTableBody>
     </CTable>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CTable from '@/coreui/components/CTable.vue'
 import CTableHead from '@/coreui/components/CTableHead.vue'
 import CTableRow from '@/coreui/components/CTableRow.vue'
@@ -4501,5 +4503,85 @@ import {
   CTableDataCell,
 } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CTable',
+    note: 'class 會套用在 table 元素上（啟用 responsive 時不會加在外層 div）；其他未宣告的屬性不會被套用。',
+    props: [
+      { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '整張表格內容的垂直對齊，加上 align-* class。' },
+      { name: 'borderColor', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '邊框顏色，加上 border-{color} class。' },
+      { name: 'bordered', type: 'boolean', default: 'false', desc: '加上所有儲存格的邊框（table-bordered）。' },
+      { name: 'borderless', type: 'boolean', default: 'false', desc: '移除所有邊框（table-borderless）。' },
+      {
+        name: 'caption',
+        type: 'string',
+        desc: '表格標題文字，渲染在 caption 元素；值為 \'top\' 時不渲染文字，只加上 caption-top 讓標題顯示在表格上方。'
+      },
+      { name: 'captionTop', type: 'string', desc: '顯示在表格上方的標題文字，加上 caption-top 並渲染 caption 元素。' },
+      {
+        name: 'columns',
+        type: 'Array<string | { key: string, label?: string, _props?: object, _style?: object }>',
+        desc: '欄位定義並渲染 thead；字串即為 key，label 省略時由 key 轉成易讀文字；_props 傳給該欄 CTableHeaderCell，_style 為該欄的 style。未提供則不渲染表頭，且 items 的欄位改取第一筆資料中不以 _ 開頭的 key。'
+      },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表格背景色，加上 table-{color} class。' },
+      {
+        name: 'footer',
+        type: 'Array<string | { label: string, _props?: object }>',
+        desc: '表尾儲存格內容並渲染 tfoot 單一列；物件的 label 為顯示文字，_props 傳給該 CTableDataCell。'
+      },
+      { name: 'hover', type: 'boolean', default: 'false', desc: '滑鼠移過資料列時加上反白效果（table-hover）。' },
+      {
+        name: 'items',
+        type: 'Array<Record<string, any>>',
+        desc: '資料列並渲染 tbody；每筆依欄位 key 渲染儲存格，值為 undefined 的欄位不渲染。特殊欄位 _props 傳給該列 CTableRow，_cellProps（{ all, [key] }）傳給對應的 CTableDataCell。'
+      },
+      {
+        name: 'responsive',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'",
+        desc: '以外層 div 讓表格可水平捲動；true 為 table-responsive，字串為在該斷點以下才捲動（table-responsive-{breakpoint}）。'
+      },
+      { name: 'small', type: 'boolean', default: 'false', desc: '縮小儲存格間距（table-sm）。' },
+      { name: 'striped', type: 'boolean', default: 'false', desc: '資料列斑馬紋（table-striped）。' },
+      { name: 'stripedColumns', type: 'boolean', default: 'false', desc: '資料欄斑馬紋（table-striped-columns）。' },
+      { name: 'tableFootProps', type: 'object', desc: '傳給 footer 所渲染 CTableFoot 的屬性（例如 color）。' },
+      { name: 'tableHeadProps', type: 'object', desc: '傳給 columns 所渲染 CTableHead 的屬性（例如 color）。' }
+    ]
+  },
+  {
+    name: 'CTableHead',
+    props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表頭背景色，加上 table-{color} class。' }]
+  },
+  {
+    name: 'CTableBody',
+    props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表身背景色，加上 table-{color} class。' }]
+  },
+  {
+    name: 'CTableFoot',
+    props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表尾背景色，加上 table-{color} class。' }]
+  },
+  {
+    name: 'CTableHeaderCell',
+    props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表頭儲存格背景色，加上 table-{color} class。' }]
+  },
+  {
+    name: 'CTableRow',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '將整列標示為作用中（table-active）。' },
+      { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '該列內容的垂直對齊，加上 align-* class。' },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '該列背景色，加上 table-{color} class。' }
+    ]
+  },
+  {
+    name: 'CTableDataCell',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '將儲存格標示為作用中（table-active）。' },
+      { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '儲存格內容的垂直對齊，加上 align-* class。' },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '儲存格背景色，加上 table-{color} class。' },
+      { name: 'scope', type: 'string', desc: '有設定時改渲染為 th 元素並帶上此 scope 屬性（例如 \'row\'），未設定則渲染 td。' }
+    ]
+  }
+]
 
 </script>

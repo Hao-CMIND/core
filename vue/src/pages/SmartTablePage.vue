@@ -265,10 +265,12 @@
       }"
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
@@ -3784,5 +3786,195 @@ onMounted(() => {
   getUsers()
 })
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CSmartTable',
+    props: [
+      {
+        name: 'activePage',
+        type: 'number',
+        default: '1',
+        desc: '目前頁碼；prop 變動時會同步到內部，翻頁後內部也會更新，但不是 v-model，需監聽 activePageChange。'
+      },
+      {
+        name: 'cleaner',
+        type: 'boolean',
+        default: 'false',
+        desc: '顯示清除按鈕，點擊後重設表格篩選、欄位篩選與排序狀態（內部重設，不會觸發對應的 change 事件）；三者皆為空時按鈕停用。'
+      },
+      {
+        name: 'clickableRows',
+        type: 'boolean',
+        default: 'false',
+        desc: '資料列可點擊：滑鼠游標變手形、列可取得焦點，並在點擊時觸發 rowClick（未啟用時不會觸發）。'
+      },
+      {
+        name: 'columnFilter',
+        type: 'boolean | { external?: boolean, lazy?: boolean }',
+        desc: '在表頭下方顯示各欄篩選輸入框。external 為 true 時不在元件內過濾資料，僅觸發 columnFilterChange；lazy 為 true 時改在輸入框 change（失焦或按 Enter）時才套用，預設每次 input 即套用。此 lazy 設定同時也決定 tableFilter 的觸發時機。'
+      },
+      {
+        name: 'columnFilterValue',
+        type: 'Record<string, string | ((value: any) => boolean)>',
+        desc: '欄位篩選值，key 為欄位 key；值為字串時以不分大小寫的包含比對，為函式時作為過濾條件（傳入該欄值，回傳 true 保留）。prop 變動時會同步到內部。'
+      },
+      {
+        name: 'columns',
+        type: 'Array<string | Column>',
+        desc: '欄位定義，字串即為欄位 key；省略時改取 items 第一筆資料中不以 _ 開頭的 key。Column 物件欄位：key、label（省略時由 key 轉為易讀文字）、filter（false 停用該欄篩選，或函式 (values: any[], onChange: (value: any) => void) => VNode 以自訂篩選元件取代輸入框）、sorter（false 停用該欄排序，或比較函式 (a, b) => number）、_props／_style（表頭儲存格的屬性與樣式）、_colProps／_colStyle（該欄資料儲存格的屬性與樣式）、group 與 children（欄位群組表頭，group 為群組標題，children 為其下欄位）。'
+      },
+      {
+        name: 'columnSorter',
+        type: 'boolean | { external?: boolean, multiple?: boolean, resetable?: boolean }',
+        desc: '啟用欄位排序（點擊表頭，或在表頭按 Enter／上下方向鍵）。external 為 true 時不在元件內排序，僅觸發 sorterChange；multiple 為 true 時可多欄同時排序；resetable 為 true 時在遞減狀態再點擊會取消該欄排序。'
+      },
+      {
+        name: 'footer',
+        type: 'boolean | Array<string | { label: string, _props?: object }>',
+        desc: '表尾；true 時以欄位標題（含全選核取方塊與 slot）渲染表尾列，陣列時渲染單一列儲存格（物件的 label 為文字、_props 傳給該儲存格）。'
+      },
+      { name: 'header', type: 'boolean', default: 'true', desc: '是否渲染表頭。' },
+      {
+        name: 'items',
+        type: 'Array<Record<string, any>>',
+        default: '[]',
+        desc: '資料列。特殊欄位：_props（傳給該列）、_cellProps（{ all, [key] }，傳給儲存格）、_cellStyle（{ all, [key] }，儲存格 style）、_selectable（false 時該列核取方塊停用）、_selected（true 時該列預設為已選取）；以 _ 開頭的 key 不會被當作欄位。'
+      },
+      {
+        name: 'itemsNumber',
+        type: 'number',
+        desc: '資料總筆數，僅用於判斷全選核取方塊為全選、部分選取或未選取的狀態；未提供時為 items 長度（外部分頁時應傳入實際總筆數）。'
+      },
+      { name: 'itemsPerPage', type: 'number', default: '10', desc: '每頁顯示筆數；prop 變動時會同步到內部。' },
+      { name: 'itemsPerPageLabel', type: 'string', default: "'Items per page:'", desc: '每頁筆數選單的標籤文字。' },
+      { name: 'itemsPerPageOptions', type: 'number[]', default: '[5, 10, 20, 50]', desc: '每頁筆數選單的選項。' },
+      {
+        name: 'itemsPerPageSelect',
+        type: 'boolean | { external?: boolean }',
+        desc: '顯示每頁筆數選單。傳入 { external: true } 時，選單變更不會更新內部的每頁筆數，也不會觸發 itemsPerPageChange（目前程式行為如此）。'
+      },
+      { name: 'loading', type: 'boolean', default: 'false', desc: '在表格上方覆蓋讀取中遮罩（CElementCover），可用 elementCover slot 自訂內容。' },
+      { name: 'noItemsLabel', type: 'string', default: "'No items found'", desc: '沒有任何資料列時顯示的文字。' },
+      {
+        name: 'pagination',
+        type: 'boolean | { external?: boolean }',
+        desc: '啟用分頁（總頁數大於 1 時才顯示）。external 為 true 時，翻頁只觸發 activePageChange，不更新內部頁碼，需自行更新 activePage 或 paginationProps.activePage。'
+      },
+      {
+        name: 'paginationProps',
+        type: 'object',
+        desc: '傳給 CSmartPagination 的屬性，會覆蓋元件自動計算的 pages 與 activePage；pages 大於 1 時即使未啟用 pagination 也會顯示分頁。'
+      },
+      {
+        name: 'selectable',
+        type: 'boolean',
+        default: 'false',
+        desc: '在每列前加上核取方塊以選取資料列，並顯示表頭全選核取方塊（受 selectAll 控制）。'
+      },
+      {
+        name: 'selectAll',
+        type: 'boolean | { external?: boolean }',
+        default: 'true',
+        desc: '是否顯示表頭的全選核取方塊。external 為 true 時，點擊全選只觸發 selectAll 事件，不由元件變更選取內容（已全選時取消全選仍由元件處理）。'
+      },
+      {
+        name: 'selected',
+        type: 'Array<Record<string, any>>',
+        default: '[]',
+        desc: '已選取的資料列；僅在 prop 之後變動時才同步到內部，初始值不會被套用（初始選取請用 items 的 _selected）。'
+      },
+      {
+        name: 'sorterValue',
+        type: "{ column: string, state: 'asc' | 'desc' } | Array<{ column: string, state: 'asc' | 'desc' }>",
+        desc: '排序狀態；初始值與之後變動都會同步到內部，多欄排序時傳入陣列。'
+      },
+      { name: 'tableBodyProps', type: 'object', desc: '傳給表身（CSmartTableBody，最終落在 CTableBody）的屬性。' },
+      {
+        name: 'tableFootProps',
+        type: 'object',
+        desc: '傳給表尾的屬性；footer 為 true 時傳給表尾列，為陣列時傳給 CTableFoot。'
+      },
+      {
+        name: 'tableFilter',
+        type: 'boolean | { external?: boolean }',
+        desc: '在表格上方顯示全表搜尋輸入框，以不分大小寫的包含比對搜尋所有欄位。external 為 true 時不在元件內過濾，僅觸發 tableFilterChange；觸發時機（input 或 change）由 columnFilter.lazy 決定。'
+      },
+      { name: 'tableFilterLabel', type: 'string', default: "'Filter:'", desc: '全表搜尋輸入框的標籤文字。' },
+      { name: 'tableFilterPlaceholder', type: 'string', default: "'type string...'", desc: '全表搜尋輸入框的 placeholder。' },
+      {
+        name: 'tableFilterValue',
+        type: 'string',
+        desc: '全表搜尋的初始值；僅在元件建立時讀取，之後 prop 變動不會同步。'
+      },
+      { name: 'tableHeadProps', type: 'object', desc: '傳給表頭（CSmartTableHead，最終落在 CTableHead）的屬性。' },
+      { name: 'tableProps', type: 'object', desc: '傳給內部 CTable 的屬性（例如 striped、hover、responsive）。' }
+    ],
+    events: [
+      {
+        name: 'activePageChange',
+        args: '(page: number)',
+        desc: '點擊分頁切換頁碼時觸發，參數為新的頁碼（pagination.external 時同樣觸發）。'
+      },
+      {
+        name: 'columnFilterChange',
+        args: '(filter: Record<string, any>)',
+        desc: '欄位篩選值改變時觸發，參數為目前全部欄位的篩選值（key 為欄位 key）。'
+      },
+      {
+        name: 'filteredItemsChange',
+        args: '(items: Array<Record<string, any>>)',
+        desc: '經篩選與排序後的資料列內容改變時觸發（不含分頁切割），每筆資料會多一個內部用的 _id 欄位。'
+      },
+      {
+        name: 'itemsPerPageChange',
+        args: '(itemsPerPage: number)',
+        desc: '每頁筆數改變時觸發，參數為新的筆數（itemsPerPage prop 變動時也會觸發）。'
+      },
+      {
+        name: 'rowChecked',
+        args: '(item: Record<string, any>, checked: boolean)',
+        desc: '勾選或取消勾選單一資料列的核取方塊時觸發。'
+      },
+      {
+        name: 'rowClick',
+        args: '(item: Record<string, any>, index: number, columnName: string, event: MouseEvent)',
+        desc: '啟用 clickableRows 後點擊資料列時觸發；index 為該列在篩選排序後清單中的索引（含分頁偏移），columnName 為被點擊儲存格的欄位 key（點到非資料儲存格時為空字串）。'
+      },
+      { name: 'selectAll', desc: '點擊表頭或表尾的全選核取方塊時觸發。' },
+      {
+        name: 'selectedItemsChange',
+        args: '(selected: Array<Record<string, any>>)',
+        desc: '已選取的資料列改變時觸發（僅 selectable 啟用時），參數為目前全部已選取的資料列。'
+      },
+      {
+        name: 'sorterChange',
+        args: "(sorter: { column: string, state: 'asc' | 'desc' } | Array<{ column: string, state: 'asc' | 'desc' }> | undefined)",
+        desc: '排序改變時觸發；columnSorter.multiple 時參數為陣列，否則為單一排序物件，取消排序（resetable）後為 undefined。'
+      },
+      { name: 'tableFilterChange', args: '(value: string)', desc: '全表搜尋值改變時觸發，參數為目前的搜尋字串。' }
+    ],
+    slots: [
+      {
+        name: '{欄位 key}',
+        desc: 'Scoped slot，以欄位 key 為名（例如 #avatar、#status）自訂該欄的整個儲存格，slot props 為 { item }（該列資料）；需自行輸出 <td>。'
+      },
+      {
+        name: '{欄位 key}Header',
+        desc: 'Scoped slot，以欄位 key 加 Header 為名（例如 #statusHeader）自訂該欄表頭文字，slot props 為 { label }（欄位標題）；僅在同時定義了同欄位 key 的儲存格 slot 時才會生效。'
+      },
+      {
+        name: 'details',
+        desc: 'Scoped slot，在每個資料列下方多渲染一列詳細內容，slot props 為 { item }（該列資料）；一律渲染，展開收合需自行處理。'
+      },
+      { name: 'cleanerIcon', desc: '自訂清除按鈕的圖示。' },
+      { name: 'elementCover', desc: '自訂 loading 遮罩的內容。' },
+      { name: 'sortingIcon', desc: '自訂欄位未排序時的排序圖示。' },
+      { name: 'sortingIconAscending', desc: '自訂欄位遞增排序時的圖示。' },
+      { name: 'sortingIconDescending', desc: '自訂欄位遞減排序時的圖示。' }
+    ]
+  }
+]
 
 </script>
