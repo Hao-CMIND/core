@@ -7,7 +7,7 @@
 
       <template v-if="item.props?.length">
         <h4 class="h6">Props</h4>
-        <table class="table table-bordered align-middle">
+        <table class="table table-bordered align-middle api-props">
           <thead>
             <tr>
               <th>屬性</th>
@@ -22,12 +22,16 @@
                 <div v-if="toKebab(prop.name) !== prop.name" class="small text-body-secondary">
                   {{ prop.name }}
                 </div>
+                <div v-if="booleanHint(prop)" class="small text-body-secondary">
+                  {{ booleanHint(prop) }}
+                </div>
               </td>
               <td>
                 <code>{{ prop.type }}</code>
               </td>
               <td>
-                <code v-if="prop.default !== undefined">{{ prop.default }}</code>
+                <span v-if="prop.required" class="badge text-bg-danger">必填</span>
+                <code v-else-if="prop.default !== undefined">{{ prop.default }}</code>
                 <span v-else class="text-body-secondary">—</span>
               </td>
             </tr>
@@ -146,7 +150,7 @@ import { clearApiToc, setApiToc } from '@/composables/useApiToc.js'
  * items: [{
  *   name: 'CAccordion',          // component (or directive, e.g. 'v-c-tooltip') name
  *   note: '...',                 // optional one-line remark (e.g. inheritAttrs: false)
- *   props:   [{ name, type, default?, desc }],   // name as written in the script (camelCase); shown as kebab-case
+ *   props:   [{ name, type, default?, required?, desc }],   // name as written in the script (camelCase); shown as kebab-case; required shows a 必填 badge instead of the default
  *   models:  [{ name, prop, event, desc }],      // v-model / v-model:xxx
  *   events:  [{ name, args?, desc }],
  *   slots:   [{ name, desc }],                   // named slots only (a lone `default` is not listed)
@@ -160,7 +164,13 @@ const props = defineProps({
 
 const toKebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
-const isDirective = name => name.startsWith('v-')
+// Boolean props are used as a bare attribute (`<CModal scrollable>`): no value needed to turn them on.
+const booleanHint = prop => {
+  if (prop.type !== 'boolean') return ''
+  return prop.default === 'true' ? `預設啟用，關閉請寫 :${toKebab(prop.name)}="false"` : '寫上屬性即可啟用，不需帶值'
+}
+
+const isDirective =name => name.startsWith('v-')
 
 const visibleItems = computed(() =>
   props.items
@@ -201,6 +211,18 @@ onBeforeUnmount(() => clearApiToc(registered))
 
 .api-table h3 {
   margin-top: 2rem;
+}
+
+.api-props {
+  table-layout: fixed;
+}
+
+.api-props th:nth-child(1) {
+  width: 26%;
+}
+
+.api-props th:nth-child(3) {
+  width: 18%;
 }
 
 .api-prop > tr:first-child > td {

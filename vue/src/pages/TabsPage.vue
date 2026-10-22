@@ -208,10 +208,12 @@
       </CTabContent>
     </CTabs>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CTabs from '@/coreui/components/CTabs.vue'
 import CTabList from '@/coreui/components/CTabList.vue'
 import CTab from '@/coreui/components/CTab.vue'
@@ -633,5 +635,71 @@ const example9PugCode = `<template lang="pug">
 <script setup>
 import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CTabs',
+    props: [
+      {
+        name: 'activeItemKey',
+        type: 'number | string',
+        required: true,
+        desc: '目前啟用的分頁 key，對應 CTab 與 CTabPanel 的 item-key；父層變更此值時會切換分頁。'
+      }
+    ],
+    events: [
+      {
+        name: 'change',
+        args: '(value: number | string)',
+        desc: '父層傳入的 active-item-key 變更時觸發，參數為新的 key（使用者點擊分頁切換不會觸發）。'
+      }
+    ]
+  },
+  {
+    name: 'CTab',
+    props: [
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '是否停用此分頁按鈕。' },
+      {
+        name: 'itemKey',
+        type: 'number | string',
+        required: true,
+        desc: '分頁識別 key，需與對應的 CTabPanel item-key 相同；與 CTabs 的 active-item-key 相同時為啟用狀態。'
+      }
+    ]
+  },
+  {
+    name: 'CTabList',
+    props: [
+      {
+        name: 'layout',
+        type: "'fill' | 'justified'",
+        desc: '分頁按鈕排列方式：fill 依內容撐滿整列，justified 等寬撐滿整列。'
+      },
+      {
+        name: 'variant',
+        type: "'enclosed' | 'enclosed-pills' | 'pills' | 'tabs' | 'underline' | 'underline-border'",
+        desc: '分頁樣式。'
+      }
+    ]
+  },
+  {
+    name: 'CTabPanel',
+    props: [
+      {
+        name: 'itemKey',
+        type: 'number | string',
+        required: true,
+        desc: '面板識別 key，與同 key 的 CTab 對應；與 CTabs 的 active-item-key 相同時顯示。'
+      },
+      { name: 'transition', type: 'boolean', default: 'true', desc: '切換時是否使用淡入淡出動畫。' },
+      { name: 'visible', type: 'boolean', default: 'false', desc: '初始是否顯示；之後顯示狀態由 CTabs 的 active-item-key 決定。' }
+    ],
+    events: [
+      { name: 'show', desc: '面板開始顯示時觸發。' },
+      { name: 'hide', desc: '面板開始隱藏時觸發。' }
+    ]
+  }
+]
 
 </script>
