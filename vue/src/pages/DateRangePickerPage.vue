@@ -401,10 +401,12 @@
       </div>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -1491,5 +1493,106 @@ import { CDateRangePicker } from '@coreui/vue-pro'
 import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CDateRangePicker',
+    note: '根元素為 CFormControlWrapper（inheritAttrs: false），未宣告為 props 的屬性（含 class、style）不會落在任何元素上，只有 aria-describedby 會被讀取並傳給說明文字／回饋訊息；其餘請使用 props。輸入框的 id、name 由 props 的 id、name 決定。',
+    props: [
+      { name: 'ariaNavNextMonthLabel', type: 'string', default: "'Next month'", desc: '日曆「下個月」導覽按鈕的 aria-label，傳給 CCalendar。' },
+      { name: 'ariaNavNextYearLabel', type: 'string', default: "'Next year'", desc: '日曆「下一年」導覽按鈕的 aria-label，傳給 CCalendar。' },
+      { name: 'ariaNavPrevMonthLabel', type: 'string', default: "'Previous month'", desc: '日曆「上個月」導覽按鈕的 aria-label，傳給 CCalendar。' },
+      { name: 'ariaNavPrevYearLabel', type: 'string', default: "'Previous year'", desc: '日曆「上一年」導覽按鈕的 aria-label，傳給 CCalendar。' },
+      { name: 'calendars', type: 'number', default: '2', desc: '並排顯示的日曆數量；視窗寬度小於 768px 時固定只顯示 1 個。' },
+      { name: 'calendarDate', type: 'Date | string', desc: '日曆初始顯示的日期（月份）；僅在元件建立時讀取，之後由選取或 startDate／endDate 變化帶動。' },
+      { name: 'cancelButton', type: 'boolean | string', default: "'Cancel'", desc: '頁尾取消按鈕的文字；傳 false 不顯示。取消會把開始／結束日期還原成開啟時的值並關閉，不會觸發事件。僅在顯示頁尾（footer 或 timepicker）時有效。' },
+      { name: 'cancelButtonColor', type: 'string', default: "'primary'", desc: '取消按鈕的顏色（CButton 的 color 值，如 primary、secondary、danger…）。' },
+      { name: 'cancelButtonSize', type: "'sm' | 'lg'", default: "'sm'", desc: '取消按鈕尺寸。' },
+      { name: 'cancelButtonVariant', type: "'ghost' | 'outline'", default: "'ghost'", desc: '取消按鈕的樣式變體。' },
+      { name: 'cleaner', type: 'boolean', default: 'true', desc: '有選取日期時，是否顯示清除按鈕；點擊會清空開始與結束日期並觸發 start-date-change、end-date-change（皆為 null）。' },
+      { name: 'closeOnSelect', type: 'boolean', default: 'true', desc: '完成選取後是否自動關閉下拉面板；顯示頁尾或啟用 timepicker 時不會自動關閉。' },
+      { name: 'confirmButton', type: 'boolean | string', default: "'OK'", desc: '頁尾確認按鈕的文字；傳 false 不顯示。確認只會關閉面板。僅在顯示頁尾（footer 或 timepicker）時有效。' },
+      { name: 'confirmButtonColor', type: 'string', default: "'primary'", desc: '確認按鈕的顏色（CButton 的 color 值）。' },
+      { name: 'confirmButtonSize', type: "'sm' | 'lg'", default: "'sm'", desc: '確認按鈕尺寸。' },
+      { name: 'confirmButtonVariant', type: "'ghost' | 'outline'", desc: '確認按鈕的樣式變體；未設定時為實心按鈕。' },
+      { name: 'container', type: "'dropdown' | 'inline' | string | HTMLElement | (() => HTMLElement)", default: "'dropdown'", desc: '面板顯示方式：dropdown 為彈出式、inline 為直接內嵌顯示日曆（不渲染輸入框）；傳入選擇器字串、元素或函式則把面板 teleport 到該容器。' },
+      { name: 'dayFormat', type: "'numeric' | '2-digit' | ((date: Date) => string | number)", default: "'numeric'", desc: '日期格子的顯示格式；傳函式時以其回傳值作為格子內容。' },
+      { name: 'monthFormat', type: "'long' | 'narrow' | 'short' | 'numeric' | '2-digit'", default: "'short'", desc: '日曆標題與月份檢視的月份顯示格式。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用元件：輸入框停用、無法開啟面板。' },
+      { name: 'disabledDates', type: 'Date | Array<Date | [Date, Date] | ((date: Date) => boolean)> | ((date: Date) => boolean)', desc: '停用的日期：單一日期、陣列（元素可為日期、[起, 迄] 區間或判斷函式），或直接傳判斷函式（回傳 true 為停用）；同時作用於日曆選取與輸入框輸入。' },
+      { name: 'endDate', type: 'Date | string', desc: '結束日期。可搭配 v-model:end-date；變更時會同步內部值並把日曆移到該日期。selectionType 非 day 時為字串格式（如 2022W33、2022-08、2022Q3、2022）。' },
+      { name: 'feedback', type: 'string', desc: '一般回饋訊息文字（CFormControlWrapper）。' },
+      { name: 'feedbackInvalid', type: 'string', desc: '驗證失敗時顯示的回饋文字。' },
+      { name: 'feedbackValid', type: 'string', desc: '驗證通過時顯示的回饋文字。' },
+      { name: 'firstDayOfWeek', type: 'number', default: '1', desc: '每週起始日，0 為週日、1 為週一，依此類推。' },
+      { name: 'format', type: 'string', desc: '傳入任何字串時，輸入框會變為唯讀（不可手動輸入）；程式碼中不會用它格式化日期顯示，顯示格式請用 locale 或 inputDateFormat。' },
+      { name: 'footer', type: 'boolean', default: 'false', desc: '是否顯示頁尾（今天、取消、確認按鈕）；啟用 timepicker 時一律顯示。' },
+      { name: 'hours', type: 'number[] | ((hour: number) => boolean)', desc: '時間選擇器可選的小時：陣列為指定清單，函式回傳 true 的小時才可選；僅在 timepicker 時有效。' },
+      { name: 'id', type: 'string | string[]', desc: '輸入框 id。字串時開始／結束輸入框分別為 `${id}-start-date`、`${id}-end-date`（range 為 false 時為 `${id}-date`），label 的 for 對應此 id；傳 [開始, 結束] 陣列則分別指定。未設定 name 且 id 為字串時，也會以相同規則產生 name。' },
+      { name: 'indicator', type: 'boolean', default: 'true', desc: '是否顯示輸入框右側的開關圖示（點擊或按 Enter 切換面板）。' },
+      { name: 'inputDateFormat', type: '(date: Date) => string', desc: '自訂輸入框內日期的顯示格式，傳入的日期無效時顯示空字串。' },
+      { name: 'inputDateParse', type: '(value: string) => Date | string | null', desc: '自訂輸入框文字轉日期的解析函式；未設定時依 locale 與 selectionType 解析。' },
+      { name: 'inputOnChangeDelay', type: 'number', default: '750', desc: '在輸入框打字後，延遲多少毫秒才解析並更新日期（debounce）；僅在元件建立時讀取。離開輸入框（change）時會立即解析。' },
+      { name: 'inputReadOnly', type: 'boolean', default: 'false', desc: '輸入框設為唯讀，只能用面板選取。' },
+      { name: 'invalid', type: 'boolean', desc: '強制顯示為驗證失敗狀態（is-invalid）；未設定且與 valid 皆未指定時為無狀態。' },
+      { name: 'label', type: 'string', desc: '輸入框上方的標籤文字，label 的 for 對應 id。' },
+      { name: 'locale', type: 'string', default: "'default'", desc: '日期與時間顯示、輸入解析所用的語系（如 en-US、zh-TW）。' },
+      { name: 'maxDate', type: 'Date | string', desc: '最大可選日期，之後的日期停用。' },
+      { name: 'minDate', type: 'Date | string', desc: '最小可選日期，之前的日期停用。' },
+      { name: 'minutes', type: 'number[] | boolean | ((minute: number) => boolean)', default: 'true', desc: '時間選擇器的分鐘：false 不顯示分鐘（同時不顯示秒）；陣列或函式限制可選分鐘。也影響輸入框顯示的時間格式。' },
+      { name: 'name', type: 'string | string[]', desc: '輸入框 name；字串時規則同 id（開始／結束加後綴），傳 [開始, 結束] 陣列則分別指定。' },
+      { name: 'navigation', type: 'boolean', default: 'true', desc: '是否顯示日曆的上一月／下一月導覽。' },
+      { name: 'navYearFirst', type: 'boolean', default: 'false', desc: '日曆標題是否把年份放在月份前面。' },
+      { name: 'placeholder', type: 'string | [string, string]', default: "['Start date', 'End date']", desc: '輸入框佔位文字；陣列依序為開始、結束輸入框，字串則兩者共用。' },
+      { name: 'previewDateOnHover', type: 'boolean', default: 'true', desc: '滑鼠移過日曆日期時，是否在對應輸入框預覽該日期。' },
+      { name: 'range', type: 'boolean', default: 'true', desc: '是否為區間選取；false 時只顯示單一輸入框並只選一個日期。' },
+      { name: 'ranges', type: 'Record<string, [Date | string, Date | string]>', desc: '預設區間快捷按鈕，key 為按鈕文字、值為 [開始, 結束]；點擊會直接設定開始與結束日期（不會觸發事件）。' },
+      { name: 'required', type: 'boolean', default: 'false', desc: '輸入框加上 required 屬性。' },
+      { name: 'seconds', type: 'number[] | boolean | ((second: number) => boolean)', default: 'true', desc: '時間選擇器的秒數：false 不顯示秒；陣列或函式限制可選秒數。minutes 為 false 時也不顯示秒。也影響輸入框顯示的時間格式。' },
+      { name: 'selectEndDate', type: 'boolean', default: 'false', desc: '傳給 CCalendar 的初始「正在選取結束日期」狀態；實際選取過程中由元件內部狀態接管（點擊輸入框或選取日期會改變）。' },
+      { name: 'selectAdjacementDays', type: 'boolean', default: 'false', desc: '是否允許選取非當月（相鄰月份）的日期；需搭配 showAdjacementDays。' },
+      { name: 'selectionType', type: "'day' | 'week' | 'month' | 'quarter' | 'year'", default: "'day'", desc: '選取單位。非 day 時 startDate／endDate 與事件的值為字串（週 2022W33、月 2022-08、季 2022Q3、年 2022）。' },
+      { name: 'showAdjacementDays', type: 'boolean', default: 'true', desc: '是否顯示非當月（相鄰月份）的日期。' },
+      { name: 'showWeekNumber', type: 'boolean', default: 'false', desc: '是否在日曆左側顯示週數欄。' },
+      { name: 'separator', type: 'boolean', default: 'true', desc: '區間模式下，兩個輸入框之間是否顯示分隔線。' },
+      { name: 'size', type: "'sm' | 'lg'", desc: '元件尺寸。' },
+      { name: 'startDate', type: 'Date | string', desc: '開始日期。可搭配 v-model:start-date；變更時會同步內部值並把日曆移到該日期。selectionType 非 day 時為字串格式。' },
+      { name: 'teleport', type: 'boolean', default: 'false', desc: '是否把下拉面板 teleport 到 body；設定 container 為選擇器／元素／函式時也會 teleport。' },
+      { name: 'text', type: 'string', desc: '輸入框下方的說明文字。' },
+      { name: 'timepicker', type: 'boolean', default: 'false', desc: '是否在日曆下方加入時間選擇器（select 樣式）並顯示頁尾；輸入框顯示的日期會含時間。' },
+      { name: 'todayButton', type: 'boolean | string', default: "'Today'", desc: '頁尾「今天」按鈕的文字；傳 false 不顯示。點擊會把開始（range 時含結束）日期設為現在時間並移動日曆，不會觸發事件。' },
+      { name: 'todayButtonColor', type: 'string', default: "'primary'", desc: '今天按鈕的顏色（CButton 的 color 值）。' },
+      { name: 'todayButtonSize', type: "'sm' | 'lg'", default: "'sm'", desc: '今天按鈕尺寸。' },
+      { name: 'todayButtonVariant', type: "'ghost' | 'outline'", desc: '今天按鈕的樣式變體；未設定時為實心按鈕。' },
+      { name: 'tooltipFeedback', type: 'boolean', default: 'false', desc: '回饋訊息以 tooltip 樣式顯示。' },
+      { name: 'valid', type: 'boolean', desc: '強制顯示為驗證通過狀態（is-valid）。元件所在 form 帶有 was-validated 時，會依是否已選日期自動更新驗證狀態。' },
+      { name: 'visible', type: 'boolean', default: 'false', desc: '下拉面板的初始顯示狀態；僅在元件建立時讀取，之後變更此 prop 不會開關面板。' },
+      { name: 'weekdayFormat', type: "number | 'long' | 'narrow' | 'short' | ((date: Date) => string)", default: '2', desc: '星期標題格式：數字為取前幾個字元、字串為 Intl weekday 格式、函式則以回傳值顯示。' },
+      { name: 'weekNumbersLabel', type: 'string', desc: '週數欄標題文字。' },
+      { name: 'yearFormat', type: "'numeric' | '2-digit'", default: "'numeric'", desc: '年份檢視與標題的年份顯示格式。' }
+    ],
+    models: [
+      { name: 'v-model:start-date', prop: 'startDate', event: 'update:start-date', desc: '開始日期；選取、輸入、清除時更新（可為 null）。' },
+      { name: 'v-model:end-date', prop: 'endDate', event: 'update:end-date', desc: '結束日期；選取、輸入、清除時更新（可為 null）。' }
+    ],
+    events: [
+      { name: 'start-date-change', args: '(date: Date | string | null, formatted?: string)', desc: '開始日期改變時觸發；formatted 為依 locale／inputDateFormat 格式化後的字串，清除（cleaner）時只傳 null。' },
+      { name: 'end-date-change', args: '(date: Date | string | null, formatted?: string)', desc: '結束日期改變時觸發；formatted 同 start-date-change，清除時只傳 null。' },
+      { name: 'show', desc: '下拉面板開啟時觸發。' },
+      { name: 'hide', desc: '下拉面板關閉時觸發。' }
+    ],
+    slots: [
+      { name: 'navPrevDoubleIcon', desc: '日曆「上一年」導覽按鈕的圖示。' },
+      { name: 'navPrevIcon', desc: '日曆「上個月」導覽按鈕的圖示。' },
+      { name: 'navNextIcon', desc: '日曆「下個月」導覽按鈕的圖示。' },
+      { name: 'navNextDoubleIcon', desc: '日曆「下一年」導覽按鈕的圖示。' },
+      { name: 'dayCell', desc: '自訂日期格子內容；slot props：{ date, isDisabled, isInCurrentMonth, isInRange, isSelected, isToday }。' },
+      { name: 'monthCell', desc: '自訂月份檢視的格子內容；slot props：{ date, isDisabled, isInRange, isSelected }。' },
+      { name: 'quarterCell', desc: '自訂季度檢視的格子內容；slot props：{ date, isDisabled, isInRange, isSelected }。' },
+      { name: 'yearCell', desc: '自訂年份檢視的格子內容；slot props：{ date, isDisabled, isInRange, isSelected }。' }
+    ]
+  }
+]
 
 </script>
