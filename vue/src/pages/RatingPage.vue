@@ -102,10 +102,12 @@
       <CBadge v-if="label" class="ms-3" color="dark">{{ label }}</CBadge>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CRating from '@/coreui/components/CRating.vue'
 import CButton from '@/coreui/components/CButton.vue'
@@ -589,5 +591,58 @@ const setLabel = (_label) => {
   label.value = _label
 }
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CRating',
+    props: [
+      { name: 'allowClear', type: 'boolean', default: 'false', desc: '再次點擊目前已選取的值時清除評分，並以 null 觸發 change 與 update:modelValue。' },
+      {
+        name: 'ariaLabel',
+        type: '(value: number, itemCount: number) => string',
+        default: '(value, itemCount) => `${value} of ${itemCount}`',
+        desc: '產生每個 radio input 的 aria-label。'
+      },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用評分，無法選取，也不會觸發 hover。' },
+      { name: 'highlightOnlySelected', type: 'boolean', default: 'false', desc: '只高亮目前選取（或 hover）的那一個項目，而不是從第一個到該項目。' },
+      { name: 'itemCount', type: 'number', default: '5', desc: '評分項目數量。' },
+      { name: 'modelValue', type: 'number', desc: '目前的評分，搭配 v-model 使用；清除時回寫 null。' },
+      { name: 'name', type: 'string', desc: 'radio input 的 name；未提供時自動產生唯一值。' },
+      {
+        name: 'precision',
+        type: 'number',
+        default: '1',
+        desc: '評分的精細度，每個項目會被切成 1 / precision 份，例如 0.5 可選半顆。'
+      },
+      { name: 'readOnly', type: 'boolean', default: 'false', desc: '唯讀，顯示目前評分但無法互動，也不會觸發 hover。' },
+      { name: 'size', type: "'sm' | 'lg' | 'custom'", desc: '尺寸，套用對應的 rating-sm / rating-lg / rating-custom class。' },
+      {
+        name: 'tooltips',
+        type: 'boolean | string[]',
+        default: 'false',
+        desc: '為每個項目加上 tooltip（placement 為 top）；傳 true 顯示項目編號（1 起算），傳字串陣列則依索引顯示對應文字。'
+      },
+      { name: 'value', type: 'number', desc: '初始評分（不使用 v-model 時）；prop 改變時會同步更新目前評分，modelValue 有值時以 modelValue 為準。' }
+    ],
+    models: [
+      { name: 'v-model', prop: 'modelValue', event: 'update:modelValue', desc: '雙向綁定目前的評分；使用 allowClear 清除時回寫 null。' }
+    ],
+    events: [
+      { name: 'change', args: '(value: number | null)', desc: '選取新評分時觸發；allowClear 清除時值為 null。與 update:modelValue 同時觸發。' },
+      { name: 'hover', args: '(value: number | null)', desc: '滑鼠移入項目或 input 取得焦點時回傳該項目值，滑鼠移出或失焦時回傳 null；disabled 或 readOnly 時不會觸發。' }
+    ],
+    slots: [
+      {
+        name: 'icon',
+        desc: '自訂每個項目的圖示（scoped slot，slot props：{ value: number }，value 為項目編號 1 ~ itemCount）；未提供時使用預設的星星圖示。'
+      },
+      {
+        name: 'activeIcon',
+        desc: '自訂項目被高亮（active）時顯示的圖示（scoped slot，slot props：{ value: number }，value 為項目編號 1 ~ itemCount）。'
+      }
+    ]
+  }
+]
 
 </script>

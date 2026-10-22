@@ -87,10 +87,12 @@
       </COffcanvasBody>
     </COffcanvas>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CBadge from '@/coreui/components/CBadge.vue'
 import CFormInput from '@/coreui/components/CFormInput.vue'
@@ -335,5 +337,30 @@ import {
 
 const visible = ref(false)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CSearchButton',
+    props: [
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用按鈕，同時不再回應快捷鍵。' },
+      { name: 'placeholder', type: 'string', default: "'Search'", desc: '按鈕上的提示文字；提供 default slot 時整個內容被取代，不會顯示。' },
+      { name: 'preventDefault', type: 'boolean', default: 'true', desc: '快捷鍵符合時是否呼叫 event.preventDefault() 阻止瀏覽器預設行為。' },
+      {
+        name: 'shortcut',
+        type: 'string',
+        default: "'meta+/,ctrl+/'",
+        desc: '全域快捷鍵；以逗號分隔多組、以 + 組合按鍵（支援 alt、ctrl、meta、shift 及 cmd、command、option、esc 等別名）。按鈕上顯示的按鍵提示在 macOS 優先採用含 meta 的組合，其他平台優先採用含 ctrl 的組合，找不到則用第一組。在輸入框等可編輯元素中，只有按住 ctrl 或 meta 時才會觸發。'
+      }
+    ],
+    events: [
+      { name: 'click', args: '(event: MouseEvent)', desc: '點擊按鈕時觸發，隨後立即觸發 trigger。' },
+      { name: 'trigger', desc: '點擊按鈕或按下符合的快捷鍵時觸發，用來開啟搜尋介面。' }
+    ],
+    slots: [
+      { name: 'icon', desc: '取代預設的搜尋圖示；只有在沒有 default slot 時才會使用。' }
+    ]
+  }
+]
 
 </script>

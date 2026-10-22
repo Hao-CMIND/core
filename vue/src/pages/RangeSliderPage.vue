@@ -123,10 +123,12 @@
     <CRangeSlider class="mb-3" :track="false" :value="[50, 75]" />
     <CRangeSlider :track="false" :value="[25, 50, 75]" />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CRangeSlider from '@/coreui/components/CRangeSlider.vue'
 
@@ -506,5 +508,73 @@ const example15PugCode = `<template lang="pug">
 <script setup>
 import { CRangeSlider } from '@coreui/vue-pro'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CRangeSlider',
+    props: [
+      {
+        name: 'ariaLabels',
+        type: 'string[]',
+        desc: '各滑桿的 aria-label，依索引對應；僅在滑桿數量大於 1 時才會輸出 aria-label，未提供時兩顆為 "Minimum value" / "Maximum value"，其餘為 "Value n"。'
+      },
+      { name: 'clickableLabels', type: 'boolean', default: 'true', desc: '點擊 labels 時，是否將最接近的滑桿移動到該標籤對應的值。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用滑桿，無法拖曳、點擊軌道或點擊標籤。' },
+      { name: 'distance', type: 'number', default: '0', desc: '相鄰兩顆滑桿之間至少需保持的間距（以值計算）。' },
+      {
+        name: 'labels',
+        type: '(string | number | { label: string | number, value?: number, style?: object, className?: string })[]',
+        default: '[]',
+        desc: '軌道下方（垂直時為旁邊）的標籤。純字串／數字會依索引等距分佈在 min 到 max 之間；物件可用 value 指定位置、label 指定顯示內容，並可用 style、className 自訂樣式。'
+      },
+      { name: 'max', type: 'number', default: '100', desc: '最大值。' },
+      { name: 'min', type: 'number', default: '0', desc: '最小值。' },
+      {
+        name: 'modelValue',
+        type: 'number | number[]',
+        desc: '目前的值，搭配 v-model 使用；傳入數字會視為單一滑桿。注意事件回傳永遠是陣列。'
+      },
+      {
+        name: 'name',
+        type: 'string | string[]',
+        default: "''",
+        desc: '滑桿 input 的 name：傳字串時各 input 為 "name-索引"，傳陣列時依索引取用；空字串則不設定 name。'
+      },
+      { name: 'step', type: 'number', default: '1', desc: '滑桿的步進值，同時用於點擊／拖曳軌道時的取整。' },
+      { name: 'tooltips', type: 'boolean', default: 'true', desc: '是否在每顆滑桿上方顯示目前值的提示框。' },
+      {
+        name: 'tooltipsFormat',
+        type: '(value: number) => string | number',
+        default: 'null',
+        desc: '格式化提示框顯示內容的函式，回傳字串或數字時同時作為 aria-valuetext；未提供則顯示原始值。'
+      },
+      {
+        name: 'track',
+        type: "boolean | 'fill'",
+        default: "'fill'",
+        desc: "是否為軌道填上選取範圍的底色；單一滑桿從最小值填到滑桿，多顆滑桿則填在最小與最大滑桿之間。true 與 'fill' 行為相同，false 則不填色。"
+      },
+      {
+        name: 'value',
+        type: 'number | number[]',
+        default: '[0]',
+        desc: '滑桿的初始值（不使用 v-model 時）；陣列長度決定滑桿數量，prop 改變時會同步更新。modelValue 有值時以 modelValue 為準。'
+      },
+      { name: 'vertical', type: 'boolean', default: 'false', desc: '改為垂直方向顯示。' }
+    ],
+    models: [
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: '雙向綁定目前的值；回寫的值永遠是 number[]（即使只有一顆滑桿）。'
+      }
+    ],
+    events: [
+      { name: 'change', args: '(value: number[])', desc: '輸入、拖曳、點擊軌道或點擊標籤造成值改變時觸發，回傳所有滑桿的目前值；與 update:modelValue 同時觸發。' }
+    ]
+  }
+]
 
 </script>

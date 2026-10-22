@@ -468,10 +468,12 @@
       </div>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref, useId } from 'vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CCol from '@/coreui/components/CCol.vue'
@@ -1589,5 +1591,68 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         | Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CStepper',
+    note: 'inheritAttrs: false：額外的屬性（含 class、style）會套用到最外層的 div.stepper。',
+    props: [
+      {
+        name: 'activeStepNumber',
+        type: 'number',
+        default: '1',
+        desc: '初始的作用中步驟（從 1 起算，未使用 v-model 時有效）；呼叫 reset() 時也會回到此步驟。'
+      },
+      { name: 'id', type: 'string', desc: '用於產生各步驟按鈕與面板的 id（step-{id}-{n}、panel-{id}-{n}）；未提供時使用 "stepper"。' },
+      { name: 'layout', type: "'horizontal' | 'vertical'", default: "'horizontal'", desc: "排列方式；設為 'vertical' 時每個步驟的內容會顯示在該步驟下方（以 CCollapse 展開），其他值皆視為水平。" },
+      {
+        name: 'linear',
+        type: 'boolean',
+        default: 'true',
+        desc: '線性流程：只能前進到下一步，後面更遠的步驟按鈕會停用；往後點擊步驟按鈕時會先驗證目前步驟。設為 false 則可直接點選任一步驟。'
+      },
+      { name: 'modelValue', type: 'number', desc: '目前的步驟編號（從 1 起算），搭配 v-model 使用；有傳入時元件進入受控模式，步驟變動才會回寫 update:modelValue。' },
+      {
+        name: 'steps',
+        type: '(string | { label: string, indicator?: string | number })[]',
+        required: true,
+        desc: '步驟清單。每一項可為字串（作為標籤），或物件：label 為標籤文字、indicator 為步驟圓圈內顯示的內容（未提供時顯示步驟編號）。'
+      },
+      { name: 'stepButtonLayout', type: 'string', default: "'horizontal'", desc: "步驟按鈕內指示器與標籤的排列方式，直接作為每個步驟 li 的 class（例如 'horizontal'、'vertical'）。" },
+      {
+        name: 'validation',
+        type: 'boolean',
+        default: 'true',
+        desc: '前進到下一步或完成時，是否驗證目前步驟的 form（以 formRef 註冊）；驗證失敗會阻擋並觸發瀏覽器的原生驗證提示（form 有 novalidate 時只阻擋不提示）。設為 false 則略過驗證。'
+      }
+    ],
+    models: [
+      { name: 'v-model', prop: 'modelValue', event: 'update:modelValue', desc: '雙向綁定目前的步驟編號；僅在有傳入 modelValue（受控模式）時才會回寫。' }
+    ],
+    events: [
+      { name: 'finish', desc: '在最後一個步驟呼叫 finish() 且驗證通過後觸發，之後所有步驟會變為已完成。' },
+      { name: 'reset', desc: '呼叫 reset() 後觸發，隨後會再觸發 stepChange。' },
+      { name: 'stepChange', args: '(step: number)', desc: '步驟切換後觸發，回傳新的步驟編號；reset() 時回傳 activeStepNumber。' },
+      {
+        name: 'stepValidationComplete',
+        args: '(result: { stepNumber: number, isValid: boolean })',
+        desc: '離開步驟前驗證完成時觸發（需啟用 validation 且該步驟已透過 formRef 註冊 form），回傳步驟編號與是否通過。'
+      }
+    ],
+    slots: [
+      {
+        name: 'step-{n}',
+        desc: '第 n 個步驟的內容（n 從 1 起算，例如 step-1、step-2）。scoped slot，slot props：{ formRef: (el) => void }，把它綁定到步驟內的 form（<form :ref="formRef">）後，該步驟才會參與驗證與 reset 時的表單重置。'
+      }
+    ],
+    exposed: [
+      { name: 'next', type: '() => void', desc: '前進到下一步（需通過目前步驟的驗證）；已在最後一步時沒有作用，需改呼叫 finish()。' },
+      { name: 'prev', type: '() => void', desc: '回到上一步，不做驗證；已在第一步時沒有作用。' },
+      { name: 'finish', type: '() => void', desc: '在最後一步且驗證通過時完成流程並觸發 finish；不在最後一步時沒有作用。' },
+      { name: 'reset', type: '() => void', desc: '重置所有已註冊的 form、回到 activeStepNumber 並取消完成狀態，觸發 reset 與 stepChange，並將焦點移到該步驟按鈕。' }
+    ]
+  }
+]
 
 </script>

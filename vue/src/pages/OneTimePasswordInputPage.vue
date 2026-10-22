@@ -252,10 +252,12 @@
       <COneTimePasswordInput />
     </COneTimePassword>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CForm from '@/coreui/components/CForm.vue'
 import COneTimePassword from '@/coreui/components/COneTimePassword.vue'
@@ -893,5 +895,57 @@ import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
 
 const value = ref('1234')
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'COneTimePassword',
+    note: 'inheritAttrs: false：額外的屬性（含 class、style、aria-describedby 等）會套用到內部的 div.form-otp 容器，而非單一 input。需在 default slot 內放置多個 COneTimePasswordInput（本身沒有自訂 props，屬性直接落在 input 上），每個對應一個字元輸入框；COneTimePassword 會統一設定這些輸入框的 id、name、placeholder、disabled、readonly、required、aria-label 等（子元件自行設定的值優先或與之合併）。label、text、feedback 相關 props 由內部的 CFormControlWrapper 處理。',
+    props: [
+      {
+        name: 'ariaLabel',
+        type: '(index: number, count: number) => string',
+        default: '(index, count) => `Digit ${index + 1} of ${count}`',
+        desc: '產生每個輸入框的 aria-label；index 從 0 起算，count 為輸入框總數。'
+      },
+      { name: 'autoSubmit', type: 'boolean', default: 'false', desc: '輸入完成（長度等於輸入框數量）後，自動對所屬的 form 呼叫 requestSubmit()。' },
+      { name: 'defaultValue', type: 'string | number', desc: '輸入框數量確定時使用的預設值；modelValue 與 value 都未提供時才會採用。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用所有輸入框與內部的隱藏 input。' },
+      { name: 'feedback', type: 'string', desc: '一般回饋訊息；需 valid 或 invalid 為 true 才會顯示。' },
+      { name: 'feedbackInvalid', type: 'string', desc: '驗證失敗時顯示的回饋訊息（不需設定 invalid 即會渲染）。' },
+      { name: 'feedbackValid', type: 'string', desc: '驗證成功時顯示的回饋訊息（不需設定 valid 即會渲染）。' },
+      { name: 'floatingClassName', type: 'string', desc: '使用 floatingLabel 時，套用在外層 CFormFloating 的 class。' },
+      { name: 'floatingLabel', type: 'string', desc: '浮動標籤文字；設定後改以 CFormFloating 包覆，並以此文字作為標籤（有 label 時優先顯示 label）。' },
+      { name: 'id', type: 'string', desc: '用於標籤的 for、隱藏 input 的 id，以及各輸入框 id（"id-索引"，子元件自行設定 id 時優先）。' },
+      { name: 'invalid', type: 'boolean', desc: '標示為驗證失敗，輸入框套用 is-invalid，並讓 feedback 以失敗樣式顯示。' },
+      { name: 'label', type: 'string', desc: '輸入框組上方的標籤文字。' },
+      { name: 'linear', type: 'boolean', default: 'true', desc: '線性輸入：焦點落在空白輸入框時會跳到第一個空白輸入框，且目前輸入框為空時 ArrowRight 不會移動焦點。' },
+      { name: 'masked', type: 'boolean', default: 'false', desc: '遮蔽輸入內容，輸入框的 type 改為 password。' },
+      { name: 'modelValue', type: 'string | number', desc: '目前的值，搭配 v-model 使用；內容會依字元切分填入各輸入框。' },
+      { name: 'name', type: 'string', desc: '隱藏 input 的 name（提交表單時送出完整值），各輸入框的 name 為 "name-索引"（子元件自行設定 name 時優先）。' },
+      { name: 'placeholder', type: 'string', desc: '輸入框的 placeholder；字串長度大於 1 時依索引取對應字元分配給各輸入框，否則全部使用同一個。' },
+      { name: 'readonly', type: 'boolean', default: 'false', desc: '輸入框唯讀。' },
+      { name: 'required', type: 'boolean', default: 'false', desc: '將所有輸入框標示為必填。' },
+      { name: 'size', type: "'sm' | 'lg'", desc: '尺寸，套用 form-otp-sm / form-otp-lg。' },
+      { name: 'text', type: 'string', desc: '輸入框組下方的說明文字。' },
+      { name: 'tooltipFeedback', type: 'boolean', desc: '回饋訊息改用 tooltip 樣式顯示。' },
+      {
+        name: 'type',
+        type: "'number' | 'text'",
+        default: "'number'",
+        desc: "輸入類型：'number' 僅接受數字（貼上時會濾除非數字字元，並設定 inputmode 為 numeric），'text' 接受任意單一字元。"
+      },
+      { name: 'valid', type: 'boolean', desc: '標示為驗證成功，輸入框套用 is-valid，並讓 feedback 以成功樣式顯示。' },
+      { name: 'value', type: 'string | number', desc: '初始值（不使用 v-model 時）；prop 改變時會同步更新各輸入框，modelValue 有值時以 modelValue 為準。' }
+    ],
+    models: [
+      { name: 'v-model', prop: 'modelValue', event: 'update:modelValue', desc: '雙向綁定目前輸入的完整字串（各輸入框內容依序串接，可能不滿位數）。' }
+    ],
+    events: [
+      { name: 'change', args: '(value: string)', desc: '任一輸入框內容改變（輸入、刪除、貼上）時觸發，回傳目前完整字串；與 update:modelValue 同時觸發。' },
+      { name: 'complete', args: '(value: string)', desc: '字串長度達到輸入框總數（全部填滿）時觸發，在 change 之後觸發。' }
+    ]
+  }
+]
 
 </script>
