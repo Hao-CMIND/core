@@ -145,10 +145,12 @@
       <CButton color="primary" as="a" role="button" toggle disabled>Disabled toggle link</CButton>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CButton from '@/coreui/components/CButton.vue'
 
 // ---- example code: generated verbatim from doc/button.md; do not edit by hand ----
@@ -575,5 +577,76 @@ const example17PugCode = `<template lang="pug">
 <script setup>
 import { CButton } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CButton",
+    "props": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否為啟用（按下）狀態；父層變更時會同步，toggle 模式下點擊也會在內部切換。"
+      },
+      {
+        "name": "as",
+        "type": "string",
+        "default": "'button'",
+        "desc": "渲染的標籤；有設定 href 時一律渲染為 a（僅在元件建立時判斷，之後變更 as 或 href 不會切換標籤）。"
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        "desc": "按鈕顏色；搭配 variant 時套用對應的 outline／ghost 樣式。"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "desc": "停用按鈕：點擊時不會觸發 click；button／input 會加上 disabled 屬性，a 會加上 aria-disabled 與 tabindex=\"-1\"。"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "desc": "連結網址；設定後元件渲染為 a 並帶上 href。"
+      },
+      {
+        "name": "shape",
+        "type": "'rounded' | 'rounded-top' | 'rounded-end' | 'rounded-bottom' | 'rounded-start' | 'rounded-circle' | 'rounded-pill' | 'rounded-0' | 'rounded-1' | 'rounded-2' | 'rounded-3'",
+        "desc": "圓角樣式，直接作為 class 套用。"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'lg'",
+        "desc": "按鈕尺寸。"
+      },
+      {
+        "name": "toggle",
+        "type": "boolean",
+        "default": "false",
+        "desc": "切換按鈕：點擊時阻止預設行為、切換 active 狀態並加上 aria-pressed。"
+      },
+      {
+        "name": "type",
+        "type": "'button' | 'submit' | 'reset'",
+        "default": "'button'",
+        "desc": "按鈕的 type 屬性；僅在渲染為 button／input 時套用。"
+      },
+      {
+        "name": "variant",
+        "type": "'ghost' | 'outline'",
+        "desc": "按鈕樣式變體。"
+      }
+    ],
+    "events": [
+      {
+        "name": "click",
+        "args": "(event: MouseEvent)",
+        "desc": "點擊時觸發；disabled 時不會觸發。"
+      }
+    ]
+  }
+]
 
 </script>

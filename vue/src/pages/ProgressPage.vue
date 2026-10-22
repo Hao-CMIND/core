@@ -66,10 +66,12 @@
     <CProgress color="warning" variant="striped" animated :value="75" />
     <CProgress color="danger" variant="striped" animated :value="100" />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CProgress from '@/coreui/components/CProgress.vue'
 import CProgressBar from '@/coreui/components/CProgressBar.vue'
 import CProgressStacked from '@/coreui/components/CProgressStacked.vue'
@@ -276,5 +278,85 @@ const example9PugCode = `<template lang="pug">
 <script setup>
 import { CProgress } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CProgress",
+    "props": [
+      {
+        "name": "animated",
+        "type": "boolean",
+        "default": "false",
+        "desc": "進度條是否有動畫條紋（progress-bar-animated）。"
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        "desc": "進度條顏色（bg-{color}）。"
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "desc": "進度容器的高度，單位 px。"
+      },
+      {
+        "name": "progressBarClassName",
+        "type": "string",
+        "desc": "額外套用在內部自動產生的進度條上的 class；預設插槽內已有 CProgressBar 時不會使用。"
+      },
+      {
+        "name": "thin",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否使用細版進度條（progress-thin）。"
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "desc": "進度值 0–100（百分比），同時設為 aria-valuenow；在 CProgressStacked 內則作為該段的寬度百分比。"
+      },
+      {
+        "name": "variant",
+        "type": "'striped'",
+        "desc": "進度條樣式，目前僅支援條紋。"
+      },
+      {
+        "name": "white",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否使用白色版本（progress-white），適用於深色背景。"
+      }
+    ]
+  },
+  {
+    "name": "CProgressBar",
+    "props": [
+      {
+        "name": "animated",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否有動畫條紋。"
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        "desc": "進度條顏色（bg-{color}）。"
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "desc": "進度值（百分比），設為進度條寬度；在 CProgressStacked 內不設定寬度。"
+      },
+      {
+        "name": "variant",
+        "type": "'striped'",
+        "desc": "進度條樣式，目前僅支援條紋。"
+      }
+    ]
+  }
+]
 
 </script>

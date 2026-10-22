@@ -52,10 +52,12 @@
       Loading...
     </CButton>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CSpinner from '@/coreui/components/CSpinner.vue'
 import CButton from '@/coreui/components/CButton.vue'
 
@@ -221,5 +223,42 @@ const example7PugCode = `<template lang="pug">
 <script setup>
 import { CButton, CSpinner } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CSpinner",
+    "props": [
+      {
+        "name": "as",
+        "type": "string",
+        "default": "'div'",
+        "desc": "渲染的標籤。"
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light'",
+        "desc": "spinner 顏色（text-{color}）。"
+      },
+      {
+        "name": "size",
+        "type": "'sm'",
+        "desc": "尺寸，目前僅支援 sm。"
+      },
+      {
+        "name": "variant",
+        "type": "'border' | 'grow'",
+        "default": "'border'",
+        "desc": "spinner 樣式：border 為旋轉邊框，grow 為脹縮圓點。"
+      },
+      {
+        "name": "visuallyHiddenLabel",
+        "type": "string",
+        "default": "'Loading...'",
+        "desc": "提供給螢幕閱讀器的隱藏文字。"
+      }
+    ]
+  }
+]
 
 </script>

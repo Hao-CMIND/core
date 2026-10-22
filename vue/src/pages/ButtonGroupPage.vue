@@ -266,10 +266,12 @@
       />
     </CButtonGroup>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CFormCheck from '@/coreui/components/CFormCheck.vue'
@@ -926,5 +928,25 @@ const example13PugCode = `<template lang="pug">
 <script setup>
 import { CButtonGroup, CFormCheck } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CButtonGroup",
+    "props": [
+      {
+        "name": "size",
+        "type": "'sm' | 'lg'",
+        "desc": "按鈕群組尺寸，套用 btn-group-sm／btn-group-lg。"
+      },
+      {
+        "name": "vertical",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否垂直排列（使用 btn-group-vertical）。"
+      }
+    ]
+  }
+]
 
 </script>

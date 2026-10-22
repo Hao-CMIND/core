@@ -186,10 +186,12 @@
       <CListGroupItem><CFormCheck hit-area="full" label="Vestibulum at eros" /></CListGroupItem>
     </CListGroup>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CListGroup from '@/coreui/components/CListGroup.vue'
 import CListGroupItem from '@/coreui/components/CListGroupItem.vue'
 import CBadge from '@/coreui/components/CBadge.vue'
@@ -656,5 +658,59 @@ const example13PugCode = `<template lang="pug">
 <script setup>
 import { CListGroup, CListGroupItem, CFormCheck } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CListGroup",
+    "props": [
+      {
+        "name": "as",
+        "type": "string",
+        "default": "'ul'",
+        "desc": "渲染的標籤。"
+      },
+      {
+        "name": "flush",
+        "type": "boolean",
+        "default": "false",
+        "desc": "移除外框與圓角，使清單貼齊父容器（list-group-flush）。"
+      },
+      {
+        "name": "layout",
+        "type": "'horizontal' | 'horizontal-sm' | 'horizontal-md' | 'horizontal-lg' | 'horizontal-xl' | 'horizontal-xxl'",
+        "desc": "水平排列；帶斷點的值表示從該斷點起才水平排列。"
+      }
+    ]
+  },
+  {
+    "name": "CListGroupItem",
+    "props": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否為啟用狀態，並加上 aria-current。"
+      },
+      {
+        "name": "as",
+        "type": "string",
+        "default": "'li'",
+        "desc": "渲染的標籤；為 a 或 button 時會加上 list-group-item-action（可點擊樣式）。"
+      },
+      {
+        "name": "color",
+        "type": "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        "desc": "項目的情境顏色（list-group-item-{color}）。"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否停用，並加上 aria-disabled。"
+      }
+    ]
+  }
+]
 
 </script>

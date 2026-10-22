@@ -74,10 +74,12 @@
       </CCol>
     </CRow>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CCollapse from '@/coreui/components/CCollapse.vue'
@@ -251,5 +253,36 @@ import { ref } from 'vue'
 const visibleA = ref(false)
 const visibleB = ref(false)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CCollapse",
+    "props": [
+      {
+        "name": "horizontal",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否改為水平方向展開／收合（以 width 過渡，而非 height）。"
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否展開；變更時會觸發展開或收合的過渡動畫。"
+      }
+    ],
+    "events": [
+      {
+        "name": "show",
+        "desc": "開始展開時觸發。"
+      },
+      {
+        "name": "hide",
+        "desc": "開始收合時觸發。"
+      }
+    ]
+  }
+]
 
 </script>

@@ -75,10 +75,12 @@
       <CPaginationItem href="#">Next</CPaginationItem>
     </CPagination>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CPagination from '@/coreui/components/CPagination.vue'
 import CPaginationItem from '@/coreui/components/CPaginationItem.vue'
 
@@ -287,5 +289,51 @@ const example7PugCode = `<template lang="pug">
 <script setup>
 import { CPagination, CPaginationItem } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    "name": "CPagination",
+    "props": [
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end'",
+        "desc": "分頁列的水平對齊方式（justify-content-{align}）。"
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'lg'",
+        "desc": "分頁尺寸。"
+      }
+    ]
+  },
+  {
+    "name": "CPaginationItem",
+    "props": [
+      {
+        "name": "active",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否為目前頁；啟用時加上 aria-current=\"page\"，且預設以 span 渲染。"
+      },
+      {
+        "name": "as",
+        "type": "string",
+        "desc": "頁碼內容的標籤；未設定時，active 為 span，其餘為 a。"
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "desc": "是否停用，僅在 li 上加上 disabled 樣式。"
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "desc": "連結網址；僅在渲染為 a 時套用。"
+      }
+    ]
+  }
+]
 
 </script>
