@@ -1,0 +1,87 @@
+/*
+ * The bundled coreui.css has no `--cui-` prefix, but the .md docs (and the code shown in each card)
+ * use `--cui-*` custom properties. Map the documented names onto the real ones so that
+ * doc code and live demo behave the same.
+ */
+.breadcrumb {
+  --breadcrumb-divider: var(--cui-breadcrumb-divider, '/');
+}
+
+/*
+ * Doc page layout: every page is a flat list of <h2>-<h6 id> headings (taken from the .md) and
+ * <TestDocCard> examples, rendered by App.vue inside `.doc-page`.
+ */
+.doc-page {
+  padding: 0;
+}
+
+.doc-page > :is(h2, h3, h4, h5, h6) {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.doc-page > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * CRangeSlider reads `--cui-range-slider-thumb-width/height` (getComputedStyle) and paints the
+ * filled track with `var(--cui-range-slider-track-in-range-bg)`; the bundled CSS defines them without prefix.
+ */
+.range-slider {
+  --cui-range-slider-thumb-width: var(--range-slider-thumb-width);
+  --cui-range-slider-thumb-height: var(--range-slider-thumb-height);
+  --cui-range-slider-track-in-range-bg: var(--range-slider-track-in-range-bg);
+}
+
+/*
+ * Offcanvas doc demos (`.docs-example-offcanvas` is a docs-site class that is not in coreui.css):
+ * contains the statically shown, position:fixed offcanvas so it does not cover the whole app.
+ */
+.docs-example-offcanvas {
+  position: relative;
+  display: flex;
+  height: 20rem;
+  overflow: hidden;
+  transform: translate(0);
+}
+
+/*
+ * Tooltip custom theme demo (`--cui-tooltip-bg: var(--cui-primary)` set inline on the .tooltip).
+ */
+.tooltip {
+  --cui-primary: var(--primary);
+  --tooltip-bg: var(--cui-tooltip-bg, var(--emphasis-color));
+}
+
+/*
+ * Grid doc demos (`.docs-example-row*` are docs-site classes that are not in coreui.css): make the
+ * columns visible as in the CoreUI docs.
+ */
+.docs-example-row .row > * {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background-color: rgba(var(--primary-rgb), 0.15);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
+}
+.docs-example-row .row + .row {
+  margin-top: 1rem;
+}
+.docs-example-row-flex-cols .row {
+  min-height: 10rem;
+  background-color: rgba(var(--danger-rgb), 0.05);
+}
+
+/*
+ * Popover custom theme demo (`--cui-popover-*` / `--cui-primary` / `--cui-white` set inline on the .popover).
+ */
+.popover {
+  --cui-primary: var(--primary);
+  --cui-white: var(--white);
+  --popover-max-width: var(--cui-popover-max-width, 276px);
+  --popover-border-color: var(--cui-popover-border-color, var(--border-color-translucent));
+  --popover-header-bg: var(--cui-popover-header-bg, var(--secondary-bg));
+  --popover-header-color: var(--cui-popover-header-color, inherit);
+  --popover-body-padding-x: var(--cui-popover-body-padding-x, 1rem);
+  --popover-body-padding-y: var(--cui-popover-body-padding-y, 1rem);
+}
