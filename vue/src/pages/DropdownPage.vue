@@ -379,10 +379,12 @@
       </CDropdown>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CDropdown from '@/coreui/components/CDropdown.vue'
 import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
 import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
@@ -1421,5 +1423,168 @@ const example21PugCode = `<template lang="pug">
 <script setup>
 import { CDropdown, CDropdownToggle, CDropdownMenu, CDropdownItem } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CDropdown',
+    note: 'alignment、container、dark、popper、teleport、variant 會在元件建立時一次提供給子元件（CDropdownMenu、CDropdownToggle），之後變更這些 prop 不會同步到子元件。',
+    props: [
+      {
+        name: 'alignment',
+        type: "'start' | 'end' | { xs?: 'start' | 'end', sm?: 'start' | 'end', md?: 'start' | 'end', lg?: 'start' | 'end', xl?: 'start' | 'end', xxl?: 'start' | 'end' }",
+        desc: "選單的水平對齊方式，套用 dropdown-menu-{alignment} class；傳入物件（響應式）時會停用 Popper 定位，選單改用 data-popper='static'。"
+      },
+      {
+        name: 'autoClose',
+        type: "boolean | 'inside' | 'outside'",
+        default: 'true',
+        desc: "選單開啟後的自動關閉行為：true 為點擊選單內外或按 Esc 皆關閉；'inside' 只在點擊選單內關閉；'outside' 只在點擊選單外關閉；false 則不會自動關閉。"
+      },
+      {
+        name: 'container',
+        type: 'object | string',
+        default: "'body'",
+        desc: '搭配 teleport 使用，指定選單要傳送到的容器（元素或選擇器）。'
+      },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '為選單加上 data-theme="dark"，使用深色主題。' },
+      {
+        name: 'direction',
+        type: "'center' | 'dropup' | 'dropup-center' | 'dropend' | 'dropstart'",
+        desc: '選單展開方向（向下置中、向上、向上置中、向右、向左）；未指定為向下展開。會覆蓋 placement 的方向，且 alignment 為 end 時以 alignment 為準。'
+      },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用下拉選單，停用時無法開啟或關閉。' },
+      {
+        name: 'offset',
+        type: '[number, number]',
+        default: '[0, 2]',
+        desc: '選單相對參照元素的位移 [skidding, distance]，傳給 Popper 的 offset modifier。'
+      },
+      {
+        name: 'placement',
+        type: 'string',
+        default: "'bottom-start'",
+        desc: 'Popper 的 placement；若設定了 direction 或 alignment，最終位置會被它們覆蓋。'
+      },
+      {
+        name: 'popper',
+        type: 'boolean',
+        default: 'true',
+        desc: '是否使用 Popper 計算選單位置；設為 false 時選單加上 data-popper="static"，由 CSS 定位。'
+      },
+      {
+        name: 'popperConfig',
+        type: 'object | ((defaultConfig: object) => object)',
+        desc: '自訂 Popper 設定；傳入物件會與預設設定合併，傳入函式則接收預設設定並回傳要合併的設定。'
+      },
+      {
+        name: 'reference',
+        type: "'toggle' | 'parent' | HTMLElement | { value: HTMLElement }",
+        default: "'toggle'",
+        desc: "選單定位所參照的元素：'toggle' 為切換按鈕、'parent' 為 dropdown 外層元素，也可傳入 HTMLElement 或 ref。"
+      },
+      {
+        name: 'teleport',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否將選單傳送到 container 指定的容器；啟用後開啟時會鎖定焦點在選單與切換按鈕內。'
+      },
+      {
+        name: 'trigger',
+        type: 'string',
+        default: "'click'",
+        desc: '已宣告但 CDropdown 內並未使用；觸發方式請設定在 CDropdownToggle 的 trigger。'
+      },
+      {
+        name: 'variant',
+        type: "'btn-group' | 'dropdown' | 'input-group' | 'nav-item'",
+        default: "'dropdown'",
+        desc: "外層容器樣式：'btn-group'、'dropdown'、'nav-item'（nav-item dropdown）會渲染對應 class 的 div；'input-group' 則不渲染外層元素，直接輸出內容。"
+      },
+      {
+        name: 'visible',
+        type: 'boolean',
+        default: 'false',
+        desc: '控制選單是否開啟。元件內部（點擊切換、點擊外部、Esc）改變狀態時不會回寫此 prop，需搭配 show／hide 事件自行同步。'
+      }
+    ],
+    events: [
+      { name: 'hide', desc: '選單關閉後觸發。' },
+      { name: 'show', desc: '選單開啟後觸發。' }
+    ]
+  },
+  {
+    name: 'CDropdownHeader',
+    props: [{ name: 'as', type: 'string', default: "'h6'", desc: '渲染標題所用的 HTML 標籤。' }]
+  },
+  {
+    name: 'CDropdownItem',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '標示為作用中項目，加上 active class 與 aria-current="page"。' },
+      { name: 'as', type: 'string', default: "'a'", desc: '渲染項目所用的 HTML 標籤或元件名稱（如 button）。' },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        desc: '停用項目，加上 disabled class；as 為 a 時另加上 aria-disabled 並移出 tab 順序。'
+      },
+      { name: 'href', type: 'string', desc: '連結網址；為空字串或 # 時會阻止預設跳轉。' }
+    ]
+  },
+  {
+    name: 'CDropdownMenu',
+    note: '此元件設定 inheritAttrs: false，class、style 等原生屬性會套用在選單元素（.dropdown-menu）。',
+    props: [
+      {
+        name: 'as',
+        type: 'string',
+        default: "'div'",
+        desc: "選單所用的 HTML 標籤；設為 'ul' 時，預設 slot 的每個子節點會自動包在 li 內。"
+      }
+    ]
+  },
+  {
+    name: 'CDropdownToggle',
+    props: [
+      { name: 'as', type: 'string', default: "'button'", desc: '切換按鈕所用的 HTML 標籤，傳給 CButton 的 as。' },
+      {
+        name: 'caret',
+        type: 'boolean',
+        default: 'true',
+        desc: '是否顯示下拉箭頭（dropdown-toggle class）。'
+      },
+      { name: 'color', type: 'string', desc: '按鈕顏色，傳給 CButton 的 color。' },
+      {
+        name: 'custom',
+        type: 'boolean',
+        default: 'false',
+        desc: '改用預設 slot 內的自訂元素作為切換按鈕，元件會為其綁定觸發事件，不再渲染 CButton。'
+      },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用切換按鈕，停用時不會觸發開關。' },
+      {
+        name: 'navLink',
+        type: 'boolean',
+        default: 'true',
+        desc: '在 CDropdown 的 variant 為 nav-item 時，是否渲染為 nav-link 樣式的 a 連結而非按鈕。'
+      },
+      { name: 'shape', type: 'string', desc: '按鈕圓角樣式（如 rounded-pill），傳給 CButton 的 shape。' },
+      { name: 'size', type: "'sm' | 'lg'", desc: '按鈕尺寸，傳給 CButton 的 size。' },
+      {
+        name: 'split',
+        type: 'boolean',
+        default: 'false',
+        desc: '作為分裂按鈕的箭頭部分（dropdown-toggle-split）；啟用後不顯示預設 slot，改顯示僅供螢幕閱讀器使用的 splitLabel。'
+      },
+      { name: 'splitLabel', type: 'string', default: "'Toggle Dropdown'", desc: 'split 模式下提供給螢幕閱讀器的文字。' },
+      {
+        name: 'trigger',
+        type: "'click' | 'focus'",
+        default: "'click'",
+        desc: '觸發開關的方式：click 為點擊切換、focus 為取得焦點時開啟與失焦時關閉；方向鍵上下一律可開啟選單。'
+      },
+      { name: 'variant', type: "'ghost' | 'outline'", desc: '按鈕樣式變體，傳給 CButton 的 variant。' }
+    ]
+  }
+]
 
 </script>

@@ -126,10 +126,12 @@
       </div>
     </CToast>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CToast from '@/coreui/components/CToast.vue'
 import CToastHeader from '@/coreui/components/CToastHeader.vue'
@@ -446,5 +448,85 @@ const example7PugCode = `<template lang="pug">
 <script setup>
 import { CToast, CToastBody, CToastClose } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CToast',
+    props: [
+      {
+        name: 'autohide',
+        type: 'boolean',
+        default: 'true',
+        desc: '掛載後是否在 delay 毫秒後自動隱藏並觸發 close 事件。'
+      },
+      {
+        name: 'color',
+        type: 'string',
+        desc: '背景色，套用 bg-{color} class（如 primary、success、danger、warning、info、dark、light 等，亦支援 *-gradient）。'
+      },
+      { name: 'delay', type: 'number', default: '5000', desc: '自動隱藏前的等待時間（毫秒），僅在 autohide 為 true 時有效。' },
+      {
+        name: 'dismissible',
+        type: 'boolean',
+        default: 'true',
+        desc: '已宣告但元件內並未使用；關閉按鈕請改用 CToastClose 或 CToastHeader 的 close-button。'
+      },
+      {
+        name: 'index',
+        type: 'number',
+        desc: '多個 Toast 時用來識別的編號；有值時 show、close 事件會帶出此編號（編號為 0 時視為未指定）。'
+      },
+      { name: 'title', type: 'string', desc: '已宣告但元件內並未使用；標題請放在 CToastHeader 中。' },
+      {
+        name: 'visible',
+        type: 'boolean',
+        default: 'false',
+        desc: '元件掛載時是否顯示；僅在掛載當下讀取一次，之後變更此 prop 不會影響顯示狀態。'
+      }
+    ],
+    events: [
+      {
+        name: 'close',
+        args: '(index?: number)',
+        desc: '關閉時觸發：自動隱藏逾時、點擊 CToastClose，以及離場過渡結束時；有設定 index 時帶出該編號。'
+      },
+      { name: 'show', args: '(index?: number)', desc: '進場過渡結束、完全顯示後觸發；有設定 index 時帶出該編號。' }
+    ]
+  },
+  {
+    name: 'CToastClose',
+    note: '需放在 CToast 內使用；點擊後會關閉所屬的 CToast。',
+    props: [
+      {
+        name: 'as',
+        type: 'string | object',
+        desc: "改用其他元件作為關閉按鈕（元件、元件名稱，或 'CButton'）；設定後只會傳入 click 行為與預設 slot，其餘 props 不會套用。"
+      },
+      { name: 'ariaLabel', type: 'string', default: "'Close'", desc: '關閉按鈕的 aria-label。' },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '為關閉按鈕加上 data-theme="dark"。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用關閉按鈕，停用時點擊不會關閉。' },
+      { name: 'white', type: 'boolean', default: 'false', desc: '使用白色關閉圖示（btn-close-white）。' }
+    ],
+    events: [{ name: 'close', desc: '點擊後觸發，並隱藏所屬的 CToast。' }]
+  },
+  {
+    name: 'CToastHeader',
+    props: [
+      { name: 'ariaCloseLabel', type: 'string', desc: '右側關閉按鈕的 aria-label；未指定時使用 CToastClose 的預設值 Close。' },
+      { name: 'closeButton', type: 'boolean', default: 'false', desc: '是否在標題列尾端顯示關閉按鈕（CToastClose）。' }
+    ]
+  },
+  {
+    name: 'CToaster',
+    props: [
+      {
+        name: 'placement',
+        type: "'top-start' | 'top-center' | 'top-end' | 'middle-start' | 'middle-center' | 'middle-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'",
+        desc: '容器在畫面上的固定位置；未指定時不加 position-fixed，容器依一般文件流排列。'
+      }
+    ]
+  }
+]
 
 </script>

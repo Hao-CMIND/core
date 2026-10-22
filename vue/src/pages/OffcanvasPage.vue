@@ -329,10 +329,12 @@
       </COffcanvasBody>
     </COffcanvas>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import COffcanvas from '@/coreui/components/COffcanvas.vue'
 import COffcanvasHeader from '@/coreui/components/COffcanvasHeader.vue'
@@ -1228,5 +1230,55 @@ import {
 import { ref } from 'vue'
 const visibleBottom = ref(false)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'COffcanvas',
+    note: '此元件設定 inheritAttrs: false，class、style 等原生屬性會套用在最外層的 .offcanvas 元素。',
+    props: [
+      {
+        name: 'backdrop',
+        type: "boolean | 'static'",
+        default: 'true',
+        desc: "是否顯示背景遮罩；設為 'static' 時仍顯示遮罩，但點擊遮罩不會關閉；設為 false 則不顯示遮罩，也不啟用焦點鎖定。"
+      },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '為 offcanvas 加上 data-theme="dark"，使用深色主題。' },
+      { name: 'keyboard', type: 'boolean', default: 'true', desc: '按 Esc 是否關閉 offcanvas。' },
+      {
+        name: 'placement',
+        type: "'start' | 'end' | 'top' | 'bottom'",
+        required: true,
+        desc: '顯示的位置，對應 offcanvas-{placement} class。'
+      },
+      {
+        name: 'responsive',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'",
+        default: 'true',
+        desc: "true 時使用 .offcanvas，永遠以 offcanvas 呈現；字串則使用 .offcanvas-{breakpoint}，在該斷點以上變為一般內嵌內容；false 則不加基礎 offcanvas class。"
+      },
+      {
+        name: 'scroll',
+        type: 'boolean',
+        default: 'false',
+        desc: '開啟時是否允許頁面 body 捲動；預設 false 會在開啟期間將 body 設為 overflow: hidden。'
+      },
+      {
+        name: 'visible',
+        type: 'boolean',
+        default: 'false',
+        desc: '控制是否顯示。關閉時元件只觸發 hide 事件而不會回寫此 prop，需在 hide 中自行更新父層狀態。'
+      }
+    ],
+    events: [
+      { name: 'hide', desc: '按下 Esc（keyboard 為 true）或點擊遮罩（backdrop 不是 static）關閉時觸發。' },
+      { name: 'show', desc: '開始顯示（進場過渡開始）時觸發。' }
+    ]
+  },
+  {
+    name: 'COffcanvasTitle',
+    props: [{ name: 'as', type: 'string', default: "'h5'", desc: '渲染標題所用的 HTML 標籤。' }]
+  }
+]
 
 </script>
