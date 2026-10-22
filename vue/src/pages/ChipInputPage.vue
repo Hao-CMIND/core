@@ -200,10 +200,12 @@
       :chip-class-name="'chip-info'"
     />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CChipInput from '@/coreui/components/CChipInput.vue'
 import CForm from '@/coreui/components/CForm.vue'
@@ -987,5 +989,116 @@ import { CChipInput } from '@coreui/vue'
 
 const tags = ref(['electronics', 'gadgets', 'tech'])
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CChipInput',
+    note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素 div.chip-input 上。label 為元件自己渲染的 label（不是 CFormControlWrapper），沒有 text、feedback 等 props。',
+    props: [
+      {
+        name: 'chipClassName',
+        type: 'string | ((value: string) => string | undefined)',
+        desc: '套用在每個 chip 的 class；傳入函式時以該 chip 的值呼叫，回傳字串才會套用。'
+      },
+      {
+        name: 'createOnBlur',
+        type: 'boolean',
+        default: 'true',
+        desc: '輸入框失焦時，把目前輸入的文字新增為 chip；若焦點是移到某個 chip 上則不新增。'
+      },
+      {
+        name: 'defaultValue',
+        type: 'string[]',
+        default: '[]',
+        desc: '未受控（未使用 modelValue）時的初始 chips，僅在元件建立時讀取；為空陣列時改由 default slot 內容（子元素的 value prop 或文字）取得初始 chips。'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        desc: '停用整個元件：輸入框停用、無法新增或移除 chip，chip 也套用停用樣式。'
+      },
+      {
+        name: 'filter',
+        type: 'boolean',
+        default: 'false',
+        desc: '讓 chip 使用篩選樣式（可選取並於選取時顯示勾選圖示）。'
+      },
+      { name: 'id', type: 'string', desc: '輸入框的 id，同時作為 label 的 for。' },
+      { name: 'label', type: 'string | VNode', desc: '顯示在最前面的標籤（label.chip-input-label）；未設定則不渲染。' },
+      {
+        name: 'maxChips',
+        type: 'number | null',
+        default: 'null',
+        desc: 'chips 數量上限；達到後不再新增（貼上或以分隔符輸入多筆時只取剩餘額度的前幾筆）。null 表示不限。'
+      },
+      {
+        name: 'modelValue',
+        type: 'string[]',
+        desc: '目前的 chips；設定後元件為受控，需自行處理 update:modelValue 更新。重複與空白項目會被去除並 trim。'
+      },
+      {
+        name: 'name',
+        type: 'string',
+        desc: '隱藏 input 的 name；未設定時使用自動產生的 id。該隱藏 input 的 value 固定以半形逗號串接所有 chips（不受 separator 影響）。'
+      },
+      { name: 'placeholder', type: 'string', default: "''", desc: '輸入框的 placeholder，並影響輸入框寬度（size）。' },
+      {
+        name: 'readOnly',
+        type: 'boolean',
+        default: 'false',
+        desc: '唯讀：輸入框為 readonly，無法新增或移除 chip（chip 不顯示移除按鈕）。'
+      },
+      {
+        name: 'removable',
+        type: 'boolean',
+        default: 'true',
+        desc: '讓 chip 顯示移除按鈕；停用或唯讀時不顯示。'
+      },
+      { name: 'selectable', type: 'boolean', default: 'false', desc: '讓 chip 可被點擊或以鍵盤切換選取。' },
+      {
+        name: 'selectionMode',
+        type: "'multiple' | 'single'",
+        default: "'multiple'",
+        desc: '選取模式；single 時一次只保留一個選取的 chip。選取結果以 select 事件回報（元件內部不受控）。'
+      },
+      {
+        name: 'separator',
+        type: 'string',
+        default: "','",
+        desc: '分隔字元；輸入或貼上包含此字元的文字時，會切分並一次新增多個 chips。設為空字串則停用切分。'
+      },
+      { name: 'size', type: "'sm' | 'lg'", desc: '套用 chip-input-sm／chip-input-lg 尺寸樣式（chip 本身不會跟著縮放）。' }
+    ],
+    models: [
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: 'chips 陣列（string[]）；新增或移除 chip 時回傳更新後的完整陣列。'
+      }
+    ],
+    events: [
+      { name: 'add', args: '(value: string)', desc: '新增一個 chip 時觸發；一次新增多筆（分隔符、貼上）時每筆各觸發一次，先於 update:modelValue。' },
+      { name: 'change', args: '(chips: string[])', desc: 'chips 改變（新增或移除）時觸發，參數為更新後的完整陣列，與 update:modelValue 同時觸發。' },
+      {
+        name: 'input',
+        args: '(value: string)',
+        desc: '輸入框文字改變時觸發；以分隔符新增 chip 後會回傳分隔符之後剩餘的文字，貼上新增後回傳空字串。'
+      },
+      { name: 'remove', args: '(value: string)', desc: '移除一個 chip 時觸發，參數為被移除 chip 的值。' },
+      {
+        name: 'select',
+        args: '(selected: string[])',
+        desc: '選取的 chips 改變時觸發，參數為目前選取的 chip 值陣列；移除 chip 時也會觸發一次。'
+      }
+    ],
+    exposed: [
+      { name: 'rootRef', type: 'HTMLElement | undefined', desc: '根元素 div.chip-input 的 DOM 元素。' },
+      { name: 'inputRef', type: 'HTMLInputElement | undefined', desc: '文字輸入框的 DOM 元素，可用來呼叫 focus()。' }
+    ]
+  }
+]
 
 </script>

@@ -170,10 +170,12 @@
       <CChip disabled removable color="danger">Disabled Removable</CChip>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import { ref, computed } from 'vue'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
@@ -689,5 +691,124 @@ const example13PugCode = `<template lang="pug">
 <script setup>
 import { CChip } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CChip',
+    note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素（as 指定的標籤，預設 span，class 含 chip）上；若未設定 tabindex，可選取或可移除且未停用的 chip 會自動帶 tabindex="0"。若 chip 位於 CChipSet 中，disabled、filter、removable、selectable、removeIcon、selectedIcon 未指定時會沿用 CChipSet 的設定。',
+    props: [
+      {
+        name: 'active',
+        type: 'boolean',
+        default: 'false',
+        desc: '套用 active 樣式；僅在 chip 不可選取（非 selectable／filter）時生效，可選取時 active 改由選取狀態決定。'
+      },
+      {
+        name: 'ariaRemoveLabel',
+        type: 'string',
+        default: "'Remove'",
+        desc: '移除按鈕的 aria-label。'
+      },
+      { name: 'as', type: 'string', default: "'span'", desc: '渲染 chip 所用的 HTML 標籤；為 button 時會同步帶上 disabled 屬性。' },
+      {
+        name: 'clickable',
+        type: 'boolean',
+        default: 'false',
+        desc: '加上 chip-clickable 樣式；可選取（selectable／filter）的 chip 也會自動加上。'
+      },
+      {
+        name: 'color',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '套用 chip-{color} 色彩樣式。'
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        desc: '停用 chip：加上 disabled 樣式與 aria-disabled，不響應點擊、選取與移除，也不顯示移除按鈕；未指定時沿用 CChipSet 的 disabled。'
+      },
+      {
+        name: 'filter',
+        type: 'boolean',
+        desc: '篩選樣式：視為可選取，選取時在內容前顯示勾選圖示（chip-check）；未指定時沿用 CChipSet 的 filter。'
+      },
+      {
+        name: 'removable',
+        type: 'boolean',
+        desc: '顯示移除按鈕，並可用 Backspace／Delete 鍵移除；未指定時沿用 CChipSet 的 removable。'
+      },
+      {
+        name: 'removeIcon',
+        type: 'string | VNode',
+        desc: '自訂移除按鈕內容（字串直接作為按鈕文字，物件需為 VNode）；優先序為 removeIcon slot、此 prop、CChipSet 的 removeIcon，皆無時使用內建 X 圖示。'
+      },
+      {
+        name: 'selectable',
+        type: 'boolean',
+        desc: '讓 chip 可被點擊、按 Enter／Space 切換選取並帶 aria-selected；未指定時沿用 CChipSet 的 selectable。'
+      },
+      {
+        name: 'selected',
+        type: 'boolean',
+        desc: '受控的選取狀態（沒有對應的 update:selected 事件，請搭配 selected-change 事件自行更新）；未設定時 chip 自行管理選取狀態。chip 位於 CChipSet 且有設定 value 時，選取狀態一律由 CChipSet 決定，此 prop 無效。'
+      },
+      {
+        name: 'selectedIcon',
+        type: 'string | VNode',
+        desc: '自訂 filter chip 選取時顯示的勾選圖示（字串直接作為文字，物件需為 VNode）；優先序為 selectedIcon slot、此 prop、CChipSet 的 selectedIcon，皆無時使用內建勾選圖示。'
+      },
+      { name: 'size', type: "'sm' | 'lg'", desc: '套用 chip-sm／chip-lg 尺寸樣式。' },
+      {
+        name: 'value',
+        type: 'string',
+        desc: 'chip 的識別值，會寫入 data-chip-value；位於 CChipSet 中時，以此值記錄選取與移除（未設定則不納入 CChipSet 的選取管理）。'
+      },
+      { name: 'variant', type: "'outline'", desc: '設為 outline 時套用 chip-outline 外框樣式。' }
+    ],
+    events: [
+      {
+        name: 'click',
+        args: '(event: MouseEvent)',
+        desc: '點擊 chip 時觸發；chip 已停用或點擊落在移除按鈕上時不觸發。可選取的 chip 會先切換選取狀態再觸發。'
+      },
+      {
+        name: 'deselect',
+        args: '(event: MouseEvent | KeyboardEvent)',
+        desc: '可選取的 chip 由選取變為未選取時觸發，參數為造成變化的點擊或按鍵事件。'
+      },
+      {
+        name: 'keydown',
+        args: '(event: KeyboardEvent)',
+        desc: 'chip 上按下按鍵時觸發（含已停用時）；Enter／Space 會先切換選取、Backspace／Delete 會先移除（停用時不處理）。'
+      },
+      {
+        name: 'remove',
+        args: '(event: MouseEvent | KeyboardEvent)',
+        desc: '點擊移除按鈕或在 removable 的 chip 上按 Backspace／Delete 時觸發；參數是事件而非 value。chip 位於 CChipSet 且有 value 時，同時會通知 CChipSet 移除。'
+      },
+      {
+        name: 'select',
+        args: '(event: MouseEvent | KeyboardEvent)',
+        desc: '可選取的 chip 由未選取變為選取時觸發，參數為造成變化的點擊或按鍵事件。'
+      },
+      {
+        name: 'selected-change',
+        args: '(selected: boolean, event: MouseEvent | KeyboardEvent)',
+        desc: '選取狀態改變時觸發（與 select／deselect 同時），selected 為變更後的狀態。'
+      }
+    ],
+    slots: [
+      { name: 'removeIcon', desc: '取代移除按鈕內的圖示內容（無 slot props）。' },
+      { name: 'selectedIcon', desc: '取代 filter chip 選取時的勾選圖示內容（無 slot props）。' }
+    ],
+    exposed: [
+      {
+        name: 'chipRef',
+        type: 'HTMLElement | undefined',
+        desc: 'chip 根元素（as 指定的標籤）的 DOM 元素。'
+      }
+    ]
+  }
+]
 
 </script>
