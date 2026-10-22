@@ -167,7 +167,7 @@ const toKebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(
 // Boolean props are used as a bare attribute (`<CModal scrollable>`): no value needed to turn them on.
 const booleanHint = prop => {
   if (prop.type !== 'boolean') return ''
-  return prop.default === 'true' ? `預設啟用，關閉請寫 :${toKebab(prop.name)}="false"` : '寫上屬性即可啟用，不需帶值'
+  return prop.default === 'true' ? `預設啟用，關閉：:${toKebab(prop.name)}="false"` : '不需帶值'
 }
 
 const isDirective =name => name.startsWith('v-')
