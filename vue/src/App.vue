@@ -207,6 +207,7 @@ import { docRoutes } from './router/index.js'
 import { tocData } from './data/tocData.js'
 import { useSyntaxMode } from './composables/useSyntaxMode.js'
 import { useScrollSpy } from './composables/useScrollSpy.js'
+import { apiTocItem } from './composables/useApiToc.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -243,7 +244,9 @@ const currentToc = computed(() => {
 })
 
 const currentTocItems = computed(() => {
-  return currentToc.value ? currentToc.value.items : []
+  const items = currentToc.value ? currentToc.value.items : []
+  // <ApiTable> registers its own "API" entry when the page has one
+  return apiTocItem.value ? [...items, apiTocItem.value] : items
 })
 
 // 右側目錄 Scrollspy：以 id 精確比對卡片，永遠只有一個 active

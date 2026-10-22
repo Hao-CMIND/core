@@ -737,10 +737,12 @@
       <CModalBody> ... </CModalBody>
     </CModal>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CModal from '@/coreui/components/CModal.vue'
 import CModalHeader from '@/coreui/components/CModalHeader.vue'
@@ -2261,5 +2263,91 @@ const fullscreenLgDemo = ref(false)
 const fullscreenXlDemo = ref(false)
 const fullscreenXxlDemo = ref(false)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CModal',
+    note: '此元件設定 inheritAttrs: false，class、style 等原生屬性會套用在最外層的 .modal 元素。',
+    props: [
+      { name: 'alignment', type: "'top' | 'center'", default: "'top'", desc: '對話框的垂直位置；center 為垂直置中。' },
+      {
+        name: 'backdrop',
+        type: "boolean | 'static'",
+        default: 'true',
+        desc: "是否顯示背景遮罩；設為 'static' 時，點擊遮罩或按 Esc 不會關閉，只會觸發 close-prevented 並播放晃動動畫。"
+      },
+      {
+        name: 'container',
+        type: 'object | string',
+        default: "'body'",
+        desc: '搭配 teleport 使用，指定 modal 要傳送到的容器（元素或選擇器）。'
+      },
+      { name: 'contentClassName', type: 'string', desc: '額外加到 .modal-content 元素的 class。' },
+      {
+        name: 'focus',
+        type: 'boolean',
+        default: 'true',
+        desc: '開啟後是否自動聚焦並鎖定焦點在 modal 內，關閉時還原先前的焦點。'
+      },
+      {
+        name: 'fullscreen',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'",
+        desc: 'true 為永遠全螢幕；字串則在小於該斷點時才全螢幕（modal-fullscreen-{breakpoint}-down）。'
+      },
+      { name: 'keyboard', type: 'boolean', default: 'true', desc: '按 Esc 是否關閉 modal。' },
+      {
+        name: 'scrollable',
+        type: 'boolean',
+        default: 'false',
+        desc: '內容過長時，只捲動 modal-body，標題與頁尾固定。'
+      },
+      { name: 'size', type: "'sm' | 'lg' | 'xl'", desc: '對話框寬度；未指定為預設寬度。' },
+      {
+        name: 'teleport',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否將 modal 與遮罩傳送到 container 指定的容器。'
+      },
+      { name: 'transition', type: 'boolean', default: 'true', desc: '是否使用淡入淡出動畫（fade）。' },
+      {
+        name: 'unmountOnClose',
+        type: 'boolean',
+        default: 'true',
+        desc: '關閉後是否移除 modal 內容；設為 false 時改用 v-show 保留內容。'
+      },
+      {
+        name: 'visible',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否顯示 modal。元件內部關閉（Esc、點擊遮罩、關閉按鈕）時不會回寫此值，需在 @close 中自行設為 false。'
+      }
+    ],
+    events: [
+      { name: 'show', desc: '開啟動畫開始時觸發。' },
+      { name: 'close', desc: '關閉動畫開始時觸發，可在此同步父層的 visible 狀態。' },
+      {
+        name: 'close-prevented',
+        desc: "backdrop 為 'static' 時，使用者嘗試關閉（點擊遮罩或按 Esc）但被阻擋時觸發。"
+      }
+    ]
+  },
+  {
+    name: 'CModalHeader',
+    props: [
+      { name: 'ariaCloseLabel', type: 'string', desc: '關閉按鈕的 aria-label。' },
+      {
+        name: 'closeButton',
+        type: 'boolean',
+        default: 'true',
+        desc: '是否顯示右上角關閉按鈕；點擊會關閉所屬的 modal。'
+      }
+    ]
+  },
+  {
+    name: 'CModalTitle',
+    props: [{ name: 'as', type: 'string', default: "'h5'", desc: '渲染的 HTML 標籤。' }]
+  }
+]
 
 </script>

@@ -113,10 +113,12 @@
       </CAccordionItem>
     </CAccordion>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CAccordion from '@/coreui/components/CAccordion.vue'
 import CAccordionItem from '@/coreui/components/CAccordionItem.vue'
 import CAccordionHeader from '@/coreui/components/CAccordionHeader.vue'
@@ -338,5 +340,46 @@ const example3PugCode = `<template lang="pug">
 <script setup>
 import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CAccordion',
+    props: [
+      {
+        name: 'activeItemKey',
+        type: 'number | string',
+        desc: '目前展開的項目 key，對應 CAccordionItem 的 item-key；變更時會同步展開對應項目。'
+      },
+      {
+        name: 'alwaysOpen',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否允許同時展開多個項目；為 false 時展開一項會收合其他項目。'
+      },
+      {
+        name: 'flush',
+        type: 'boolean',
+        default: 'false',
+        desc: '移除外框與圓角，讓 accordion 填滿父容器（accordion-flush）。'
+      }
+    ]
+  },
+  {
+    name: 'CAccordionItem',
+    props: [
+      {
+        name: 'id',
+        type: 'string',
+        desc: '項目 id，同時作為內容區 collapse 的 id；未指定時自動產生。'
+      },
+      {
+        name: 'itemKey',
+        type: 'number | string',
+        desc: '項目識別 key，用來與 CAccordion 的 active-item-key 比對是否展開；未指定時使用 id。'
+      }
+    ]
+  }
+]
 
 </script>
