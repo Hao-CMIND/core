@@ -88,10 +88,12 @@
     <CBadge text-bg-color="light" shape="rounded-pill">light</CBadge>
     <CBadge color="dark" shape="rounded-pill">dark</CBadge>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CBadge from '@/coreui/components/CBadge.vue'
 import CButton from '@/coreui/components/CButton.vue'
 
@@ -350,5 +352,21 @@ const example8PugCode = `<template lang="pug">
 <script setup>
 import { CBadge } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CBadge',
+    props: [
+      { name: 'as', type: 'string', default: "'span'", desc: '渲染的 HTML 標籤。' },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '背景顏色，套用 bg-{color}。' },
+      { name: 'position', type: "'top-start' | 'top-end' | 'bottom-end' | 'bottom-start'", desc: '絕對定位於父層的哪個角落（需父層為 position-relative）。' },
+      { name: 'shape', type: "'rounded' | 'rounded-top' | 'rounded-end' | 'rounded-bottom' | 'rounded-start' | 'rounded-circle' | 'rounded-pill' | 'rounded-0' | 'rounded-1' | 'rounded-2' | 'rounded-3'", desc: '外形圓角樣式，直接作為 class 套用。' },
+      { name: 'size', type: "'sm'", desc: '設為 sm 時使用小尺寸（badge-sm）。' },
+      { name: 'textBgColor', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '同時設定背景與對比文字顏色，套用 text-bg-{textBgColor}。' },
+      { name: 'textColor', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'primary-emphasis' | 'secondary-emphasis' | 'success-emphasis' | 'danger-emphasis' | 'warning-emphasis' | 'info-emphasis' | 'light-emphasis' | 'body' | 'body-emphasis' | 'body-secondary' | 'body-tertiary' | 'black' | 'black-50' | 'white' | 'white-50'", desc: '文字顏色，套用 text-{textColor}。' }
+    ]
+  }
+]
 
 </script>

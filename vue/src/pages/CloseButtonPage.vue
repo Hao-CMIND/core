@@ -12,10 +12,12 @@
     <CCloseButton dark />
     <CCloseButton dark disabled />
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CCloseButton from '@/coreui/components/CCloseButton.vue'
 
 // ---- example code: generated verbatim from doc/close-button.md; do not edit by hand ----
@@ -70,5 +72,21 @@ const example3PugCode = `<template lang="pug">
 <script setup>
 import { CCloseButton } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CCloseButton',
+    props: [
+      { name: 'ariaLabel', type: 'string', default: "'Close'", desc: '按鈕的 aria-label。' },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '加上 data-theme="dark"，使按鈕以深色主題顯示。' },
+      { name: 'disabled', type: 'boolean', default: 'false', desc: '停用按鈕；停用時不會觸發 click。' },
+      { name: 'white', type: 'boolean', default: 'false', desc: '套用 btn-close-white，顯示白色關閉圖示。' }
+    ],
+    events: [
+      { name: 'click', desc: '按鈕未停用時點擊觸發。' }
+    ]
+  }
+]
 
 </script>

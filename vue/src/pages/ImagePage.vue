@@ -24,10 +24,12 @@
       <CImage rounded :src="vueImg" width="200" height="200" />
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import CImage from '@/coreui/components/CImage.vue'
 
@@ -122,5 +124,18 @@ const example5PugCode = `<template lang="pug">
 <script setup>
 import { CImage } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CImage',
+    props: [
+      { name: 'align', type: "'start' | 'center' | 'end'", desc: '圖片對齊：start、end 套用 float-start／float-end，center 套用 d-block mx-auto。' },
+      { name: 'fluid', type: 'boolean', default: 'false', desc: '套用 img-fluid，圖片寬度自動縮放不超出父層。' },
+      { name: 'rounded', type: 'boolean', default: 'false', desc: '套用 rounded，圖片加上圓角。' },
+      { name: 'thumbnail', type: 'boolean', default: 'false', desc: '套用 img-thumbnail，顯示縮圖外框樣式。' }
+    ]
+  }
+]
 
 </script>

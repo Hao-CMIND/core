@@ -34,10 +34,12 @@
       terminology, guidelines, and code snippets.
     </CCallout>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CCallout from '@/coreui/components/CCallout.vue'
 
 // ---- example code: generated verbatim from doc/callout.md; do not edit by hand ----
@@ -102,5 +104,15 @@ const example1PugCode = `<template lang="pug">
 <script setup>
 import { CCallout } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CCallout',
+    props: [
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '左側強調線顏色，套用 callout-{color}。' }
+    ]
+  }
+]
 
 </script>

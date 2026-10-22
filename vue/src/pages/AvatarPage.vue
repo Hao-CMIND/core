@@ -69,10 +69,12 @@
     <CAvatar :src="avatar1" status="success" />
     <CAvatar color="secondary" status="danger">CUI</CAvatar>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
@@ -268,5 +270,20 @@ const example7PugCode = `<template lang="pug">
 <script setup>
 import { CAvatar } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CAvatar',
+    props: [
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '背景顏色，套用 bg-{color}。' },
+      { name: 'shape', type: "'rounded' | 'rounded-top' | 'rounded-end' | 'rounded-bottom' | 'rounded-start' | 'rounded-circle' | 'rounded-pill' | 'rounded-0' | 'rounded-1' | 'rounded-2' | 'rounded-3'", desc: '外形圓角樣式，直接作為 class 套用。' },
+      { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", desc: '頭像尺寸，套用 avatar-{size}。' },
+      { name: 'src', type: 'string', desc: '圖片網址；有值時渲染 <img> 並取代預設插槽內容。' },
+      { name: 'status', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light'", desc: '右下角狀態點顏色，套用 bg-{status}；未設定則不顯示狀態點。' },
+      { name: 'textColor', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'primary-emphasis' | 'secondary-emphasis' | 'success-emphasis' | 'danger-emphasis' | 'warning-emphasis' | 'info-emphasis' | 'light-emphasis' | 'body' | 'body-emphasis' | 'body-secondary' | 'body-tertiary' | 'black' | 'black-50' | 'white' | 'white-50'", desc: '文字顏色，套用 text-{textColor}。' }
+    ]
+  }
+]
 
 </script>

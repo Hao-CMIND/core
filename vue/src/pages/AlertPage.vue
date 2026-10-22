@@ -152,10 +152,12 @@
       <strong>Go right ahead</strong> and click that dismiss over there on the right.
     </CAlert>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
 import CAlert from '@/coreui/components/CAlert.vue'
@@ -527,5 +529,31 @@ const message = () => {
   alert('👋 Well, hi there! Thanks for dismissing me.')
 }
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CAlert',
+    note: '設定 inheritAttrs: false：class、id 等屬性不會落在根節點（Transition），而是合併到實際渲染的 <div role="alert"> 上（class 與內建樣式合併，其餘屬性可覆寫 role）。',
+    props: [
+      { name: 'ariaCloseLabel', type: 'string', default: "'Close'", desc: '關閉按鈕（dismissible 時顯示）的 aria-label。' },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '提示顏色，套用 alert-{color}；variant 為 solid 時改套用 bg-{color} text-white border-0。' },
+      { name: 'dismissible', type: 'boolean', default: 'false', desc: '是否顯示關閉按鈕；點擊後會觸發 close 並隱藏提示。' },
+      { name: 'transition', type: 'boolean', default: 'true', desc: '是否加上 fade 淡入淡出樣式。' },
+      { name: 'variant', type: "'solid'", desc: '設為 solid 時使用實心背景樣式（需搭配 color）。' },
+      { name: 'visible', type: 'boolean', default: 'true', desc: '是否顯示提示；父層變更此值時會同步顯示狀態（點擊關閉按鈕只會改變內部狀態，不會回寫父層）。' }
+    ],
+    events: [
+      { name: 'close', desc: '點擊關閉按鈕時觸發，隨後提示開始隱藏。' },
+      { name: 'closed', desc: '隱藏的過渡動畫結束後觸發。' }
+    ]
+  },
+  {
+    name: 'CAlertHeading',
+    props: [
+      { name: 'as', type: 'string', default: "'h4'", desc: '渲染的 HTML 標籤，會加上 alert-heading 樣式。' }
+    ]
+  }
+]
 
 </script>

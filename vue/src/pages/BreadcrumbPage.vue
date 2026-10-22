@@ -33,10 +33,12 @@
       <CBreadcrumbItem active>Library</CBreadcrumbItem>
     </CBreadcrumb>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CBreadcrumb from '@/coreui/components/CBreadcrumb.vue'
 import CBreadcrumbItem from '@/coreui/components/CBreadcrumbItem.vue'
 
@@ -152,5 +154,16 @@ const example4PugCode = `<template lang="pug">
 <script setup>
 import { CBreadcrumb, CBreadcrumbItem } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CBreadcrumbItem',
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', desc: '標示為目前頁面：加上 active 樣式與 aria-current="page"。' },
+      { name: 'href', type: 'string', desc: '連結網址；有值時內容會包在 <a> 內，否則直接輸出文字。' }
+    ]
+  }
+]
 
 </script>
