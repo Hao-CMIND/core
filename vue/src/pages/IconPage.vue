@@ -54,10 +54,12 @@
       </svg>
     </CIconSvg>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CIcon from '@/coreui/components/CIcon.vue'
 import * as icon from '@coreui/icons'
 import CIconSvg from '@/coreui/components/CIconSvg.vue'
@@ -210,5 +212,57 @@ const example5PugCode = `<template lang="pug">
 <script setup>
 import { CIconSvg } from '@coreui/icons-vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CIcon',
+    note: '除 icon 之外，content、name、title、size、customClassName 與 attrs 的 viewBox / width / height 都只在元件建立時讀取一次，之後變更不會更新（icon 變更時會重新取得圖示內容，但 viewBox 與 class 仍沿用初始值）。其餘原生屬性會一併套用在 svg 元素。',
+    props: [
+      {
+        name: 'content',
+        type: 'string | array',
+        desc: '圖示內容，格式同 icon；只有在沒有 icon 時作為初始圖示，之後變更不會更新。'
+      },
+      {
+        name: 'customClassName',
+        type: 'string | array | object',
+        desc: '自訂 class，傳入後取代預設的 icon 與 icon-{size} class（class 屬性仍會附加）。'
+      },
+      {
+        name: 'icon',
+        type: 'string | [viewBox: string, svg: string]',
+        desc: '圖示：傳入陣列為 [viewBox 尺寸, SVG 內容]（例如 @coreui/icons 匯出的圖示）；傳入字串則依名稱從全域註冊的 icons 中查找（kebab-case 會轉為 camelCase），找不到時不顯示內容。'
+      },
+      { name: 'name', type: 'string', desc: '圖示名稱，格式同 icon 的字串形式；只有在沒有 icon 與 content 時作為初始圖示。' },
+      {
+        name: 'size',
+        type: "'custom' | 'custom-size' | 'sm' | 'lg' | 'xl' | 'xxl' | '3xl' | '4xl' | '5xl' | '6xl' | '7xl' | '8xl' | '9xl'",
+        desc: '圖示尺寸，加上 .icon-{size}。未設定 size 但有 width 或 height 屬性時，自動視為 custom-size。'
+      },
+      { name: 'title', type: 'string', desc: '圖示標題，會在 svg 內加入 <title> 元素供輔助工具讀取。' },
+      { name: 'use', type: 'string', desc: '改用 SVG sprite：傳入 <use> 的 href（例如 "sprite.svg#cil-list"），此時不使用 icon 的內容。' }
+    ]
+  },
+  {
+    name: 'CIconSvg',
+    note: '元件本身不產生外層元素，而是把 class、aria-hidden、role、width、height 等設定直接加到 default slot 內的每個節點（通常是一個 <svg>）上；原生屬性也套用在這些節點，並優先於元件自己的設定。',
+    props: [
+      {
+        name: 'customClassName',
+        type: 'string | array | object',
+        desc: '自訂 class，傳入後取代預設的 icon、icon-{size}、icon-custom-size class。'
+      },
+      { name: 'height', type: 'number', desc: 'svg 高度，同時加上 .icon-custom-size。' },
+      {
+        name: 'size',
+        type: "'custom' | 'custom-size' | 'sm' | 'lg' | 'xl' | 'xxl' | '3xl' | '4xl' | '5xl' | '6xl' | '7xl' | '8xl' | '9xl'",
+        desc: '圖示尺寸，加上 .icon-{size}。'
+      },
+      { name: 'title', type: 'string', desc: '已宣告但元件內並未使用，傳入沒有任何效果。' },
+      { name: 'width', type: 'number', desc: 'svg 寬度，同時加上 .icon-custom-size。' }
+    ]
+  }
+]
 
 </script>

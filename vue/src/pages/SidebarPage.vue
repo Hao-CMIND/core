@@ -511,10 +511,12 @@
       </CSidebarNav>
     </CSidebar>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import { ref } from 'vue'
 import { cilAccountLogout, cilCloudDownload, cilCreditCard, cilMinus, cilOptions, cilPlus, cilPuzzle, cilSettings, cilSidebarClose, cilSidebarOpen, cilSpeedometer, cilUser, cilCart, cilLayers, cilFolder, cilChevronCircleDownAlt, cilChevronCircleUpAlt } from '@coreui/icons'
@@ -1736,5 +1738,56 @@ import {
 import { CIcon } from '@coreui/icons-vue'
 import { cilCloudDownload, cilLayers, cilPuzzle, cilSpeedometer } from '@coreui/icons'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CSidebar',
+    note: '此元件的根節點是 Fragment（側邊欄 .sidebar 加上手機版的背景遮罩），只有 class 會被手動套用到 .sidebar，其他原生屬性與事件監聽不會落在任何元素上。',
+    props: [
+      { name: 'colorScheme', type: "'dark' | 'light'", desc: '側邊欄配色，加上 .sidebar-dark 或 .sidebar-light。' },
+      { name: 'narrow', type: 'boolean', default: 'false', desc: '縮窄模式，只顯示圖示（.sidebar-narrow）。' },
+      {
+        name: 'overlaid',
+        type: 'boolean',
+        default: 'false',
+        desc: '浮動模式（.sidebar-overlaid），蓋在內容上而不佔位；此模式下預設為隱藏，需由 visible 開啟。'
+      },
+      { name: 'placement', type: "'start' | 'end'", desc: '側邊欄位於起始側或結束側（.sidebar-start / .sidebar-end）。' },
+      { name: 'position', type: "'fixed'", desc: '固定定位（.sidebar-fixed）。' },
+      { name: 'size', type: "'sm' | 'lg' | 'xl'", desc: '側邊欄寬度（.sidebar-sm / .sidebar-lg / .sidebar-xl）。' },
+      { name: 'unfoldable', type: 'boolean', default: 'false', desc: '縮窄模式下滑鼠移入時自動展開（.sidebar-narrow-unfoldable）。' },
+      {
+        name: 'visible',
+        type: 'boolean',
+        desc: '控制顯示狀態：桌面版控制是否隱藏（false 會加上 .hide），手機版或 overlaid 模式控制是否展開（.show）。未設定時初始狀態為「非 overlaid 即顯示」；之後只在此值變更時才會同步。'
+      }
+    ],
+    events: [
+      {
+        name: 'visible-change',
+        args: '(visible: boolean)',
+        desc: '側邊欄進出視窗範圍時（含動畫結束後與視窗縮放時重新計算）以及手機版點擊外部關閉時觸發，參數為是否可見。'
+      },
+      { name: 'show', desc: '側邊欄進入視窗範圍時觸發。' },
+      { name: 'hide', desc: '側邊欄離開視窗範圍時觸發。' }
+    ]
+  },
+  {
+    name: 'CSidebarBrand',
+    props: [
+      { name: 'as', type: 'string', default: "'div'", desc: '渲染的 HTML 標籤。因為預設值為 div，只傳 href 不會自動變成 a，需另外設定 as="a"。' },
+      { name: 'href', type: 'string', desc: '連結位址，直接設為渲染元素的 href 屬性。' }
+    ]
+  },
+  {
+    name: 'CSidebarNav',
+    props: [
+      { name: 'as', type: 'object | string', default: "'ul'", desc: '渲染的標籤或元件。' },
+      { name: 'compact', type: 'boolean', default: 'false', desc: '緊湊模式，加上 .compact 縮小項目間距。' },
+      { name: 'variant', type: "'tree'", desc: '傳入 tree 時加上 .sidebar-nav-tree，樣式改為樹狀；其他值無效果。' }
+    ]
+  }
+]
 
 </script>

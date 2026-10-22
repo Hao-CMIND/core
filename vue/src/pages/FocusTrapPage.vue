@@ -553,10 +553,12 @@
       </div>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref, reactive, computed } from 'vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CFocusTrap from '@/coreui/components/CFocusTrap.vue'
@@ -2043,5 +2045,43 @@ const updateTrapStates = () => {
   })
 }
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CFocusTrap',
+    note: '元件本身不產生元素，只會把 default slot 的第一個節點當作焦點陷阱的容器（其餘節點不渲染），class、屬性與事件監聽會落在該節點上。',
+    props: [
+      {
+        name: 'active',
+        type: 'boolean',
+        default: 'true',
+        desc: '是否啟用焦點陷阱；啟用時 Tab 焦點會被限制在容器內，由 true 變為 false 時解除並（視 restoreFocus）還原焦點。'
+      },
+      {
+        name: 'additionalContainer',
+        type: 'object',
+        desc: '額外的可聚焦容器，需傳入含 value 的 ref（元件讀取 additionalContainer.value 取得元素）；設定後 Tab 焦點可在主容器與此容器之間循環，焦點移到此容器內也不會被拉回。'
+      },
+      {
+        name: 'focusFirstElement',
+        type: 'boolean',
+        default: 'false',
+        desc: '啟用時是否將焦點移到容器內第一個可聚焦元素；未啟用或找不到可聚焦元素時，焦點移到容器本身。'
+      },
+      {
+        name: 'restoreFocus',
+        type: 'boolean',
+        default: 'true',
+        desc: '解除陷阱時是否把焦點還原到啟用前聚焦的元素（該元素仍在頁面中時）。'
+      }
+    ],
+    events: [
+      { name: 'activate', desc: '焦點陷阱啟用（焦點已移入容器）後觸發。' },
+      { name: 'deactivate', desc: '焦點陷阱解除後觸發。' }
+    ],
+    exposed: [{ name: 'containerRef', type: 'Ref<HTMLElement | null>', desc: '焦點陷阱容器（default slot 第一個節點）的 DOM 元素 ref。' }]
+  }
+]
 
 </script>

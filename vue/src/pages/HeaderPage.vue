@@ -34,10 +34,12 @@
       </CContainer>
     </CHeader>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CHeader from '@/coreui/components/CHeader.vue'
 import CContainer from '@/coreui/components/CContainer.vue'
@@ -166,5 +168,33 @@ import {
 import { ref } from 'vue'
 const visible = ref(true)
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CHeader',
+    props: [
+      { name: 'as', type: 'string', default: "'div'", desc: '渲染的 HTML 標籤。' },
+      {
+        name: 'container',
+        type: "boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'fluid'",
+        desc: '在 header 內多包一層容器：傳入 true（或僅寫屬性名）為 .container，傳入字串則為 .container-{值}；未設定時內容直接放在 header 內。'
+      },
+      {
+        name: 'position',
+        type: "'fixed' | 'sticky'",
+        desc: '定位方式：fixed 加上 .header-fixed 固定在頁面頂部，sticky 加上 .header-sticky；未設定則不加定位 class。'
+      }
+    ]
+  },
+  {
+    name: 'CHeaderBrand',
+    props: [{ name: 'as', type: 'string', default: "'a'", desc: '渲染的 HTML 標籤；預設為 a，可搭配 href 等原生屬性使用。' }]
+  },
+  {
+    name: 'CHeaderNav',
+    props: [{ name: 'as', type: 'string', default: "'ul'", desc: '渲染的 HTML 標籤，並固定帶有 role="navigation"。' }]
+  }
+]
 
 </script>

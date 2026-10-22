@@ -188,10 +188,12 @@
       :pug-code="widgetStatsEPugCode"
     />
   </div>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CRow from '@/coreui/components/CRow.vue'
 import CCol from '@/coreui/components/CCol.vue'
 import CCard from '@/coreui/components/CCard.vue'
@@ -482,4 +484,28 @@ const widgetStatsEPugCode = `<template lang="pug">
 <script setup>
 import { CWidgetStatsE } from '@coreui/vue'
 <\/script>`
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CWidgetStatsF',
+    props: [
+      {
+        name: 'color',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '圖示區背景色（.bg-{color}）與數值文字顏色（.text-{color}）；未設定時這兩個 class 會變成 bg-undefined / text-undefined，沒有效果。'
+      },
+      { name: 'padding', type: 'boolean', default: 'true', desc: '圖示區是否使用一般內距（p-3）；關閉時圖示區改用 p-4，卡片本體不留內距（p-0）。' },
+      { name: 'title', type: 'string', desc: '指標標題（小字大寫）；有 title slot 時以 slot 為優先。' },
+      { name: 'text', type: 'string', desc: '已宣告但元件內並未使用，傳入沒有任何效果。' },
+      { name: 'value', type: 'number | string', default: '0', desc: '指標數值；為 0 或空值時不顯示（除非提供 value slot），有 value slot 時以 slot 為優先。' }
+    ],
+    slots: [
+      { name: 'icon', desc: '左側圖示區內容；與 default slot 擇一，同時存在時使用 default。' },
+      { name: 'value', desc: '自訂數值內容，取代 value 屬性。' },
+      { name: 'title', desc: '自訂標題內容，取代 title 屬性。' },
+      { name: 'footer', desc: '卡片底部（CCardFooter）內容；未提供時不渲染底部。' }
+    ]
+  }
+]
+
 </script>

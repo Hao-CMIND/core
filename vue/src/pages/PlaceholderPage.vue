@@ -98,10 +98,12 @@
       <CPlaceholder :xs="12" />
     </CPlaceholder>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import CCard from '@/coreui/components/CCard.vue'
 import CCardImage from '@/coreui/components/CCardImage.vue'
@@ -340,5 +342,40 @@ const example6PugCode = `<template lang="pug">
 <script setup>
 import { CPlaceholder } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CPlaceholder',
+    note: '斷點屬性（xs ~ xxl）只在元件建立時讀取一次，之後變更不會更新 class。',
+    props: [
+      { name: 'animation', type: "'glow' | 'wave'", desc: '載入動畫：glow 為淡入淡出、wave 為波浪掃過；設定後以 .placeholder-{animation} 取代 .placeholder。' },
+      { name: 'as', type: 'string', default: "'span'", desc: '渲染的 HTML 標籤。' },
+      {
+        name: 'color',
+        type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'",
+        desc: '背景顏色，加上 .bg-{color}。'
+      },
+      { name: 'size', type: "'xs' | 'sm' | 'lg'", desc: '高度大小，加上 .placeholder-{size}。' },
+      { name: 'xs', type: 'number', desc: '所有螢幕寬度的欄寬（1 ~ 12），加上 .col-{n}。' },
+      { name: 'sm', type: 'number', desc: 'sm 斷點以上的欄寬，加上 .col-sm-{n}。' },
+      { name: 'md', type: 'number', desc: 'md 斷點以上的欄寬，加上 .col-md-{n}。' },
+      { name: 'lg', type: 'number', desc: 'lg 斷點以上的欄寬，加上 .col-lg-{n}。' },
+      { name: 'xl', type: 'number', desc: 'xl 斷點以上的欄寬，加上 .col-xl-{n}。' },
+      { name: 'xxl', type: 'number', desc: 'xxl 斷點以上的欄寬，加上 .col-xxl-{n}。' }
+    ]
+  },
+  {
+    name: 'v-c-placeholder',
+    note: '加在任何元素上，把元素變成載入佔位樣式（只會加減 class，不改內容）；未使用 arg 與修飾符。指令值變更時會更新 class，元素卸載時會移除它加上的 class。',
+    props: [
+      {
+        name: 'value',
+        type: "{ animation?: 'glow' | 'wave', xs?: number }",
+        desc: '指令設定物件，可省略。animation 為 glow 或 wave 時加上 .placeholder-{animation}，否則加上 .placeholder；xs 為 1 ~ 12 的整數時再加上 .col-{xs}，其他值會被忽略。'
+      }
+    ]
+  }
+]
 
 </script>

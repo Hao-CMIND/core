@@ -12,10 +12,12 @@
       </div>
     </CFooter>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import CFooter from '@/coreui/components/CFooter.vue'
 import CLink from '@/coreui/components/CLink.vue'
 
@@ -51,5 +53,20 @@ const example1PugCode = `<template lang="pug">
 <script setup>
 import { CFooter, CLink } from '@coreui/vue'
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CFooter',
+    props: [
+      { name: 'as', type: 'string', default: "'div'", desc: '渲染的 HTML 標籤。' },
+      {
+        name: 'position',
+        type: "'fixed' | 'sticky'",
+        desc: '定位方式：fixed 加上 .footer-fixed 固定在頁面底部，sticky 加上 .footer-sticky；未設定則不加定位 class。'
+      }
+    ]
+  }
+]
 
 </script>
