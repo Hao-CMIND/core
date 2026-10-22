@@ -197,10 +197,12 @@
       </CCalendar>
     </div>
   </TestDocCard>
+  <ApiTable :items="apiItems" />
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
+import ApiTable from '@/components/ApiTable.vue'
 import { ref, onMounted } from 'vue'
 import CCalendar from '@/coreui/components/CCalendar.vue'
 
@@ -1002,5 +1004,57 @@ onMounted(async () => {
   await requestFor(calendarDate.value, 'days')
 })
 <\/script>`
+
+// ---- API ----
+const apiItems = [
+  {
+    name: 'CCalendar',
+    props: [
+      { name: 'ariaNavNextMonthLabel', type: 'string', default: "'Next month'", desc: '「下個月」按鈕的 aria-label。' },
+      { name: 'ariaNavNextYearLabel', type: 'string', default: "'Next year'", desc: '「下一年」雙箭頭按鈕的 aria-label。' },
+      { name: 'ariaNavPrevMonthLabel', type: 'string', default: "'Previous month'", desc: '「上個月」按鈕的 aria-label。' },
+      { name: 'ariaNavPrevYearLabel', type: 'string', default: "'Previous year'", desc: '「上一年」雙箭頭按鈕的 aria-label。' },
+      { name: 'calendarDate', type: 'Date | string | null', desc: '決定顯示哪個月份／年份的面板；未指定時依序使用 startDate、今天（會被 minDate／maxDate 限縮）。設為 null 會回到預設日期。字串依 selectionType 解析。' },
+      { name: 'calendars', type: 'number', default: '1', desc: '並排顯示的月曆面板數量，第 N 個面板顯示 calendarDate 之後第 N 個月（月份檢視為年、年份檢視為 12 年）。' },
+      { name: 'dayFormat', type: "'numeric' | '2-digit' | ((date: Date) => string | number)", default: "'numeric'", desc: '日期儲存格的顯示格式；傳入函式時以回傳值作為儲存格內容。有使用 dayCell slot 時以 slot 為主。' },
+      { name: 'disabledDates', type: 'Date | Array<Date | [Date, Date] | ((date: Date) => boolean)> | ((date: Date) => boolean)', desc: '停用的日期：單一日期、日期區間 [起, 迄]、判斷函式，或由上述項目組成的陣列。被停用的日期（以及整週／月／季／年全部被停用者）無法選取；範圍選取時若起訖之間含停用日，選取會被清空。' },
+      { name: 'endDate', type: 'Date | string | null', desc: '範圍選取的結束日期。字串依 selectionType 解析；改變此 prop 會同步內部狀態並觸發 end-date-change。' },
+      { name: 'firstDayOfWeek', type: 'number', default: '1', desc: '每週起始日，0 為週日、1 為週一，依此類推。' },
+      { name: 'locale', type: 'string', default: "'default'", desc: '月份、星期、年份與 title／aria-label 使用的語系（BCP 47，例如 \'en-US\'、\'zh-TW\'）。' },
+      { name: 'maxDate', type: 'Date | string | null', desc: '可選取的最大日期，超過者停用。字串依 selectionType 解析。' },
+      { name: 'minDate', type: 'Date | string | null', desc: '可選取的最小日期，早於者停用。字串依 selectionType 解析。' },
+      { name: 'monthFormat', type: "'long' | 'narrow' | 'short' | 'numeric' | '2-digit'", default: "'short'", desc: '月份檢視中月份儲存格的顯示格式。' },
+      { name: 'navigation', type: 'boolean', default: 'true', desc: '是否顯示上一個／下一個月與上一年／下一年按鈕，並允許點擊標題的月份／年份切換至月份／年份檢視；設為 false 時兩者皆停用。' },
+      { name: 'navYearFirst', type: 'boolean', default: 'false', desc: '標題列的年份顯示在月份之前。' },
+      { name: 'range', type: 'boolean', default: 'false', desc: '啟用範圍選取：第一次點擊設定 startDate，第二次點擊設定 endDate。' },
+      { name: 'selectEndDate', type: 'boolean', default: 'false', desc: '範圍選取時，下一次點擊是否設定結束日期（true）而非開始日期。內部選取過程會自行切換並透過 select-end-change 通知。' },
+      { name: 'selectAdjacementDays', type: 'boolean', default: 'false', desc: '是否允許點選並聚焦上個月／下個月的相鄰日期（需搭配 showAdjacementDays）。' },
+      { name: 'selectionType', type: "'day' | 'week' | 'month' | 'quarter' | 'year'", default: "'day'", desc: '選取單位，同時決定初始檢視（日／月／季／年）以及 startDate／endDate 事件的值格式。' },
+      { name: 'showAdjacementDays', type: 'boolean', default: 'true', desc: '是否顯示上個月／下個月的相鄰日期；設為 false 則該格留空。' },
+      { name: 'showWeekNumber', type: 'boolean', default: 'false', desc: '日檢視左側顯示週次欄（ISO 週次）。' },
+      { name: 'startDate', type: 'Date | string | null', desc: '選取的開始日期（單選時即為選取值）。字串依 selectionType 解析；改變此 prop 會同步內部狀態並觸發 start-date-change。' },
+      { name: 'weekdayFormat', type: "'long' | 'narrow' | 'short' | number | ((date: Date) => string)", default: '2', desc: '星期標題的格式：字串為 Intl 的 weekday 樣式；數字為取完整星期名稱的前 N 個字元；函式以回傳值作為內容。' },
+      { name: 'weekNumbersLabel', type: 'string', desc: '週次欄標題儲存格的文字（需 showWeekNumber）。' },
+      { name: 'yearFormat', type: "'numeric' | '2-digit'", default: "'numeric'", desc: '標題列與年份檢視中年份的顯示格式。' }
+    ],
+    events: [
+      { name: 'start-date-change', args: '(date: Date | string | null)', desc: 'startDate 改變時觸發（包含使用者選取，以及 startDate prop 被更新時）。selectionType 為 day 時傳出 Date；week／month／quarter／year 分別傳出 \'2024W15\'、\'2024-02\'、\'2024Q1\'、\'2024\' 格式的字串；清空為 null。' },
+      { name: 'end-date-change', args: '(date: Date | string | null)', desc: 'endDate 改變時觸發，值格式同 start-date-change。' },
+      { name: 'calendar-date-change', args: "(date: Date, view: 'days' | 'months' | 'quarters' | 'years')", desc: '使用者透過導覽按鈕、鍵盤或切換檢視使顯示的月份／年份改變時觸發，傳出新的面板日期與目前檢視。' },
+      { name: 'date-hover', args: '(date: Date | string | null)', desc: '滑鼠移入或聚焦可選取的日期時傳出該日期（格式同 start-date-change），移出或失焦時傳出 null。' },
+      { name: 'select-end-change', args: '(selectingEnd: boolean)', desc: '範圍選取時，「下一次點擊是否設定結束日期」改變時觸發。' }
+    ],
+    slots: [
+      { name: 'dayCell', desc: '自訂日檢視的日期儲存格內容。Slot props：{ date: Date, isDisabled: boolean, isInCurrentMonth: boolean, isInRange: boolean, isSelected: boolean, isToday: boolean }。' },
+      { name: 'monthCell', desc: '自訂月份檢視的儲存格內容。Slot props：{ date: Date, isDisabled: boolean, isInRange: boolean, isSelected: boolean }。' },
+      { name: 'quarterCell', desc: '自訂季檢視的儲存格內容。Slot props：{ date: Date, isDisabled: boolean, isInRange: boolean, isSelected: boolean }。' },
+      { name: 'yearCell', desc: '自訂年份檢視的儲存格內容。Slot props：{ date: Date, isDisabled: boolean, isInRange: boolean, isSelected: boolean }。' },
+      { name: 'navPrevIcon', desc: '取代「上個月」按鈕的圖示。' },
+      { name: 'navNextIcon', desc: '取代「下個月」按鈕的圖示。' },
+      { name: 'navPrevDoubleIcon', desc: '取代「上一年」雙箭頭按鈕的圖示。' },
+      { name: 'navNextDoubleIcon', desc: '取代「下一年」雙箭頭按鈕的圖示。' }
+    ]
+  }
+]
 
 </script>
