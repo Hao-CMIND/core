@@ -70,16 +70,19 @@
           class="nav-item"
           :data-kw="item.meta.kw"
         >
-          <div class="d-flex align-items-center gap-1">
+          <CButtonGroup class="w-100">
             <router-link
               :to="item.path"
               class="nav-link flex-grow-1 py-2 px-3 text-light rounded"
-              :class="{ 'active fw-bold': currentPath === item.path }"
+              :class="{
+                'active fw-bold': currentPath === item.path,
+                'rounded-end-0': showToc(item)
+              }"
             >
               {{ item.meta.title }}
             </router-link>
             <button
-              v-if="currentPath === item.path && currentTocItems.length"
+              v-if="showToc(item)"
               class="btn btn-sm text-light toc-toggle"
               type="button"
               :aria-expanded="tocOpen"
@@ -88,11 +91,11 @@
             >
               {{ tocOpen ? '▾' : '▸' }}
             </button>
-          </div>
+          </CButtonGroup>
 
           <!-- Scrollspy：只在目前頁面的 nav-item 內顯示，可折疊 -->
           <CCollapse
-            v-if="currentPath === item.path && currentTocItems.length"
+            v-if="showToc(item)"
             :visible="tocOpen"
           >
             <nav class="toc-nav mt-1">
@@ -195,6 +198,7 @@ import { useSyntaxMode } from './composables/useSyntaxMode.js'
 import { useScrollSpy } from './composables/useScrollSpy.js'
 import { apiTocItem } from './composables/useApiToc.js'
 import CCollapse from '@/coreui/components/CCollapse.vue'
+import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -216,6 +220,8 @@ const filteredRoutes = computed(() => {
 })
 
 const currentPath = computed(() => route.path)
+
+const showToc = item => currentPath.value === item.path && currentTocItems.value.length > 0
 
 const currentTitle = computed(
   () => tocData[route.path]?.heading || 'CoreUI Vue components'
@@ -302,6 +308,8 @@ const navigateOffset = offset => {
 .toc-toggle {
   line-height: 1;
   padding: 0.25rem 0.5rem;
+  background-color: #0d6efd;
+  border-radius: 0 0.375rem 0.375rem 0;
 }
 
 .toc-link {
