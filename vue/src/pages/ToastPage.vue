@@ -1,33 +1,35 @@
 <template>
   <h2 id="examples">Examples</h2>
-  <h3 id="basic">Basic</h3>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CToast :autohide="false" visible>
-      <CToastHeader close-button>
-        <svg
-          class="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-        <small>7 min ago</small>
-      </CToastHeader>
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-    </CToast>
-  </TestDocCard>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CButton color="primary" @click="createToast">Send a toast</CButton>
+  <template v-for="sec in [basicSections[0]]" :key="sec.id">
+    <h3 :id="sec.id">{{ sec.title }}</h3>
+    <TestDocCard :code="ex[sec.exIdx][0]" :pug-code="ex[sec.exIdx][1]">
+      <CToast :autohide="false" visible>
+        <CToastHeader close-button>
+          <svg
+            class="rounded me-2"
+            width="20"
+            height="20"
+            :xmlns="c[10]"
+            :preserveAspectRatio="c[11]"
+            focusable="false"
+            role="img"
+          >
+            <rect width="100%" height="100%" :fill="c[12]"></rect>
+          </svg>
+          <span :class="c[13]">{{ c[7] }}</span>
+          <small>{{ c[8] }}</small>
+        </CToastHeader>
+        <CToastBody>{{ c[9] }}</CToastBody>
+      </CToast>
+    </TestDocCard>
+  </template>
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CButton color="primary" @click="createToast">{{ c[15] }}</CButton>
     <CToaster class="p-3" placement="top-end">
       <CToast v-for="(toast, index) in toasts" :key="index" visible>
         <CToastHeader close-button>
-          <span class="me-auto fw-bold">{{ toast.title }}</span>
-          <small>7 min ago</small>
+          <span :class="c[13]">{{ toast.title }}</span>
+          <small>{{ c[8] }}</small>
         </CToastHeader>
         <CToastBody>
           {{ toast.content }}
@@ -35,93 +37,77 @@
       </CToast>
     </CToaster>
   </TestDocCard>
-  <h3 id="translucent">Translucent</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CToast :autohide="false" visible>
-      <CToastHeader close-button>
-        <svg
-          class="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-        <small>7 min ago</small>
-      </CToastHeader>
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-    </CToast>
-  </TestDocCard>
-  <h3 id="stacking">Stacking</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CToaster class="position-static">
+  <template v-for="sec in [basicSections[1]]" :key="sec.id">
+    <h3 :id="sec.id">{{ sec.title }}</h3>
+    <TestDocCard :code="ex[sec.exIdx][0]" :pug-code="ex[sec.exIdx][1]">
       <CToast :autohide="false" visible>
         <CToastHeader close-button>
           <svg
             class="rounded me-2"
             width="20"
             height="20"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMid slice"
+            :xmlns="c[10]"
+            :preserveAspectRatio="c[11]"
             focusable="false"
             role="img"
           >
-            <rect width="100%" height="100%" fill="#007aff"></rect>
+            <rect width="100%" height="100%" :fill="c[12]"></rect>
           </svg>
-          <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-          <small>7 min ago</small>
+          <span :class="c[13]">{{ c[7] }}</span>
+          <small>{{ c[8] }}</small>
         </CToastHeader>
-        <CToastBody>Hello, world! This is a toast message.</CToastBody>
+        <CToastBody>{{ c[9] }}</CToastBody>
       </CToast>
-      <CToast :autohide="false" visible>
+    </TestDocCard>
+  </template>
+  <h3 id="stacking">Stacking</h3>
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CToaster class="position-static">
+      <CToast v-for="n in 2" :key="n" :autohide="false" visible>
         <CToastHeader close-button>
           <svg
             class="rounded me-2"
             width="20"
             height="20"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMid slice"
+            :xmlns="c[10]"
+            :preserveAspectRatio="c[11]"
             focusable="false"
             role="img"
           >
-            <rect width="100%" height="100%" fill="#007aff"></rect>
+            <rect width="100%" height="100%" :fill="c[12]"></rect>
           </svg>
-          <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-          <small>7 min ago</small>
+          <span :class="c[13]">{{ c[7] }}</span>
+          <small>{{ c[8] }}</small>
         </CToastHeader>
-        <CToastBody>Hello, world! This is a toast message.</CToastBody>
+        <CToastBody>{{ c[9] }}</CToastBody>
       </CToast>
     </CToaster>
   </TestDocCard>
   <h3 id="custom-content">Custom content</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CToast :autohide="false" class="align-items-center" visible>
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CToast :autohide="false" :class="c[14]" visible>
       <div class="d-flex">
-        <CToastBody>Hello, world! This is a toast message.</CToastBody>
+        <CToastBody>{{ c[9] }}</CToastBody>
         <CToastClose class="me-2 m-auto" />
       </div>
     </CToast>
   </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CToast :autohide="false" class="align-items-center" visible>
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CToast :autohide="false" :class="c[14]" visible>
       <CToastBody>
-        Hello, world! This is a toast message.
+        {{ c[9] }}
         <div class="mt-2 pt-2 border-top">
-          <CButton type="button" color="primary" size="sm"> Take action </CButton>
-          <CToastClose as="CButton" color="secondary" size="sm" class="ms-1">Close</CToastClose>
+          <CButton type="button" color="primary" size="sm"> {{ c[18] }} </CButton>
+          <CToastClose :as="c[6]" color="secondary" size="sm" class="ms-1">{{ c[19] }}</CToastClose>
         </div>
       </CToastBody>
     </CToast>
   </TestDocCard>
   <h3 id="color-schemes">Color schemes</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CToast :autohide="false" color="primary" class="text-white align-items-center" visible>
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CToast :autohide="false" color="primary" :class="`text-white ${c[14]}`" visible>
       <div class="d-flex">
-        <CToastBody>Hello, world! This is a toast message.</CToastBody>
+        <CToastBody>{{ c[9] }}</CToastBody>
         <CToastClose class="me-2 m-auto" white />
       </div>
     </CToast>
@@ -140,318 +126,138 @@ import CButton from '@/coreui/components/CButton.vue'
 import CToaster from '@/coreui/components/CToaster.vue'
 import CToastClose from '@/coreui/components/CToastClose.vue'
 
+const c = [
+  'template',
+  'CToast',
+  'CToastHeader',
+  'CToastBody',
+  'CToaster',
+  'CToastClose',
+  'CButton',
+  'CoreUI for Vue.js',
+  '7 min ago',
+  'Hello, world! This is a toast message.',
+  'http://www.w3.org/2000/svg',
+  'xMidYMid slice',
+  '#007aff',
+  'me-auto fw-bold',
+  'align-items-center',
+  'Send a toast',
+  'new toast',
+  'Lorem ipsum dolor cet emit',
+  'Take action',
+  'Close',
+  (pad) => `${pad}<${c[1]} :autohide="false" visible>
+${pad}  <${c[2]} close-button>
+${pad}    <svg
+${pad}      class="rounded me-2"
+${pad}      width="20"
+${pad}      height="20"
+${pad}      xmlns="${c[10]}"
+${pad}      preserveAspectRatio="${c[11]}"
+${pad}      focusable="false"
+${pad}      role="img"
+${pad}    >
+${pad}      <rect width="100%" height="100%" fill="${c[12]}"></rect>
+${pad}    </svg>
+${pad}    <span class="${c[13]}">${c[7]}</span>
+${pad}    <small>${c[8]}</small>
+${pad}  </${c[2]}>
+${pad}  <${c[3]}>${c[9]}</${c[3]}>
+${pad}</${c[1]}>`,
+  (pad) => `${pad}${c[1]}(:autohide="false" visible)
+${pad}  ${c[2]}(close-button)
+${pad}    svg.rounded.me-2(
+${pad}      width="20"
+${pad}      height="20"
+${pad}      xmlns="${c[10]}"
+${pad}      preserveAspectRatio="${c[11]}"
+${pad}      focusable="false"
+${pad}      role="img"
+${pad}    )
+${pad}      rect(width="100%" height="100%" fill="${c[12]}")
+${pad}    span.me-auto.fw-bold ${c[7]}
+${pad}    small ${c[8]}
+${pad}  ${c[3]} ${c[9]}`,
+  (toastOpenH, closeAttrH = '') => `  <${c[1]} ${toastOpenH} visible>
+    <div class="d-flex">
+      <${c[3]}>${c[9]}</${c[3]}>
+      <${c[5]} class="me-2 m-auto"${closeAttrH} />
+    </div>
+  </${c[1]}>`,
+  (toastOpenP, closeAttrP = '') => `  ${c[1]}${toastOpenP}
+    div.d-flex
+      ${c[3]} ${c[9]}
+      ${c[5]}.me-2.m-auto${closeAttrP}`,
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const basicSections = [
+  { id: 'basic', title: 'Basic', exIdx: 0 },
+  { id: 'translucent', title: 'Translucent', exIdx: 2 }
+]
+
 // example 2
 const toasts = ref([])
 const createToast = () => {
   toasts.value.push({
-    title: 'new toast',
-    content: 'Lorem ipsum dolor cet emit',
+    title: c[16],
+    content: c[17]
   })
 }
 
-// ---- example code: generated verbatim from doc/toast.md; do not edit by hand ----
-const example1Code = `<template>
-  <CToast :autohide="false" visible>
-    <CToastHeader close-button>
-      <svg
-        class="rounded me-2"
-        width="20"
-        height="20"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        role="img"
-      >
-        <rect width="100%" height="100%" fill="#007aff"></rect>
-      </svg>
-      <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-      <small>7 min ago</small>
-    </CToastHeader>
-    <CToastBody>Hello, world! This is a toast message.</CToastBody>
-  </CToast>
-</template>
+const sc = [
+  c[24]([c[1], c[2], c[3]]),
+  c[24](
+    [c[6], c[4], c[1], c[2], c[3]],
+    `import { ref } from 'vue'\nconst toasts = ref([])\nconst createToast = () => {\n  toasts.value.push({\n    title: '${c[16]}',\n    content: '${c[17]}',\n  })\n}`
+  ),
+  c[24]([c[4], c[1], c[2], c[3]]),
+  c[24]([c[1], c[3], c[5]]),
+  c[24]([c[1], c[3], c[6], c[5]])
+]
 
-<script setup>
-import { CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example1PugCode = `<template lang="pug">
-  CToast(:autohide="false" visible)
-    CToastHeader(close-button)
-      svg.rounded.me-2(
-        width="20"
-        height="20"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        role="img"
-      )
-        rect(width="100%" height="100%" fill="#007aff")
-      span.me-auto.fw-bold CoreUI for Vue.js
-      small 7 min ago
-    CToastBody Hello, world! This is a toast message.
-</template>
-
-<script setup>
-import { CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <CButton color="primary" @click="createToast">Send a toast</CButton>
-  <CToaster class="p-3" placement="top-end">
-    <CToast v-for="(toast, index) in toasts" :key="index" visible>
-      <CToastHeader close-button>
-        <span class="me-auto fw-bold">{{ toast.title }}</span>
-        <small>7 min ago</small>
-      </CToastHeader>
-      <CToastBody>
-        {{ toast.content }}
-      </CToastBody>
-    </CToast>
-  </CToaster>
-</template>
-
-<script setup>
-import { CButton, CToaster, CToast, CToastHeader, CToastBody } from '@coreui/vue'
-import { ref } from 'vue'
-const toasts = ref([])
-const createToast = () => {
-  toasts.value.push({
-    title: 'new toast',
-    content: 'Lorem ipsum dolor cet emit',
-  })
+const s = Array(4).fill('')
+s[0] = c[20]('  ')
+s[1] = c[21]('  ')
+for (let i = 0; i < 2; i++) {
+  s[2] += `\n${c[20]('    ')}`
+  s[3] += `\n${c[21]('    ')}`
 }
-<\/script>`
 
-const example2PugCode = `<template lang="pug">
-  CButton(color="primary" @click="createToast") Send a toast
-  CToaster.p-3(placement="top-end")
-    CToast(v-for="(toast, index) in toasts" :key="index" visible)
-      CToastHeader(close-button)
-        span.me-auto.fw-bold {{ toast.title }}
-        small 7 min ago
-      CToastBody {{ toast.content }}
-</template>
-
-<script setup>
-import { CButton, CToaster, CToast, CToastHeader, CToastBody } from '@coreui/vue'
-import { ref } from 'vue'
-const toasts = ref([])
-const createToast = () => {
-  toasts.value.push({
-    title: 'new toast',
-    content: 'Lorem ipsum dolor cet emit',
-  })
-}
-<\/script>`
-
-const example3Code = `<template>
-  <CToast :autohide="false" visible>
-    <CToastHeader close-button>
-      <svg
-        class="rounded me-2"
-        width="20"
-        height="20"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        role="img"
-      >
-        <rect width="100%" height="100%" fill="#007aff"></rect>
-      </svg>
-      <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-      <small>7 min ago</small>
-    </CToastHeader>
-    <CToastBody>Hello, world! This is a toast message.</CToastBody>
-  </CToast>
-</template>
-
-<script setup>
-import { CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CToast(:autohide="false" visible)
-    CToastHeader(close-button)
-      svg.rounded.me-2(
-        width="20"
-        height="20"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        role="img"
-      )
-        rect(width="100%" height="100%" fill="#007aff")
-      span.me-auto.fw-bold CoreUI for Vue.js
-      small 7 min ago
-    CToastBody Hello, world! This is a toast message.
-</template>
-
-<script setup>
-import { CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CToaster class="position-static">
-    <CToast :autohide="false" visible>
-      <CToastHeader close-button>
-        <svg
-          class="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-        <small>7 min ago</small>
-      </CToastHeader>
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-    </CToast>
-    <CToast :autohide="false" visible>
-      <CToastHeader close-button>
-        <svg
-          class="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <span class="me-auto fw-bold">CoreUI for Vue.js</span>
-        <small>7 min ago</small>
-      </CToastHeader>
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-    </CToast>
-  </CToaster>
-</template>
-
-<script setup>
-import { CToaster, CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CToaster.position-static
-    CToast(:autohide="false" visible)
-      CToastHeader(close-button)
-        svg.rounded.me-2(
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        )
-          rect(width="100%" height="100%" fill="#007aff")
-        span.me-auto.fw-bold CoreUI for Vue.js
-        small 7 min ago
-      CToastBody Hello, world! This is a toast message.
-    CToast(:autohide="false" visible)
-      CToastHeader(close-button)
-        svg.rounded.me-2(
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        )
-          rect(width="100%" height="100%" fill="#007aff")
-        span.me-auto.fw-bold CoreUI for Vue.js
-        small 7 min ago
-      CToastBody Hello, world! This is a toast message.
-</template>
-
-<script setup>
-import { CToaster, CToast, CToastHeader, CToastBody } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CToast :autohide="false" class="align-items-center" visible>
-    <div class="d-flex">
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-      <CToastClose class="me-2 m-auto" />
-    </div>
-  </CToast>
-</template>
-
-<script setup>
-import { CToast, CToastBody, CToastClose } from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CToast.align-items-center(:autohide="false" visible)
-    div.d-flex
-      CToastBody Hello, world! This is a toast message.
-      CToastClose.me-2.m-auto
-</template>
-
-<script setup>
-import { CToast, CToastBody, CToastClose } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CToast :autohide="false" class="align-items-center" visible>
-    <CToastBody>
-      Hello, world! This is a toast message.
-      <div class="mt-2 pt-2 border-top">
-        <CButton type="button" color="primary" size="sm"> Take action </CButton>
-        <CToastClose as="CButton" color="secondary" size="sm" class="ms-1">Close</CToastClose>
-      </div>
-    </CToastBody>
-  </CToast>
-</template>
-
-<script setup>
-import { CToast, CToastBody, CButton, CToastClose } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CToast.align-items-center(:autohide="false" visible)
-    CToastBody Hello, world! This is a toast message. 
-      div.mt-2.pt-2.border-top
-        CButton(type="button" color="primary" size="sm") Take action
-        CToastClose.ms-1(as="CButton" color="secondary" size="sm") Close
-</template>
-
-<script setup>
-import { CToast, CToastBody, CButton, CToastClose } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CToast :autohide="false" color="primary" class="text-white align-items-center" visible>
-    <div class="d-flex">
-      <CToastBody>Hello, world! This is a toast message.</CToastBody>
-      <CToastClose class="me-2 m-auto" white />
-    </div>
-  </CToast>
-</template>
-
-<script setup>
-import { CToast, CToastBody, CToastClose } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CToast.text-white.align-items-center(:autohide="false" color="primary" visible)
-    div.d-flex
-      CToastBody Hello, world! This is a toast message.
-      CToastClose.me-2.m-auto(white)
-</template>
-
-<script setup>
-import { CToast, CToastBody, CToastClose } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [s[0], s[1], 0],
+  [
+    `  <${c[6]} color="primary" @click="createToast">${c[15]}</${c[6]}>\n  <${c[4]} class="p-3" placement="top-end">\n    <${c[1]} v-for="(toast, index) in toasts" :key="index" visible>\n      <${c[2]} close-button>\n        <span class="${c[13]}">{{ toast.title }}</span>\n        <small>${c[8]}</small>\n      </${c[2]}>\n      <${c[3]}>\n        {{ toast.content }}\n      </${c[3]}>\n    </${c[1]}>\n  </${c[4]}>`,
+    `  ${c[6]}(color="primary" @click="createToast") ${c[15]}\n  ${c[4]}.p-3(placement="top-end")\n    ${c[1]}(v-for="(toast, index) in toasts" :key="index" visible)\n      ${c[2]}(close-button)\n        span.me-auto.fw-bold {{ toast.title }}\n        small ${c[8]}\n      ${c[3]} {{ toast.content }}`,
+    1
+  ],
+  [s[0], s[1], 0],
+  [
+    `  <${c[4]} class="position-static">${s[2]}\n  </${c[4]}>`,
+    `  ${c[4]}.position-static${s[3]}`,
+    2
+  ],
+  [c[22](`:autohide="false" class="${c[14]}"`), c[23](`.${c[14]}(:autohide="false" visible)`), 3],
+  [
+    `  <${c[1]} :autohide="false" class="${c[14]}" visible>\n    <${c[3]}>\n      ${c[9]}\n      <div class="mt-2 pt-2 border-top">\n        <${c[6]} type="button" color="primary" size="sm"> ${c[18]} </${c[6]}>\n        <${c[5]} as="${c[6]}" color="secondary" size="sm" class="ms-1">${c[19]}</${c[5]}>\n      </div>\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}.${c[14]}(:autohide="false" visible)\n    ${c[3]} ${c[9]} \n      div.mt-2.pt-2.border-top\n        ${c[6]}(type="button" color="primary" size="sm") ${c[18]}\n        ${c[5]}.ms-1(as="${c[6]}" color="secondary" size="sm") ${c[19]}`,
+    4
+  ],
+  [
+    c[22](`:autohide="false" color="primary" class="text-white ${c[14]}"`, ' white'),
+    c[23](`.text-white.${c[14]}(:autohide="false" color="primary" visible)`, '(white)'),
+    3
+  ]
+].map(([h, p, i]) => [c[25](h, sc[i]), c[26](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CToast',
+    name: c[1],
     props: [
       {
         name: 'autohide',
@@ -494,7 +300,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CToastClose',
+    name: c[5],
     note: '需放在 CToast 內使用；點擊後會關閉所屬的 CToast。',
     props: [
       {
@@ -510,14 +316,14 @@ const apiItems = [
     events: [{ name: 'close', desc: '點擊後觸發，並隱藏所屬的 CToast。' }]
   },
   {
-    name: 'CToastHeader',
+    name: c[2],
     props: [
       { name: 'ariaCloseLabel', type: 'string', desc: '右側關閉按鈕的 aria-label；未指定時使用 CToastClose 的預設值 Close。' },
       { name: 'closeButton', type: 'boolean', default: 'false', desc: '是否在標題列尾端顯示關閉按鈕（CToastClose）。' }
     ]
   },
   {
-    name: 'CToaster',
+    name: c[4],
     props: [
       {
         name: 'placement',
@@ -527,5 +333,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

@@ -9,56 +9,24 @@
 
     <!-- 範例 1: 透過已實作組件 (CCard, CRow, CCol) 建構自訂統計小組件 -->
     <TestDocCard
-      title="CCard & CRow & CCol - 自訂統計儀表卡片 (已實作組件)"
-      doc="widgets.md"
-      :code="customStatsCardsCode"
-      :pug-code="customStatsCardsPugCode"
+      :title="`${c[3]} & ${c[1]} & ${c[2]} - 自訂統計儀表卡片 (已實作組件)`"
+      :doc="c[13]"
+      :code="ex[0][0]"
+      :pug-code="ex[0][1]"
     >
       <CRow>
-        <CCol :sm="6" :xl="3" class="mb-3">
-          <CCard class="bg-primary text-white border-0 shadow-sm">
+        <CCol v-for="item in customCards" :key="item.bg" :sm="6" :xl="3" class="mb-3">
+          <CCard :class="`bg-${item.bg} ${item.dark ? 'text-dark' : 'text-white'} border-0 shadow-sm`">
             <CCardBody class="pb-3 d-flex justify-content-between align-items-start">
               <div>
-                <div class="fs-4 fw-semibold">26,140</div>
-                <div class="text-white-50 small">活躍會員 (Users)</div>
+                <div class="fs-4 fw-semibold">{{ item.val }}</div>
+                <div :class="item.dark ? 'text-dark small opacity-75' : 'text-white-50 small'">
+                  {{ item.title }}
+                </div>
               </div>
-              <span class="badge bg-white text-primary fw-bold">+12.5%</span>
-            </CCardBody>
-          </CCard>
-        </CCol>
-
-        <CCol :sm="6" :xl="3" class="mb-3">
-          <CCard class="bg-info text-white border-0 shadow-sm">
-            <CCardBody class="pb-3 d-flex justify-content-between align-items-start">
-              <div>
-                <div class="fs-4 fw-semibold">$6,250</div>
-                <div class="text-white-50 small">本月總收益 (Income)</div>
-              </div>
-              <span class="badge bg-white text-info fw-bold">+40.9%</span>
-            </CCardBody>
-          </CCard>
-        </CCol>
-
-        <CCol :sm="6" :xl="3" class="mb-3">
-          <CCard class="bg-warning text-dark border-0 shadow-sm">
-            <CCardBody class="pb-3 d-flex justify-content-between align-items-start">
-              <div>
-                <div class="fs-4 fw-semibold">2.49%</div>
-                <div class="text-dark small opacity-75">轉換率 (Conversion Rate)</div>
-              </div>
-              <span class="badge bg-dark text-white fw-bold">84.7%</span>
-            </CCardBody>
-          </CCard>
-        </CCol>
-
-        <CCol :sm="6" :xl="3" class="mb-3">
-          <CCard class="bg-danger text-white border-0 shadow-sm">
-            <CCardBody class="pb-3 d-flex justify-content-between align-items-start">
-              <div>
-                <div class="fs-4 fw-semibold">44,210</div>
-                <div class="text-white-50 small">連線階段數 (Sessions)</div>
-              </div>
-              <span class="badge bg-white text-danger fw-bold">-5.2%</span>
+              <span :class="`badge ${item.dark ? 'bg-dark text-white' : `bg-white text-${item.bg}`} fw-bold`">
+                {{ item.badge }}
+              </span>
             </CCardBody>
           </CCard>
         </CCol>
@@ -67,37 +35,22 @@
 
     <!-- 範例 2: CWidgetStatsF - 側邊圖示小組件 (已實裝實體組件動態渲染) -->
     <TestDocCard
-      title="CWidgetStatsF - 側邊圖示統計小組件 (實體組件動態渲染)"
-      doc="widgets.md"
-      :code="widgetStatsFCode"
-      :pug-code="widgetStatsFPugCode"
+      :title="`${c[5]} - 側邊圖示統計小組件 (實體組件動態渲染)`"
+      :doc="c[13]"
+      :code="ex[1][0]"
+      :pug-code="ex[1][1]"
     >
       <div>
         <h6 class="text-secondary mb-3">基礎側邊圖示指標卡片：</h6>
         <CRow class="mb-4">
-          <CCol :sm="6" :xl="3" class="mb-3 mb-xl-0">
-            <CWidgetStatsF color="primary" title="活躍會員" value="26,140">
-              <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
-              </template>
-            </CWidgetStatsF>
-          </CCol>
-          <CCol :sm="6" :xl="3" class="mb-3 mb-xl-0">
-            <CWidgetStatsF color="info" title="總營業額" value="$1,999.50">
-              <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
-              </template>
-            </CWidgetStatsF>
-          </CCol>
-          <CCol :sm="6" :xl="3" class="mb-3 mb-xl-0">
-            <CWidgetStatsF color="warning" title="待處理工單" value="48 件">
-              <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
-              </template>
-            </CWidgetStatsF>
-          </CCol>
-          <CCol :sm="6" :xl="3">
-            <CWidgetStatsF color="danger" title="異常警報" value="3 項">
+          <CCol
+            v-for="(item, idx) in statsFBasic"
+            :key="item.color"
+            :sm="6"
+            :xl="3"
+            :class="idx < 3 ? 'mb-3 mb-xl-0' : undefined"
+          >
+            <CWidgetStatsF :color="item.color" :title="item.title" :value="item.value">
               <template #icon>
                 <CIcon :icon="cilSettings" size="xl" />
               </template>
@@ -107,8 +60,13 @@
 
         <h6 class="text-secondary mb-3">具備底部導航連結 (Footer Link) 之指標卡片：</h6>
         <CRow>
-          <CCol :sm="6" class="mb-3 mb-sm-0">
-            <CWidgetStatsF color="primary" title="總交易金流" value="$248,500">
+          <CCol
+            v-for="(item, idx) in statsFFooter"
+            :key="item.color"
+            :sm="6"
+            :class="idx === 0 ? 'mb-3 mb-sm-0' : undefined"
+          >
+            <CWidgetStatsF :color="item.color" :title="item.title" :value="item.value">
               <template #icon>
                 <CIcon :icon="cilSettings" size="xl" />
               </template>
@@ -117,23 +75,7 @@
                   class="fw-bold text-decoration-none text-body-secondary d-flex align-items-center small"
                   href="javascript:void(0);"
                 >
-                  查看交易明細
-                  <CIcon :icon="cilArrowRight" class="ms-auto" width="16" />
-                </CLink>
-              </template>
-            </CWidgetStatsF>
-          </CCol>
-          <CCol :sm="6">
-            <CWidgetStatsF color="info" title="系統活躍度" value="94.2%">
-              <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
-              </template>
-              <template #footer>
-                <CLink
-                  class="fw-bold text-decoration-none text-body-secondary d-flex align-items-center small"
-                  href="javascript:void(0);"
-                >
-                  檢視效能報告
+                  {{ item.link }}
                   <CIcon :icon="cilArrowRight" class="ms-auto" width="16" />
                 </CLink>
               </template>
@@ -143,49 +85,15 @@
       </div>
     </TestDocCard>
 
-    <!-- 範例 3: CWidgetStatsA - 統計數值與折線圖 (原樣維持佔位) -->
+    <!-- 範例 3 ~ 7: CWidgetStatsA ~ CWidgetStatsE (原樣維持佔位) -->
     <TestDocCard
-      title="CWidgetStatsA - 趨勢圖表統計小組件"
-      doc="widgets.md"
-      :missing="['CWidgetStatsA']"
-      :code="widgetStatsACode"
-      :pug-code="widgetStatsAPugCode"
-    />
-
-    <!-- 範例 4: CWidgetStatsB - 進度條統計小組件 (原樣維持佔位) -->
-    <TestDocCard
-      title="CWidgetStatsB - 進度條指標小組件"
-      doc="widgets.md"
-      :missing="['CWidgetStatsB']"
-      :code="widgetStatsBCode"
-      :pug-code="widgetStatsBPugCode"
-    />
-
-    <!-- 範例 5: CWidgetStatsC - 圖示與標題卡片 (原樣維持佔位) -->
-    <TestDocCard
-      title="CWidgetStatsC - 圖示與統計標題卡片"
-      doc="widgets.md"
-      :missing="['CWidgetStatsC']"
-      :code="widgetStatsCCode"
-      :pug-code="widgetStatsCPugCode"
-    />
-
-    <!-- 範例 6: CWidgetStatsD - 社群媒體互動矩陣 (原樣維持佔位) -->
-    <TestDocCard
-      title="CWidgetStatsD - 社群媒體統計矩陣小組件"
-      doc="widgets.md"
-      :missing="['CWidgetStatsD']"
-      :code="widgetStatsDCode"
-      :pug-code="widgetStatsDPugCode"
-    />
-
-    <!-- 範例 7: CWidgetStatsE - 精巧型資訊卡 (原樣維持佔位) -->
-    <TestDocCard
-      title="CWidgetStatsE - 精巧型圖表資訊卡"
-      doc="widgets.md"
-      :missing="['CWidgetStatsE']"
-      :code="widgetStatsECode"
-      :pug-code="widgetStatsEPugCode"
+      v-for="item in missingWidgets"
+      :key="item.comp"
+      :title="`${item.comp} - ${item.title}`"
+      :doc="c[13]"
+      :missing="[item.comp]"
+      :code="ex[item.exIdx][0]"
+      :pug-code="ex[item.exIdx][1]"
     />
   </div>
   <ApiTable :items="apiItems" />
@@ -203,289 +111,163 @@ import CIcon from '@/coreui/components/CIcon.vue'
 import CLink from '@/coreui/components/CLink.vue'
 import { cilSettings, cilArrowRight } from '@coreui/icons'
 
-const customStatsCardsCode = `<template>
-  <CRow>
-    <CCol :sm="6" :xl="3">
-      <CCard class="bg-primary text-white">
-        <CCardBody class="d-flex justify-content-between">
-          <div>
-            <div class="fs-4 fw-semibold">26,140</div>
-            <div class="text-white-50 small">活躍會員</div>
-          </div>
-          <span class="badge bg-white text-primary">+12.5%</span>
-        </CCardBody>
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
+const c = [
+  'template',
+  'CRow',
+  'CCol',
+  'CCard',
+  'CCardBody',
+  'CWidgetStatsF',
+  'CIcon',
+  'CLink',
+  'CWidgetStatsA',
+  'CWidgetStatsB',
+  'CWidgetStatsC',
+  'CWidgetStatsD',
+  'CWidgetStatsE',
+  'widgets.md',
+  ':xs="12" :sm="6" :xl="3"',
+  'title="Widget title"\n        value="89.9%"',
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (colAttr, inner) => `  <${c[1]}>\n    <${c[2]} ${colAttr}>\n${inner}\n    </${c[2]}>\n  </${c[1]}>`,
+  (colAttr, inner) => `  ${c[1]}\n    ${c[2]}(${colAttr})\n${inner}`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-<\/script>`
+const customCards = [
+  { bg: 'primary', val: '26,140', title: '活躍會員 (Users)', badge: '+12.5%', dark: false },
+  { bg: 'info', val: '$6,250', title: '本月總收益 (Income)', badge: '+40.9%', dark: false },
+  { bg: 'warning', val: '2.49%', title: '轉換率 (Conversion Rate)', badge: '84.7%', dark: true },
+  { bg: 'danger', val: '44,210', title: '連線階段數 (Sessions)', badge: '-5.2%', dark: false }
+]
 
-const customStatsCardsPugCode = `<template lang="pug">
-  CRow
-    CCol(:sm="6" :xl="3")
-      CCard.bg-primary.text-white
-        CCardBody.d-flex.justify-content-between
-          div
-            div.fs-4.fw-semibold 26,140
-            div.text-white-50.small 活躍會員
-          span.badge.bg-white.text-primary +12.5%
-</template>
+const statsFBasic = [
+  { color: 'primary', title: '活躍會員', value: '26,140' },
+  { color: 'info', title: '總營業額', value: '$1,999.50' },
+  { color: 'warning', title: '待處理工單', value: '48 件' },
+  { color: 'danger', title: '異常警報', value: '3 項' }
+]
 
-<script setup>
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-<\/script>`
+const statsFFooter = [
+  { color: 'primary', title: '總交易金流', value: '$248,500', link: '查看交易明細' },
+  { color: 'info', title: '系統活躍度', value: '94.2%', link: '檢視效能報告' }
+]
 
-const widgetStatsFCode = `<template>
-  <CRow>
-    <CCol :sm="6">
-      <CWidgetStatsF color="primary" title="Title" value="$1.999,50">
-        <template #icon>
-          <CIcon :icon="cilSettings" size="xl" />
-        </template>
-      </CWidgetStatsF>
-    </CCol>
-    <CCol :sm="6">
-      <CWidgetStatsF color="info" title="Title" value="$1.999,50">
-        <template #icon>
-          <CIcon :icon="cilSettings" size="xl" />
-        </template>
-        <template #footer>
-          <CLink
-            class="font-weight-bold font-xs text-body-secondary"
-            href="https://coreui.io/"
-            rel="noopener norefferer"
-            target="_blank"
-          >
-            View more
-            <CIcon :icon="cilArrowRight" class="ms-auto" width="16" />
-          </CLink>
-        </template>
-      </CWidgetStatsF>
-    </CCol>
-  </CRow>
-</template>
+const missingWidgets = [
+  { comp: c[8], title: '趨勢圖表統計小組件', exIdx: 2 },
+  { comp: c[9], title: '進度條指標小組件', exIdx: 3 },
+  { comp: c[10], title: '圖示與統計標題卡片', exIdx: 4 },
+  { comp: c[11], title: '社群媒體統計矩陣小組件', exIdx: 5 },
+  { comp: c[12], title: '精巧型圖表資訊卡', exIdx: 6 }
+]
 
-<script setup>
-import { CRow, CCol, CWidgetStatsF, CLink } from '@coreui/vue'
-import { CIcon } from '@coreui/icons-vue'
-import { cilArrowRight, cilSettings } from '@coreui/icons'
-<\/script>`
+const sc = [
+  `<script setup>\n${c
+    .slice(1, 5)
+    .map((n) => `import ${n} from '@/coreui/components/${n}.vue'`)
+    .join('\n')}\n<\/script>`,
+  c[16](
+    [c[1], c[2], c[5], c[7]],
+    `import { ${c[6]} } from '@coreui/icons-vue'\nimport { cilArrowRight, cilSettings } from '@coreui/icons'`
+  ),
+  ...c.slice(8, 13).map((comp) => c[16]([comp]))
+]
 
-const widgetStatsFPugCode = `<template lang="pug">
-  CRow
-    CCol(:sm="6")
-      CWidgetStatsF(color="primary" title="Title" value="$1.999,50")
-        template(#icon)
-          CIcon(:icon="cilSettings" size="xl")
-    CCol(:sm="6")
-      CWidgetStatsF(color="info" title="Title" value="$1.999,50")
-        template(#icon)
-          CIcon(:icon="cilSettings" size="xl")
-        template(#footer)
-          CLink.font-weight-bold.font-xs.text-body-secondary(
-            href="https://coreui.io/"
-            rel="noopener norefferer"
-            target="_blank"
-          ) View more 
-            CIcon.ms-auto(:icon="cilArrowRight" width="16")
-</template>
+const s = Array(2).fill('')
 
-<script setup>
-import { CRow, CCol, CWidgetStatsF, CLink } from '@coreui/vue'
-import { CIcon } from '@coreui/icons-vue'
-import { cilArrowRight, cilSettings } from '@coreui/icons'
-<\/script>`
+for (const [color, hasFooter] of [
+  ['primary', false],
+  ['info', true]
+]) {
+  const iconH = `        <${c[0]} #icon>\n          <${c[6]} :icon="cilSettings" size="xl" />\n        </${c[0]}>`
+  const footerH = hasFooter
+    ? `\n        <${c[0]} #footer>\n          <${c[7]}\n            class="font-weight-bold font-xs text-body-secondary"\n            href="https://coreui.io/"\n            rel="noopener norefferer"\n            target="_blank"\n          >\n            View more\n            <${c[6]} :icon="cilArrowRight" class="ms-auto" width="16" />\n          </${c[7]}>\n        </${c[0]}>`
+    : ''
+  s[0] += `\n    <${c[2]} :sm="6">\n      <${c[5]} color="${color}" title="Title" value="$1.999,50">\n${iconH}${footerH}\n      </${c[5]}>\n    </${c[2]}>`
 
-const widgetStatsACode = `<template>
-  <CRow>
-    <CCol :sm="6">
-      <CWidgetStatsA class="mb-3" color="primary">
-        <template #value>26K (-12.4%)</template>
-        <template #title>Users</template>
-        <template #chart>
-          <CChart type="line" :data="chartData" />
-        </template>
-      </CWidgetStatsA>
-    </CCol>
-  </CRow>
-</template>
+  const iconP = `        ${c[0]}(#icon)\n          ${c[6]}(:icon="cilSettings" size="xl")`
+  const footerP = hasFooter
+    ? `\n        ${c[0]}(#footer)\n          ${c[7]}.font-weight-bold.font-xs.text-body-secondary(\n            href="https://coreui.io/"\n            rel="noopener norefferer"\n            target="_blank"\n          ) View more \n            ${c[6]}.ms-auto(:icon="cilArrowRight" width="16")`
+    : ''
+  s[1] += `\n    ${c[2]}(:sm="6")\n      ${c[5]}(color="${color}" title="Title" value="$1.999,50")\n${iconP}${footerP}`
+}
 
-<script setup>
-import { CWidgetStatsA } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [
+    c[17](
+      ':sm="6" :xl="3"',
+      `      <${c[3]} class="bg-primary text-white">\n        <${c[4]} class="d-flex justify-content-between">\n          <div>\n            <div class="fs-4 fw-semibold">26,140</div>\n            <div class="text-white-50 small">活躍會員</div>\n          </div>\n          <span class="badge bg-white text-primary">+12.5%</span>\n        </${c[4]}>\n      </${c[3]}>`
+    ),
+    c[18](
+      ':sm="6" :xl="3"',
+      `      ${c[3]}.bg-primary.text-white\n        ${c[4]}.d-flex.justify-content-between\n          div\n            div.fs-4.fw-semibold 26,140\n            div.text-white-50.small 活躍會員\n          span.badge.bg-white.text-primary +12.5%`
+    ),
+    0
+  ],
+  [`  <${c[1]}>${s[0]}\n  </${c[1]}>`, `  ${c[1]}${s[1]}`, 1],
+  [
+    c[17](
+      ':sm="6"',
+      `      <${c[8]} class="mb-3" color="primary">\n        <${c[0]} #value>26K (-12.4%)</${c[0]}>\n        <${c[0]} #title>Users</${c[0]}>\n        <${c[0]} #chart>\n          <CChart type="line" :data="chartData" />\n        </${c[0]}>\n      </${c[8]}>`
+    ),
+    c[18](
+      ':sm="6"',
+      `      ${c[8]}.mb-3(color="primary")\n        ${c[0]}(#value) 26K (-12.4%)\n        ${c[0]}(#title) Users\n        ${c[0]}(#chart)\n          CChart(type="line" :data="chartData")`
+    ),
+    2
+  ],
+  [
+    c[17](
+      c[14],
+      `      <${c[9]}\n        class="mb-3"\n        :progress="{ color: 'success', value: 89.9 }"\n        text="Widget helper text"\n        ${c[15]}\n      />`
+    ),
+    c[18](
+      c[14],
+      `      ${c[9]}.mb-3(\n        :progress="{ color: 'success', value: 89.9 }"\n        text="Widget helper text"\n        ${c[15]}\n      )`
+    ),
+    3
+  ],
+  [
+    c[17](
+      c[14],
+      `      <${c[10]}\n        class="mb-3"\n        color="primary"\n        inverse\n        :progress="{ value: 75 }"\n        ${c[15]}\n      >\n        <${c[0]} #icon>\n          <${c[6]} icon="cilPeople" height="36" />\n        </${c[0]}>\n      </${c[10]}>`
+    ),
+    c[18](
+      c[14],
+      `      ${c[10]}.mb-3(\n        color="primary"\n        inverse\n        :progress="{ value: 75 }"\n        ${c[15]}\n      )\n        ${c[0]}(#icon)\n          ${c[6]}(icon="cilPeople" height="36")`
+    ),
+    4
+  ],
+  [
+    c[17](
+      c[14],
+      `      <${c[11]}\n        class="mb-3"\n        style="--cui-card-cap-bg: #3b5998"\n        :values="[\n          { title: 'friends', value: '89K' },\n          { title: 'feeds', value: '459' },\n        ]"\n      >\n        <${c[0]} #icon>\n          <${c[6]} icon="cibFacebook" height="52" class="my-4 text-white" />\n        </${c[0]}>\n      </${c[11]}>`
+    ),
+    c[18](
+      c[14],
+      `      ${c[11]}.mb-3(\n        style="--cui-card-cap-bg: #3b5998"\n        :values=\`[\n              { title: 'friends', value: '89K' },\n              { title: 'feeds', value: '459' },\n            ]\`\n      )\n        ${c[0]}(#icon)\n          ${c[6]}.my-4.text-white(icon="cibFacebook" height="52")`
+    ),
+    5
+  ],
+  [
+    c[17](
+      c[14],
+      `      <${c[12]}\n        class="mb-3"\n        :chart="{ labels: [...], datasets: [...] }"\n        ${c[15]}\n      />`
+    ),
+    c[18](
+      c[14],
+      `      ${c[12]}.mb-3(\n        :chart="{ labels: [...], datasets: [...] }"\n        ${c[15]}\n      )`
+    ),
+    6
+  ]
+].map(([h, p, i]) => [c[19](h, sc[i]), c[20](p, sc[i])])
 
-const widgetStatsAPugCode = `<template lang="pug">
-  CRow
-    CCol(:sm="6")
-      CWidgetStatsA.mb-3(color="primary")
-        template(#value) 26K (-12.4%)
-        template(#title) Users
-        template(#chart)
-          CChart(type="line" :data="chartData")
-</template>
-
-<script setup>
-import { CWidgetStatsA } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsBCode = `<template>
-  <CRow>
-    <CCol :xs="12" :sm="6" :xl="3">
-      <CWidgetStatsB
-        class="mb-3"
-        :progress="{ color: 'success', value: 89.9 }"
-        text="Widget helper text"
-        title="Widget title"
-        value="89.9%"
-      />
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CWidgetStatsB } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsBPugCode = `<template lang="pug">
-  CRow
-    CCol(:xs="12" :sm="6" :xl="3")
-      CWidgetStatsB.mb-3(
-        :progress="{ color: 'success', value: 89.9 }"
-        text="Widget helper text"
-        title="Widget title"
-        value="89.9%"
-      )
-</template>
-
-<script setup>
-import { CWidgetStatsB } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsCCode = `<template>
-  <CRow>
-    <CCol :xs="12" :sm="6" :xl="3">
-      <CWidgetStatsC
-        class="mb-3"
-        color="primary"
-        inverse
-        :progress="{ value: 75 }"
-        title="Widget title"
-        value="89.9%"
-      >
-        <template #icon>
-          <CIcon icon="cilPeople" height="36" />
-        </template>
-      </CWidgetStatsC>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CWidgetStatsC } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsCPugCode = `<template lang="pug">
-  CRow
-    CCol(:xs="12" :sm="6" :xl="3")
-      CWidgetStatsC.mb-3(
-        color="primary"
-        inverse
-        :progress="{ value: 75 }"
-        title="Widget title"
-        value="89.9%"
-      )
-        template(#icon)
-          CIcon(icon="cilPeople" height="36")
-</template>
-
-<script setup>
-import { CWidgetStatsC } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsDCode = `<template>
-  <CRow>
-    <CCol :xs="12" :sm="6" :xl="3">
-      <CWidgetStatsD
-        class="mb-3"
-        style="--cui-card-cap-bg: #3b5998"
-        :values="[
-          { title: 'friends', value: '89K' },
-          { title: 'feeds', value: '459' },
-        ]"
-      >
-        <template #icon>
-          <CIcon icon="cibFacebook" height="52" class="my-4 text-white" />
-        </template>
-      </CWidgetStatsD>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CWidgetStatsD } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsDPugCode = `<template lang="pug">
-  CRow
-    CCol(:xs="12" :sm="6" :xl="3")
-      CWidgetStatsD.mb-3(
-        style="--cui-card-cap-bg: #3b5998"
-        :values=\`[
-              { title: 'friends', value: '89K' },
-              { title: 'feeds', value: '459' },
-            ]\`
-      )
-        template(#icon)
-          CIcon.my-4.text-white(icon="cibFacebook" height="52")
-</template>
-
-<script setup>
-import { CWidgetStatsD } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsECode = `<template>
-  <CRow>
-    <CCol :xs="12" :sm="6" :xl="3">
-      <CWidgetStatsE
-        class="mb-3"
-        :chart="{ labels: [...], datasets: [...] }"
-        title="Widget title"
-        value="89.9%"
-      />
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CWidgetStatsE } from '@coreui/vue'
-<\/script>`
-
-const widgetStatsEPugCode = `<template lang="pug">
-  CRow
-    CCol(:xs="12" :sm="6" :xl="3")
-      CWidgetStatsE.mb-3(
-        :chart="{ labels: [...], datasets: [...] }"
-        title="Widget title"
-        value="89.9%"
-      )
-</template>
-
-<script setup>
-import { CWidgetStatsE } from '@coreui/vue'
-<\/script>`
 // ---- API ----
 const apiItems = [
   {
-    name: 'CWidgetStatsF',
+    name: c[5],
     props: [
       {
         name: 'color',
@@ -505,5 +287,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

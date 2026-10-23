@@ -1,6 +1,6 @@
 <template>
   <h2 id="virtual-scroll-10000-items">Virtual scroll (10000 Items)</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CVirtualScroller class="border" :visible-items="20">
       <div v-for="item in 10000" :key="item">Option {{ item }}</div>
     </CVirtualScroller>
@@ -13,30 +13,30 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import CVirtualScroller from '@/coreui/components/CVirtualScroller.vue'
 
-// ---- example code: generated verbatim from doc/virtual-scroller.md; do not edit by hand ----
-const example1Code = `<template>
-  <CVirtualScroller class="border" :visible-items="20">
-    <div v-for="item in 10000" :key="item">Option {{ item }}</div>
-  </CVirtualScroller>
-</template>
+const c = [
+  'template',
+  'CVirtualScroller',
+  'v-for="item in 10000" :key="item"',
+  'Option {{ item }}',
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue-pro'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CVirtualScroller } from '@coreui/vue-pro'
-<\/script>`
+const sc = [c[4]([c[1]])]
 
-const example1PugCode = `<template lang="pug">
-  CVirtualScroller.border(:visible-items="20")
-    div(v-for="item in 10000" :key="item") Option {{ item }}
-</template>
-
-<script setup>
-import { CVirtualScroller } from '@coreui/vue-pro'
-<\/script>`
+const ex = [
+  [
+    `  <${c[1]} class="border" :visible-items="20">\n    <div ${c[2]}>${c[3]}</div>\n  </${c[1]}>`,
+    `  ${c[1]}.border(:visible-items="20")\n    div(${c[2]}) ${c[3]}`,
+    0
+  ]
+].map(([h, p, i]) => [c[5](h, sc[i]), c[6](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CVirtualScroller',
+    name: c[1],
     props: [
       {
         name: 'visibleItems',
@@ -47,5 +47,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>
