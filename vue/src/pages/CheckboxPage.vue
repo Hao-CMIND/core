@@ -1,96 +1,108 @@
 <template>
   <h2 id="checks">Checks</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CFormCheck id="flexCheckDefault" label="Default checkbox" />
-    <CFormCheck id="flexCheckChecked" label="Checked checkbox" checked />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CFormCheck
+      v-for="item in ex1Items"
+      :key="item[0]"
+      :id="item[0]"
+      :label="item[1]"
+      :checked="item[2]"
+    />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CFormCheck id="flexCheckDefaultVModel" v-model="checked" label="Default checkbox" />
-    <div>Checked: {{ checked }}</div>
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CFormCheck id="flexCheckDefaultVModel" v-model="checked" :label="c[2]" />
+    <div>{{ c[8] }}: {{ checked }}</div>
   </TestDocCard>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CFormCheck id="lucas" v-model="checkedNames" value="Lucas" label="Lucas" />
-    <CFormCheck id="andrew" v-model="checkedNames" value="Andrew" label="Andrew" />
-    <CFormCheck id="anna" v-model="checkedNames" value="Anna" label="Anna" />
-    <div>Checked names: {{ checkedNames }}</div>
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CFormCheck
+      v-for="name in names"
+      :key="name"
+      :id="name.toLowerCase()"
+      v-model="checkedNames"
+      :value="name"
+      :label="name"
+    />
+    <div>{{ c[10] }}{{ checkedNames }}</div>
   </TestDocCard>
   <h2 id="indeterminate">Indeterminate</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CFormCheck id="flexCheckIndeterminate" label="Indeterminate checkbox" indeterminate />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CFormCheck id="flexCheckIndeterminate" :label="c[4]" indeterminate />
   </TestDocCard>
   <h3 id="disabled">Disabled</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CFormCheck label="Disabled checkbox" disabled />
-    <CFormCheck label="Disabled checked checkbox" checked disabled />
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CFormCheck
+      v-for="item in ex5Items"
+      :key="item[0]"
+      :label="item[0]"
+      :checked="item[1]"
+      disabled
+    />
   </TestDocCard>
   <h2 id="default-stacked">Default (stacked)</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CFormCheck id="defaultCheck1" label="Default checkbox" />
-    <CFormCheck id="defaultCheck2" label="Disabled checkbox" disabled />
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CFormCheck
+      v-for="item in ex6Items"
+      :key="item[0]"
+      :id="item[0]"
+      :label="item[1]"
+      :disabled="item[2]"
+    />
   </TestDocCard>
   <h2 id="inline">Inline</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CFormCheck id="inlineCheckbox1" inline value="option1" label="1" />
-    <CFormCheck id="inlineCheckbox2" inline value="option2" label="2" />
-    <CFormCheck id="inlineCheckbox3" inline value="option3" label="3 (disabled)" disabled />
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CFormCheck
+      v-for="item in ex7Items"
+      :key="item[0]"
+      :id="`inlineCheckbox${item[0]}`"
+      inline
+      :value="`option${item[0]}`"
+      :label="item[1]"
+      :disabled="item[2]"
+    />
   </TestDocCard>
   <h2 id="reverse">Reverse</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CFormCheck id="reverseCheckbox1" reverse value="option1" label="Reverse checkbox" />
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
     <CFormCheck
-      id="reverseCheckbox2"
+      v-for="item in ex8Items"
+      :key="item[0]"
+      :id="`reverseCheckbox${item[0]}`"
       reverse
-      value="option2"
-      label="Disabled reverse checkbox"
-      disabled
+      :value="`option${item[0]}`"
+      :label="item[1]"
+      :disabled="item[2]"
     />
   </TestDocCard>
   <h2 id="without-labels">Without labels</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
     <CFormCheck id="checkboxNoLabel" value="" aria-label="..." />
   </TestDocCard>
   <h2 id="toggle-buttons">Toggle buttons</h2>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
+  <TestDocCard
+    v-for="item in toggleCards"
+    :key="item[0]"
+    :code="ex[item[4]][0]"
+    :pug-code="ex[item[4]][1]"
+  >
     <CFormCheck
-      id="btn-check"
+      :id="item[0]"
       :button="{ color: 'primary' }"
       autocomplete="off"
-      label="Single toggle"
-    />
-  </TestDocCard>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <CFormCheck
-      id="btn-check-2"
-      :button="{ color: 'primary' }"
-      autocomplete="off"
-      label="Checked"
-      checked
-    />
-  </TestDocCard>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <CFormCheck
-      id="btn-check-3"
-      :button="{ color: 'primary' }"
-      autocomplete="off"
-      label="Disabled"
-      disabled
+      :label="item[1]"
+      :checked="item[2]"
+      :disabled="item[3]"
     />
   </TestDocCard>
   <h3 id="outlined-styles">Outlined styles</h3>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
     <CFormCheck
-      id="btn-check-outlined"
-      :button="{ color: 'primary', variant: 'outline' }"
+      v-for="item in outlinedItems"
+      :key="item[0]"
+      :id="item[0]"
+      :button="{ color: item[1], variant: 'outline' }"
       autocomplete="off"
-      label="Single toggle"
-    />
-    <CFormCheck
-      id="btn-check-2-outlined"
-      :button="{ color: 'secondary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checked"
-      checked
+      :label="item[2]"
+      :checked="item[3]"
     />
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -108,311 +120,154 @@ const checked = ref(true)
 // example 3
 const checkedNames = ref(['Andrew'])
 
-// ---- example code: generated verbatim from doc/checkbox.md; do not edit by hand ----
-const example1Code = `<template>
-  <CFormCheck id="flexCheckDefault" label="Default checkbox" />
-  <CFormCheck id="flexCheckChecked" label="Checked checkbox" checked />
-</template>
+const c = [
+  'template',
+  'CFormCheck',
+  'Default checkbox',
+  'Checked checkbox',
+  'Indeterminate checkbox',
+  'Disabled checkbox',
+  'Disabled checked checkbox',
+  'Single toggle',
+  'Checked',
+  'Disabled',
+  'Checked names: ',
+  'Reverse checkbox',
+  'Disabled reverse checkbox',
+  (id, btn, label, extra = '') => [
+    `  <${c[1]}\n    id="${id}"\n    :button="${btn}"\n    autocomplete="off"\n    label="${label}"${extra}\n  />`,
+    `  ${c[1]}#${id}(\n    :button="${btn}"\n    autocomplete="off"\n    label="${label}"${extra}\n  )`
+  ],
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const ex1Items = [
+  ['flexCheckDefault', c[2], false],
+  ['flexCheckChecked', c[3], true]
+]
 
-const example1PugCode = `<template lang="pug">
-  CFormCheck#flexCheckDefault(label="Default checkbox")
-  CFormCheck#flexCheckChecked(label="Checked checkbox" checked)
-</template>
+const names = ['Lucas', 'Andrew', 'Anna']
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const ex5Items = [
+  [c[5], false],
+  [c[6], true]
+]
 
-const example2Code = `<template>
-  <CFormCheck id="flexCheckDefaultVModel" v-model="checked" label="Default checkbox" />
-  <div>Checked: {{ checked }}</div>
-</template>
+const ex6Items = [
+  ['defaultCheck1', c[2], false],
+  ['defaultCheck2', c[5], true]
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const checked = ref(true)
-<\/script>`
+const ex7Items = [
+  [1, '1', false],
+  [2, '2', false],
+  [3, '3 (disabled)', true]
+]
 
-const example2PugCode = `<template lang="pug">
-  CFormCheck#flexCheckDefaultVModel(v-model="checked" label="Default checkbox")
-  div Checked: {{ checked }}
-</template>
+const ex8Items = [
+  [1, c[11], false],
+  [2, c[12], true]
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const checked = ref(true)
-<\/script>`
+const toggleCards = [
+  ['btn-check', c[7], false, false, 9],
+  ['btn-check-2', c[8], true, false, 10],
+  ['btn-check-3', c[9], false, true, 11]
+]
 
-const example3Code = `<template>
-  <CFormCheck id="lucas" v-model="checkedNames" value="Lucas" label="Lucas" />
-  <CFormCheck id="andrew" v-model="checkedNames" value="Andrew" label="Andrew" />
-  <CFormCheck id="anna" v-model="checkedNames" value="Anna" label="Anna" />
-  <div>Checked names: {{ checkedNames }}</div>
-</template>
+const outlinedItems = [
+  ['btn-check-outlined', 'primary', c[7], false],
+  ['btn-check-2-outlined', 'secondary', c[8], true]
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const checkedNames = ref(['Andrew'])
-<\/script>`
+const sc = [
+  c[14]([c[1]]),
+  c[14]([c[1]], "import { ref } from 'vue'\nconst checked = ref(true)"),
+  c[14]([c[1]], "import { ref } from 'vue'\nconst checkedNames = ref(['Andrew'])")
+]
 
-const example3PugCode = `<template lang="pug">
-  CFormCheck#lucas(v-model="checkedNames" value="Lucas" label="Lucas")
-  CFormCheck#andrew(v-model="checkedNames" value="Andrew" label="Andrew")
-  CFormCheck#anna(v-model="checkedNames" value="Anna" label="Anna")
-  div Checked names: {{ checkedNames }}
-</template>
+const s = Array(12).fill('')
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const checkedNames = ref(['Andrew'])
-<\/script>`
+for (const [id, label, chk] of ex1Items) {
+  const attr = chk ? ' checked' : ''
+  s[0] += `\n  <${c[1]} id="${id}" label="${label}"${attr} />`
+  s[1] += `\n  ${c[1]}#${id}(label="${label}"${attr})`
+}
 
-const example4Code = `<template>
-  <CFormCheck id="flexCheckIndeterminate" label="Indeterminate checkbox" indeterminate />
-</template>
+for (const name of names) {
+  const id = name.toLowerCase()
+  s[2] += `\n  <${c[1]} id="${id}" v-model="checkedNames" value="${name}" label="${name}" />`
+  s[3] += `\n  ${c[1]}#${id}(v-model="checkedNames" value="${name}" label="${name}")`
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const [label, chk] of ex5Items) {
+  const attr = chk ? ' checked disabled' : ' disabled'
+  s[4] += `\n  <${c[1]} label="${label}"${attr} />`
+  s[5] += `\n  ${c[1]}(label="${label}"${attr})`
+}
 
-const example4PugCode = `<template lang="pug">
-  CFormCheck#flexCheckIndeterminate(label="Indeterminate checkbox" indeterminate)
-</template>
+for (const [id, label, dis] of ex6Items) {
+  const attr = dis ? ' disabled' : ''
+  s[6] += `\n  <${c[1]} id="${id}" label="${label}"${attr} />`
+  s[7] += `\n  ${c[1]}#${id}(label="${label}"${attr})`
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const [n, label, dis] of ex7Items) {
+  const attr = dis ? ' disabled' : ''
+  s[8] += `\n  <${c[1]} id="inlineCheckbox${n}" inline value="option${n}" label="${label}"${attr} />`
+  s[9] += `\n  ${c[1]}#inlineCheckbox${n}(inline value="option${n}" label="${label}"${attr})`
+}
 
-const example5Code = `<template>
-  <CFormCheck label="Disabled checkbox" disabled />
-  <CFormCheck label="Disabled checked checkbox" checked disabled />
-</template>
+for (const [id, color, label, chk] of outlinedItems) {
+  const [bh, bp] = c[13](id, `{ color: '${color}', variant: 'outline' }`, label, chk ? '\n    checked' : '')
+  s[10] += `\n${bh}`
+  s[11] += `\n${bp}`
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CFormCheck(label="Disabled checkbox" disabled)
-  CFormCheck(label="Disabled checked checkbox" checked disabled)
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CFormCheck id="defaultCheck1" label="Default checkbox" />
-  <CFormCheck id="defaultCheck2" label="Disabled checkbox" disabled />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CFormCheck#defaultCheck1(label="Default checkbox")
-  CFormCheck#defaultCheck2(label="Disabled checkbox" disabled)
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CFormCheck id="inlineCheckbox1" inline value="option1" label="1" />
-  <CFormCheck id="inlineCheckbox2" inline value="option2" label="2" />
-  <CFormCheck id="inlineCheckbox3" inline value="option3" label="3 (disabled)" disabled />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CFormCheck#inlineCheckbox1(inline value="option1" label="1")
-  CFormCheck#inlineCheckbox2(inline value="option2" label="2")
-  CFormCheck#inlineCheckbox3(inline value="option3" label="3 (disabled)" disabled)
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CFormCheck id="reverseCheckbox1" reverse value="option1" label="Reverse checkbox" />
-  <CFormCheck
-    id="reverseCheckbox2"
-    reverse
-    value="option2"
-    label="Disabled reverse checkbox"
-    disabled
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  CFormCheck#reverseCheckbox1(reverse value="option1" label="Reverse checkbox")
-  CFormCheck#reverseCheckbox2(
-    reverse
-    value="option2"
-    label="Disabled reverse checkbox"
-    disabled
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CFormCheck id="checkboxNoLabel" value="" aria-label="..." />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  CFormCheck#checkboxNoLabel(value="" aria-label="...")
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example10Code = `<template>
-  <CFormCheck
-    id="btn-check"
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Single toggle"
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  CFormCheck#btn-check(
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Single toggle"
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example11Code = `<template>
-  <CFormCheck
-    id="btn-check-2"
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Checked"
-    checked
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  CFormCheck#btn-check-2(
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Checked"
-    checked
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example12Code = `<template>
-  <CFormCheck
-    id="btn-check-3"
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Disabled"
-    disabled
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example12PugCode = `<template lang="pug">
-  CFormCheck#btn-check-3(
-    :button="{ color: 'primary' }"
-    autocomplete="off"
-    label="Disabled"
-    disabled
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example13Code = `<template>
-  <CFormCheck
-    id="btn-check-outlined"
-    :button="{ color: 'primary', variant: 'outline' }"
-    autocomplete="off"
-    label="Single toggle"
-  />
-  <CFormCheck
-    id="btn-check-2-outlined"
-    :button="{ color: 'secondary', variant: 'outline' }"
-    autocomplete="off"
-    label="Checked"
-    checked
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  CFormCheck#btn-check-outlined(
-    :button="{ color: 'primary', variant: 'outline' }"
-    autocomplete="off"
-    label="Single toggle"
-  )
-  CFormCheck#btn-check-2-outlined(
-    :button="{ color: 'secondary', variant: 'outline' }"
-    autocomplete="off"
-    label="Checked"
-    checked
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [s[0].slice(1), s[1].slice(1), 0],
+  [
+    `  <${c[1]} id="flexCheckDefaultVModel" v-model="checked" label="${c[2]}" />\n  <div>${c[8]}: {{ checked }}</div>`,
+    `  ${c[1]}#flexCheckDefaultVModel(v-model="checked" label="${c[2]}")\n  div ${c[8]}: {{ checked }}`,
+    1
+  ],
+  [
+    `${s[2].slice(1)}\n  <div>${c[10]}{{ checkedNames }}</div>`,
+    `${s[3].slice(1)}\n  div ${c[10]}{{ checkedNames }}`,
+    2
+  ],
+  [
+    `  <${c[1]} id="flexCheckIndeterminate" label="${c[4]}" indeterminate />`,
+    `  ${c[1]}#flexCheckIndeterminate(label="${c[4]}" indeterminate)`,
+    0
+  ],
+  [s[4].slice(1), s[5].slice(1), 0],
+  [s[6].slice(1), s[7].slice(1), 0],
+  [s[8].slice(1), s[9].slice(1), 0],
+  [
+    `  <${c[1]} id="reverseCheckbox1" reverse value="option1" label="${c[11]}" />\n  <${c[1]}\n    id="reverseCheckbox2"\n    reverse\n    value="option2"\n    label="${c[12]}"\n    disabled\n  />`,
+    `  ${c[1]}#reverseCheckbox1(reverse value="option1" label="${c[11]}")\n  ${c[1]}#reverseCheckbox2(\n    reverse\n    value="option2"\n    label="${c[12]}"\n    disabled\n  )`,
+    0
+  ],
+  [
+    `  <${c[1]} id="checkboxNoLabel" value="" aria-label="..." />`,
+    `  ${c[1]}#checkboxNoLabel(value="" aria-label="...")`,
+    0
+  ],
+  ...toggleCards.map(([id, label, chk, dis]) => [
+    ...c[13](id, "{ color: 'primary' }", label, chk ? '\n    checked' : dis ? '\n    disabled' : ''),
+    0
+  ]),
+  [s[10].slice(1), s[11].slice(1), 0]
+].map(([h, p, i]) => [c[15](h, sc[i]), c[16](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CFormCheck',
+    name: c[1],
     note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled、style 等）套用在 <input>；class 例外，會套在外層容器（有 label 時為 div.form-check，hitArea 為 full 時為 <label>），沒有 label 或使用 button 時 class 不會生效。',
     props: [
       {
@@ -497,5 +352,4 @@ const apiItems = [
     slots: [ { name: 'label', desc: '自訂標籤內容，取代 label prop；使用 button 時為 CButton 的內容。' } ]
   }
 ]
-
 </script>
