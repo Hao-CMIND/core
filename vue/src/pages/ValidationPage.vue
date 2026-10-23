@@ -1,38 +1,29 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm
-      class="row g-3 needs-validation"
+      :class="c[45]"
       novalidate
       :validated="validatedCustom01"
       @submit="handleSubmitCustom01"
     >
-      <CCol md="4">
+      <CCol v-for="item in topInputs[0]" :key="item.id" md="4">
         <CFormInput
-          id="validationCustom01"
-          feedback-valid="Looks good!"
-          label="First name"
+          :id="item.id"
+          :feedback-valid="c[13]"
+          :label="item.label"
           required
-          value="Mark"
+          :value="item.value"
         />
       </CCol>
       <CCol md="4">
-        <CFormInput
-          id="validationCustom02"
-          feedback-valid="Looks good!"
-          label="Email"
-          value="Otto"
-          required
-        />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationCustomUsername">Username</CFormLabel>
-        <CInputGroup class="has-validation">
-          <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
+        <CFormLabel for="validationCustomUsername">{{ c[18] }}</CFormLabel>
+        <CInputGroup :class="c[46]">
+          <CInputGroupText :id="c[47]">@</CInputGroupText>
           <CFormInput
             id="validationCustomUsername"
-            aria-describedby="inputGroupPrepend"
-            feedback-invalid="Please choose a username."
+            :aria-describedby="c[47]"
+            :feedback-invalid="c[19]"
             required
           />
         </CInputGroup>
@@ -40,8 +31,8 @@
       <CCol md="6">
         <CFormInput
           id="validationCustom03"
-          feedback-invalid="Please provide a valid city."
-          label="City"
+          :feedback-invalid="c[20]"
+          :label="c[21]"
           required
         />
       </CCol>
@@ -49,65 +40,56 @@
         <CFormSelect
           id="validationCustom04"
           aria-describedby="validationCustom04Feedback"
-          feedback-invalid="Please select a valid state."
-          label="State"
+          :feedback-invalid="c[22]"
+          :label="c[23]"
           required
         >
-          <option selected="" disabled="" value="">Choose...</option>
+          <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
         </CFormSelect>
       </CCol>
       <CCol md="3">
         <CFormInput
           id="validationCustom05"
-          feedback-invalid="Please provide a valid zip."
-          label="Zip"
+          :feedback-invalid="c[25]"
+          :label="c[26]"
           required
         />
       </CCol>
       <CCol xs="12">
         <CFormCheck
           id="invalidCheck"
-          feedback-invalid="You must agree before submitting."
-          label="Agree to terms and conditions"
+          :feedback-invalid="c[27]"
+          :label="c[28]"
           required
           type="checkbox"
         />
       </CCol>
       <CCol xs="12">
-        <CButton color="primary" type="submit">Submit form</CButton>
+        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
       </CCol>
     </CForm>
   </TestDocCard>
   <h2 id="browser-defaults">Browser defaults</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CForm class="row g-3" @submit.prevent>
-      <CCol md="4">
+      <CCol v-for="item in topInputs[1]" :key="item.id" md="4">
         <CFormInput
-          id="validationDefault01"
-          feedback-valid="Looks good!"
-          label="First name"
+          :id="item.id"
+          :feedback-valid="c[13]"
+          :label="item.label"
           required
-          value="Mark"
+          :value="item.value"
         />
       </CCol>
       <CCol md="4">
-        <CFormInput
-          id="validationDefault02"
-          feedback-valid="Looks good!"
-          label="Email"
-          value="Otto"
-          required
-        />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationDefaultUsername">Username</CFormLabel>
-        <CInputGroup class="has-validation">
-          <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
+        <CFormLabel for="validationDefaultUsername">{{ c[18] }}</CFormLabel>
+        <CInputGroup :class="c[46]">
+          <CInputGroupText :id="c[47]">@</CInputGroupText>
           <CFormInput
             id="validationDefaultUsername"
-            aria-describedby="inputGroupPrepend"
-            feedback-invalid="Please choose a username."
+            :aria-describedby="c[47]"
+            :feedback-invalid="c[19]"
             required
           />
         </CInputGroup>
@@ -115,8 +97,8 @@
       <CCol md="6">
         <CFormInput
           id="validationDefault03"
-          feedback-invalid="Please provide a valid city."
-          label="City"
+          :feedback-invalid="c[20]"
+          :label="c[21]"
           required
         />
       </CCol>
@@ -124,67 +106,57 @@
         <CFormSelect
           id="validationDefault04"
           aria-describedby="validationDefault04Feedback"
-          feedback-invalid="Please select a valid state."
-          label="State"
+          :feedback-invalid="c[22]"
+          :label="c[23]"
           required
         >
-          <option selected="" disabled="" value="">Choose...</option>
+          <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
         </CFormSelect>
       </CCol>
       <CCol md="3">
         <CFormInput
           id="validationDefault05"
-          feedback-invalid="Please provide a valid zip."
-          label="Zip"
+          :feedback-invalid="c[25]"
+          :label="c[26]"
           required
         />
       </CCol>
       <CCol xs="12">
         <CFormCheck
           id="invalidCheck"
-          feedback-invalid="You must agree before submitting."
-          label="Agree to terms and conditions"
+          :feedback-invalid="c[27]"
+          :label="c[28]"
           required
           type="checkbox"
         />
       </CCol>
       <CCol xs="12">
-        <CButton color="primary" type="submit">Submit form</CButton>
+        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
       </CCol>
     </CForm>
   </TestDocCard>
   <h2 id="custom-validation">Custom validation</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CForm class="row g-3 needs-validation" @submit.prevent>
-      <CCol md="4">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CForm :class="c[45]" @submit.prevent>
+      <CCol v-for="item in topInputs[2]" :key="item.id" md="4">
         <CFormInput
-          id="validationServer01"
-          feedback="Looks good!"
-          label="Email"
+          :id="item.id"
+          :feedback="c[13]"
+          :label="item.label"
           required
           valid
-          value="name@surname.com"
+          :value="item.value"
         />
       </CCol>
       <CCol md="4">
-        <CFormInput
-          id="validationServer02"
-          feedback="Looks good!"
-          label="Repeat email"
-          required
-          valid
-          value="name@surname.com"
-        />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationServerUsername">Username</CFormLabel>
-        <CInputGroup class="has-validation">
+        <CFormLabel for="validationServerUsername">{{ c[18] }}</CFormLabel>
+        <CInputGroup :class="c[46]">
           <CInputGroupText id="inputGroupPrepend03">@</CInputGroupText>
           <CFormInput
             id="validationServerUsername"
             aria-describedby="inputGroupPrepend03"
-            feedback="Please choose a username."
+            :feedback="c[19]"
             invalid
             required
           />
@@ -193,27 +165,27 @@
       <CCol md="6">
         <CFormInput
           id="validationServer03"
-          feedback="Please provide a valid city."
+          :feedback="c[20]"
           invalid
-          label="City"
+          :label="c[21]"
           required
         />
       </CCol>
       <CCol md="3">
         <CFormSelect
           id="validationServer04"
-          feedback="Please provide a valid city."
+          :feedback="c[20]"
           invalid
-          label="State"
+          :label="c[23]"
         >
-          <option disabled>Choose...</option>
+          <option disabled>{{ c[24] }}</option>
           <option>...</option>
         </CFormSelect>
       </CCol>
       <CCol md="3">
         <CFormInput
           id="validationServer05"
-          feedback="Please provide a valid zip."
+          :feedback="c[25]"
           invalid
           label="zip"
           required
@@ -222,155 +194,133 @@
       <CCol xs="12">
         <CFormCheck
           id="invalidCheck"
-          feedback-invalid="You must agree before submitting."
+          :feedback-invalid="c[27]"
           invalid
-          label="Agree to terms and conditions"
+          :label="c[28]"
           required
           type="checkbox"
         />
       </CCol>
       <CCol xs="12">
-        <CButton color="primary" type="submit">Submit form</CButton>
+        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
       </CCol>
     </CForm>
   </TestDocCard>
   <h2 id="supported-elements">Supported elements</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CForm :validated="true">
       <div class="mb-3">
         <CFormTextarea
           id="validationTextarea"
-          feedback-invalid="Please enter a message in the textarea."
-          label="Textarea"
-          placeholder="Required example textarea"
+          :feedback-invalid="c[33]"
+          :label="c[34]"
+          :placeholder="c[35]"
           required
         />
       </div>
       <CFormCheck
-        id="validationFormCheck1"
-        class="mb-3"
-        label="Check this checkbox"
-        feedback-invalid="Example invalid feedback text"
-        required
-      />
-      <CFormCheck
-        id="validationFormCheck2"
-        type="radio"
-        name="radio-stacked"
-        label="Check this checkbox"
-        required
-      />
-      <CFormCheck
-        id="validationFormCheck3"
-        class="mb-3"
-        type="radio"
-        name="radio-stacked"
-        label="Or toggle this other radio"
-        feedback-invalid="More example invalid feedback text"
+        v-for="chk in checkItems"
+        :key="chk.id"
+        :id="chk.id"
+        :class="chk.cls"
+        :type="chk.type"
+        :name="chk.name"
+        :label="chk.label"
+        :feedback-invalid="chk.feedback"
         required
       />
       <div class="mb-3">
         <CFormSelect
-          feedback-invalid="Example invalid select feedback"
-          aria-label="select example"
+          :feedback-invalid="c[40]"
+          :aria-label="c[41]"
           required
         >
-          <option selected="" value="">Open this select menu</option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
+          <option selected="" value="">{{ c[42] }}</option>
+          <option v-for="opt in selectOpts" :key="opt.value" :value="opt.value">
+            {{ opt.label }}
+          </option>
         </CFormSelect>
       </div>
       <div class="mb-3">
         <CFormInput
           id="validationTextarea"
           type="file"
-          feedback-invalid="Example invalid form file feedback"
-          aria-label="file example"
+          :feedback-invalid="c[43]"
+          :aria-label="c[44]"
           required
         />
       </div>
       <div class="mb-3">
-        <CButton type="submit" color="primary" disabled>Submit form</CButton>
+        <CButton type="submit" color="primary" disabled>{{ c[29] }}</CButton>
       </div>
     </CForm>
   </TestDocCard>
   <h2 id="tooltips">Tooltips</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <CForm
-      class="row g-3 needs-validation"
+      :class="c[45]"
       novalidate
       :validated="validatedTooltip01"
       @submit="handleSubmitTooltip01"
     >
-      <CCol md="4" class="position-relative">
+      <CCol v-for="item in topInputs[3]" :key="item.id" md="4" :class="c[48]">
         <CFormInput
-          id="validationTooltip01"
-          feedback-valid="Looks good!"
-          label="First name"
+          :id="item.id"
+          :feedback-valid="c[13]"
+          :label="item.label"
           required
           tooltip-feedback
-          value="Mark"
+          :value="item.value"
         />
       </CCol>
-      <CCol md="4" class="position-relative">
-        <CFormInput
-          id="validationTooltip02"
-          feedback-valid="Looks good!"
-          label="Last name"
-          required
-          tooltip-feedback
-          value="Otto"
-        />
-      </CCol>
-      <CCol md="4" class="position-relative">
-        <CFormLabel for="validationTooltipUsername">Username</CFormLabel>
-        <CInputGroup class="has-validation">
-          <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
+      <CCol md="4" :class="c[48]">
+        <CFormLabel for="validationTooltipUsername">{{ c[18] }}</CFormLabel>
+        <CInputGroup :class="c[46]">
+          <CInputGroupText :id="c[47]">@</CInputGroupText>
           <CFormInput
             id="validationTooltipUsername"
             aria-describedby="inputGroupPrependFeedback"
-            feedback-invalid="Please choose a username."
+            :feedback-invalid="c[19]"
             required
             tooltip-feedback
           />
         </CInputGroup>
       </CCol>
-      <CCol md="6" class="position-relative">
+      <CCol md="6" :class="c[48]">
         <CFormInput
           id="validationTooltip03"
           aria-describedby="validationTooltip03Feedback"
-          feedback-invalid="Please provide a valid city."
-          label="City"
+          :feedback-invalid="c[20]"
+          :label="c[21]"
           required
           tooltip-feedback
         />
       </CCol>
-      <CCol md="3" class="position-relative">
+      <CCol md="3" :class="c[48]">
         <CFormSelect
           id="validationTooltip04"
           aria-describedby="validationTooltip04Feedback"
-          feedback-invalid="Please select a valid state."
-          label="State"
+          :feedback-invalid="c[22]"
+          :label="c[23]"
           required
           tooltip-feedback
         >
-          <option selected="" disabled="" value="">Choose...</option>
+          <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
         </CFormSelect>
       </CCol>
-      <CCol md="3" class="position-relative">
+      <CCol md="3" :class="c[48]">
         <CFormInput
           id="validationTooltip05"
           aria-describedby="validationTooltip05Feedback"
-          feedback-invalid="Please provide a valid zip."
-          label="Zip"
+          :feedback-invalid="c[25]"
+          :label="c[26]"
           required
           tooltip-feedback
         />
       </CCol>
-      <CCol xs="12" class="position-relative">
-        <CButton color="primary" type="submit">Submit form</CButton>
+      <CCol xs="12" :class="c[48]">
+        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
       </CCol>
     </CForm>
   </TestDocCard>
@@ -392,768 +342,445 @@ import CFormCheck from '@/coreui/components/CFormCheck.vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CFormTextarea from '@/coreui/components/CFormTextarea.vue'
 
-// example 1
+const c = [
+  'template',
+  'CForm',
+  'CCol',
+  'CFormInput',
+  'CFormLabel',
+  'CInputGroup',
+  'CInputGroupText',
+  'CFormSelect',
+  'CFormCheck',
+  'CButton',
+  'CFormTextarea',
+  'CFormFeedback',
+  'CFormControlValidation',
+  'Looks good!',
+  'First name',
+  'Mark',
+  'Email',
+  'Otto',
+  'Username',
+  'Please choose a username.',
+  'Please provide a valid city.',
+  'City',
+  'Please select a valid state.',
+  'State',
+  'Choose...',
+  'Please provide a valid zip.',
+  'Zip',
+  'You must agree before submitting.',
+  'Agree to terms and conditions',
+  'Submit form',
+  'name@surname.com',
+  'Repeat email',
+  'Last name',
+  'Please enter a message in the textarea.',
+  'Textarea',
+  'Required example textarea',
+  'Check this checkbox',
+  'Example invalid feedback text',
+  'Or toggle this other radio',
+  'More example invalid feedback text',
+  'Example invalid select feedback',
+  'select example',
+  'Open this select menu',
+  'Example invalid form file feedback',
+  'file example',
+  'row g-3 needs-validation',
+  'has-validation',
+  'inputGroupPrepend',
+  'position-relative',
+  (list, multi = true, extra = '') =>
+    `<script setup>\nimport {${multi ? `\n  ${list.join(',\n  ')},\n` : ` ${list.join(', ')} `}} from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (name, nl = '') =>
+    `import { ref } from 'vue'\nconst validated${name}01 = ref()\nconst handleSubmit${name}01 = (event) => {\n  const form = event.currentTarget\n  if (form.checkValidity() === false) {\n    event.preventDefault()\n    event.stopPropagation()\n  }\n${nl}  validated${name}01.value = true\n}`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const topInputs = [
+  [
+    { id: 'validationCustom01', label: c[14], value: c[15] },
+    { id: 'validationCustom02', label: c[16], value: c[17] }
+  ],
+  [
+    { id: 'validationDefault01', label: c[14], value: c[15] },
+    { id: 'validationDefault02', label: c[16], value: c[17] }
+  ],
+  [
+    { id: 'validationServer01', label: c[16], value: c[30] },
+    { id: 'validationServer02', label: c[31], value: c[30] }
+  ],
+  [
+    { id: 'validationTooltip01', label: c[14], value: c[15] },
+    { id: 'validationTooltip02', label: c[32], value: c[17] }
+  ]
+]
+
+const checkItems = [
+  { id: 'validationFormCheck1', cls: 'mb-3', label: c[36], feedback: c[37] },
+  { id: 'validationFormCheck2', type: 'radio', name: 'radio-stacked', label: c[36] },
+  {
+    id: 'validationFormCheck3',
+    cls: 'mb-3',
+    type: 'radio',
+    name: 'radio-stacked',
+    label: c[38],
+    feedback: c[39]
+  }
+]
+
+const selectOpts = [
+  { value: '1', label: 'One' },
+  { value: '2', label: 'Two' },
+  { value: '3', label: 'Three' }
+]
+
 const validatedCustom01 = ref()
-const handleSubmitCustom01 = (event) => {
-  const form = event.currentTarget
-  if (form.checkValidity() === false) {
-    event.preventDefault()
-    event.stopPropagation()
-  }
-  validatedCustom01.value = true
-  // live demo only: never really submit (a valid submit would reload the app)
-  event.preventDefault()
-}
-
-// example 5
 const validatedTooltip01 = ref()
-const handleSubmitTooltip01 = (event) => {
+const createSubmitHandler = (targetRef) => (event) => {
   const form = event.currentTarget
   if (form.checkValidity() === false) {
     event.preventDefault()
     event.stopPropagation()
   }
-
-  validatedTooltip01.value = true
-  // live demo only: never really submit (a valid submit would reload the app)
+  targetRef.value = true
   event.preventDefault()
 }
+const handleSubmitCustom01 = createSubmitHandler(validatedCustom01)
+const handleSubmitTooltip01 = createSubmitHandler(validatedTooltip01)
 
-// ---- example code: generated verbatim from doc/validation.md; do not edit by hand ----
-const example1Code = `<template>
-  <CForm
-    class="row g-3 needs-validation"
+const baseImports = c.slice(1, 10)
+const sc = [
+  c[49](baseImports, true, c[50]('Custom')),
+  c[49](baseImports),
+  c[49]([c[1], c[10], c[8], c[7], c[3], c[9]], false),
+  c[49]([...c.slice(1, 8), c[9]], true, c[50]('Tooltip', '\n'))
+]
+
+const s = Array(12).fill('')
+const prefixes = ['Custom', 'Default', 'Tooltip']
+
+for (let i = 0; i < 3; i++) {
+  const pfx = prefixes[i]
+  const isTip = i === 2
+  const colCls = isTip ? ` class="${c[48]}"` : ''
+  const pColCls = isTip ? `.${c[48]}` : ''
+  const tipH = isTip ? '\n        tooltip-feedback' : ''
+  const tipP = isTip ? ' tooltip-feedback' : ''
+  const desc03 = isTip ? '\n        aria-describedby="validationTooltip03Feedback"' : ''
+  const pDesc03 = isTip ? 'aria-describedby="validationTooltip03Feedback" ' : ''
+  const desc05 = isTip ? '\n        aria-describedby="validationTooltip05Feedback"' : ''
+  const pDesc05 = isTip ? 'aria-describedby="validationTooltip05Feedback" ' : ''
+
+  s[i * 2] = `    <${c[2]} md="4"${colCls}>
+      <${c[3]}
+        id="validation${pfx}01"
+        feedback-valid="${c[13]}"
+        label="${c[14]}"
+        required${tipH}
+        value="${c[15]}"
+      />
+    </${c[2]}>
+    <${c[2]} md="4"${colCls}>
+      <${c[3]}
+        id="validation${pfx}02"
+        feedback-valid="${c[13]}"
+        label="${isTip ? c[32] : c[16]}"
+        ${isTip ? `required\n        tooltip-feedback\n        value="${c[17]}"` : `value="${c[17]}"\n        required`}
+      />
+    </${c[2]}>
+    <${c[2]} md="4"${colCls}>
+      <${c[4]} for="validation${pfx}Username">${c[18]}</${c[4]}>
+      <${c[5]} class="${c[46]}">
+        <${c[6]} id="${c[47]}">@</${c[6]}>
+        <${c[3]}
+          id="validation${pfx}Username"
+          aria-describedby="${c[47]}${isTip ? 'Feedback' : ''}"
+          feedback-invalid="${c[19]}"
+          required${isTip ? '\n          tooltip-feedback' : ''}
+        />
+      </${c[5]}>
+    </${c[2]}>
+    <${c[2]} md="6"${colCls}>
+      <${c[3]}
+        id="validation${pfx}03"${desc03}
+        feedback-invalid="${c[20]}"
+        label="${c[21]}"
+        required${tipH}
+      />
+    </${c[2]}>
+    <${c[2]} md="3"${colCls}>
+      <${c[7]}
+        id="validation${pfx}04"
+        aria-describedby="validation${pfx}04Feedback"
+        feedback-invalid="${c[22]}"
+        label="${c[23]}"
+        required${tipH}
+      >
+        <option selected="" disabled="" value="">${c[24]}</option>
+        <option>...</option>
+      </${c[7]}>
+    </${c[2]}>
+    <${c[2]} md="3"${colCls}>
+      <${c[3]}
+        id="validation${pfx}05"${desc05}
+        feedback-invalid="${c[25]}"
+        label="${c[26]}"
+        required${tipH}
+      />
+    </${c[2]}>${
+      isTip
+        ? ''
+        : `\n    <${c[2]} xs="12">
+      <${c[8]}
+        id="invalidCheck"
+        feedback-invalid="${c[27]}"
+        label="${c[28]}"
+        required
+        type="checkbox"
+      />
+    </${c[2]}>`
+    }
+    <${c[2]} xs="12"${colCls}>
+      <${c[9]} color="primary" type="submit">${c[29]}</${c[9]}>
+    </${c[2]}>`
+
+  s[i * 2 + 1] = `    ${c[2]}${pColCls}(md="4")
+      ${c[3]}#validation${pfx}01(feedback-valid="${c[13]}" label="${c[14]}" required${tipP} value="${c[15]}")
+    ${c[2]}${pColCls}(md="4")
+      ${c[3]}#validation${pfx}02(feedback-valid="${c[13]}" label="${isTip ? c[32] : c[16]}" ${isTip ? `required tooltip-feedback value="${c[17]}"` : `value="${c[17]}" required`})
+    ${c[2]}${pColCls}(md="4")
+      ${c[4]}(for="validation${pfx}Username") ${c[18]}
+      ${c[5]}.${c[46]}
+        ${c[6]}#${c[47]} @
+        ${c[3]}#validation${pfx}Username(aria-describedby="${c[47]}${isTip ? 'Feedback' : ''}" feedback-invalid="${c[19]}" required${tipP})
+    ${c[2]}${pColCls}(md="6")
+      ${c[3]}#validation${pfx}03(${pDesc03}feedback-invalid="${c[20]}" label="${c[21]}" required${tipP})
+    ${c[2]}${pColCls}(md="3")
+      ${c[7]}#validation${pfx}04(aria-describedby="validation${pfx}04Feedback" feedback-invalid="${c[22]}" label="${c[23]}" required${tipP})
+        option(selected="" disabled="" value="") ${c[24]}
+        option ...
+    ${c[2]}${pColCls}(md="3")
+      ${c[3]}#validation${pfx}05(${pDesc05}feedback-invalid="${c[25]}" label="${c[26]}" required${tipP})${
+        isTip
+          ? ''
+          : `\n    ${c[2]}(xs="12")
+      ${c[8]}#invalidCheck(feedback-invalid="${c[27]}" label="${c[28]}" required type="checkbox")`
+      }
+    ${c[2]}${pColCls}(xs="12")
+      ${c[9]}(color="primary" type="submit") ${c[29]}`
+}
+
+for (const item of topInputs[2]) {
+  s[6] += `\n    <${c[2]} md="4">
+      <${c[3]}
+        id="${item.id}"
+        feedback="${c[13]}"
+        label="${item.label}"
+        required
+        valid
+        value="${item.value}"
+      />
+    </${c[2]}>`
+  s[7] += `\n    ${c[2]}(md="4")
+      ${c[3]}#${item.id}(feedback="${c[13]}" label="${item.label}" required valid value="${item.value}")`
+}
+
+for (const chk of checkItems) {
+  s[8] += `\n    <${c[8]}\n      id="${chk.id}"${chk.cls ? `\n      class="${chk.cls}"` : ''}${chk.type ? `\n      type="${chk.type}"\n      name="${chk.name}"` : ''}\n      label="${chk.label}"${chk.feedback ? `\n      feedback-invalid="${chk.feedback}"` : ''}\n      required\n    />`
+  s[9] += `\n    ${c[8]}#${chk.id}${chk.cls ? `.${chk.cls}` : ''}(${chk.type ? `type="${chk.type}" name="${chk.name}" ` : ''}label="${chk.label}"${chk.feedback ? ` feedback-invalid="${chk.feedback}"` : ''} required)`
+}
+
+for (const opt of selectOpts) {
+  s[10] += `\n        <option value="${opt.value}">${opt.label}</option>`
+  s[11] += `\n        option(value="${opt.value}") ${opt.label}`
+}
+
+const ex = [
+  [
+    `  <${c[1]}
+    class="${c[45]}"
     novalidate
     :validated="validatedCustom01"
     @submit="handleSubmitCustom01"
-  >
-    <CCol md="4">
-      <CFormInput
-        id="validationCustom01"
-        feedback-valid="Looks good!"
-        label="First name"
-        required
-        value="Mark"
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormInput
-        id="validationCustom02"
-        feedback-valid="Looks good!"
-        label="Email"
-        value="Otto"
-        required
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormLabel for="validationCustomUsername">Username</CFormLabel>
-      <CInputGroup class="has-validation">
-        <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
-        <CFormInput
-          id="validationCustomUsername"
-          aria-describedby="inputGroupPrepend"
-          feedback-invalid="Please choose a username."
-          required
-        />
-      </CInputGroup>
-    </CCol>
-    <CCol md="6">
-      <CFormInput
-        id="validationCustom03"
-        feedback-invalid="Please provide a valid city."
-        label="City"
-        required
-      />
-    </CCol>
-    <CCol md="3">
-      <CFormSelect
-        id="validationCustom04"
-        aria-describedby="validationCustom04Feedback"
-        feedback-invalid="Please select a valid state."
-        label="State"
-        required
-      >
-        <option selected="" disabled="" value="">Choose...</option>
-        <option>...</option>
-      </CFormSelect>
-    </CCol>
-    <CCol md="3">
-      <CFormInput
-        id="validationCustom05"
-        feedback-invalid="Please provide a valid zip."
-        label="Zip"
-        required
-      />
-    </CCol>
-    <CCol xs="12">
-      <CFormCheck
-        id="invalidCheck"
-        feedback-invalid="You must agree before submitting."
-        label="Agree to terms and conditions"
-        required
-        type="checkbox"
-      />
-    </CCol>
-    <CCol xs="12">
-      <CButton color="primary" type="submit">Submit form</CButton>
-    </CCol>
-  </CForm>
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const validatedCustom01 = ref()
-const handleSubmitCustom01 = (event) => {
-  const form = event.currentTarget
-  if (form.checkValidity() === false) {
-    event.preventDefault()
-    event.stopPropagation()
-  }
-  validatedCustom01.value = true
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CForm.row.g-3.needs-validation(novalidate :validated="validatedCustom01" @submit="handleSubmitCustom01")
-    CCol(md="4")
-      CFormInput#validationCustom01(feedback-valid="Looks good!" label="First name" required value="Mark")
-    CCol(md="4")
-      CFormInput#validationCustom02(feedback-valid="Looks good!" label="Email" value="Otto" required)
-    CCol(md="4")
-      CFormLabel(for="validationCustomUsername") Username
-      CInputGroup.has-validation
-        CInputGroupText#inputGroupPrepend @
-        CFormInput#validationCustomUsername(aria-describedby="inputGroupPrepend" feedback-invalid="Please choose a username." required)
-    CCol(md="6")
-      CFormInput#validationCustom03(feedback-invalid="Please provide a valid city." label="City" required)
-    CCol(md="3")
-      CFormSelect#validationCustom04(aria-describedby="validationCustom04Feedback" feedback-invalid="Please select a valid state." label="State" required)
-        option(selected="" disabled="" value="") Choose...
-        option ...
-    CCol(md="3")
-      CFormInput#validationCustom05(feedback-invalid="Please provide a valid zip." label="Zip" required)
-    CCol(xs="12")
-      CFormCheck#invalidCheck(feedback-invalid="You must agree before submitting." label="Agree to terms and conditions" required type="checkbox")
-    CCol(xs="12")
-      CButton(color="primary" type="submit") Submit form
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const validatedCustom01 = ref()
-const handleSubmitCustom01 = (event) => {
-  const form = event.currentTarget
-  if (form.checkValidity() === false) {
-    event.preventDefault()
-    event.stopPropagation()
-  }
-  validatedCustom01.value = true
-}
-<\/script>`
-
-const example2Code = `<template>
-  <CForm class="row g-3">
-    <CCol md="4">
-      <CFormInput
-        id="validationDefault01"
-        feedback-valid="Looks good!"
-        label="First name"
-        required
-        value="Mark"
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormInput
-        id="validationDefault02"
-        feedback-valid="Looks good!"
-        label="Email"
-        value="Otto"
-        required
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormLabel for="validationDefaultUsername">Username</CFormLabel>
-      <CInputGroup class="has-validation">
-        <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
-        <CFormInput
-          id="validationDefaultUsername"
-          aria-describedby="inputGroupPrepend"
-          feedback-invalid="Please choose a username."
-          required
-        />
-      </CInputGroup>
-    </CCol>
-    <CCol md="6">
-      <CFormInput
-        id="validationDefault03"
-        feedback-invalid="Please provide a valid city."
-        label="City"
-        required
-      />
-    </CCol>
-    <CCol md="3">
-      <CFormSelect
-        id="validationDefault04"
-        aria-describedby="validationDefault04Feedback"
-        feedback-invalid="Please select a valid state."
-        label="State"
-        required
-      >
-        <option selected="" disabled="" value="">Choose...</option>
-        <option>...</option>
-      </CFormSelect>
-    </CCol>
-    <CCol md="3">
-      <CFormInput
-        id="validationDefault05"
-        feedback-invalid="Please provide a valid zip."
-        label="Zip"
-        required
-      />
-    </CCol>
-    <CCol xs="12">
-      <CFormCheck
-        id="invalidCheck"
-        feedback-invalid="You must agree before submitting."
-        label="Agree to terms and conditions"
-        required
-        type="checkbox"
-      />
-    </CCol>
-    <CCol xs="12">
-      <CButton color="primary" type="submit">Submit form</CButton>
-    </CCol>
-  </CForm>
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CForm.row.g-3
-    CCol(md="4")
-      CFormInput#validationDefault01(feedback-valid="Looks good!" label="First name" required value="Mark")
-    CCol(md="4")
-      CFormInput#validationDefault02(feedback-valid="Looks good!" label="Email" value="Otto" required)
-    CCol(md="4")
-      CFormLabel(for="validationDefaultUsername") Username
-      CInputGroup.has-validation
-        CInputGroupText#inputGroupPrepend @
-        CFormInput#validationDefaultUsername(aria-describedby="inputGroupPrepend" feedback-invalid="Please choose a username." required)
-    CCol(md="6")
-      CFormInput#validationDefault03(feedback-invalid="Please provide a valid city." label="City" required)
-    CCol(md="3")
-      CFormSelect#validationDefault04(aria-describedby="validationDefault04Feedback" feedback-invalid="Please select a valid state." label="State" required)
-        option(selected="" disabled="" value="") Choose...
-        option ...
-    CCol(md="3")
-      CFormInput#validationDefault05(feedback-invalid="Please provide a valid zip." label="Zip" required)
-    CCol(xs="12")
-      CFormCheck#invalidCheck(feedback-invalid="You must agree before submitting." label="Agree to terms and conditions" required type="checkbox")
-    CCol(xs="12")
-      CButton(color="primary" type="submit") Submit form
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CForm class="row g-3 needs-validation">
-    <CCol md="4">
-      <CFormInput
-        id="validationServer01"
-        feedback="Looks good!"
-        label="Email"
-        required
-        valid
-        value="name@surname.com"
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormInput
-        id="validationServer02"
-        feedback="Looks good!"
-        label="Repeat email"
-        required
-        valid
-        value="name@surname.com"
-      />
-    </CCol>
-    <CCol md="4">
-      <CFormLabel for="validationServerUsername">Username</CFormLabel>
-      <CInputGroup class="has-validation">
-        <CInputGroupText id="inputGroupPrepend03">@</CInputGroupText>
-        <CFormInput
+  >\n${s[0]}\n  </${c[1]}>`,
+    `  ${c[1]}.row.g-3.needs-validation(novalidate :validated="validatedCustom01" @submit="handleSubmitCustom01")\n${s[1]}`,
+    0
+  ],
+  [`  <${c[1]} class="row g-3">\n${s[2]}\n  </${c[1]}>`, `  ${c[1]}.row.g-3\n${s[3]}`, 1],
+  [
+    `  <${c[1]} class="${c[45]}">${s[6]}
+    <${c[2]} md="4">
+      <${c[4]} for="validationServerUsername">${c[18]}</${c[4]}>
+      <${c[5]} class="${c[46]}">
+        <${c[6]} id="inputGroupPrepend03">@</${c[6]}>
+        <${c[3]}
           id="validationServerUsername"
           aria-describedby="inputGroupPrepend03"
-          feedback="Please choose a username."
+          feedback="${c[19]}"
           invalid
           required
         />
-      </CInputGroup>
-    </CCol>
-    <CCol md="6">
-      <CFormInput
+      </${c[5]}>
+    </${c[2]}>
+    <${c[2]} md="6">
+      <${c[3]}
         id="validationServer03"
-        feedback="Please provide a valid city."
+        feedback="${c[20]}"
         invalid
-        label="City"
+        label="${c[21]}"
         required
       />
-    </CCol>
-    <CCol md="3">
-      <CFormSelect
+    </${c[2]}>
+    <${c[2]} md="3">
+      <${c[7]}
         id="validationServer04"
-        feedback="Please provide a valid city."
+        feedback="${c[20]}"
         invalid
-        label="State"
+        label="${c[23]}"
       >
-        <option disabled>Choose...</option>
+        <option disabled>${c[24]}</option>
         <option>...</option>
-      </CFormSelect>
-    </CCol>
-    <CCol md="3">
-      <CFormInput
+      </${c[7]}>
+    </${c[2]}>
+    <${c[2]} md="3">
+      <${c[3]}
         id="validationServer05"
-        feedback="Please provide a valid zip."
+        feedback="${c[25]}"
         invalid
         label="zip"
         required
       />
-    </CCol>
-    <CCol xs="12">
-      <CFormCheck
+    </${c[2]}>
+    <${c[2]} xs="12">
+      <${c[8]}
         id="invalidCheck"
-        feedback-invalid="You must agree before submitting."
+        feedback-invalid="${c[27]}"
         invalid
-        label="Agree to terms and conditions"
+        label="${c[28]}"
         required
         type="checkbox"
       />
-    </CCol>
-    <CCol xs="12">
-      <CButton color="primary" type="submit">Submit form</CButton>
-    </CCol>
-  </CForm>
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CForm.row.g-3.needs-validation
-    CCol(md="4")
-      CFormInput#validationServer01(feedback="Looks good!" label="Email" required valid value="name@surname.com")
-    CCol(md="4")
-      CFormInput#validationServer02(feedback="Looks good!" label="Repeat email" required valid value="name@surname.com")
-    CCol(md="4")
-      CFormLabel(for="validationServerUsername") Username
-      CInputGroup.has-validation
-        CInputGroupText#inputGroupPrepend03 @
-        CFormInput#validationServerUsername(aria-describedby="inputGroupPrepend03" feedback="Please choose a username." invalid required)
-    CCol(md="6")
-      CFormInput#validationServer03(feedback="Please provide a valid city." invalid label="City" required)
-    CCol(md="3")
-      CFormSelect#validationServer04(feedback="Please provide a valid city." invalid label="State")
-        option(disabled) Choose...
+    </${c[2]}>
+    <${c[2]} xs="12">
+      <${c[9]} color="primary" type="submit">${c[29]}</${c[9]}>
+    </${c[2]}>
+  </${c[1]}>`,
+    `  ${c[1]}.row.g-3.needs-validation${s[7]}
+    ${c[2]}(md="4")
+      ${c[4]}(for="validationServerUsername") ${c[18]}
+      ${c[5]}.${c[46]}
+        ${c[6]}#inputGroupPrepend03 @
+        ${c[3]}#validationServerUsername(aria-describedby="inputGroupPrepend03" feedback="${c[19]}" invalid required)
+    ${c[2]}(md="6")
+      ${c[3]}#validationServer03(feedback="${c[20]}" invalid label="${c[21]}" required)
+    ${c[2]}(md="3")
+      ${c[7]}#validationServer04(feedback="${c[20]}" invalid label="${c[23]}")
+        option(disabled) ${c[24]}
         option ...
-    CCol(md="3")
-      CFormInput#validationServer05(feedback="Please provide a valid zip." invalid label="zip" required)
-    CCol(xs="12")
-      CFormCheck#invalidCheck(feedback-invalid="You must agree before submitting." invalid label="Agree to terms and conditions" required type="checkbox")
-    CCol(xs="12")
-      CButton(color="primary" type="submit") Submit form
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CFormCheck,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CForm :validated="true">
+    ${c[2]}(md="3")
+      ${c[3]}#validationServer05(feedback="${c[25]}" invalid label="zip" required)
+    ${c[2]}(xs="12")
+      ${c[8]}#invalidCheck(feedback-invalid="${c[27]}" invalid label="${c[28]}" required type="checkbox")
+    ${c[2]}(xs="12")
+      ${c[9]}(color="primary" type="submit") ${c[29]}`,
+    1
+  ],
+  [
+    `  <${c[1]} :validated="true">
     <div class="mb-3">
-      <CFormTextarea
+      <${c[10]}
         id="validationTextarea"
-        feedback-invalid="Please enter a message in the textarea."
-        label="Textarea"
-        placeholder="Required example textarea"
+        feedback-invalid="${c[33]}"
+        label="${c[34]}"
+        placeholder="${c[35]}"
         required
       />
-    </div>
-    <CFormCheck
-      id="validationFormCheck1"
-      class="mb-3"
-      label="Check this checkbox"
-      feedback-invalid="Example invalid feedback text"
-      required
-    />
-    <CFormCheck
-      id="validationFormCheck2"
-      type="radio"
-      name="radio-stacked"
-      label="Check this checkbox"
-      required
-    />
-    <CFormCheck
-      id="validationFormCheck3"
-      class="mb-3"
-      type="radio"
-      name="radio-stacked"
-      label="Or toggle this other radio"
-      feedback-invalid="More example invalid feedback text"
-      required
-    />
+    </div>${s[8]}
     <div class="mb-3">
-      <CFormSelect
-        feedback-invalid="Example invalid select feedback"
-        aria-label="select example"
+      <${c[7]}
+        feedback-invalid="${c[40]}"
+        aria-label="${c[41]}"
         required
       >
-        <option selected="" value="">Open this select menu</option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </CFormSelect>
+        <option selected="" value="">${c[42]}</option>${s[10]}
+      </${c[7]}>
     </div>
     <div class="mb-3">
-      <CFormInput
+      <${c[3]}
         id="validationTextarea"
         type="file"
-        feedback-invalid="Example invalid form file feedback"
-        aria-label="file example"
+        feedback-invalid="${c[43]}"
+        aria-label="${c[44]}"
         required
       />
     </div>
     <div class="mb-3">
-      <CButton type="submit" color="primary" disabled>Submit form</CButton>
+      <${c[9]} type="submit" color="primary" disabled>${c[29]}</${c[9]}>
     </div>
-  </CForm>
-</template>
-
-<script setup>
-import { CForm, CFormTextarea, CFormCheck, CFormSelect, CFormInput, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CForm(:validated="true")
+  </${c[1]}>`,
+    `  ${c[1]}(:validated="true")
     div.mb-3
-      CFormTextarea#validationTextarea(feedback-invalid="Please enter a message in the textarea." label="Textarea" placeholder="Required example textarea" required)
-    CFormCheck#validationFormCheck1.mb-3(label="Check this checkbox" feedback-invalid="Example invalid feedback text" required)
-    CFormCheck#validationFormCheck2(type="radio" name="radio-stacked" label="Check this checkbox" required)
-    CFormCheck#validationFormCheck3.mb-3(type="radio" name="radio-stacked" label="Or toggle this other radio" feedback-invalid="More example invalid feedback text" required)
+      ${c[10]}#validationTextarea(feedback-invalid="${c[33]}" label="${c[34]}" placeholder="${c[35]}" required)${s[9]}
     div.mb-3
-      CFormSelect(feedback-invalid="Example invalid select feedback" aria-label="select example" required)
-        option(selected="" value="") Open this select menu
-        option(value="1") One
-        option(value="2") Two
-        option(value="3") Three
+      ${c[7]}(feedback-invalid="${c[40]}" aria-label="${c[41]}" required)
+        option(selected="" value="") ${c[42]}${s[11]}
     div.mb-3
-      CFormInput#validationTextarea(type="file" feedback-invalid="Example invalid form file feedback" aria-label="file example" required)
+      ${c[3]}#validationTextarea(type="file" feedback-invalid="${c[43]}" aria-label="${c[44]}" required)
     div.mb-3
-      CButton(type="submit" color="primary" disabled) Submit form
-</template>
-
-<script setup>
-import { CForm, CFormTextarea, CFormCheck, CFormSelect, CFormInput, CButton } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CForm
-    class="row g-3 needs-validation"
+      ${c[9]}(type="submit" color="primary" disabled) ${c[29]}`,
+    2
+  ],
+  [
+    `  <${c[1]}
+    class="${c[45]}"
     novalidate
     :validated="validatedTooltip01"
     @submit="handleSubmitTooltip01"
-  >
-    <CCol md="4" class="position-relative">
-      <CFormInput
-        id="validationTooltip01"
-        feedback-valid="Looks good!"
-        label="First name"
-        required
-        tooltip-feedback
-        value="Mark"
-      />
-    </CCol>
-    <CCol md="4" class="position-relative">
-      <CFormInput
-        id="validationTooltip02"
-        feedback-valid="Looks good!"
-        label="Last name"
-        required
-        tooltip-feedback
-        value="Otto"
-      />
-    </CCol>
-    <CCol md="4" class="position-relative">
-      <CFormLabel for="validationTooltipUsername">Username</CFormLabel>
-      <CInputGroup class="has-validation">
-        <CInputGroupText id="inputGroupPrepend">@</CInputGroupText>
-        <CFormInput
-          id="validationTooltipUsername"
-          aria-describedby="inputGroupPrependFeedback"
-          feedback-invalid="Please choose a username."
-          required
-          tooltip-feedback
-        />
-      </CInputGroup>
-    </CCol>
-    <CCol md="6" class="position-relative">
-      <CFormInput
-        id="validationTooltip03"
-        aria-describedby="validationTooltip03Feedback"
-        feedback-invalid="Please provide a valid city."
-        label="City"
-        required
-        tooltip-feedback
-      />
-    </CCol>
-    <CCol md="3" class="position-relative">
-      <CFormSelect
-        id="validationTooltip04"
-        aria-describedby="validationTooltip04Feedback"
-        feedback-invalid="Please select a valid state."
-        label="State"
-        required
-        tooltip-feedback
-      >
-        <option selected="" disabled="" value="">Choose...</option>
-        <option>...</option>
-      </CFormSelect>
-    </CCol>
-    <CCol md="3" class="position-relative">
-      <CFormInput
-        id="validationTooltip05"
-        aria-describedby="validationTooltip05Feedback"
-        feedback-invalid="Please provide a valid zip."
-        label="Zip"
-        required
-        tooltip-feedback
-      />
-    </CCol>
-    <CCol xs="12" class="position-relative">
-      <CButton color="primary" type="submit">Submit form</CButton>
-    </CCol>
-  </CForm>
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const validatedTooltip01 = ref()
-const handleSubmitTooltip01 = (event) => {
-  const form = event.currentTarget
-  if (form.checkValidity() === false) {
-    event.preventDefault()
-    event.stopPropagation()
-  }
-
-  validatedTooltip01.value = true
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CForm.row.g-3.needs-validation(novalidate :validated="validatedTooltip01" @submit="handleSubmitTooltip01")
-    CCol.position-relative(md="4")
-      CFormInput#validationTooltip01(feedback-valid="Looks good!" label="First name" required tooltip-feedback value="Mark")
-    CCol.position-relative(md="4")
-      CFormInput#validationTooltip02(feedback-valid="Looks good!" label="Last name" required tooltip-feedback value="Otto")
-    CCol.position-relative(md="4")
-      CFormLabel(for="validationTooltipUsername") Username
-      CInputGroup.has-validation
-        CInputGroupText#inputGroupPrepend @
-        CFormInput#validationTooltipUsername(aria-describedby="inputGroupPrependFeedback" feedback-invalid="Please choose a username." required tooltip-feedback)
-    CCol.position-relative(md="6")
-      CFormInput#validationTooltip03(aria-describedby="validationTooltip03Feedback" feedback-invalid="Please provide a valid city." label="City" required tooltip-feedback)
-    CCol.position-relative(md="3")
-      CFormSelect#validationTooltip04(aria-describedby="validationTooltip04Feedback" feedback-invalid="Please select a valid state." label="State" required tooltip-feedback)
-        option(selected="" disabled="" value="") Choose...
-        option ...
-    CCol.position-relative(md="3")
-      CFormInput#validationTooltip05(aria-describedby="validationTooltip05Feedback" feedback-invalid="Please provide a valid zip." label="Zip" required tooltip-feedback)
-    CCol.position-relative(xs="12")
-      CButton(color="primary" type="submit") Submit form
-</template>
-
-<script setup>
-import {
-  CForm,
-  CCol,
-  CFormInput,
-  CFormLabel,
-  CInputGroup,
-  CInputGroupText,
-  CFormSelect,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const validatedTooltip01 = ref()
-const handleSubmitTooltip01 = (event) => {
-  const form = event.currentTarget
-  if (form.checkValidity() === false) {
-    event.preventDefault()
-    event.stopPropagation()
-  }
-
-  validatedTooltip01.value = true
-}
-<\/script>`
+  >\n${s[4]}\n  </${c[1]}>`,
+    `  ${c[1]}.row.g-3.needs-validation(novalidate :validated="validatedTooltip01" @submit="handleSubmitTooltip01")\n${s[5]}`,
+    3
+  ]
+].map(([h, p, i]) => [c[51](h, sc[i]), c[52](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CForm',
+    name: c[1],
     note: '原生屬性與事件（如 novalidate、@submit）會落在 <form> 元素上。',
     props: [
-      {
-        name: 'validated',
-        type: 'boolean',
-        default: 'false',
-        desc: '加上 was-validated class，啟用瀏覽器原生驗證的 :valid / :invalid 樣式。'
-      }
+      { name: 'validated', type: 'boolean', default: 'false', desc: '加上 was-validated class，啟用瀏覽器原生驗證的 :valid / :invalid 樣式。' }
     ]
   },
   {
-    name: 'CFormFeedback',
+    name: c[11],
     props: [
       { name: 'as', type: 'string', default: "'div'", desc: '渲染回饋訊息所用的 HTML 標籤。' },
-      {
-        name: 'invalid',
-        type: 'boolean',
-        default: 'false',
-        desc: '套用無效回饋樣式（invalid-feedback；搭配 tooltip 時為 invalid-tooltip）。'
-      },
-      {
-        name: 'tooltip',
-        type: 'boolean',
-        default: 'false',
-        desc: '改用 tooltip 樣式（invalid-tooltip / valid-tooltip）。'
-      },
-      {
-        name: 'valid',
-        type: 'boolean',
-        default: 'false',
-        desc: '套用有效回饋樣式（valid-feedback；搭配 tooltip 時為 valid-tooltip）。'
-      }
+      { name: 'invalid', type: 'boolean', default: 'false', desc: '套用無效回饋樣式（invalid-feedback；搭配 tooltip 時為 invalid-tooltip）。' },
+      { name: 'tooltip', type: 'boolean', default: 'false', desc: '改用 tooltip 樣式（invalid-tooltip / valid-tooltip）。' },
+      { name: 'valid', type: 'boolean', default: 'false', desc: '套用有效回饋樣式（valid-feedback；搭配 tooltip 時為 valid-tooltip）。' }
     ]
   },
   {
-    name: 'CFormControlValidation',
+    name: c[12],
     note: '此元件設定 inheritAttrs: false，傳入的原生屬性不會套用到任何元素。通常由 CFormInput 等表單元件內部使用。',
     props: [
-      {
-        name: 'describedby',
-        type: 'string',
-        desc: '作為無效回饋（feedback 為 invalid 時，以及 feedbackInvalid）的 id，供控制項的 aria-describedby 對應。'
-      },
-      {
-        name: 'feedback',
-        type: 'string',
-        desc: '通用回饋文字，僅在 valid 或 invalid 為 true 時顯示；invalid 為 true 時套用 invalid-feedback，valid 為 true 時套用 valid-feedback。'
-      },
+      { name: 'describedby', type: 'string', desc: '作為無效回饋（feedback 為 invalid 時，以及 feedbackInvalid）的 id，供控制項的 aria-describedby 對應。' },
+      { name: 'feedback', type: 'string', desc: '通用回饋文字，僅在 valid 或 invalid 為 true 時顯示；invalid 為 true 時套用 invalid-feedback，valid 為 true 時套用 valid-feedback。' },
       { name: 'feedbackInvalid', type: 'string', desc: '無效回饋文字，有值就會渲染（invalid-feedback）。' },
       { name: 'feedbackValid', type: 'string', desc: '有效回饋文字，有值就會渲染（valid-feedback）。' },
-      {
-        name: 'invalid',
-        type: 'boolean',
-        default: 'false',
-        desc: '搭配 feedback 使用，為 true 時 feedback 以無效樣式顯示。'
-      },
+      { name: 'invalid', type: 'boolean', default: 'false', desc: '搭配 feedback 使用，為 true 時 feedback 以無效樣式顯示。' },
       { name: 'tooltipFeedback', type: 'boolean', default: 'false', desc: '回饋訊息改用 tooltip 樣式。' },
-      {
-        name: 'valid',
-        type: 'boolean',
-        default: 'false',
-        desc: '搭配 feedback 使用，為 true 時 feedback 以有效樣式顯示。'
-      }
+      { name: 'valid', type: 'boolean', default: 'false', desc: '搭配 feedback 使用，為 true 時 feedback 以有效樣式顯示。' }
     ],
     slots: [
       { name: 'feedback', desc: '取代 feedback 的內容；仍需設定 feedback prop，且 valid 或 invalid 為 true 才會顯示。' },
-      {
-        name: 'feedbackInvalid',
-        desc: '取代 feedbackInvalid 的內容；有此 slot 時即使沒有 feedbackInvalid prop 也會渲染。'
-      },
+      { name: 'feedbackInvalid', desc: '取代 feedbackInvalid 的內容；有此 slot 時即使沒有 feedbackInvalid prop 也會渲染。' },
       { name: 'feedbackValid', desc: '取代 feedbackValid 的內容；有此 slot 時即使沒有 feedbackValid prop 也會渲染。' }
     ]
   }
 ]
-
 </script>

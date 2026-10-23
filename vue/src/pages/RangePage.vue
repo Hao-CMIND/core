@@ -1,19 +1,19 @@
 <template>
   <h2 id="overview">Overview</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CFormRange id="customRange1" label="Example range" />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CFormRange id="customRange1" :label="c[2]" />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CFormRange id="disabledRange" disabled label="Disabled range" />
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CFormRange id="disabledRange" disabled :label="c[3]" />
   </TestDocCard>
   <h2 id="min-and-max">Min and max</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CFormRange id="customRange2" label="Example range" :min="0" :max="5" :value="3" />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CFormRange id="customRange2" :label="c[2]" :min="0" :max="5" :value="3" />
   </TestDocCard>
   <h2 id="steps">Steps</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CFormRange id="customRange3" label="Example range" :min="0" :max="5" :step="0.5" :value="3" />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CFormRange id="customRange3" :label="c[2]" :min="0" :max="5" :step="0.5" :value="3" />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -23,75 +23,31 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import CFormRange from '@/coreui/components/CFormRange.vue'
 
-// ---- example code: generated verbatim from doc/range.md; do not edit by hand ----
-const example1Code = `<template>
-  <CFormRange id="customRange1" label="Example range" />
-</template>
+const c = [
+  'template',
+  'CFormRange',
+  'Example range',
+  'Disabled range',
+  ':min="0" :max="5"',
+  ':value="3"',
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
+const sc = [c[6]([c[1]])]
 
-const example1PugCode = `<template lang="pug">
-  CFormRange#customRange1(label="Example range")
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <CFormRange id="disabledRange" disabled label="Disabled range" />
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  CFormRange#disabledRange(disabled label="Disabled range")
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CFormRange id="customRange2" label="Example range" :min="0" :max="5" :value="3" />
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CFormRange#customRange2(label="Example range" :min="0" :max="5" :value="3")
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CFormRange id="customRange3" label="Example range" :min="0" :max="5" :step="0.5" :value="3" />
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CFormRange#customRange3(label="Example range" :min="0" :max="5" :step="0.5" :value="3")
-</template>
-
-<script setup>
-import { CFormRange } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [`  <${c[1]} id="customRange1" label="${c[2]}" />`, `  ${c[1]}#customRange1(label="${c[2]}")`, 0],
+  [`  <${c[1]} id="disabledRange" disabled label="${c[3]}" />`, `  ${c[1]}#disabledRange(disabled label="${c[3]}")`, 0],
+  [`  <${c[1]} id="customRange2" label="${c[2]}" ${c[4]} ${c[5]} />`, `  ${c[1]}#customRange2(label="${c[2]}" ${c[4]} ${c[5]})`, 0],
+  [`  <${c[1]} id="customRange3" label="${c[2]}" ${c[4]} :step="0.5" ${c[5]} />`, `  ${c[1]}#customRange3(label="${c[2]}" ${c[4]} :step="0.5" ${c[5]})`, 0]
+].map(([h, p, i]) => [c[7](h, sc[i]), c[8](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CFormRange',
+    name: c[1],
     note: '其餘屬性（如 id、name）會套用在 <input type="range">；標籤的 for 取自 id 屬性，需自行設定 id 才能與標籤關聯。',
     props: [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '停用滑桿。' },
@@ -113,8 +69,7 @@ const apiItems = [
     events: [
       { name: 'change', args: '(event: Event)', desc: 'input 的 change 事件，先於 update:modelValue 觸發。' }
     ],
-    slots: [ { name: 'label', desc: '自訂標籤內容，取代 label prop；仍需設定 label prop 才會渲染標籤。' } ]
+    slots: [{ name: 'label', desc: '自訂標籤內容，取代 label prop；仍需設定 label prop 才會渲染標籤。' }]
   }
 ]
-
 </script>

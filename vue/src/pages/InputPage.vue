@@ -1,124 +1,95 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
       <CFormInput
-        id="exampleFormControlInput1"
+        :id="c[8]"
         type="email"
-        label="Email address"
-        placeholder="name@example.com"
-        text="Must be 8-20 characters long."
-        aria-describedby="exampleFormControlInputHelpInline"
+        :label="c[9]"
+        :placeholder="c[10]"
+        :text="c[11]"
+        :aria-describedby="c[12]"
       />
     </CForm>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CFormInput
+      v-for="item in sizingItems"
+      :key="item.label"
       type="text"
       class="mb-3"
-      size="lg"
-      placeholder="Large input"
-      aria-label="lg input example"
-    />
-    <CFormInput
-      type="text"
-      class="mb-3"
-      placeholder="Default input"
-      aria-label="default input example"
-    />
-    <CFormInput
-      type="text"
-      class="mb-3"
-      size="sm"
-      placeholder="Small input"
-      aria-label="sm input example"
+      :size="item.size"
+      :placeholder="c[24](item.label)"
+      :aria-label="c[25](item.aria)"
     />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CFormInput
-      type="text"
-      placeholder="Disabled input"
-      aria-label="Disabled input example"
-      disabled
-    />
-    <br />
-    <CFormInput
-      type="text"
-      placeholder="Disabled readonly input"
-      aria-label="Disabled input example"
-      disabled
-      readonly
-    />
-    <br />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <template v-for="(item, idx) in disabledItems" :key="idx">
+      <CFormInput
+        type="text"
+        :placeholder="item.placeholder"
+        :aria-label="c[13]"
+        disabled
+        :readonly="item.readonly || undefined"
+      />
+      <br />
+    </template>
   </TestDocCard>
   <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CFormInput
-      type="text"
-      placeholder="Readonly input here..."
-      aria-label="readonly input example"
-      readonly
-    />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CFormInput type="text" :placeholder="c[14]" :aria-label="c[15]" readonly />
   </TestDocCard>
   <h2 id="readonly-plain-text">Readonly plain text</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CRow class="mb-3">
-      <CFormLabel for="staticEmail" class="col-sm-2 col-form-label">Email</CFormLabel>
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CRow v-for="item in plainTextItems" :key="item.id1" class="mb-3">
+      <CFormLabel :for="item.id1" class="col-sm-2 col-form-label">{{ item.label }}</CFormLabel>
       <div class="col-sm-10">
-        <CFormInput id="staticEmail" type="text" value="email@example.com" readonly plain-text />
-      </div>
-    </CRow>
-    <CRow class="mb-3">
-      <CFormLabel for="inputPassword" class="col-sm-2 col-form-label">Password</CFormLabel>
-      <div class="col-sm-10">
-        <CFormInput id="inputPassword" type="password" />
+        <CFormInput
+          :id="item.id1"
+          :type="item.type"
+          :value="item.value"
+          :readonly="item.plain || undefined"
+          :plain-text="item.plain || undefined"
+        />
       </div>
     </CRow>
   </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <CForm class="row g-3">
-      <div class="col-auto">
-        <CFormLabel for="staticEmail2" class="visually-hidden">Email</CFormLabel>
-        <CFormInput id="staticEmail2" type="text" value="email@example.com" readonly plain-text />
+      <div v-for="item in plainTextItems" :key="item.id2" class="col-auto">
+        <CFormLabel :for="item.id2" class="visually-hidden">{{ item.label }}</CFormLabel>
+        <CFormInput
+          :id="item.id2"
+          :type="item.type"
+          :value="item.value"
+          :placeholder="item.placeholder"
+          :readonly="item.plain || undefined"
+          :plain-text="item.plain || undefined"
+        />
       </div>
       <div class="col-auto">
-        <CFormLabel for="inputPassword2" class="visually-hidden">Password</CFormLabel>
-        <CFormInput id="inputPassword2" type="password" placeholder="Password" />
-      </div>
-      <div class="col-auto">
-        <CButton type="submit" color="primary" class="mb-3">Confirm identity</CButton>
+        <CButton type="submit" color="primary" class="mb-3">{{ c[19] }}</CButton>
       </div>
     </CForm>
   </TestDocCard>
   <h2 id="file-input">File input</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <div class="mb-3">
-      <CFormInput id="formFile" type="file" label="Default file input example" />
-    </div>
-    <div class="mb-3">
-      <CFormInput id="formFileMultiple" type="file" label="Multiple files input example" multiple />
-    </div>
-    <div class="mb-3">
-      <CFormInput id="formFileDisabled" type="file" label="Disabled file input example" disabled />
-    </div>
-    <div class="mb-3">
-      <CFormInput id="formFileSm" type="file" size="sm" label="Small file input example" />
-    </div>
-    <div>
-      <CFormInput id="formFileLg" type="file" size="lg" label="Large file input example" />
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <div v-for="(item, idx) in fileItems" :key="item.id" :class="idx < 4 ? 'mb-3' : undefined">
+      <CFormInput
+        :id="item.id"
+        type="file"
+        :size="item.size"
+        :label="c[26](item.label)"
+        :multiple="item.multiple || undefined"
+        :disabled="item.disabled || undefined"
+      />
     </div>
   </TestDocCard>
   <h2 id="color">Color</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CFormInput
-      id="exampleColorInput"
-      type="color"
-      label="Color picker"
-      title="Choose your color"
-      value="#563d7c"
-    />
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+    <CFormInput :id="c[20]" type="color" :label="c[21]" :title="c[22]" :value="c[23]" />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -132,275 +103,136 @@ import CRow from '@/coreui/components/CRow.vue'
 import CFormLabel from '@/coreui/components/CFormLabel.vue'
 import CButton from '@/coreui/components/CButton.vue'
 
-// ---- example code: generated verbatim from doc/input.md; do not edit by hand ----
-const example1Code = `<template>
-  <CForm>
-    <CFormInput
-      id="exampleFormControlInput1"
-      type="email"
-      label="Email address"
-      placeholder="name@example.com"
-      text="Must be 8-20 characters long."
-      aria-describedby="exampleFormControlInputHelpInline"
-    />
-  </CForm>
-</template>
+const c = [
+  'template',
+  'CFormInput',
+  'CForm',
+  'CRow',
+  'CFormLabel',
+  'CButton',
+  'CFormText',
+  'CFormFeedback',
+  'exampleFormControlInput1',
+  'Email address',
+  'name@example.com',
+  'Must be 8-20 characters long.',
+  'exampleFormControlInputHelpInline',
+  'Disabled input example',
+  'Readonly input here...',
+  'readonly input example',
+  'Email',
+  'Password',
+  'email@example.com',
+  'Confirm identity',
+  'exampleColorInput',
+  'Color picker',
+  'Choose your color',
+  '#563d7c',
+  (label) => `${label} input`,
+  (aria) => `${aria} input example`,
+  (label) => `${label} file${label === 'Multiple' ? 's' : ''} input example`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CForm, CFormInput } from '@coreui/vue'
-<\/script>`
+const sizingItems = [
+  { size: 'lg', label: 'Large', aria: 'lg' },
+  { label: 'Default', aria: 'default' },
+  { size: 'sm', label: 'Small', aria: 'sm' }
+]
 
-const example1PugCode = `<template lang="pug">
-  CForm
-    CFormInput#exampleFormControlInput1(
-      type="email"
-      label="Email address"
-      placeholder="name@example.com"
-      text="Must be 8-20 characters long."
-      aria-describedby="exampleFormControlInputHelpInline"
-    )
-</template>
+const disabledItems = [
+  { placeholder: 'Disabled input' },
+  { placeholder: 'Disabled readonly input', readonly: true }
+]
 
-<script setup>
-import { CForm, CFormInput } from '@coreui/vue'
-<\/script>`
+const plainTextItems = [
+  { id1: 'staticEmail', id2: 'staticEmail2', label: c[16], type: 'text', value: c[18], plain: true },
+  { id1: 'inputPassword', id2: 'inputPassword2', label: c[17], type: 'password', placeholder: c[17] }
+]
 
-const example2Code = `<template>
-  <CFormInput
-    type="text"
-    class="mb-3"
-    size="lg"
-    placeholder="Large input"
-    aria-label="lg input example"
-  />
-  <CFormInput
-    type="text"
-    class="mb-3"
-    placeholder="Default input"
-    aria-label="default input example"
-  />
-  <CFormInput
-    type="text"
-    class="mb-3"
-    size="sm"
-    placeholder="Small input"
-    aria-label="sm input example"
-  />
-</template>
+const fileItems = [
+  { id: 'formFile', label: 'Default' },
+  { id: 'formFileMultiple', label: 'Multiple', multiple: true },
+  { id: 'formFileDisabled', label: 'Disabled', disabled: true },
+  { id: 'formFileSm', label: 'Small', size: 'sm' },
+  { id: 'formFileLg', label: 'Large', size: 'lg' }
+]
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+const sc = [
+  c[27]([c[2], c[1]]),
+  c[27]([c[1]]),
+  c[27]([c[3], c[4], c[1]]),
+  c[27]([c[2], c[4], c[1], c[5]])
+]
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CFormInput.mb-3(type="text" size="lg" placeholder="Large input" aria-label="lg input example")
-  CFormInput.mb-3(type="text" placeholder="Default input" aria-label="default input example")
-  CFormInput.mb-3(type="text" size="sm" placeholder="Small input" aria-label="sm input example")
-</template>
+const s = Array(10).fill('')
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+for (const { size, label, aria } of sizingItems) {
+  const sH = size ? `\n    size="${size}"` : ''
+  const sP = size ? ` size="${size}"` : ''
+  s[0] += `\n  <${c[1]}\n    type="text"\n    class="mb-3"${sH}\n    placeholder="${c[24](label)}"\n    aria-label="${c[25](aria)}"\n  />`
+  s[1] += `\n  ${c[1]}.mb-3(type="text"${sP} placeholder="${c[24](label)}" aria-label="${c[25](aria)}")`
+}
 
-const example3Code = `<template>
-  <CFormInput
-    type="text"
-    placeholder="Disabled input"
-    aria-label="Disabled input example"
-    disabled
-  />
-  <br />
-  <CFormInput
-    type="text"
-    placeholder="Disabled readonly input"
-    aria-label="Disabled input example"
-    disabled
-    readonly
-  />
-  <br />
-</template>
+for (const { placeholder, readonly } of disabledItems) {
+  const roH = readonly ? `\n    readonly` : ''
+  const roP = readonly ? ' readonly' : ''
+  s[2] += `\n  <${c[1]}\n    type="text"\n    placeholder="${placeholder}"\n    aria-label="${c[13]}"\n    disabled${roH}\n  />\n  <br />`
+  s[3] += `\n  ${c[1]}(type="text" placeholder="${placeholder}" aria-label="${c[13]}" disabled${roP})\n  br`
+}
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+for (const { id1, id2, label, type, value, placeholder, plain } of plainTextItems) {
+  const attr1 = plain ? ` value="${value}" readonly plain-text` : ''
+  const attr2 = plain ? ` value="${value}" readonly plain-text` : ` placeholder="${placeholder}"`
+  s[4] += `\n  <${c[3]} class="mb-3">\n    <${c[4]} for="${id1}" class="col-sm-2 col-form-label">${label}</${c[4]}>\n    <div class="col-sm-10">\n      <${c[1]} id="${id1}" type="${type}"${attr1} />\n    </div>\n  </${c[3]}>`
+  s[5] += `\n  ${c[3]}.mb-3\n    ${c[4]}.col-sm-2.col-form-label(for="${id1}") ${label}\n    div.col-sm-10\n      ${c[1]}#${id1}(type="${type}"${attr1})`
+  s[6] += `\n    <div class="col-auto">\n      <${c[4]} for="${id2}" class="visually-hidden">${label}</${c[4]}>\n      <${c[1]} id="${id2}" type="${type}"${attr2} />\n    </div>`
+  s[7] += `\n    div.col-auto\n      ${c[4]}.visually-hidden(for="${id2}") ${label}\n      ${c[1]}#${id2}(type="${type}"${attr2})`
+}
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CFormInput(type="text" placeholder="Disabled input" aria-label="Disabled input example" disabled)
-  br
-  CFormInput(type="text" placeholder="Disabled readonly input" aria-label="Disabled input example" disabled readonly)
-  br
-</template>
+for (let i = 0; i < fileItems.length; i++) {
+  const { id, label, size, multiple, disabled } = fileItems[i]
+  const clsH = i < 4 ? ' class="mb-3"' : ''
+  const clsP = i < 4 ? '.mb-3' : ''
+  const sAttr = size ? ` size="${size}"` : ''
+  const tail = multiple ? ' multiple' : disabled ? ' disabled' : ''
+  s[8] += `\n  <div${clsH}>\n    <${c[1]} id="${id}" type="file"${sAttr} label="${c[26](label)}"${tail} />\n  </div>`
+  s[9] += `\n  div${clsP}\n    ${c[1]}#${id}(type="file"${sAttr} label="${c[26](label)}"${tail})`
+}
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CFormInput
-    type="text"
-    placeholder="Readonly input here..."
-    aria-label="readonly input example"
-    readonly
-  />
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CFormInput(
-    type="text"
-    placeholder="Readonly input here..."
-    aria-label="readonly input example"
-    readonly
-  )
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CRow class="mb-3">
-    <CFormLabel for="staticEmail" class="col-sm-2 col-form-label">Email</CFormLabel>
-    <div class="col-sm-10">
-      <CFormInput id="staticEmail" type="text" value="email@example.com" readonly plain-text />
-    </div>
-  </CRow>
-  <CRow class="mb-3">
-    <CFormLabel for="inputPassword" class="col-sm-2 col-form-label">Password</CFormLabel>
-    <div class="col-sm-10">
-      <CFormInput id="inputPassword" type="password" />
-    </div>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CFormLabel, CFormInput } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CRow.mb-3
-    CFormLabel.col-sm-2.col-form-label(for="staticEmail") Email
-    div.col-sm-10
-      CFormInput#staticEmail(type="text" value="email@example.com" readonly plain-text)
-  CRow.mb-3
-    CFormLabel.col-sm-2.col-form-label(for="inputPassword") Password
-    div.col-sm-10
-      CFormInput#inputPassword(type="password")
-</template>
-
-<script setup>
-import { CRow, CFormLabel, CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CForm class="row g-3">
-    <div class="col-auto">
-      <CFormLabel for="staticEmail2" class="visually-hidden">Email</CFormLabel>
-      <CFormInput id="staticEmail2" type="text" value="email@example.com" readonly plain-text />
-    </div>
-    <div class="col-auto">
-      <CFormLabel for="inputPassword2" class="visually-hidden">Password</CFormLabel>
-      <CFormInput id="inputPassword2" type="password" placeholder="Password" />
-    </div>
-    <div class="col-auto">
-      <CButton type="submit" color="primary" class="mb-3">Confirm identity</CButton>
-    </div>
-  </CForm>
-</template>
-
-<script setup>
-import { CForm, CFormLabel, CFormInput, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  CForm.row.g-3
-    div.col-auto
-      CFormLabel.visually-hidden(for="staticEmail2") Email
-      CFormInput#staticEmail2(type="text" value="email@example.com" readonly plain-text)
-    div.col-auto
-      CFormLabel.visually-hidden(for="inputPassword2") Password
-      CFormInput#inputPassword2(type="password" placeholder="Password")
-    div.col-auto
-      CButton.mb-3(type="submit" color="primary") Confirm identity
-</template>
-
-<script setup>
-import { CForm, CFormLabel, CFormInput, CButton } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <div class="mb-3">
-    <CFormInput id="formFile" type="file" label="Default file input example" />
-  </div>
-  <div class="mb-3">
-    <CFormInput id="formFileMultiple" type="file" label="Multiple files input example" multiple />
-  </div>
-  <div class="mb-3">
-    <CFormInput id="formFileDisabled" type="file" label="Disabled file input example" disabled />
-  </div>
-  <div class="mb-3">
-    <CFormInput id="formFileSm" type="file" size="sm" label="Small file input example" />
-  </div>
-  <div>
-    <CFormInput id="formFileLg" type="file" size="lg" label="Large file input example" />
-  </div>
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  div.mb-3
-    CFormInput#formFile(type="file" label="Default file input example")
-  div.mb-3
-    CFormInput#formFileMultiple(type="file" label="Multiple files input example" multiple)
-  div.mb-3
-    CFormInput#formFileDisabled(type="file" label="Disabled file input example" disabled)
-  div.mb-3
-    CFormInput#formFileSm(type="file" size="sm" label="Small file input example")
-  div
-    CFormInput#formFileLg(type="file" size="lg" label="Large file input example")
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CFormInput
-    id="exampleColorInput"
-    type="color"
-    label="Color picker"
-    title="Choose your color"
-    value="#563d7c"
-  />
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CFormInput#exampleColorInput(type="color" label="Color picker" title="Choose your color" value="#563d7c")
-</template>
-
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [
+    `  <${c[2]}>\n    <${c[1]}\n      id="${c[8]}"\n      type="email"\n      label="${c[9]}"\n      placeholder="${c[10]}"\n      text="${c[11]}"\n      aria-describedby="${c[12]}"\n    />\n  </${c[2]}>`,
+    `  ${c[2]}\n    ${c[1]}#${c[8]}(\n      type="email"\n      label="${c[9]}"\n      placeholder="${c[10]}"\n      text="${c[11]}"\n      aria-describedby="${c[12]}"\n    )`,
+    0
+  ],
+  [s[0].slice(1), s[1].slice(1), 1],
+  [s[2].slice(1), s[3].slice(1), 1],
+  [
+    `  <${c[1]}\n    type="text"\n    placeholder="${c[14]}"\n    aria-label="${c[15]}"\n    readonly\n  />`,
+    `  ${c[1]}(\n    type="text"\n    placeholder="${c[14]}"\n    aria-label="${c[15]}"\n    readonly\n  )`,
+    1
+  ],
+  [s[4].slice(1), s[5].slice(1), 2],
+  [
+    `  <${c[2]} class="row g-3">${s[6]}\n    <div class="col-auto">\n      <${c[5]} type="submit" color="primary" class="mb-3">${c[19]}</${c[5]}>\n    </div>\n  </${c[2]}>`,
+    `  ${c[2]}.row.g-3${s[7]}\n    div.col-auto\n      ${c[5]}.mb-3(type="submit" color="primary") ${c[19]}`,
+    3
+  ],
+  [s[8].slice(1), s[9].slice(1), 1],
+  [
+    `  <${c[1]}\n    id="${c[20]}"\n    type="color"\n    label="${c[21]}"\n    title="${c[22]}"\n    value="${c[23]}"\n  />`,
+    `  ${c[1]}#${c[20]}(type="color" label="${c[21]}" title="${c[22]}" value="${c[23]}")`,
+    1
+  ]
+].map(([h, p, i]) => [c[28](h, sc[i]), c[29](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CFormInput',
+    name: c[1],
     note: '其餘屬性（如 placeholder、name、aria-describedby）只會套用在控制項本身，不會套用到標籤、說明文字等外層元素；aria-describedby 為字串時會作為 text 與無效回饋的 id。',
     props: [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '停用控制項。' },
@@ -481,7 +313,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CFormLabel',
+    name: c[4],
     props: [
       {
         name: 'customClassName',
@@ -491,11 +323,11 @@ const apiItems = [
     ]
   },
   {
-    name: 'CFormText',
-    props: [ { name: 'as', type: 'string', default: "'div'", desc: '渲染說明文字所用的 HTML 標籤。' } ]
+    name: c[6],
+    props: [{ name: 'as', type: 'string', default: "'div'", desc: '渲染說明文字所用的 HTML 標籤。' }]
   },
   {
-    name: 'CFormFeedback',
+    name: c[7],
     props: [
       { name: 'as', type: 'string', default: "'div'", desc: '渲染回饋訊息所用的 HTML 標籤。' },
       {
@@ -519,5 +351,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

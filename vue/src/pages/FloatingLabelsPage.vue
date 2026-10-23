@@ -1,96 +1,75 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormInput
-      id="floatingInput"
-      class="mb-3"
-      type="email"
-      floating-label="Email address"
-      placeholder="name@example.com"
-    />
-    <CFormInput
-      id="floatingPassword"
-      type="password"
-      floating-label="Password"
-      placeholder="Password"
+      v-for="item in ex1Inputs"
+      :id="item.id"
+      :key="item.id"
+      :class="item.cls"
+      :type="item.type"
+      :floating-label="item.label"
+      :placeholder="item.placeholder"
     />
   </TestDocCard>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CFormFloating>
       <CFormInput
         id="floatingInputValue"
         type="email"
-        floating-label="Input with value"
-        placeholder="name@example.com"
-        value="test@example.com"
+        :floating-label="c[13]"
+        :placeholder="c[9]"
+        :value="c[10]"
       />
     </CFormFloating>
   </TestDocCard>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CFormInput
+      v-for="(item, idx) in ex3Inputs"
       id="floatingInputInvalid"
-      class="mb-3"
+      :key="idx"
+      :class="item.cls"
       type="email"
-      floating-label="Email addresss"
-      placeholder="name@example.com"
-      valid
-      value="test@example.com"
-    />
-    <CFormInput
-      id="floatingInputInvalid"
-      type="email"
-      invalid
-      floating-label="Email addresss"
-      placeholder="name@example.com"
-      value="test@example.com"
+      :valid="item.valid"
+      :invalid="item.invalid"
+      :floating-label="c[8]"
+      :placeholder="c[9]"
+      :value="c[10]"
     />
   </TestDocCard>
   <h2 id="textareas">Textareas</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard v-for="(item, idx) in textareas" :key="item.id" :code="ex[3 + idx][0]" :pug-code="ex[3 + idx][1]">
     <CFormFloating>
       <CFormTextarea
-        id="floatingTextarea"
-        floating-label="Comments"
-        placeholder="Leave a comment here"
-      ></CFormTextarea>
-    </CFormFloating>
-  </TestDocCard>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CFormFloating>
-      <CFormTextarea
-        id="floatingTextarea2"
-        placeholder="Leave a comment here"
-        floating-label="Comments"
-        style="height: 100px"
+        :id="item.id"
+        :floating-label="c[14]"
+        :placeholder="c[15]"
+        :style="item.style"
       ></CFormTextarea>
     </CFormFloating>
   </TestDocCard>
   <h2 id="selects">Selects</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <CFormFloating>
       <CFormSelect
         id="floatingSelect"
-        floating-label="Works with selects"
-        aria-label="Floating label select example"
+        :floating-label="c[16]"
+        :aria-label="c[17]"
       >
-        <option>Open this select menu</option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
+        <option v-for="opt in selectOptions" :key="opt.text" :value="opt.value">{{ opt.text }}</option>
       </CFormSelect>
     </CFormFloating>
   </TestDocCard>
   <h2 id="layout">Layout</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
     <CRow :xs="{ gutter: 2 }">
       <CCol md>
         <CFormFloating>
           <CFormInput
             id="floatingInputGrid"
             type="email"
-            floating-label="Email address"
-            placeholder="name@example.com"
-            value="email@example.com"
+            :floating-label="c[7]"
+            :placeholder="c[9]"
+            :value="c[11]"
           />
         </CFormFloating>
       </CCol>
@@ -98,13 +77,10 @@
         <CFormFloating>
           <CFormSelect
             id="floatingSelectGrid"
-            floating-label="Works with selects"
-            aria-label="Floating label select example"
+            :floating-label="c[16]"
+            :aria-label="c[17]"
           >
-            <option>Open this select menu</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-            <option value="3">Three</option>
+            <option v-for="opt in selectOptions" :key="opt.text" :value="opt.value">{{ opt.text }}</option>
           </CFormSelect>
         </CFormFloating>
       </CCol>
@@ -121,266 +97,131 @@ import CFormSelect from '@/coreui/components/CFormSelect.vue'
 import CRow from '@/coreui/components/CRow.vue'
 import CCol from '@/coreui/components/CCol.vue'
 
-// ---- example code: generated verbatim from doc/floating-labels.md; do not edit by hand ----
-const example1Code = `<template>
-  <CFormInput
-    id="floatingInput"
-    class="mb-3"
-    type="email"
-    floating-label="Email address"
-    placeholder="name@example.com"
-  />
-  <CFormInput
-    id="floatingPassword"
-    type="password"
-    floating-label="Password"
-    placeholder="Password"
-  />
-</template>
+const c = [
+  'template',
+  'CFormInput',
+  'CFormFloating',
+  'CFormTextarea',
+  'CFormSelect',
+  'CRow',
+  'CCol',
+  'Email address',
+  'Email addresss',
+  'name@example.com',
+  'test@example.com',
+  'email@example.com',
+  'Password',
+  'Input with value',
+  'Comments',
+  'Leave a comment here',
+  'Works with selects',
+  'Floating label select example',
+  (body) => `  <${c[2]}>\n${body}\n  </${c[2]}>`,
+  (body) => `  ${c[2]}\n${body}`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+const ex1Inputs = [
+  { id: 'floatingInput', cls: 'mb-3', type: 'email', label: c[7], placeholder: c[9] },
+  { id: 'floatingPassword', type: 'password', label: c[12], placeholder: c[12] }
+]
 
-const example1PugCode = `<template lang="pug">
-  CFormInput#floatingInput.mb-3(
-    type="email"
-    floating-label="Email address"
-    placeholder="name@example.com"
-  )
-  CFormInput#floatingPassword(
-    type="password"
-    floating-label="Password"
-    placeholder="Password"
-  )
-</template>
+const ex3Inputs = [{ cls: 'mb-3', valid: true }, { invalid: true }]
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+const textareas = [
+  { id: 'floatingTextarea' },
+  { id: 'floatingTextarea2', style: 'height: 100px' }
+]
 
-const example2Code = `<template>
-  <CFormFloating>
-    <CFormInput
-      id="floatingInputValue"
-      type="email"
-      floating-label="Input with value"
-      placeholder="name@example.com"
-      value="test@example.com"
-    />
-  </CFormFloating>
-</template>
+const selectOptions = [
+  { text: 'Open this select menu' },
+  { value: '1', text: 'One' },
+  { value: '2', text: 'Two' },
+  { value: '3', text: 'Three' }
+]
 
-<script setup>
-import { CFormFloating, CFormInput } from '@coreui/vue'
-<\/script>`
+const sc = [
+  c[20]([c[1]]),
+  c[20]([c[2], c[1]]),
+  c[20]([c[2], c[3]]),
+  c[20]([c[2], c[4]]),
+  c[20]([c[5], c[6], c[2], c[1], c[4]])
+]
 
-const example2PugCode = `<template lang="pug">
-  CFormFloating
-    CFormInput#floatingInputValue(
-      type="email"
-      floating-label="Input with value"
-      placeholder="name@example.com"
-      value="test@example.com"
-    )
-</template>
+const s = Array(8).fill('')
 
-<script setup>
-import { CFormFloating, CFormInput } from '@coreui/vue'
-<\/script>`
+for (const item of ex1Inputs) {
+  const hCls = item.cls ? `\n    class="${item.cls}"` : ''
+  const pCls = item.cls ? `.${item.cls}` : ''
+  s[0] += `\n  <${c[1]}\n    id="${item.id}"${hCls}\n    type="${item.type}"\n    floating-label="${item.label}"\n    placeholder="${item.placeholder}"\n  />`
+  s[1] += `\n  ${c[1]}#${item.id}${pCls}(\n    type="${item.type}"\n    floating-label="${item.label}"\n    placeholder="${item.placeholder}"\n  )`
+}
 
-const example3Code = `<template>
-  <CFormInput
-    id="floatingInputInvalid"
-    class="mb-3"
-    type="email"
-    floating-label="Email addresss"
-    placeholder="name@example.com"
-    valid
-    value="test@example.com"
-  />
-  <CFormInput
-    id="floatingInputInvalid"
-    type="email"
-    invalid
-    floating-label="Email addresss"
-    placeholder="name@example.com"
-    value="test@example.com"
-  />
-</template>
+for (const item of ex3Inputs) {
+  const hCls = item.cls ? `\n    class="${item.cls}"` : ''
+  const pCls = item.cls ? `.${item.cls}` : ''
+  const hInv = item.invalid ? `\n    invalid` : ''
+  const pInv = item.invalid ? `\n    invalid` : ''
+  const hVal = item.valid ? `\n    valid` : ''
+  const pVal = item.valid ? `\n    valid` : ''
+  s[2] += `\n  <${c[1]}\n    id="floatingInputInvalid"${hCls}\n    type="email"${hInv}\n    floating-label="${c[8]}"\n    placeholder="${c[9]}"${hVal}\n    value="${c[10]}"\n  />`
+  s[3] += `\n  ${c[1]}#floatingInputInvalid${pCls}(\n    type="email"${pInv}\n    floating-label="${c[8]}"\n    placeholder="${c[9]}"${pVal}\n    value="${c[10]}"\n  )`
+}
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+for (const opt of selectOptions) {
+  const hVal = opt.value ? ` value="${opt.value}"` : ''
+  const pVal = opt.value ? `(value="${opt.value}")` : ''
+  s[4] += `\n      <option${hVal}>${opt.text}</option>`
+  s[5] += `\n      option${pVal} ${opt.text}`
+  s[6] += `\n          <option${hVal}>${opt.text}</option>`
+  s[7] += `\n          option${pVal} ${opt.text}`
+}
 
-const example3PugCode = `<template lang="pug">
-  CFormInput#floatingInputInvalid.mb-3(
-    type="email"
-    floating-label="Email addresss"
-    placeholder="name@example.com"
-    valid
-    value="test@example.com"
-  )
-  CFormInput#floatingInputInvalid(
-    type="email"
-    invalid
-    floating-label="Email addresss"
-    placeholder="name@example.com"
-    value="test@example.com"
-  )
-</template>
+const selectBlock = (id, indent, optHtml, optPug) => [
+  `${indent}<${c[4]}\n${indent}  id="${id}"\n${indent}  floating-label="${c[16]}"\n${indent}  aria-label="${c[17]}"\n${indent}>${optHtml}\n${indent}</${c[4]}>`,
+  `${indent}${c[4]}#${id}(\n${indent}  floating-label="${c[16]}"\n${indent}  aria-label="${c[17]}"\n${indent})${optPug}`
+]
 
-<script setup>
-import { CFormInput } from '@coreui/vue'
-<\/script>`
+const [sel6H, sel6P] = selectBlock('floatingSelect', '    ', s[4], s[5])
+const [sel7H, sel7P] = selectBlock('floatingSelectGrid', '        ', s[6], s[7])
 
-const example4Code = `<template>
-  <CFormFloating>
-    <CFormTextarea
-      id="floatingTextarea"
-      floating-label="Comments"
-      placeholder="Leave a comment here"
-    ></CFormTextarea>
-  </CFormFloating>
-</template>
-
-<script setup>
-import { CFormFloating, CFormTextarea } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CFormFloating
-    CFormTextarea#floatingTextarea(
-      floating-label="Comments"
-      placeholder="Leave a comment here"
-    )
-</template>
-
-<script setup>
-import { CFormFloating, CFormTextarea } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CFormFloating>
-    <CFormTextarea
-      id="floatingTextarea2"
-      placeholder="Leave a comment here"
-      floating-label="Comments"
-      style="height: 100px"
-    ></CFormTextarea>
-  </CFormFloating>
-</template>
-
-<script setup>
-import { CFormFloating, CFormTextarea } from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CFormFloating
-    CFormTextarea#floatingTextarea2(
-      placeholder="Leave a comment here"
-      floating-label="Comments"
-      style="height: 100px"
-    )
-</template>
-
-<script setup>
-import { CFormFloating, CFormTextarea } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CFormFloating>
-    <CFormSelect
-      id="floatingSelect"
-      floating-label="Works with selects"
-      aria-label="Floating label select example"
-    >
-      <option>Open this select menu</option>
-      <option value="1">One</option>
-      <option value="2">Two</option>
-      <option value="3">Three</option>
-    </CFormSelect>
-  </CFormFloating>
-</template>
-
-<script setup>
-import { CFormFloating, CFormSelect } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CFormFloating
-    CFormSelect#floatingSelect(
-      floating-label="Works with selects"
-      aria-label="Floating label select example"
-    )
-      option Open this select menu
-      option(value="1") One
-      option(value="2") Two
-      option(value="3") Three
-</template>
-
-<script setup>
-import { CFormFloating, CFormSelect } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CRow :xs="{ gutter: 2 }">
-    <CCol md>
-      <CFormFloating>
-        <CFormInput
-          id="floatingInputGrid"
-          type="email"
-          floating-label="Email address"
-          placeholder="name@example.com"
-          value="email@example.com"
-        />
-      </CFormFloating>
-    </CCol>
-    <CCol md>
-      <CFormFloating>
-        <CFormSelect
-          id="floatingSelectGrid"
-          floating-label="Works with selects"
-          aria-label="Floating label select example"
-        >
-          <option>Open this select menu</option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-        </CFormSelect>
-      </CFormFloating>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol, CFormFloating, CFormInput, CFormSelect } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CRow(:xs="{ gutter: 2 }")
-    CCol(md)
-      CFormFloating
-        CFormInput#floatingInputGrid(
-          type="email"
-          floating-label="Email address"
-          placeholder="name@example.com"
-          value="email@example.com"
-        )
-    CCol(md)
-      CFormFloating
-        CFormSelect#floatingSelectGrid(
-          floating-label="Works with selects"
-          aria-label="Floating label select example"
-        )
-          option Open this select menu
-          option(value="1") One
-          option(value="2") Two
-          option(value="3") Three
-</template>
-
-<script setup>
-import { CRow, CCol, CFormFloating, CFormInput, CFormSelect } from '@coreui/vue'
-<\/script>`
-
+const ex = [
+  [s[0].slice(1), s[1].slice(1), 0],
+  [
+    c[18](
+      `    <${c[1]}\n      id="floatingInputValue"\n      type="email"\n      floating-label="${c[13]}"\n      placeholder="${c[9]}"\n      value="${c[10]}"\n    />`
+    ),
+    c[19](
+      `    ${c[1]}#floatingInputValue(\n      type="email"\n      floating-label="${c[13]}"\n      placeholder="${c[9]}"\n      value="${c[10]}"\n    )`
+    ),
+    1
+  ],
+  [s[2].slice(1), s[3].slice(1), 0],
+  [
+    c[18](
+      `    <${c[3]}\n      id="floatingTextarea"\n      floating-label="${c[14]}"\n      placeholder="${c[15]}"\n    ></${c[3]}>`
+    ),
+    c[19](
+      `    ${c[3]}#floatingTextarea(\n      floating-label="${c[14]}"\n      placeholder="${c[15]}"\n    )`
+    ),
+    2
+  ],
+  [
+    c[18](
+      `    <${c[3]}\n      id="floatingTextarea2"\n      placeholder="${c[15]}"\n      floating-label="${c[14]}"\n      style="height: 100px"\n    ></${c[3]}>`
+    ),
+    c[19](
+      `    ${c[3]}#floatingTextarea2(\n      placeholder="${c[15]}"\n      floating-label="${c[14]}"\n      style="height: 100px"\n    )`
+    ),
+    2
+  ],
+  [c[18](sel6H), c[19](sel6P), 3],
+  [
+    `  <${c[5]} :xs="{ gutter: 2 }">\n    <${c[6]} md>\n      <${c[2]}>\n        <${c[1]}\n          id="floatingInputGrid"\n          type="email"\n          floating-label="${c[7]}"\n          placeholder="${c[9]}"\n          value="${c[11]}"\n        />\n      </${c[2]}>\n    </${c[6]}>\n    <${c[6]} md>\n      <${c[2]}>\n${sel7H}\n      </${c[2]}>\n    </${c[6]}>\n  </${c[5]}>`,
+    `  ${c[5]}(:xs="{ gutter: 2 }")\n    ${c[6]}(md)\n      ${c[2]}\n        ${c[1]}#floatingInputGrid(\n          type="email"\n          floating-label="${c[7]}"\n          placeholder="${c[9]}"\n          value="${c[11]}"\n        )\n    ${c[6]}(md)\n      ${c[2]}\n${sel7P}`,
+    4
+  ]
+].map(([h, p, i]) => [c[21](h, sc[i]), c[22](p, sc[i])])
 </script>

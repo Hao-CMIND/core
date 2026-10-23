@@ -1,71 +1,54 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <div class="row">
-      <div class="col-sm-6 col-lg-5 mb-3 mb-sm-0">
-        <CTimePicker label="Time" locale="en-US" />
-      </div>
-      <div class="col-sm-6 col-lg-5">
-        <CTimePicker label="Time" locale="en-US" time="02:17:35 PM" />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <div :class="c[5]">
+      <div v-for="(item, idx) in ex1Items" :key="idx" :class="item.colClass">
+        <CTimePicker :label="c[2]" :locale="c[3]" v-bind="item.props" />
       </div>
     </div>
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <div class="row mb-3">
       <div class="col-lg-6">
-        <CTimePicker v-model:time="vTime" label="Time" locale="en-US" />
+        <CTimePicker v-model:time="vTime" :label="c[2]" :locale="c[3]" />
       </div>
     </div>
     <div>{{ vTime }}</div>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <div class="row">
-      <div class="col-lg-4 mb-3">
-        <CTimePicker locale="en-US" size="lg" />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-3">
-        <CTimePicker locale="en-US" size="sm" />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <div v-for="item in sizingItems" :key="item.size" :class="c[5]">
+      <div :class="item.colClass">
+        <CTimePicker :locale="c[3]" :size="item.size" />
       </div>
     </div>
   </TestDocCard>
-  <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker disabled locale="en-US" />
+  <template v-for="item in stateSections" :key="item.id">
+    <h2 :id="item.id">{{ item.title }}</h2>
+    <TestDocCard :code="ex[item.exIdx][0]" :pug-code="ex[item.exIdx][1]">
+      <div :class="c[5]">
+        <div :class="c[6]">
+          <CTimePicker v-bind="item.props" :locale="c[3]" />
+        </div>
       </div>
-    </div>
-  </TestDocCard>
-  <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker input-read-only locale="en-US" />
-      </div>
-    </div>
-  </TestDocCard>
+    </TestDocCard>
+  </template>
   <h2 id="custom-formats">Custom formats</h2>
   <h3 id="disable-minutes-and-seconds">Disable minutes and seconds</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <div class="row">
-      <div class="col-sm-6 col-lg-5 mb-3 mb-sm-0">
-        <CTimePicker label="Only hours and minutes" locale="en-US" :seconds="false" />
-      </div>
-      <div class="col-sm-6 col-lg-5">
-        <CTimePicker label="Only hours" locale="en-US" :minutes="false" :seconds="false" />
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <div :class="c[5]">
+      <div v-for="(item, idx) in ex6Items" :key="idx" :class="item.colClass">
+        <CTimePicker v-bind="item.props" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h3 id="custom-hours-minutes-and-seconds">Custom hours, minutes and seconds</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <div class="row">
-      <div class="col-sm-6 col-lg-5">
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <div :class="c[5]">
+      <div :class="c[8]">
         <CTimePicker
-          locale="en-US"
+          :locale="c[3]"
           :hours="[1, 3, 5, 7]"
           :minutes="[0, 15, 30, 45]"
           :seconds="(s) => s < 20"
@@ -73,56 +56,19 @@
       </div>
     </div>
   </TestDocCard>
-  <h2 id="non-english-locale">Non-english locale</h2>
-  <h3 id="auto">Auto</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="chinese">Chinese</h3>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker placeholder="入住日期" locale="zh-CN" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="japanese">Japanese</h3>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker placeholder="日付を選択" locale="ja" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="korean">Korean</h3>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <div class="row">
-      <div class="col-lg-4">
-        <CTimePicker placeholder="날짜 선택" locale="ko" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h2 id="right-to-left-support">Right to left support</h2>
-  <h3 id="hebrew">Hebrew</h3>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <div class="row" dir="rtl">
-      <div class="col-lg-4">
-        <CTimePicker placeholder="בחר תאריך" locale="he-IL" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="persian">Persian</h3>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
-    <div class="row" dir="rtl">
-      <div class="col-lg-4">
-        <CTimePicker placeholder="تاریخ شروع" locale="fa-IR" />
-      </div>
-    </div>
-  </TestDocCard>
+  <template v-for="group in localeGroups" :key="group.id">
+    <h2 :id="group.id">{{ group.title }}</h2>
+    <template v-for="item in group.items" :key="item.id">
+      <h3 :id="item.id">{{ item.title }}</h3>
+      <TestDocCard :code="ex[item.exIdx][0]" :pug-code="ex[item.exIdx][1]">
+        <div :class="c[5]" :dir="group.dir">
+          <div :class="c[6]">
+            <CTimePicker v-bind="item.props" />
+          </div>
+        </div>
+      </TestDocCard>
+    </template>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -132,334 +78,148 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CTimePicker from '@/coreui/components/CTimePicker.vue'
 
+const c = [
+  'template',
+  'CTimePicker',
+  'Time',
+  'en-US',
+  '02:17:35 PM',
+  'row',
+  'col-lg-4',
+  'col-sm-6 col-lg-5 mb-3 mb-sm-0',
+  'col-sm-6 col-lg-5',
+  'Only hours and minutes',
+  'Only hours',
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue-pro'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`,
+  (hAttr, colClass = c[6], dirAttr = '') =>
+    `  <div class="${c[5]}"${dirAttr}>\n    <div class="${colClass}">\n      <${c[1]}${hAttr} />\n    </div>\n  </div>`,
+  (pAttr, colPug = `.${c[6]}`, dirPug = '') =>
+    `  div.${c[5]}${dirPug}\n    div${colPug}\n      ${c[1]}${pAttr}`
+]
+
 // example 2
-const vTime = ref('02:17:35 PM')
+const vTime = ref(c[4])
 
-// ---- example code: generated verbatim from doc/time-picker.md; do not edit by hand ----
-const example1Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 col-lg-5 mb-3 mb-sm-0">
-      <CTimePicker label="Time" locale="en-US" />
-    </div>
-    <div class="col-sm-6 col-lg-5">
-      <CTimePicker label="Time" locale="en-US" time="02:17:35 PM" />
-    </div>
-  </div>
-</template>
+const ex1Items = [
+  { colClass: c[7], colPug: '.col-sm-6.col-lg-5.mb-3.mb-sm-0', props: {}, attr: '' },
+  { colClass: c[8], colPug: '.col-sm-6.col-lg-5', props: { time: c[4] }, attr: ` time="${c[4]}"` }
+]
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
+const sizingItems = [
+  { size: 'lg', colClass: `${c[6]} mb-3`, colPug: `.${c[6]}.mb-3` },
+  { size: 'sm', colClass: 'col-lg-3', colPug: '.col-lg-3' }
+]
 
-const example1PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.col-lg-5.mb-3.mb-sm-0
-      CTimePicker(label="Time" locale="en-US")
-    div.col-sm-6.col-lg-5
-      CTimePicker(label="Time" locale="en-US" time="02:17:35 PM")
-</template>
+const stateSections = [
+  { id: 'disabled', title: 'Disabled', exIdx: 3, props: { disabled: true }, attr: 'disabled' },
+  { id: 'readonly', title: 'Readonly', exIdx: 4, props: { inputReadOnly: true }, attr: 'input-read-only' }
+]
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
+const ex6Items = [
+  {
+    colClass: c[7],
+    colPug: '.col-sm-6.col-lg-5.mb-3.mb-sm-0',
+    props: { label: c[9], seconds: false },
+    attr: `label="${c[9]}" locale="${c[3]}" :seconds="false"`
+  },
+  {
+    colClass: c[8],
+    colPug: '.col-sm-6.col-lg-5',
+    props: { label: c[10], minutes: false, seconds: false },
+    attr: `label="${c[10]}" locale="${c[3]}" :minutes="false" :seconds="false"`
+  }
+]
 
-const example2Code = `<template>
-  <div class="row mb-3">
-    <div class="col-lg-6">
-      <CTimePicker v-model:time="vTime" label="Time" locale="en-US" />
-    </div>
-  </div>
-  <div>{{ vTime }}</div>
-</template>
+const localeGroups = [
+  {
+    id: 'non-english-locale',
+    title: 'Non-english locale',
+    items: [
+      { id: 'auto', title: 'Auto', exIdx: 7, props: {} },
+      { id: 'chinese', title: 'Chinese', exIdx: 8, props: { placeholder: '入住日期', locale: 'zh-CN' } },
+      { id: 'japanese', title: 'Japanese', exIdx: 9, props: { placeholder: '日付を選択', locale: 'ja' } },
+      { id: 'korean', title: 'Korean', exIdx: 10, props: { placeholder: '날짜 선택', locale: 'ko' } }
+    ]
+  },
+  {
+    id: 'right-to-left-support',
+    title: 'Right to left support',
+    dir: 'rtl',
+    items: [
+      { id: 'hebrew', title: 'Hebrew', exIdx: 11, props: { placeholder: 'בחר תאריך', locale: 'he-IL' } },
+      { id: 'persian', title: 'Persian', exIdx: 12, props: { placeholder: 'تاریخ شروع', locale: 'fa-IR' } }
+    ]
+  }
+]
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const vTime = ref('02:17:35 PM')
-<\/script>`
+const sc = [
+  c[11]([c[1]]),
+  c[11]([c[1]], `import { ref } from 'vue'\nconst vTime = ref('${c[4]}')`)
+]
 
-const example2PugCode = `<template lang="pug">
-  div.row.mb-3
-    div.col-lg-6
-      CTimePicker(v-model:time="vTime" label="Time" locale="en-US")
-  div {{ vTime }}
-</template>
+const s = Array(6).fill('')
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const vTime = ref('02:17:35 PM')
-<\/script>`
+for (const item of ex1Items) {
+  const attr = `label="${c[2]}" locale="${c[3]}"${item.attr}`
+  s[0] += `\n    <div class="${item.colClass}">\n      <${c[1]} ${attr} />\n    </div>`
+  s[1] += `\n    div${item.colPug}\n      ${c[1]}(${attr})`
+}
 
-const example3Code = `<template>
-  <div class="row">
-    <div class="col-lg-4 mb-3">
-      <CTimePicker locale="en-US" size="lg" />
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-lg-3">
-      <CTimePicker locale="en-US" size="sm" />
-    </div>
-  </div>
-</template>
+for (const item of sizingItems) {
+  const attr = `locale="${c[3]}" size="${item.size}"`
+  s[2] += `\n  <div class="${c[5]}">\n    <div class="${item.colClass}">\n      <${c[1]} ${attr} />\n    </div>\n  </div>`
+  s[3] += `\n  div.${c[5]}\n    div${item.colPug}\n      ${c[1]}(${attr})`
+}
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
+for (const item of ex6Items) {
+  s[4] += `\n    <div class="${item.colClass}">\n      <${c[1]} ${item.attr} />\n    </div>`
+  s[5] += `\n    div${item.colPug}\n      ${c[1]}(${item.attr})`
+}
 
-const example3PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4.mb-3
-      CTimePicker(locale="en-US" size="lg")
-  div.row
-    div.col-lg-3
-      CTimePicker(locale="en-US" size="sm")
-</template>
+const localeEx = []
+for (const group of localeGroups) {
+  const dirH = group.dir ? ` dir="${group.dir}"` : ''
+  const dirP = group.dir ? `(dir="${group.dir}")` : ''
+  for (const item of group.items) {
+    const attr = item.props.locale
+      ? `placeholder="${item.props.placeholder}" locale="${item.props.locale}"`
+      : ''
+    localeEx.push([
+      c[14](attr ? ` ${attr}` : '', c[6], dirH),
+      c[15](attr ? `(${attr})` : '', `.${c[6]}`, dirP),
+      0
+    ])
+  }
+}
 
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker disabled locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker(disabled locale="en-US")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example5Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker input-read-only locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker(input-read-only locale="en-US")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example6Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 col-lg-5 mb-3 mb-sm-0">
-      <CTimePicker label="Only hours and minutes" locale="en-US" :seconds="false" />
-    </div>
-    <div class="col-sm-6 col-lg-5">
-      <CTimePicker label="Only hours" locale="en-US" :minutes="false" :seconds="false" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.col-lg-5.mb-3.mb-sm-0
-      CTimePicker(label="Only hours and minutes" locale="en-US" :seconds="false")
-    div.col-sm-6.col-lg-5
-      CTimePicker(label="Only hours" locale="en-US" :minutes="false" :seconds="false")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example7Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 col-lg-5">
-      <CTimePicker
-        locale="en-US"
-        :hours="[1, 3, 5, 7]"
-        :minutes="[0, 15, 30, 45]"
-        :seconds="(s) => s < 20"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.col-lg-5
-      CTimePicker(
-        locale="en-US"
-        :hours="[1, 3, 5, 7]"
-        :minutes="[0, 15, 30, 45]"
-        :seconds="(s) => s < 20"
-      )
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example8Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example9Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker placeholder="入住日期" locale="zh-CN" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker(placeholder="入住日期" locale="zh-CN")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example10Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker placeholder="日付を選択" locale="ja" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker(placeholder="日付を選択" locale="ja")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example11Code = `<template>
-  <div class="row">
-    <div class="col-lg-4">
-      <CTimePicker placeholder="날짜 선택" locale="ko" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-4
-      CTimePicker(placeholder="날짜 선택" locale="ko")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example12Code = `<template>
-  <div class="row" dir="rtl">
-    <div class="col-lg-4">
-      <CTimePicker placeholder="בחר תאריך" locale="he-IL" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example12PugCode = `<template lang="pug">
-  div.row(dir="rtl")
-    div.col-lg-4
-      CTimePicker(placeholder="בחר תאריך" locale="he-IL")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example13Code = `<template>
-  <div class="row" dir="rtl">
-    <div class="col-lg-4">
-      <CTimePicker placeholder="تاریخ شروع" locale="fa-IR" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  div.row(dir="rtl")
-    div.col-lg-4
-      CTimePicker(placeholder="تاریخ شروع" locale="fa-IR")
-</template>
-
-<script setup>
-import { CTimePicker } from '@coreui/vue-pro'
-<\/script>`
+const ex = [
+  [`  <div class="${c[5]}">${s[0]}\n  </div>`, `  div.${c[5]}${s[1]}`, 0],
+  [
+    `  <div class="row mb-3">\n    <div class="col-lg-6">\n      <${c[1]} v-model:time="vTime" label="${c[2]}" locale="${c[3]}" />\n    </div>\n  </div>\n  <div>{{ vTime }}</div>`,
+    `  div.row.mb-3\n    div.col-lg-6\n      ${c[1]}(v-model:time="vTime" label="${c[2]}" locale="${c[3]}")\n  div {{ vTime }}`,
+    1
+  ],
+  [s[2].slice(1), s[3].slice(1), 0],
+  ...stateSections.map((item) => {
+    const attr = `${item.attr} locale="${c[3]}"`
+    return [c[14](` ${attr}`), c[15](`(${attr})`), 0]
+  }),
+  [`  <div class="${c[5]}">${s[4]}\n  </div>`, `  div.${c[5]}${s[5]}`, 0],
+  [
+    `  <div class="${c[5]}">\n    <div class="${c[8]}">\n      <${c[1]}\n        locale="${c[3]}"\n        :hours="[1, 3, 5, 7]"\n        :minutes="[0, 15, 30, 45]"\n        :seconds="(s) => s < 20"\n      />\n    </div>\n  </div>`,
+    `  div.${c[5]}\n    div.col-sm-6.col-lg-5\n      ${c[1]}(\n        locale="${c[3]}"\n        :hours="[1, 3, 5, 7]"\n        :minutes="[0, 15, 30, 45]"\n        :seconds="(s) => s < 20"\n      )`,
+    0
+  ],
+  ...localeEx
+].map(([h, p, i]) => [c[12](h, sc[i]), c[13](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CTimePicker',
+    name: c[1],
     note: '根元素為 CFormControlWrapper（inheritAttrs: false），未宣告為 props 的屬性（含 class、style）不會落在任何元素上，只有 aria-describedby 會被讀取並傳給說明文字／回饋訊息；其餘請使用 props。輸入框的 id、name 由 props 的 id、name 決定。',
     props: [
       { name: 'ampm', type: "boolean | 'auto'", default: "'auto'", desc: '是否使用 12 小時制：auto 依 locale 判斷、true 強制 12 小時制（含 AM/PM）、false 為 24 小時制。' },
@@ -513,5 +273,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

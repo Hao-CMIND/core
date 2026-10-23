@@ -1,332 +1,91 @@
 <template>
   <h2 id="examples">Examples</h2>
   <h3 id="offcanvas-components">Offcanvas components</h3>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div class="docs-example-offcanvas bg-light">
       <COffcanvas :backdrop="false" placement="start" :visible="true">
         <COffcanvasHeader>
-          <COffcanvasTitle>Offcanvas</COffcanvasTitle>
+          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
           <CCloseButton class="text-reset" />
         </COffcanvasHeader>
-        <COffcanvasBody>
-          Content for the offcanvas goes here. You can place just about any Bootstrap component or
-          custom elements here.
-        </COffcanvasBody>
+        <COffcanvasBody>{{ c[15].join(' ') }}</COffcanvasBody>
       </COffcanvas>
     </div>
   </TestDocCard>
-  <h3 id="live-demo">Live demo</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visible = !visible
-        }
-      "
-      >Toggle offcanvas</CButton
-    >
-    <COffcanvas
-      placement="start"
-      :visible="visible"
-      @hide="
-        () => {
-          visible = !visible
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visible = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any Bootstrap component or
-        custom elements here.
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
-  <h3 id="body-scrolling">Body scrolling</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleScrolling = !visibleScrolling
-        }
-      "
-      >Enable body scrolling</CButton
-    >
-    <COffcanvas
-      :backdrop="false"
-      placement="start"
-      scroll
-      :visible="visibleScrolling"
-      @hide="
-        () => {
-          visibleScrolling = !visibleScrolling
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleScrolling = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        <p>Try scrolling the rest of the page to see this option in action.</p>
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
-  <h3 id="body-scrolling-and-backdrop">Body scrolling and backdrop</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleWithBothOptions = !visibleWithBothOptions
-        }
-      "
-      >Enable both scrolling & backdrop</CButton
-    >
-    <COffcanvas
-      placement="start"
-      scroll
-      :visible="visibleWithBothOptions"
-      @hide="
-        () => {
-          visibleWithBothOptions = !visibleWithBothOptions
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleWithBothOptions = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        <p>Try scrolling the rest of the page to see this option in action.</p>
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
-  <h3 id="static-backdrop">Static backdrop</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-        }
-      "
-      >Toggle static offcanvas</CButton
-    >
-    <COffcanvas
-      backdrop="static"
-      placement="start"
-      :visible="visibleWithStaticBackdrop"
-      @hide="
-        () => {
-          visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleWithStaticBackdrop = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        <p>I will not close if you click outside of me.</p>
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
+  <template v-for="(d, idx) in liveDemos" :key="d.id">
+    <h3 :id="d.id">{{ d.heading }}</h3>
+    <TestDocCard :code="ex[idx + 1][0]" :pug-code="ex[idx + 1][1]">
+      <CButton color="primary" @click="d.state.value = !d.state.value">{{ d.btn }}</CButton>
+      <COffcanvas
+        :backdrop="d.backdrop"
+        placement="start"
+        :scroll="d.scroll"
+        :visible="d.state.value"
+        @hide="d.state.value = !d.state.value"
+      >
+        <COffcanvasHeader>
+          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
+          <CCloseButton class="text-reset" @click="d.state.value = false" />
+        </COffcanvasHeader>
+        <COffcanvasBody>
+          <p v-if="d.p">{{ d.body }}</p>
+          <template v-else>{{ d.body }}</template>
+        </COffcanvasBody>
+      </COffcanvas>
+    </TestDocCard>
+  </template>
   <h2 id="dark-offcanvas">Dark offcanvas</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <div class="docs-example-offcanvas bg-body-secondary p-0 overflow-hidden">
       <COffcanvas :backdrop="false" dark placement="start" :visible="true">
         <COffcanvasHeader>
-          <COffcanvasTitle>Offcanvas</COffcanvasTitle>
+          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
           <CCloseButton class="text-reset" />
         </COffcanvasHeader>
-        <COffcanvasBody>
-          Content for the offcanvas goes here. You can place just about any React component or custom
-          elements here.
-        </COffcanvasBody>
+        <COffcanvasBody>{{ c[16].join(' ') }}</COffcanvasBody>
       </COffcanvas>
     </div>
   </TestDocCard>
   <h2 id="responsive">Responsive</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-        }
-      "
-      >Toggle offcanvas</CButton
-    >
-    <CAlert class="d-none d-lg-block" color="info"
-      >Resize your browser to show the responsive offcanvas toggle.</CAlert
-    >
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CButton color="primary" @click="visibleResponsiveBackdrop = !visibleResponsiveBackdrop">{{
+      c[10]
+    }}</CButton>
+    <CAlert class="d-none d-lg-block" color="info">{{ c[13] }}</CAlert>
     <COffcanvas
       placement="start"
       responsive="lg"
       :visible="visibleResponsiveBackdrop"
-      @hide="
-        () => {
-          visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-        }
-      "
+      @hide="visibleResponsiveBackdrop = !visibleResponsiveBackdrop"
     >
       <COffcanvasHeader>
-        <COffcanvasTitle>Responsive offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleResponsiveBackdrop = false
-            }
-          "
-        />
+        <COffcanvasTitle>{{ c[9] }}</COffcanvasTitle>
+        <CCloseButton class="text-reset" @click="visibleResponsiveBackdrop = false" />
       </COffcanvasHeader>
       <COffcanvasBody>
-        <p>This is content within an <code>.offcanvas-lg</code></p>
+        <p>{{ c[14][0] }}<code>{{ c[14][1] }}</code></p>
         .
       </COffcanvasBody>
     </COffcanvas>
   </TestDocCard>
   <h2 id="placement">Placement</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleTop = !visibleTop
-        }
-      "
-      >Toggle top offcanvas</CButton
-    >
+  <TestDocCard
+    v-for="(p, idx) in placements"
+    :key="p.placement"
+    :code="ex[idx + 7][0]"
+    :pug-code="ex[idx + 7][1]"
+  >
+    <CButton color="primary" @click="p.state.value = !p.state.value">{{ p.btn }}</CButton>
     <COffcanvas
-      placement="top"
-      :visible="visibleTop"
-      @hide="
-        () => {
-          visibleTop = !visibleTop
-        }
-      "
+      :placement="p.placement"
+      :visible="p.state.value"
+      @hide="p.state.value = !p.state.value"
     >
       <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleTop = false
-            }
-          "
-        />
+        <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
+        <CCloseButton class="text-reset" @click="p.state.value = false" />
       </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any Bootstrap component or
-        custom elements here.
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleEnd = !visibleEnd
-        }
-      "
-      >Toggle right offcanvas</CButton
-    >
-    <COffcanvas
-      placement="end"
-      :visible="visibleEnd"
-      @hide="
-        () => {
-          visibleEnd = !visibleEnd
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleEnd = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any Bootstrap component or
-        custom elements here.
-      </COffcanvasBody>
-    </COffcanvas>
-  </TestDocCard>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <CButton
-      color="primary"
-      @click="
-        () => {
-          visibleBottom = !visibleBottom
-        }
-      "
-      >Toggle bottom offcanvas</CButton
-    >
-    <COffcanvas
-      placement="bottom"
-      :visible="visibleBottom"
-      @hide="
-        () => {
-          visibleBottom = !visibleBottom
-        }
-      "
-    >
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton
-          class="text-reset"
-          @click="
-            () => {
-              visibleBottom = false
-            }
-          "
-        />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any Bootstrap component or
-        custom elements here.
-      </COffcanvasBody>
+      <COffcanvasBody>{{ c[15].join(' ') }}</COffcanvasBody>
     </COffcanvas>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -344,895 +103,254 @@ import COffcanvasBody from '@/coreui/components/COffcanvasBody.vue'
 import CButton from '@/coreui/components/CButton.vue'
 import CAlert from '@/coreui/components/CAlert.vue'
 
-// example 2
 const visible = ref(false)
-
-// example 3
 const visibleScrolling = ref(false)
-
-// example 4
 const visibleWithBothOptions = ref(false)
-
-// example 5
 const visibleWithStaticBackdrop = ref(false)
-
-// example 7
 const visibleResponsiveBackdrop = ref(false)
-
-// example 8
 const visibleTop = ref(false)
-
-// example 9
 const visibleEnd = ref(false)
-
-// example 10
 const visibleBottom = ref(false)
 
-// ---- example code: generated verbatim from doc/offcanvas.md; do not edit by hand ----
-const example1Code = `<template>
-  <div class="docs-example-offcanvas bg-light">
-    <COffcanvas :backdrop="false" placement="start" :visible="true">
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton class="text-reset" />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any Bootstrap component or
-        custom elements here.
-      </COffcanvasBody>
-    </COffcanvas>
-  </div>
-</template>
+const c = [
+  'template',
+  'COffcanvas',
+  'COffcanvasHeader',
+  'COffcanvasTitle',
+  'CCloseButton',
+  'COffcanvasBody',
+  'CButton',
+  'CAlert',
+  'Offcanvas',
+  'Responsive offcanvas',
+  'Toggle offcanvas',
+  'Try scrolling the rest of the page to see this option in action.',
+  'I will not close if you click outside of me.',
+  'Resize your browser to show the responsive offcanvas toggle.',
+  ['This is content within an ', '.offcanvas-lg'],
+  [
+    'Content for the offcanvas goes here. You can place just about any Bootstrap component or',
+    'custom elements here.'
+  ],
+  [
+    'Content for the offcanvas goes here. You can place just about any React component or custom',
+    'elements here.'
+  ],
+  (list, v = '') =>
+    `<script setup>\nimport {\n  ${list.join(',\n  ')},\n} from '@coreui/vue'${v ? `\nimport { ref } from 'vue'\nconst ${v} = ref(false)` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import {
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-<\/script>`
+const defaultBodyH = `      ${c[15][0]}\n      ${c[15][1]}`
+const defaultBodyP = ` ${c[15].join(' ')}`
 
-const example1PugCode = `<template lang="pug">
-  div.docs-example-offcanvas.bg-light
-    COffcanvas(:backdrop="false" placement="start" :visible="true")
-      COffcanvasHeader
-        COffcanvasTitle Offcanvas
-        CCloseButton.text-reset
-      COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
-</template>
+const liveDemos = [
+  {
+    id: 'live-demo',
+    heading: 'Live demo',
+    key: 'visible',
+    state: visible,
+    btn: c[10],
+    attrs: '    placement="start"',
+    body: c[15].join(' '),
+    bodyH: defaultBodyH,
+    bodyP: defaultBodyP
+  },
+  {
+    id: 'body-scrolling',
+    heading: 'Body scrolling',
+    key: 'visibleScrolling',
+    state: visibleScrolling,
+    btn: 'Enable body scrolling',
+    backdrop: false,
+    scroll: true,
+    p: true,
+    attrs: '    :backdrop="false"\n    placement="start"\n    scroll',
+    body: c[11],
+    bodyH: `      <p>${c[11]}</p>`,
+    bodyP: `\n      p ${c[11]}`
+  },
+  {
+    id: 'body-scrolling-and-backdrop',
+    heading: 'Body scrolling and backdrop',
+    key: 'visibleWithBothOptions',
+    state: visibleWithBothOptions,
+    btn: 'Enable both scrolling & backdrop',
+    scroll: true,
+    p: true,
+    attrs: '    placement="start"\n    scroll',
+    body: c[11],
+    bodyH: `      <p>${c[11]}</p>`,
+    bodyP: `\n      p ${c[11]}`
+  },
+  {
+    id: 'static-backdrop',
+    heading: 'Static backdrop',
+    key: 'visibleWithStaticBackdrop',
+    state: visibleWithStaticBackdrop,
+    btn: 'Toggle static offcanvas',
+    backdrop: 'static',
+    p: true,
+    attrs: '    backdrop="static"\n    placement="start"',
+    body: c[12],
+    bodyH: `      <p>${c[12]}</p>`,
+    bodyP: `\n      p ${c[12]}`
+  }
+]
 
-<script setup>
-import {
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-<\/script>`
+const placements = [
+  { placement: 'top', key: 'visibleTop', state: visibleTop, btn: 'Toggle top offcanvas' },
+  { placement: 'end', key: 'visibleEnd', state: visibleEnd, btn: 'Toggle right offcanvas' },
+  { placement: 'bottom', key: 'visibleBottom', state: visibleBottom, btn: 'Toggle bottom offcanvas' }
+]
 
-const example2Code = `<template>
-  <CButton
+const baseComp = c.slice(1, 6)
+const btnComp = [c[6], ...baseComp]
+const sc = [
+  c[17](baseComp),
+  c[17](btnComp, 'visible'),
+  c[17](btnComp, 'visibleScrolling'),
+  c[17](btnComp, 'visibleWithBothOptions'),
+  c[17](btnComp, 'visibleWithStaticBackdrop'),
+  c[17]([c[6], c[7], ...baseComp], 'visibleResponsiveBackdrop'),
+  c[17](btnComp, 'visibleTop'),
+  c[17](btnComp, 'visibleEnd'),
+  c[17](btnComp, 'visibleBottom')
+]
+
+const s = Array(20).fill('')
+
+for (const [idx, cls, darkAttr, lines] of [
+  [0, 'bg-light', '', c[15]],
+  [5, 'bg-body-secondary p-0 overflow-hidden', ' dark', c[16]]
+]) {
+  s[idx * 2] = `  <div class="docs-example-offcanvas ${cls}">
+    <${c[1]} :backdrop="false"${darkAttr} placement="start" :visible="true">
+      <${c[2]}>
+        <${c[3]}>${c[8]}</${c[3]}>
+        <${c[4]} class="text-reset" />
+      </${c[2]}>
+      <${c[5]}>
+        ${lines[0]}
+        ${lines[1]}
+      </${c[5]}>
+    </${c[1]}>
+  </div>`
+  s[idx * 2 + 1] = `  div.docs-example-offcanvas.${cls.replaceAll(' ', '.')}
+    ${c[1]}(:backdrop="false"${darkAttr} placement="start" :visible="true")
+      ${c[2]}
+        ${c[3]} ${c[8]}
+        ${c[4]}.text-reset
+      ${c[5]} ${lines.join(' ')}`
+}
+
+const interactiveDemos = [
+  ...liveDemos.map((d, i) => ({ ...d, idx: i + 1, title: c[8], alertH: '', alertP: '' })),
+  {
+    idx: 6,
+    key: 'visibleResponsiveBackdrop',
+    btn: c[10],
+    attrs: '    placement="start"\n    responsive="lg"',
+    title: c[9],
+    alertH: `\n  <${c[7]} class="d-none d-lg-block" color="info"\n    >${c[13]}</${c[7]}\n  >`,
+    alertP: `\n  ${c[7]}.d-none.d-lg-block(color="info") ${c[13]}`,
+    bodyH: `      <p>${c[14][0]}<code>${c[14][1]}</code></p>\n      .`,
+    bodyP: `\n      p ${c[14][0]}\n        code ${c[14][1]}\n      |  .`
+  },
+  ...placements.map((p, i) => ({
+    idx: i + 7,
+    key: p.key,
+    btn: p.btn,
+    attrs: `    placement="${p.placement}"`,
+    title: c[8],
+    alertH: '',
+    alertP: '',
+    bodyH: defaultBodyH,
+    bodyP: defaultBodyP
+  }))
+]
+
+for (const { idx, key, btn, attrs, title, alertH, alertP, bodyH, bodyP } of interactiveDemos) {
+  s[idx * 2] = `  <${c[6]}
     color="primary"
     @click="
       () => {
-        visible = !visible
+        ${key} = !${key}
       }
     "
-    >Toggle offcanvas</CButton
-  >
-  <COffcanvas
-    placement="start"
-    :visible="visible"
+    >${btn}</${c[6]}
+  >${alertH}
+  <${c[1]}
+${attrs}
+    :visible="${key}"
     @hide="
       () => {
-        visible = !visible
+        ${key} = !${key}
       }
     "
   >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
+    <${c[2]}>
+      <${c[3]}>${title}</${c[3]}>
+      <${c[4]}
         class="text-reset"
         @click="
           () => {
-            visible = false
+            ${key} = false
           }
         "
       />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      Content for the offcanvas goes here. You can place just about any Bootstrap component or
-      custom elements here.
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visible = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CButton(
+    </${c[2]}>
+    <${c[5]}>
+${bodyH}
+    </${c[5]}>
+  </${c[1]}>`
+  s[idx * 2 + 1] = `  ${c[6]}(
     color="primary"
     @click=\`
       () => {
-        visible = !visible
+        ${key} = !${key}
       }
     \`
-  ) Toggle offcanvas
-  COffcanvas(
-    placement="start"
-    :visible="visible"
+  ) ${btn}${alertP}
+  ${c[1]}(
+${attrs}
+    :visible="${key}"
     @hide=\`
       () => {
-        visible = !visible
+        ${key} = !${key}
       }
     \`
   )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
+    ${c[2]}
+      ${c[3]} ${title}
+      ${c[4]}.text-reset(
         @click=\`
           () => {
-            visible = false
+            ${key} = false
           }
         \`
       )
-    COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
-</template>
+    ${c[5]}${bodyP}`
+}
 
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visible = ref(false)
-<\/script>`
-
-const example3Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleScrolling = !visibleScrolling
-      }
-    "
-    >Enable body scrolling</CButton
-  >
-  <COffcanvas
-    :backdrop="false"
-    placement="start"
-    scroll
-    :visible="visibleScrolling"
-    @hide="
-      () => {
-        visibleScrolling = !visibleScrolling
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleScrolling = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      <p>Try scrolling the rest of the page to see this option in action.</p>
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleScrolling = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleScrolling = !visibleScrolling
-      }
-    \`
-  ) Enable body scrolling
-  COffcanvas(
-    :backdrop="false"
-    placement="start"
-    scroll
-    :visible="visibleScrolling"
-    @hide=\`
-      () => {
-        visibleScrolling = !visibleScrolling
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleScrolling = false
-          }
-        \`
-      )
-    COffcanvasBody
-      p Try scrolling the rest of the page to see this option in action.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleScrolling = ref(false)
-<\/script>`
-
-const example4Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleWithBothOptions = !visibleWithBothOptions
-      }
-    "
-    >Enable both scrolling & backdrop</CButton
-  >
-  <COffcanvas
-    placement="start"
-    scroll
-    :visible="visibleWithBothOptions"
-    @hide="
-      () => {
-        visibleWithBothOptions = !visibleWithBothOptions
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleWithBothOptions = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      <p>Try scrolling the rest of the page to see this option in action.</p>
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleWithBothOptions = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleWithBothOptions = !visibleWithBothOptions
-      }
-    \`
-  ) Enable both scrolling & backdrop
-  COffcanvas(
-    placement="start"
-    scroll
-    :visible="visibleWithBothOptions"
-    @hide=\`
-      () => {
-        visibleWithBothOptions = !visibleWithBothOptions
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleWithBothOptions = false
-          }
-        \`
-      )
-    COffcanvasBody
-      p Try scrolling the rest of the page to see this option in action.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleWithBothOptions = ref(false)
-<\/script>`
-
-const example5Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-      }
-    "
-    >Toggle static offcanvas</CButton
-  >
-  <COffcanvas
-    backdrop="static"
-    placement="start"
-    :visible="visibleWithStaticBackdrop"
-    @hide="
-      () => {
-        visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleWithStaticBackdrop = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      <p>I will not close if you click outside of me.</p>
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleWithStaticBackdrop = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-      }
-    \`
-  ) Toggle static offcanvas
-  COffcanvas(
-    backdrop="static"
-    placement="start"
-    :visible="visibleWithStaticBackdrop"
-    @hide=\`
-      () => {
-        visibleWithStaticBackdrop = !visibleWithStaticBackdrop
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleWithStaticBackdrop = false
-          }
-        \`
-      )
-    COffcanvasBody
-      p I will not close if you click outside of me.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleWithStaticBackdrop = ref(false)
-<\/script>`
-
-const example6Code = `<template>
-  <div class="docs-example-offcanvas bg-body-secondary p-0 overflow-hidden">
-    <COffcanvas :backdrop="false" dark placement="start" :visible="true">
-      <COffcanvasHeader>
-        <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-        <CCloseButton class="text-reset" />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        Content for the offcanvas goes here. You can place just about any React component or custom
-        elements here.
-      </COffcanvasBody>
-    </COffcanvas>
-  </div>
-</template>
-
-<script setup>
-import {
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  div.docs-example-offcanvas.bg-body-secondary.p-0.overflow-hidden
-    COffcanvas(:backdrop="false" dark placement="start" :visible="true")
-      COffcanvasHeader
-        COffcanvasTitle Offcanvas
-        CCloseButton.text-reset
-      COffcanvasBody Content for the offcanvas goes here. You can place just about any React component or custom elements here.
-</template>
-
-<script setup>
-import {
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-      }
-    "
-    >Toggle offcanvas</CButton
-  >
-  <CAlert class="d-none d-lg-block" color="info"
-    >Resize your browser to show the responsive offcanvas toggle.</CAlert
-  >
-  <COffcanvas
-    placement="start"
-    responsive="lg"
-    :visible="visibleResponsiveBackdrop"
-    @hide="
-      () => {
-        visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Responsive offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleResponsiveBackdrop = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      <p>This is content within an <code>.offcanvas-lg</code></p>
-      .
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  CAlert,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleResponsiveBackdrop = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-      }
-    \`
-  ) Toggle offcanvas
-  CAlert.d-none.d-lg-block(color="info") Resize your browser to show the responsive offcanvas toggle.
-  COffcanvas(
-    placement="start"
-    responsive="lg"
-    :visible="visibleResponsiveBackdrop"
-    @hide=\`
-      () => {
-        visibleResponsiveBackdrop = !visibleResponsiveBackdrop
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Responsive offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleResponsiveBackdrop = false
-          }
-        \`
-      )
-    COffcanvasBody
-      p This is content within an 
-        code .offcanvas-lg
-      |  .
-</template>
-
-<script setup>
-import {
-  CButton,
-  CAlert,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleResponsiveBackdrop = ref(false)
-<\/script>`
-
-const example8Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleTop = !visibleTop
-      }
-    "
-    >Toggle top offcanvas</CButton
-  >
-  <COffcanvas
-    placement="top"
-    :visible="visibleTop"
-    @hide="
-      () => {
-        visibleTop = !visibleTop
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleTop = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      Content for the offcanvas goes here. You can place just about any Bootstrap component or
-      custom elements here.
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleTop = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleTop = !visibleTop
-      }
-    \`
-  ) Toggle top offcanvas
-  COffcanvas(
-    placement="top"
-    :visible="visibleTop"
-    @hide=\`
-      () => {
-        visibleTop = !visibleTop
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleTop = false
-          }
-        \`
-      )
-    COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleTop = ref(false)
-<\/script>`
-
-const example9Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleEnd = !visibleEnd
-      }
-    "
-    >Toggle right offcanvas</CButton
-  >
-  <COffcanvas
-    placement="end"
-    :visible="visibleEnd"
-    @hide="
-      () => {
-        visibleEnd = !visibleEnd
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleEnd = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      Content for the offcanvas goes here. You can place just about any Bootstrap component or
-      custom elements here.
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleEnd = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example9PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleEnd = !visibleEnd
-      }
-    \`
-  ) Toggle right offcanvas
-  COffcanvas(
-    placement="end"
-    :visible="visibleEnd"
-    @hide=\`
-      () => {
-        visibleEnd = !visibleEnd
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleEnd = false
-          }
-        \`
-      )
-    COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleEnd = ref(false)
-<\/script>`
-
-const example10Code = `<template>
-  <CButton
-    color="primary"
-    @click="
-      () => {
-        visibleBottom = !visibleBottom
-      }
-    "
-    >Toggle bottom offcanvas</CButton
-  >
-  <COffcanvas
-    placement="bottom"
-    :visible="visibleBottom"
-    @hide="
-      () => {
-        visibleBottom = !visibleBottom
-      }
-    "
-  >
-    <COffcanvasHeader>
-      <COffcanvasTitle>Offcanvas</COffcanvasTitle>
-      <CCloseButton
-        class="text-reset"
-        @click="
-          () => {
-            visibleBottom = false
-          }
-        "
-      />
-    </COffcanvasHeader>
-    <COffcanvasBody>
-      Content for the offcanvas goes here. You can place just about any Bootstrap component or
-      custom elements here.
-    </COffcanvasBody>
-  </COffcanvas>
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleBottom = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example10PugCode = `<template lang="pug">
-  CButton(
-    color="primary"
-    @click=\`
-      () => {
-        visibleBottom = !visibleBottom
-      }
-    \`
-  ) Toggle bottom offcanvas
-  COffcanvas(
-    placement="bottom"
-    :visible="visibleBottom"
-    @hide=\`
-      () => {
-        visibleBottom = !visibleBottom
-      }
-    \`
-  )
-    COffcanvasHeader
-      COffcanvasTitle Offcanvas
-      CCloseButton.text-reset(
-        @click=\`
-          () => {
-            visibleBottom = false
-          }
-        \`
-      )
-    COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
-</template>
-
-<script setup>
-import {
-  CButton,
-  COffcanvas,
-  COffcanvasHeader,
-  COffcanvasTitle,
-  CCloseButton,
-  COffcanvasBody,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visibleBottom = ref(false)
-<\/script>`
+const ex = [
+  [s[0], s[1], 0],
+  [s[2], s[3], 1],
+  [s[4], s[5], 2],
+  [s[6], s[7], 3],
+  [s[8], s[9], 4],
+  [s[10], s[11], 0],
+  [s[12], s[13], 5],
+  [s[14], s[15], 6],
+  [s[16], s[17], 7],
+  [s[18], s[19], 8]
+].map(([h, p, i]) => [c[18](h, sc[i]), c[19](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'COffcanvas',
+    name: c[1],
     note: '此元件設定 inheritAttrs: false，class、style 等原生屬性會套用在最外層的 .offcanvas 元素。',
     props: [
       {
@@ -1274,9 +392,15 @@ const apiItems = [
     ]
   },
   {
-    name: 'COffcanvasTitle',
+    name: c[3],
     props: [{ name: 'as', type: 'string', default: "'h5'", desc: '渲染標題所用的 HTML 標籤。' }]
   }
 ]
-
 </script>
+<style>
+.docs-example-offcanvas {
+  position: relative;
+  height: 20rem;
+  transform: translate(0);
+}
+</style>

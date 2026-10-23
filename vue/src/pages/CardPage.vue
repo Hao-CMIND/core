@@ -1,315 +1,191 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CCard style="width: 18rem">
       <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h2 id="content-types">Content types</h2>
   <h3 id="body">Body</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CCard>
-      <CCardBody> This is some text within a card body. </CCardBody>
+      <CCardBody> {{ c[26] }} </CCardBody>
     </CCard>
   </TestDocCard>
   <h3 id="titles-text-and-links">Titles, text, and links</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CCard style="width: 18rem">
       <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardSubtitle class="mb-2 text-body-secondary">Card subtitle</CCardSubtitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-        <CCardLink href="#">Card link</CCardLink>
-        <CCardLink href="#">Another link</CCardLink>
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardSubtitle class="mb-2 text-body-secondary">{{ c[22] }}</CCardSubtitle>
+        <CCardText>{{ c[24] }}</CCardText>
+        <CCardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CCardLink>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h3 id="images">Images</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CCard style="width: 18rem">
       <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
+        <CCardText>{{ c[24] }}</CCardText>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h3 id="list-groups">List groups</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard v-for="( idx) in [4, 5, 6]" :key="idx" :code="ex[idx][0]" :pug-code="ex[idx][1]">
     <CCard style="width: 18rem">
+      <CCardHeader v-if="idx === 5">{{ c[31] }}</CCardHeader>
       <CListGroup flush>
-        <CListGroupItem>Cras justo odio</CListGroupItem>
-        <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-        <CListGroupItem>Vestibulum at eros</CListGroupItem>
+        <CListGroupItem v-for="item in listItems" :key="item">{{ item }}</CListGroupItem>
       </CListGroup>
-    </CCard>
-  </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CCard style="width: 18rem">
-      <CCardHeader>Header</CCardHeader>
-      <CListGroup flush>
-        <CListGroupItem>Cras justo odio</CListGroupItem>
-        <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-        <CListGroupItem>Vestibulum at eros</CListGroupItem>
-      </CListGroup>
-    </CCard>
-  </TestDocCard>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CCard style="width: 18rem">
-      <CListGroup flush>
-        <CListGroupItem>Cras justo odio</CListGroupItem>
-        <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-        <CListGroupItem>Vestibulum at eros</CListGroupItem>
-      </CListGroup>
-      <CCardFooter>Footer</CCardFooter>
+      <CCardFooter v-if="idx === 6">{{ c[32] }}</CCardFooter>
     </CCard>
   </TestDocCard>
   <h3 id="kitchen-sink">Kitchen sink</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
     <CCard style="width: 18rem">
       <CCardImage orientation="top" :src="vueImg" />
       <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
       </CCardBody>
       <CListGroup flush>
-        <CListGroupItem>Cras justo odio</CListGroupItem>
-        <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-        <CListGroupItem>Vestibulum at eros</CListGroupItem>
+        <CListGroupItem v-for="item in listItems" :key="item">{{ item }}</CListGroupItem>
       </CListGroup>
       <CCardBody>
-        <CCardLink href="#">Card link</CCardLink>
-        <CCardLink href="#">Another link</CCardLink>
+        <CCardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CCardLink>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h3 id="header-and-footer">Header and footer</h3>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
+  <TestDocCard v-for="item in headerExamples" :key="item.idx" :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
     <CCard>
-      <CCardHeader>Header</CCardHeader>
+      <CCardHeader :as="item.as">{{ c[31] }}</CCardHeader>
       <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[23] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
+  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
     <CCard>
-      <CCardHeader as="h5">Header</CCardHeader>
-      <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-  </TestDocCard>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <CCard>
-      <CCardHeader>Quote</CCardHeader>
+      <CCardHeader>{{ c[33] }}</CCardHeader>
       <CCardBody>
         <blockquote class="blockquote mb-0">
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+          <p>{{ c[34] }}</p>
           <footer class="blockquote-footer">
-            Someone famous in <cite title="Source Title">Source Title</cite>
+            {{ c[35] }}<cite :title="c[36]">{{ c[36] }}</cite>
           </footer>
         </blockquote>
       </CCardBody>
     </CCard>
   </TestDocCard>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
+  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
     <CCard class="text-center">
-      <CCardHeader>Header</CCardHeader>
+      <CCardHeader>{{ c[31] }}</CCardHeader>
       <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[23] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
-      <CCardFooter class="text-body-secondary">2 days ago</CCardFooter>
+      <CCardFooter class="text-body-secondary">{{ c[37] }}</CCardFooter>
     </CCard>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
   <h3 id="using-grid-markup">Using grid markup</h3>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
     <CRow>
-      <CCol :sm="6">
+      <CCol v-for="n in 2" :key="n" :sm="6">
         <CCard>
           <CCardBody>
-            <CCardTitle>Special title treatment</CCardTitle>
-            <CCardText
-              >With supporting text below as a natural lead-in to additional content.</CCardText
-            >
-            <CButton color="primary" href="#">Go somewhere</CButton>
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol :sm="6">
-        <CCard>
-          <CCardBody>
-            <CCardTitle>Special title treatment</CCardTitle>
-            <CCardText
-              >With supporting text below as a natural lead-in to additional content.</CCardText
-            >
-            <CButton color="primary" href="#">Go somewhere</CButton>
+            <CCardTitle>{{ c[23] }}</CCardTitle>
+            <CCardText>{{ c[25] }}</CCardText>
+            <CButton color="primary" href="#">{{ c[28] }}</CButton>
           </CCardBody>
         </CCard>
       </CCol>
     </CRow>
   </TestDocCard>
   <h3 id="using-utilities">Using utilities</h3>
-  <TestDocCard :code="example14Code" :pug-code="example14PugCode">
-    <CCard class="w-75">
+  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
+    <CCard v-for="w in ['w-75', 'w-50']" :key="w" :class="w">
       <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-    <CCard class="w-50">
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h3 id="using-custom-css">Using custom CSS</h3>
-  <TestDocCard :code="example15Code" :pug-code="example15PugCode">
+  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
     <CCard style="width: 18rem">
       <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[23] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h2 id="text-alignment">Text alignment</h2>
-  <TestDocCard :code="example16Code" :pug-code="example16PugCode">
-    <CCard style="width: 18rem">
+  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+    <CCard v-for="(cls, idx) in [undefined, 'text-center', 'text-end']" :key="idx" :class="cls" style="width: 18rem">
       <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-    <CCard class="text-center" style="width: 18rem">
-      <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-    <CCard class="text-end" style="width: 18rem">
-      <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[23] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h2 id="navigation">Navigation</h2>
-  <TestDocCard :code="example17Code" :pug-code="example17PugCode">
+  <TestDocCard v-for="nav in navVariants" :key="nav.variant" :code="ex[nav.idx][0]" :pug-code="ex[nav.idx][1]">
     <CCard class="text-center">
       <CCardHeader>
-        <CNav variant="tabs" class="card-header-tabs">
-          <CNavItem>
-            <CNavLink href="#" active> Active </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#"> Link </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#" disabled> Disabled </CNavLink>
+        <CNav :variant="nav.variant" :class="`card-header-${nav.variant}`">
+          <CNavItem v-for="item in navItems" :key="item.text">
+            <CNavLink href="#" :active="item.active" :disabled="item.disabled"> {{ item.text }} </CNavLink>
           </CNavItem>
         </CNav>
       </CCardHeader>
       <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-  </TestDocCard>
-  <TestDocCard :code="example18Code" :pug-code="example18PugCode">
-    <CCard class="text-center">
-      <CCardHeader>
-        <CNav variant="pills" class="card-header-pills">
-          <CNavItem>
-            <CNavLink href="#" active> Active </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#"> Link </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#" disabled> Disabled </CNavLink>
-          </CNavItem>
-        </CNav>
-      </CCardHeader>
-      <CCardBody>
-        <CCardTitle>Special title treatment</CCardTitle>
-        <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
+        <CCardTitle>{{ c[23] }}</CCardTitle>
+        <CCardText>{{ c[25] }}</CCardText>
+        <CButton color="primary" href="#">{{ c[28] }}</CButton>
       </CCardBody>
     </CCard>
   </TestDocCard>
   <h2 id="images-2">Images</h2>
   <h3 id="image-caps">Image caps</h3>
-  <TestDocCard :code="example19Code" :pug-code="example19PugCode">
-    <CCard class="mb-3">
-      <CCardImage orientation="top" :src="vueImg" />
+  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
+    <CCard v-for="pos in ['top', 'bottom']" :key="pos" class="mb-3">
+      <CCardImage v-if="pos === 'top'" orientation="top" :src="vueImg" />
       <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional content.
-          This content is a little bit longer.</CCardText
-        >
-        <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardText>{{ c[27][0] }}</CCardText>
+        <CCardText><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
       </CCardBody>
-    </CCard>
-    <CCard class="mb-3">
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional content.
-          This content is a little bit longer.</CCardText
-        >
-        <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-      </CCardBody>
-      <CCardImage orientation="bottom" :src="vueImg" />
+      <CCardImage v-if="pos === 'bottom'" orientation="bottom" :src="vueImg" />
     </CCard>
   </TestDocCard>
   <h3 id="image-overlays">Image overlays</h3>
-  <TestDocCard :code="example20Code" :pug-code="example20PugCode">
+  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
     <CCard class="mb-3 bg-dark text-white">
       <CCardImage :src="vueImg" />
       <CCardImageOverlay>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional content.
-          This content is a little bit longer.</CCardText
-        >
-        <CCardText>Last updated 3 mins ago</CCardText>
+        <CCardTitle>{{ c[21] }}</CCardTitle>
+        <CCardText>{{ c[27][0] }}</CCardText>
+        <CCardText>{{ c[38] }}</CCardText>
       </CCardImageOverlay>
     </CCard>
   </TestDocCard>
   <h2 id="horizontal">Horizontal</h2>
-  <TestDocCard :code="example21Code" :pug-code="example21PugCode">
+  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
     <CCard class="mb-3" style="max-width: 540px">
       <CRow class="g-0">
         <CCol :md="4">
@@ -317,12 +193,9 @@
         </CCol>
         <CCol :md="8">
           <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-            <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
+            <CCardTitle>{{ c[21] }}</CCardTitle>
+            <CCardText>{{ c[27][0] }}</CCardText>
+            <CCardText><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
           </CCardBody>
         </CCol>
       </CRow>
@@ -330,428 +203,104 @@
   </TestDocCard>
   <h2 id="card-styles">Card styles</h2>
   <h3 id="background-and-color">Background and color</h3>
-  <TestDocCard :code="example22Code" :pug-code="example22PugCode">
-    <template
-      v-for="item in [
-        { color: 'primary', textColor: 'white' },
-        { color: 'secondary', textColor: 'white' },
-        { color: 'success', textColor: 'white' },
-        { color: 'danger', textColor: 'white' },
-        { color: 'warning' },
-        { color: 'info', textColor: 'white' },
-        { color: 'light' },
-        { color: 'dark', textColor: 'white' },
-      ]"
+  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
+    <CCard
+      v-for="item in bgColors"
       :key="item.color"
+      :color="item.color"
+      :text-color="item.textColor"
+      class="mb-3"
+      style="max-width: 18rem"
     >
-      <CCard :color="item.color" :text-color="item.textColor" class="mb-3" style="max-width: 18rem">
-        <CCardHeader>Header</CCardHeader>
-        <CCardBody>
-          <CCardTitle>{{ item.color }} card title</CCardTitle>
-          <CCardText
-            >Some quick example text to build on the card title and make up the bulk of the card's
-            content.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </template>
+      <CCardHeader>{{ c[31] }}</CCardHeader>
+      <CCardBody>
+        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
+      </CCardBody>
+    </CCard>
   </TestDocCard>
-  <TestDocCard :code="example23Code" :pug-code="example23PugCode">
-    <template
-      v-for="item in [
-        { color: 'primary' },
-        { color: 'secondary' },
-        { color: 'success' },
-        { color: 'danger' },
-        { color: 'warning' },
-        { color: 'info' },
-        { color: 'light' },
-        { color: 'dark' },
-      ]"
-      :key="item.color"
+  <TestDocCard :code="ex[22][0]" :pug-code="ex[22][1]">
+    <CCard
+      v-for="color in colors"
+      :key="color"
+      :text-bg-color="color"
+      class="mb-3"
+      style="max-width: 18rem"
     >
-      <CCard :text-bg-color="item.color" class="mb-3" style="max-width: 18rem">
-        <CCardHeader>Header</CCardHeader>
-        <CCardBody>
-          <CCardTitle>{{ item.color }} card title</CCardTitle>
-          <CCardText
-            >Some quick example text to build on the card title and make up the bulk of the card's
-            content.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </template>
+      <CCardHeader>{{ c[31] }}</CCardHeader>
+      <CCardBody>
+        <CCardTitle>{{ c[40](color) }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
+      </CCardBody>
+    </CCard>
   </TestDocCard>
   <h3 id="border">Border</h3>
-  <TestDocCard :code="example24Code" :pug-code="example24PugCode">
-    <template
-      v-for="item in [
-        { color: 'primary', textColor: 'primary' },
-        { color: 'secondary', textColor: 'secondary' },
-        { color: 'success', textColor: 'success' },
-        { color: 'danger', textColor: 'danger' },
-        { color: 'warning', textColor: 'warning' },
-        { color: 'info', textColor: 'info' },
-        { color: 'light' },
-        { color: 'dark' },
-      ]"
+  <TestDocCard :code="ex[23][0]" :pug-code="ex[23][1]">
+    <CCard
+      v-for="item in borderColors"
       :key="item.color"
+      :text-color="item.textColor"
+      class="mb-3"
+      :class="'border-' + item.color"
+      style="max-width: 18rem"
     >
-      <CCard
-        :text-color="item.textColor"
-        class="mb-3"
-        :class="'border-' + item.color"
-        style="max-width: 18rem"
-      >
-        <CCardHeader>Header</CCardHeader>
-        <CCardBody>
-          <CCardTitle>{{ item.color }} card title</CCardTitle>
-          <CCardText
-            >Some quick example text to build on the card title and make up the bulk of the card's
-            content.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </template>
+      <CCardHeader>{{ c[31] }}</CCardHeader>
+      <CCardBody>
+        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
+      </CCardBody>
+    </CCard>
   </TestDocCard>
   <h3 id="top-border">Top border</h3>
-  <TestDocCard :code="example25Code" :pug-code="example25PugCode">
-    <template
-      v-for="item in [
-        { color: 'primary', textColor: 'primary' },
-        { color: 'secondary', textColor: 'secondary' },
-        { color: 'success', textColor: 'success' },
-        { color: 'danger', textColor: 'danger' },
-        { color: 'warning', textColor: 'warning' },
-        { color: 'info', textColor: 'info' },
-        { color: 'light' },
-        { color: 'dark' },
-      ]"
+  <TestDocCard :code="ex[24][0]" :pug-code="ex[24][1]">
+    <CCard
+      v-for="item in borderColors"
       :key="item.color"
+      :text-color="item.textColor"
+      class="mb-3 border-top-3"
+      :class="'border-top-' + item.color"
+      style="max-width: 18rem"
     >
-      <CCard
-        :text-color="item.textColor"
-        class="mb-3 border-top-3"
-        :class="'border-top-' + item.color"
-        style="max-width: 18rem"
-      >
-        <CCardHeader>Header</CCardHeader>
-        <CCardBody>
-          <CCardTitle>{{ item.color }} card title</CCardTitle>
-          <CCardText
-            >Some quick example text to build on the card title and make up the bulk of the card's
-            content.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </template>
+      <CCardHeader>{{ c[31] }}</CCardHeader>
+      <CCardBody>
+        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
+        <CCardText>{{ c[24] }}</CCardText>
+      </CCardBody>
+    </CCard>
   </TestDocCard>
   <h2 id="card-layout">Card layout</h2>
   <h3 id="card-groups">Card groups</h3>
-  <TestDocCard :code="example26Code" :pug-code="example26PugCode">
+  <TestDocCard v-for="idx in [25, 26]" :key="idx" :code="ex[idx][0]" :pug-code="ex[idx][1]">
     <CCardGroup>
-      <CCard>
+      <CCard v-for="(txt, i) in c[27]" :key="i">
         <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-          <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
+          <CCardTitle>{{ c[21] }}</CCardTitle>
+          <CCardText>{{ txt }}</CCardText>
+          <CCardText v-if="idx === 25"><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
         </CCardBody>
-      </CCard>
-      <CCard>
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This card has supporting text below as a natural lead-in to additional
-            content.</CCardText
-          >
-          <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-        </CCardBody>
-      </CCard>
-      <CCard>
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This card has even longer content than the first to show that equal height
-            action.</CCardText
-          >
-          <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-        </CCardBody>
-      </CCard>
-    </CCardGroup>
-  </TestDocCard>
-  <TestDocCard :code="example27Code" :pug-code="example27PugCode">
-    <CCardGroup>
-      <CCard>
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
-      </CCard>
-      <CCard>
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This card has supporting text below as a natural lead-in to additional
-            content.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
-      </CCard>
-      <CCard>
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This card has even longer content than the first to show that equal height
-            action.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
+        <CCardFooter v-if="idx === 26"><small class="text-body-secondary">{{ c[38] }}</small></CCardFooter>
       </CCard>
     </CCardGroup>
   </TestDocCard>
   <h3 id="grid-cards">Grid cards</h3>
-  <TestDocCard :code="example28Code" :pug-code="example28PugCode">
-    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }">
-      <CCol xs>
-        <CCard>
+  <TestDocCard
+    v-for="g in gridExamples"
+    :key="g.idx"
+    :code="ex[g.idx][0]"
+    :pug-code="ex[g.idx][1]"
+  >
+    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: g.cols }">
+      <CCol v-for="(tIdx, i) in g.texts" :key="i" xs>
+        <CCard :class="g.cardClass">
           <CCardImage orientation="top" :src="vueImg" />
           <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
+            <CCardTitle>{{ c[21] }}</CCardTitle>
+            <CCardText>{{ c[27][tIdx] }}</CCardText>
           </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-    </CRow>
-  </TestDocCard>
-  <TestDocCard :code="example29Code" :pug-code="example29PugCode">
-    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard>
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-    </CRow>
-  </TestDocCard>
-  <TestDocCard :code="example30Code" :pug-code="example30PugCode">
-    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This card has supporting text below as a natural lead-in to additional
-              content.</CCardText
-            >
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This card has even longer content than the first to show that equal height
-              action.</CCardText
-            >
-          </CCardBody>
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-        </CCard>
-      </CCol>
-    </CRow>
-  </TestDocCard>
-  <TestDocCard :code="example31Code" :pug-code="example31PugCode">
-    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This content is a little bit longer.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This card has supporting text below as a natural lead-in to additional
-              content.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
-        </CCard>
-      </CCol>
-      <CCol xs>
-        <CCard class="h-100">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>Card title</CCardTitle>
-            <CCardText
-              >This is a wider card with supporting text below as a natural lead-in to additional
-              content. This card has even longer content than the first to show that equal height
-              action.</CCardText
-            >
-          </CCardBody>
-          <CCardFooter
-            ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-          >
+          <CCardFooter v-if="g.footer">
+            <small class="text-body-secondary">{{ c[38] }}</small>
+          </CCardFooter>
         </CCard>
       </CCol>
     </CRow>
@@ -784,1672 +333,345 @@ import CCardImageOverlay from '@/coreui/components/CCardImageOverlay.vue'
 import CImage from '@/coreui/components/CImage.vue'
 import CCardGroup from '@/coreui/components/CCardGroup.vue'
 
-// ---- example code: generated verbatim from doc/card.md; do not edit by hand ----
-const example1Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText
-        >Some quick example text to build on the card title and make up the bulk of the card's
-        content.</CCardText
-      >
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example1PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardImage(orientation="top" src="/assets/img/vue.jpg")
-    CCardBody
-      CCardTitle Card title
-      CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <CCard>
-    <CCardBody> This is some text within a card body. </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardBody } from '@coreui/vue'
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  CCard
-    CCardBody This is some text within a card body.
-</template>
-
-<script setup>
-import { CCard, CCardBody } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardSubtitle class="mb-2 text-body-secondary">Card subtitle</CCardSubtitle>
-      <CCardText
-        >Some quick example text to build on the card title and make up the bulk of the card's
-        content.</CCardText
-      >
-      <CCardLink href="#">Card link</CCardLink>
-      <CCardLink href="#">Another link</CCardLink>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardSubtitle, CCardText, CCardLink } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardBody
-      CCardTitle Card title
-      CCardSubtitle.mb-2.text-body-secondary Card subtitle
-      CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-      CCardLink(href="#") Card link
-      CCardLink(href="#") Another link
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardSubtitle, CCardText, CCardLink } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-    <CCardBody>
-      <CCardText
-        >Some quick example text to build on the card title and make up the bulk of the card's
-        content.</CCardText
-      >
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardImage(orientation="top" src="/assets/img/vue.jpg")
-    CCardBody
-      CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CCard style="width: 18rem">
-    <CListGroup flush>
-      <CListGroupItem>Cras justo odio</CListGroupItem>
-      <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-      <CListGroupItem>Vestibulum at eros</CListGroupItem>
-    </CListGroup>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CListGroup, CListGroupItem } from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CListGroup(flush)
-      CListGroupItem Cras justo odio
-      CListGroupItem Dapibus ac facilisis in
-      CListGroupItem Vestibulum at eros
-</template>
-
-<script setup>
-import { CCard, CListGroup, CListGroupItem } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardHeader>Header</CCardHeader>
-    <CListGroup flush>
-      <CListGroupItem>Cras justo odio</CListGroupItem>
-      <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-      <CListGroupItem>Vestibulum at eros</CListGroupItem>
-    </CListGroup>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CListGroup, CListGroupItem } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardHeader Header
-    CListGroup(flush)
-      CListGroupItem Cras justo odio
-      CListGroupItem Dapibus ac facilisis in
-      CListGroupItem Vestibulum at eros
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CListGroup, CListGroupItem } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CCard style="width: 18rem">
-    <CListGroup flush>
-      <CListGroupItem>Cras justo odio</CListGroupItem>
-      <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-      <CListGroupItem>Vestibulum at eros</CListGroupItem>
-    </CListGroup>
-    <CCardFooter>Footer</CCardFooter>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CListGroup, CListGroupItem, CCardFooter } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CListGroup(flush)
-      CListGroupItem Cras justo odio
-      CListGroupItem Dapibus ac facilisis in
-      CListGroupItem Vestibulum at eros
-    CCardFooter Footer
-</template>
-
-<script setup>
-import { CCard, CListGroup, CListGroupItem, CCardFooter } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText
-        >Some quick example text to build on the card title and make up the bulk of the card's
-        content.</CCardText
-      >
-    </CCardBody>
-    <CListGroup flush>
-      <CListGroupItem>Cras justo odio</CListGroupItem>
-      <CListGroupItem>Dapibus ac facilisis in</CListGroupItem>
-      <CListGroupItem>Vestibulum at eros</CListGroupItem>
-    </CListGroup>
-    <CCardBody>
-      <CCardLink href="#">Card link</CCardLink>
-      <CCardLink href="#">Another link</CCardLink>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CListGroup,
-  CListGroupItem,
-  CCardLink,
-} from '@coreui/vue'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardImage(orientation="top" src="/assets/img/vue.jpg")
-    CCardBody
-      CCardTitle Card title
-      CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-    CListGroup(flush)
-      CListGroupItem Cras justo odio
-      CListGroupItem Dapibus ac facilisis in
-      CListGroupItem Vestibulum at eros
-    CCardBody
-      CCardLink(href="#") Card link
-      CCardLink(href="#") Another link
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CListGroup,
-  CListGroupItem,
-  CCardLink,
-} from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CCard>
-    <CCardHeader>Header</CCardHeader>
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  CCard
-    CCardHeader Header
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example10Code = `<template>
-  <CCard>
-    <CCardHeader as="h5">Header</CCardHeader>
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  CCard
-    CCardHeader(as="h5") Header
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example11Code = `<template>
-  <CCard>
-    <CCardHeader>Quote</CCardHeader>
-    <CCardBody>
-      <blockquote class="blockquote mb-0">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
-        <footer class="blockquote-footer">
-          Someone famous in <cite title="Source Title">Source Title</cite>
-        </footer>
-      </blockquote>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody } from '@coreui/vue'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  CCard
-    CCardHeader Quote
-    CCardBody
-      blockquote.blockquote.mb-0
-        p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.
-        footer.blockquote-footer Someone famous in 
-          cite(title="Source Title") Source Title
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody } from '@coreui/vue'
-<\/script>`
-
-const example12Code = `<template>
-  <CCard class="text-center">
-    <CCardHeader>Header</CCardHeader>
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-    <CCardFooter class="text-body-secondary">2 days ago</CCardFooter>
-  </CCard>
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example12PugCode = `<template lang="pug">
-  CCard.text-center
-    CCardHeader Header
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-    CCardFooter.text-body-secondary 2 days ago
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example13Code = `<template>
-  <CRow>
-    <CCol :sm="6">
-      <CCard>
-        <CCardBody>
-          <CCardTitle>Special title treatment</CCardTitle>
-          <CCardText
-            >With supporting text below as a natural lead-in to additional content.</CCardText
-          >
-          <CButton color="primary" href="#">Go somewhere</CButton>
-        </CCardBody>
-      </CCard>
-    </CCol>
-    <CCol :sm="6">
-      <CCard>
-        <CCardBody>
-          <CCardTitle>Special title treatment</CCardTitle>
-          <CCardText
-            >With supporting text below as a natural lead-in to additional content.</CCardText
-          >
-          <CButton color="primary" href="#">Go somewhere</CButton>
-        </CCardBody>
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol, CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  CRow
-    CCol(:sm="6")
-      CCard
-        CCardBody
-          CCardTitle Special title treatment
-          CCardText With supporting text below as a natural lead-in to additional content.
-          CButton(color="primary" href="#") Go somewhere
-    CCol(:sm="6")
-      CCard
-        CCardBody
-          CCardTitle Special title treatment
-          CCardText With supporting text below as a natural lead-in to additional content.
-          CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CRow, CCol, CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example14Code = `<template>
-  <CCard class="w-75">
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-  <CCard class="w-50">
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example14PugCode = `<template lang="pug">
-  CCard.w-75
-    CCardBody
-      CCardTitle Card title
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-  CCard.w-50
-    CCardBody
-      CCardTitle Card title
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example15Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example15PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example16Code = `<template>
-  <CCard style="width: 18rem">
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-  <CCard class="text-center" style="width: 18rem">
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-  <CCard class="text-end" style="width: 18rem">
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example16PugCode = `<template lang="pug">
-  CCard(style="width: 18rem")
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-  CCard.text-center(style="width: 18rem")
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-  CCard.text-end(style="width: 18rem")
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import { CCard, CCardBody, CCardTitle, CCardText, CButton } from '@coreui/vue'
-<\/script>`
-
-const example17Code = `<template>
-  <CCard class="text-center">
-    <CCardHeader>
-      <CNav variant="tabs" class="card-header-tabs">
-        <CNavItem>
-          <CNavLink href="#" active> Active </CNavLink>
-        </CNavItem>
-        <CNavItem>
-          <CNavLink href="#"> Link </CNavLink>
-        </CNavItem>
-        <CNavItem>
-          <CNavLink href="#" disabled> Disabled </CNavLink>
-        </CNavItem>
-      </CNav>
-    </CCardHeader>
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CNav,
-  CNavItem,
-  CNavLink,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example17PugCode = `<template lang="pug">
-  CCard.text-center
-    CCardHeader
-      CNav.card-header-tabs(variant="tabs")
-        CNavItem
-          CNavLink(href="#" active) Active
-        CNavItem
-          CNavLink(href="#") Link
-        CNavItem
-          CNavLink(href="#" disabled) Disabled
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CNav,
-  CNavItem,
-  CNavLink,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example18Code = `<template>
-  <CCard class="text-center">
-    <CCardHeader>
-      <CNav variant="pills" class="card-header-pills">
-        <CNavItem>
-          <CNavLink href="#" active> Active </CNavLink>
-        </CNavItem>
-        <CNavItem>
-          <CNavLink href="#"> Link </CNavLink>
-        </CNavItem>
-        <CNavItem>
-          <CNavLink href="#" disabled> Disabled </CNavLink>
-        </CNavItem>
-      </CNav>
-    </CCardHeader>
-    <CCardBody>
-      <CCardTitle>Special title treatment</CCardTitle>
-      <CCardText>With supporting text below as a natural lead-in to additional content.</CCardText>
-      <CButton color="primary" href="#">Go somewhere</CButton>
-    </CCardBody>
-  </CCard>
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CNav,
-  CNavItem,
-  CNavLink,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example18PugCode = `<template lang="pug">
-  CCard.text-center
-    CCardHeader
-      CNav.card-header-pills(variant="pills")
-        CNavItem
-          CNavLink(href="#" active) Active
-        CNavItem
-          CNavLink(href="#") Link
-        CNavItem
-          CNavLink(href="#" disabled) Disabled
-    CCardBody
-      CCardTitle Special title treatment
-      CCardText With supporting text below as a natural lead-in to additional content.
-      CButton(color="primary" href="#") Go somewhere
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardHeader,
-  CNav,
-  CNavItem,
-  CNavLink,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-} from '@coreui/vue'
-<\/script>`
-
-const example19Code = `<template>
-  <CCard class="mb-3">
-    <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText
-        >This is a wider card with supporting text below as a natural lead-in to additional content.
-        This content is a little bit longer.</CCardText
-      >
-      <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-    </CCardBody>
-  </CCard>
-  <CCard class="mb-3">
-    <CCardBody>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText
-        >This is a wider card with supporting text below as a natural lead-in to additional content.
-        This content is a little bit longer.</CCardText
-      >
-      <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-    </CCardBody>
-    <CCardImage orientation="bottom" src="/assets/img/vue.jpg" />
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example19PugCode = `<template lang="pug">
-  CCard.mb-3
-    CCardImage(orientation="top" src="/assets/img/vue.jpg")
-    CCardBody
-      CCardTitle Card title
-      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-      CCardText
-        small.text-body-secondary Last updated 3 mins ago
-  CCard.mb-3
-    CCardBody
-      CCardTitle Card title
-      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-      CCardText
-        small.text-body-secondary Last updated 3 mins ago
-    CCardImage(orientation="bottom" src="/assets/img/vue.jpg")
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example20Code = `<template>
-  <CCard class="mb-3 bg-dark text-white">
-    <CCardImage src="/assets/img/vue.jpg" />
-    <CCardImageOverlay>
-      <CCardTitle>Card title</CCardTitle>
-      <CCardText
-        >This is a wider card with supporting text below as a natural lead-in to additional content.
-        This content is a little bit longer.</CCardText
-      >
-      <CCardText>Last updated 3 mins ago</CCardText>
-    </CCardImageOverlay>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardImageOverlay, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example20PugCode = `<template lang="pug">
-  CCard.mb-3.bg-dark.text-white
-    CCardImage(src="/assets/img/vue.jpg")
-    CCardImageOverlay
-      CCardTitle Card title
-      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-      CCardText Last updated 3 mins ago
-</template>
-
-<script setup>
-import { CCard, CCardImage, CCardImageOverlay, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example21Code = `<template>
-  <CCard class="mb-3" style="max-width: 540px">
-    <CRow class="g-0">
-      <CCol :md="4">
-        <CImage class="rounded-start" fluid src="/assets/img/vue.jpg" />
-      </CCol>
-      <CCol :md="8">
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-          <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-        </CCardBody>
-      </CCol>
-    </CRow>
-  </CCard>
-</template>
-
-<script setup>
-import { CCard, CRow, CCol, CImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example21PugCode = `<template lang="pug">
-  CCard.mb-3(style="max-width: 540px")
-    CRow.g-0
-      CCol(:md="4")
-        CImage.rounded-start(fluid src="/assets/img/vue.jpg")
-      CCol(:md="8")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-          CCardText
-            small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import { CCard, CRow, CCol, CImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example22Code = `<template>
-  <template
-    v-for="item in [
-      { color: 'primary', textColor: 'white' },
-      { color: 'secondary', textColor: 'white' },
-      { color: 'success', textColor: 'white' },
-      { color: 'danger', textColor: 'white' },
-      { color: 'warning' },
-      { color: 'info', textColor: 'white' },
-      { color: 'light' },
-      { color: 'dark', textColor: 'white' },
-    ]"
-    :key="item.color"
-  >
-    <CCard :color="item.color" :text-color="item.textColor" class="mb-3" style="max-width: 18rem">
-      <CCardHeader>Header</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ item.color }} card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-      </CCardBody>
-    </CCard>
-  </template>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example22PugCode = `<template lang="pug">
-  template(
-    v-for=\`item in [
-          { color: 'primary', textColor: 'white' },
-          { color: 'secondary', textColor: 'white' },
-          { color: 'success', textColor: 'white' },
-          { color: 'danger', textColor: 'white' },
-          { color: 'warning' },
-          { color: 'info', textColor: 'white' },
-          { color: 'light' },
-          { color: 'dark', textColor: 'white' },
-        ]\`
-    :key="item.color"
-  )
-    CCard.mb-3(:color="item.color" :text-color="item.textColor" style="max-width: 18rem")
-      CCardHeader Header
-      CCardBody
-        CCardTitle {{ item.color }} card title
-        CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example23Code = `<template>
-  <template
-    v-for="item in [
-      { color: 'primary' },
-      { color: 'secondary' },
-      { color: 'success' },
-      { color: 'danger' },
-      { color: 'warning' },
-      { color: 'info' },
-      { color: 'light' },
-      { color: 'dark' },
-    ]"
-    :key="item.color"
-  >
-    <CCard :text-bg-color="item.color" class="mb-3" style="max-width: 18rem">
-      <CCardHeader>Header</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ item.color }} card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-      </CCardBody>
-    </CCard>
-  </template>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example23PugCode = `<template lang="pug">
-  template(
-    v-for=\`item in [
-          { color: 'primary' },
-          { color: 'secondary' },
-          { color: 'success' },
-          { color: 'danger' },
-          { color: 'warning' },
-          { color: 'info' },
-          { color: 'light' },
-          { color: 'dark' },
-        ]\`
-    :key="item.color"
-  )
-    CCard.mb-3(:text-bg-color="item.color" style="max-width: 18rem")
-      CCardHeader Header
-      CCardBody
-        CCardTitle {{ item.color }} card title
-        CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example24Code = `<template>
-  <template
-    v-for="item in [
-      { color: 'primary', textColor: 'primary' },
-      { color: 'secondary', textColor: 'secondary' },
-      { color: 'success', textColor: 'success' },
-      { color: 'danger', textColor: 'danger' },
-      { color: 'warning', textColor: 'warning' },
-      { color: 'info', textColor: 'info' },
-      { color: 'light' },
-      { color: 'dark' },
-    ]"
-    :key="item.color"
-  >
-    <CCard
-      :text-color="item.textColor"
-      class="mb-3"
-      :class="'border-' + item.color"
-      style="max-width: 18rem"
-    >
-      <CCardHeader>Header</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ item.color }} card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-      </CCardBody>
-    </CCard>
-  </template>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example24PugCode = `<template lang="pug">
-  template(
-    v-for=\`item in [
-          { color: 'primary', textColor: 'primary' },
-          { color: 'secondary', textColor: 'secondary' },
-          { color: 'success', textColor: 'success' },
-          { color: 'danger', textColor: 'danger' },
-          { color: 'warning', textColor: 'warning' },
-          { color: 'info', textColor: 'info' },
-          { color: 'light' },
-          { color: 'dark' },
-        ]\`
-    :key="item.color"
-  )
-    CCard.mb-3(
-      :text-color="item.textColor"
-      :class="'border-' + item.color"
-      style="max-width: 18rem"
-    )
-      CCardHeader Header
-      CCardBody
-        CCardTitle {{ item.color }} card title
-        CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example25Code = `<template>
-  <template
-    v-for="item in [
-      { color: 'primary', textColor: 'primary' },
-      { color: 'secondary', textColor: 'secondary' },
-      { color: 'success', textColor: 'success' },
-      { color: 'danger', textColor: 'danger' },
-      { color: 'warning', textColor: 'warning' },
-      { color: 'info', textColor: 'info' },
-      { color: 'light' },
-      { color: 'dark' },
-    ]"
-    :key="item.color"
-  >
-    <CCard
-      :text-color="item.textColor"
-      class="mb-3 border-top-3"
-      :class="'border-top-' + item.color"
-      style="max-width: 18rem"
-    >
-      <CCardHeader>Header</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ item.color }} card title</CCardTitle>
-        <CCardText
-          >Some quick example text to build on the card title and make up the bulk of the card's
-          content.</CCardText
-        >
-      </CCardBody>
-    </CCard>
-  </template>
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example25PugCode = `<template lang="pug">
-  template(
-    v-for=\`item in [
-          { color: 'primary', textColor: 'primary' },
-          { color: 'secondary', textColor: 'secondary' },
-          { color: 'success', textColor: 'success' },
-          { color: 'danger', textColor: 'danger' },
-          { color: 'warning', textColor: 'warning' },
-          { color: 'info', textColor: 'info' },
-          { color: 'light' },
-          { color: 'dark' },
-        ]\`
-    :key="item.color"
-  )
-    CCard.mb-3.border-top-3(
-      :text-color="item.textColor"
-      :class="'border-top-' + item.color"
-      style="max-width: 18rem"
-    )
-      CCardHeader Header
-      CCardBody
-        CCardTitle {{ item.color }} card title
-        CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-</template>
-
-<script setup>
-import { CCard, CCardHeader, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example26Code = `<template>
-  <CCardGroup>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional
-          content. This content is a little bit longer.</CCardText
-        >
-        <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-      </CCardBody>
-    </CCard>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This card has supporting text below as a natural lead-in to additional
-          content.</CCardText
-        >
-        <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-      </CCardBody>
-    </CCard>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional
-          content. This card has even longer content than the first to show that equal height
-          action.</CCardText
-        >
-        <CCardText><small class="text-body-secondary">Last updated 3 mins ago</small></CCardText>
-      </CCardBody>
-    </CCard>
-  </CCardGroup>
-</template>
-
-<script setup>
-import { CCardGroup, CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example26PugCode = `<template lang="pug">
-  CCardGroup
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardText
-          small.text-body-secondary Last updated 3 mins ago
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This card has supporting text below as a natural lead-in to additional content.
-        CCardText
-          small.text-body-secondary Last updated 3 mins ago
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
-        CCardText
-          small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import { CCardGroup, CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example27Code = `<template>
-  <CCardGroup>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional
-          content. This content is a little bit longer.</CCardText
-        >
-      </CCardBody>
-      <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
-    </CCard>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This card has supporting text below as a natural lead-in to additional
-          content.</CCardText
-        >
-      </CCardBody>
-      <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
-    </CCard>
-    <CCard>
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText
-          >This is a wider card with supporting text below as a natural lead-in to additional
-          content. This card has even longer content than the first to show that equal height
-          action.</CCardText
-        >
-      </CCardBody>
-      <CCardFooter><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter>
-    </CCard>
-  </CCardGroup>
-</template>
-
-<script setup>
-import {
-  CCardGroup,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example27PugCode = `<template lang="pug">
-  CCardGroup
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-      CCardFooter
-        small.text-body-secondary Last updated 3 mins ago
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This card has supporting text below as a natural lead-in to additional content.
-      CCardFooter
-        small.text-body-secondary Last updated 3 mins ago
-    CCard
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
-      CCardFooter
-        small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import {
-  CCardGroup,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example28Code = `<template>
-  <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }">
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example28PugCode = `<template lang="pug">
-  CRow(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }")
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example29Code = `<template>
-  <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard>
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example29PugCode = `<template lang="pug">
-  CRow(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example30Code = `<template>
-  <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This card has supporting text below as a natural lead-in to additional
-            content.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This card has even longer content than the first to show that equal height
-            action.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol, CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example30PugCode = `<template lang="pug">
-  CRow(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This card has supporting text below as a natural lead-in to additional content.
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-</template>
-
-<script setup>
-import { CRow, CCol, CCard, CCardImage, CCardBody, CCardTitle, CCardText } from '@coreui/vue'
-<\/script>`
-
-const example31Code = `<template>
-  <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This content is a little bit longer.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This card has supporting text below as a natural lead-in to additional
-            content.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-    <CCol xs>
-      <CCard class="h-100">
-        <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-        <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText
-            >This is a wider card with supporting text below as a natural lead-in to additional
-            content. This card has even longer content than the first to show that equal height
-            action.</CCardText
-          >
-        </CCardBody>
-        <CCardFooter
-          ><small class="text-body-secondary">Last updated 3 mins ago</small></CCardFooter
-        >
-      </CCard>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
-
-const example31PugCode = `<template lang="pug">
-  CRow(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This card has supporting text below as a natural lead-in to additional content.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-    CCol(xs)
-      CCard.h-100
-        CCardImage(orientation="top" src="/assets/img/vue.jpg")
-        CCardBody
-          CCardTitle Card title
-          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
-        CCardFooter
-          small.text-body-secondary Last updated 3 mins ago
-</template>
-
-<script setup>
-import {
-  CRow,
-  CCol,
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardFooter,
-} from '@coreui/vue'
-<\/script>`
+const listItems = ['Cras justo odio', 'Dapibus ac facilisis in', 'Vestibulum at eros']
+const headerExamples = [
+  { idx: 8 },
+  { idx: 9, as: 'h5' }
+]
+const navVariants = [
+  { idx: 16, variant: 'tabs' },
+  { idx: 17, variant: 'pills' }
+]
+const navItems = [
+  { text: 'Active', active: true, attr: ' active', pAttr: ' active' },
+  { text: 'Link', attr: '', pAttr: '' },
+  { text: 'Disabled', disabled: true, attr: ' disabled', pAttr: ' disabled' }
+]
+const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
+const bgColors = colors.map((color) =>
+  color === 'warning' || color === 'light' ? { color } : { color, textColor: 'white' }
+)
+const borderColors = colors.map((color) =>
+  color === 'light' || color === 'dark' ? { color } : { color, textColor: color }
+)
+const gridExamples = [
+  { idx: 27, cols: 2, texts: [0, 0, 0, 0], footer: true },
+  { idx: 28, cols: 3, texts: [0, 0, 0, 0], footer: true },
+  { idx: 29, cols: 3, texts: [0, 1, 2, 0], cardClass: 'h-100', footer: false },
+  { idx: 30, cols: 3, texts: [0, 1, 2], cardClass: 'h-100', footer: true }
+]
+
+const c = [
+  'template',
+  'CCard',
+  'CCardImage',
+  'CCardBody',
+  'CCardTitle',
+  'CCardText',
+  'CButton',
+  'CCardSubtitle',
+  'CCardLink',
+  'CListGroup',
+  'CListGroupItem',
+  'CCardHeader',
+  'CCardFooter',
+  'CRow',
+  'CCol',
+  'CNav',
+  'CNavItem',
+  'CNavLink',
+  'CCardImageOverlay',
+  'CImage',
+  'CCardGroup',
+  'Card title',
+  'Card subtitle',
+  'Special title treatment',
+  "Some quick example text to build on the card title and make up the bulk of the card's content.",
+  'With supporting text below as a natural lead-in to additional content.',
+  'This is some text within a card body.',
+  [
+    'This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.',
+    'This card has supporting text below as a natural lead-in to additional content.',
+    'This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.'
+  ],
+  'Go somewhere',
+  'Card link',
+  'Another link',
+  'Header',
+  'Footer',
+  'Quote',
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.',
+  'Someone famous in ',
+  'Source Title',
+  '2 days ago',
+  'Last updated 3 mins ago',
+  '/assets/img/vue.jpg',
+  (color) => `${color} card title`,
+  (list, multi = false) =>
+    `<script setup>\nimport ${multi ? `{\n  ${list.join(',\n  ')},\n}` : `{ ${list.join(', ')} }`} from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const sc = [
+  c[41]([c[1], c[2], c[3], c[4], c[5], c[6]]),
+  c[41]([c[1], c[3]]),
+  c[41]([c[1], c[3], c[4], c[7], c[5], c[8]]),
+  c[41]([c[1], c[2], c[3], c[5]]),
+  c[41]([c[1], c[9], c[10]]),
+  c[41]([c[1], c[11], c[9], c[10]]),
+  c[41]([c[1], c[9], c[10], c[12]]),
+  c[41]([c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[8]], true),
+  c[41]([c[1], c[11], c[3], c[4], c[5], c[6]]),
+  c[41]([c[1], c[11], c[3]]),
+  c[41]([c[1], c[11], c[3], c[4], c[5], c[6], c[12]], true),
+  c[41]([c[13], c[14], c[1], c[3], c[4], c[5], c[6]]),
+  c[41]([c[1], c[3], c[4], c[5], c[6]]),
+  c[41]([c[1], c[11], c[15], c[16], c[17], c[3], c[4], c[5], c[6]], true),
+  c[41]([c[1], c[2], c[3], c[4], c[5]]),
+  c[41]([c[1], c[2], c[18], c[4], c[5]]),
+  c[41]([c[1], c[13], c[14], c[19], c[3], c[4], c[5]]),
+  c[41]([c[1], c[11], c[3], c[4], c[5]]),
+  c[41]([c[20], c[1], c[2], c[3], c[4], c[5]]),
+  c[41]([c[20], c[1], c[2], c[3], c[4], c[5], c[12]], true),
+  c[41]([c[13], c[14], c[1], c[2], c[3], c[4], c[5], c[12]], true),
+  c[41]([c[13], c[14], c[1], c[2], c[3], c[4], c[5]])
+]
+
+const s = Array(22).fill('')
+
+for (const item of listItems) {
+  s[0] += `\n      <${c[10]}>${item}</${c[10]}>`
+  s[1] += `\n      ${c[10]} ${item}`
+}
+s[2] = `    <${c[9]} flush>${s[0]}\n    </${c[9]}>`
+s[3] = `    ${c[9]}(flush)${s[1]}`
+
+const quickTextH = (ind = '      ') =>
+  `${ind}<${c[5]}\n${ind}  >Some quick example text to build on the card title and make up the bulk of the card's\n${ind}  content.</${c[5]}\n${ind}>`
+const widerTextH = (idx, ind = '      ') => {
+  if (idx === 0) {
+    return ind.length === 6
+      ? `${ind}<${c[5]}\n${ind}  >This is a wider card with supporting text below as a natural lead-in to additional content.\n${ind}  This content is a little bit longer.</${c[5]}\n${ind}>`
+      : `${ind}<${c[5]}\n${ind}  >This is a wider card with supporting text below as a natural lead-in to additional\n${ind}  content. This content is a little bit longer.</${c[5]}\n${ind}>`
+  }
+  if (idx === 1) {
+    return `${ind}<${c[5]}\n${ind}  >This card has supporting text below as a natural lead-in to additional\n${ind}  content.</${c[5]}\n${ind}>`
+  }
+  return `${ind}<${c[5]}\n${ind}  >This is a wider card with supporting text below as a natural lead-in to additional\n${ind}  content. This card has even longer content than the first to show that equal height\n${ind}  action.</${c[5]}\n${ind}>`
+}
+
+const specialBodyH = (title = c[23], ind = '    ') =>
+  `${ind}<${c[3]}>\n${ind}  <${c[4]}>${title}</${c[4]}>\n${ind}  ${
+    ind.length > 4
+      ? `<${c[5]}\n${ind}    >${c[25]}</${c[5]}\n${ind}  >`
+      : `<${c[5]}>${c[25]}</${c[5]}>`
+  }\n${ind}  <${c[6]} color="primary" href="#">${c[28]}</${c[6]}>\n${ind}</${c[3]}>`
+
+const specialBodyP = (title = c[23], ind = '    ') =>
+  `${ind}${c[3]}\n${ind}  ${c[4]} ${title}\n${ind}  ${c[5]} ${c[25]}\n${ind}  ${c[6]}(color="primary" href="#") ${c[28]}`
+
+for (let i = 0; i < 2; i++) {
+  s[4] += `\n    <${c[14]} :sm="6">\n      <${c[1]}>\n${specialBodyH(c[23], '        ')}\n      </${c[1]}>\n    </${c[14]}>`
+  s[5] += `\n    ${c[14]}(:sm="6")\n      ${c[1]}\n${specialBodyP(c[23], '        ')}`
+}
+
+for (const w of ['w-75', 'w-50']) {
+  s[6] += `\n  <${c[1]} class="${w}">\n${specialBodyH(c[21])}\n  </${c[1]}>`
+  s[7] += `\n  ${c[1]}.${w}\n${specialBodyP(c[21])}`
+}
+
+for (const cls of ['', ' class="text-center"', ' class="text-end"']) {
+  const pCls = cls ? `.${cls.slice(8, -1)}` : ''
+  s[8] += `\n  <${c[1]}${cls} style="width: 18rem">\n${specialBodyH()}\n  </${c[1]}>`
+  s[9] += `\n  ${c[1]}${pCls}(style="width: 18rem")\n${specialBodyP()}`
+}
+
+for (const nav of navItems) {
+  s[10] += `\n        <${c[16]}>\n          <${c[17]} href="#"${nav.attr}> ${nav.text} </${c[17]}>\n        </${c[16]}>`
+  s[11] += `\n        ${c[16]}\n          ${c[17]}(href="#"${nav.pAttr}) ${nav.text}`
+}
+
+for (let i = 0; i < 4; i++) {
+  const idx = i < 3 ? i : 0
+  const imgH = (ind) => `${ind}<${c[2]} orientation="top" src="${c[39]}" />`
+  const imgP = (ind) => `${ind}${c[2]}(orientation="top" src="${c[39]}")`
+  const smallTextH = (tag, wrap, ind) =>
+    wrap
+      ? `${ind}<${tag}\n${ind}  ><small class="text-body-secondary">${c[38]}</small></${tag}\n${ind}>`
+      : `${ind}<${tag}><small class="text-body-secondary">${c[38]}</small></${tag}>`
+  const smallTextP = (tag, ind) =>
+    `${ind}${tag}\n${ind}  small.text-body-secondary ${c[38]}`
+
+  if (i < 3) {
+    s[12] += `\n    <${c[1]}>\n${imgH('      ')}\n      <${c[3]}>\n        <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(i, '        ')}\n${smallTextH(c[5], false, '        ')}\n      </${c[3]}>\n    </${c[1]}>`
+    s[13] += `\n    ${c[1]}\n${imgP('      ')}\n      ${c[3]}\n        ${c[4]} ${c[21]}\n        ${c[5]} ${c[27][i]}\n${smallTextP(c[5], '        ')}`
+
+    s[14] += `\n    <${c[1]}>\n${imgH('      ')}\n      <${c[3]}>\n        <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(i, '        ')}\n      </${c[3]}>\n${smallTextH(c[12], false, '      ')}\n    </${c[1]}>`
+    s[15] += `\n    ${c[1]}\n${imgP('      ')}\n      ${c[3]}\n        ${c[4]} ${c[21]}\n        ${c[5]} ${c[27][i]}\n${smallTextP(c[12], '      ')}`
+
+    s[20] += `\n    <${c[14]} xs>\n      <${c[1]} class="h-100">\n${imgH('        ')}\n        <${c[3]}>\n          <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(i, '          ')}\n        </${c[3]}>\n${smallTextH(c[12], true, '        ')}\n      </${c[1]}>\n    </${c[14]}>`
+    s[21] += `\n    ${c[14]}(xs)\n      ${c[1]}.h-100\n${imgP('        ')}\n        ${c[3]}\n          ${c[4]} ${c[21]}\n          ${c[5]} ${c[27][i]}\n${smallTextP(c[12], '        ')}`
+  }
+
+  s[16] += `\n    <${c[14]} xs>\n      <${c[1]}>\n${imgH('        ')}\n        <${c[3]}>\n          <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(0, '          ')}\n        </${c[3]}>\n${smallTextH(c[12], true, '        ')}\n      </${c[1]}>\n    </${c[14]}>`
+  s[17] += `\n    ${c[14]}(xs)\n      ${c[1]}\n${imgP('        ')}\n        ${c[3]}\n          ${c[4]} ${c[21]}\n          ${c[5]} ${c[27][0]}\n${smallTextP(c[12], '        ')}`
+
+  s[18] += `\n    <${c[14]} xs>\n      <${c[1]} class="h-100">\n${imgH('        ')}\n        <${c[3]}>\n          <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(idx, '          ')}\n        </${c[3]}>\n      </${c[1]}>\n    </${c[14]}>`
+  s[19] += `\n    ${c[14]}(xs)\n      ${c[1]}.h-100\n${imgP('        ')}\n        ${c[3]}\n          ${c[4]} ${c[21]}\n          ${c[5]} ${c[27][idx]}`
+}
+
+const formatVFor = (items, hCard, pCard) => {
+  const linesH = items
+    .map((it) => `      { color: '${it.color}'${it.textColor ? `, textColor: '${it.textColor}'` : ''} },`)
+    .join('\n')
+  const linesP = items
+    .map((it) => `          { color: '${it.color}'${it.textColor ? `, textColor: '${it.textColor}'` : ''} },`)
+    .join('\n')
+  return [
+    `  <${c[0]}\n    v-for="item in [\n${linesH}\n    ]"\n    :key="item.color"\n  >\n${hCard}\n      <${c[11]}>${c[31]}</${c[11]}>\n      <${c[3]}>\n        <${c[4]}>{{ item.color }} card title</${c[4]}>\n${quickTextH('        ')}\n      </${c[3]}>\n    </${c[1]}>\n  </${c[0]}>`,
+    `  ${c[0]}(\n    v-for=\`item in [\n${linesP}\n        ]\`\n    :key="item.color"\n  )\n${pCard}\n      ${c[11]} ${c[31]}\n      ${c[3]}\n        ${c[4]} {{ item.color }} card title\n        ${c[5]} ${c[24]}`
+  ]
+}
+
+const navCardH = (v) =>
+  `  <${c[1]} class="text-center">\n    <${c[11]}>\n      <${c[15]} variant="${v}" class="card-header-${v}">${s[10]}\n      </${c[15]}>\n    </${c[11]}>\n${specialBodyH()}\n  </${c[1]}>`
+const navCardP = (v) =>
+  `  ${c[1]}.text-center\n    ${c[11]}\n      ${c[15]}.card-header-${v}(variant="${v}")${s[11]}\n${specialBodyP()}`
+
+const capBodyH = `    <${c[3]}>\n      <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(0)}\n      <${c[5]}><small class="text-body-secondary">${c[38]}</small></${c[5]}>\n    </${c[3]}>`
+const capBodyP = `    ${c[3]}\n      ${c[4]} ${c[21]}\n      ${c[5]} ${c[27][0]}\n      ${c[5]}\n        small.text-body-secondary ${c[38]}`
+
+const ex = [
+  [
+    `  <${c[1]} style="width: 18rem">\n    <${c[2]} orientation="top" src="${c[39]}" />\n    <${c[3]}>\n      <${c[4]}>${c[21]}</${c[4]}>\n${quickTextH()}\n      <${c[6]} color="primary" href="#">${c[28]}</${c[6]}>\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n    ${c[2]}(orientation="top" src="${c[39]}")\n    ${c[3]}\n      ${c[4]} ${c[21]}\n      ${c[5]} ${c[24]}\n      ${c[6]}(color="primary" href="#") ${c[28]}`,
+    0
+  ],
+  [
+    `  <${c[1]}>\n    <${c[3]}> ${c[26]} </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}\n    ${c[3]} ${c[26]}`,
+    1
+  ],
+  [
+    `  <${c[1]} style="width: 18rem">\n    <${c[3]}>\n      <${c[4]}>${c[21]}</${c[4]}>\n      <${c[7]} class="mb-2 text-body-secondary">${c[22]}</${c[7]}>\n${quickTextH()}\n      <${c[8]} href="#">${c[29]}</${c[8]}>\n      <${c[8]} href="#">${c[30]}</${c[8]}>\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n    ${c[3]}\n      ${c[4]} ${c[21]}\n      ${c[7]}.mb-2.text-body-secondary ${c[22]}\n      ${c[5]} ${c[24]}\n      ${c[8]}(href="#") ${c[29]}\n      ${c[8]}(href="#") ${c[30]}`,
+    2
+  ],
+  [
+    `  <${c[1]} style="width: 18rem">\n    <${c[2]} orientation="top" src="${c[39]}" />\n    <${c[3]}>\n${quickTextH()}\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n    ${c[2]}(orientation="top" src="${c[39]}")\n    ${c[3]}\n      ${c[5]} ${c[24]}`,
+    3
+  ],
+  [`  <${c[1]} style="width: 18rem">\n${s[2]}\n  </${c[1]}>`, `  ${c[1]}(style="width: 18rem")\n${s[3]}`, 4],
+  [
+    `  <${c[1]} style="width: 18rem">\n    <${c[11]}>${c[31]}</${c[11]}>\n${s[2]}\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n    ${c[11]} ${c[31]}\n${s[3]}`,
+    5
+  ],
+  [
+    `  <${c[1]} style="width: 18rem">\n${s[2]}\n    <${c[12]}>${c[32]}</${c[12]}>\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n${s[3]}\n    ${c[12]} ${c[32]}`,
+    6
+  ],
+  [
+    `  <${c[1]} style="width: 18rem">\n    <${c[2]} orientation="top" src="${c[39]}" />\n    <${c[3]}>\n      <${c[4]}>${c[21]}</${c[4]}>\n${quickTextH()}\n    </${c[3]}>\n${s[2]}\n    <${c[3]}>\n      <${c[8]} href="#">${c[29]}</${c[8]}>\n      <${c[8]} href="#">${c[30]}</${c[8]}>\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}(style="width: 18rem")\n    ${c[2]}(orientation="top" src="${c[39]}")\n    ${c[3]}\n      ${c[4]} ${c[21]}\n      ${c[5]} ${c[24]}\n${s[3]}\n    ${c[3]}\n      ${c[8]}(href="#") ${c[29]}\n      ${c[8]}(href="#") ${c[30]}`,
+    7
+  ],
+  [`  <${c[1]}>\n    <${c[11]}>${c[31]}</${c[11]}>\n${specialBodyH()}\n  </${c[1]}>`, `  ${c[1]}\n    ${c[11]} ${c[31]}\n${specialBodyP()}`, 8],
+  [`  <${c[1]}>\n    <${c[11]} as="h5">${c[31]}</${c[11]}>\n${specialBodyH()}\n  </${c[1]}>`, `  ${c[1]}\n    ${c[11]}(as="h5") ${c[31]}\n${specialBodyP()}`, 8],
+  [
+    `  <${c[1]}>\n    <${c[11]}>${c[33]}</${c[11]}>\n    <${c[3]}>\n      <blockquote class="blockquote mb-0">\n        <p>${c[34]}</p>\n        <footer class="blockquote-footer">\n          ${c[35]}<cite title="${c[36]}">${c[36]}</cite>\n        </footer>\n      </blockquote>\n    </${c[3]}>\n  </${c[1]}>`,
+    `  ${c[1]}\n    ${c[11]} ${c[33]}\n    ${c[3]}\n      blockquote.blockquote.mb-0\n        p ${c[34]}\n        footer.blockquote-footer ${c[35]}\n          cite(title="${c[36]}") ${c[36]}`,
+    9
+  ],
+  [
+    `  <${c[1]} class="text-center">\n    <${c[11]}>${c[31]}</${c[11]}>\n${specialBodyH()}\n    <${c[12]} class="text-body-secondary">${c[37]}</${c[12]}>\n  </${c[1]}>`,
+    `  ${c[1]}.text-center\n    ${c[11]} ${c[31]}\n${specialBodyP()}\n    ${c[12]}.text-body-secondary ${c[37]}`,
+    10
+  ],
+  [`  <${c[13]}>${s[4]}\n  </${c[13]}>`, `  ${c[13]}${s[5]}`, 11],
+  [s[6].slice(1), s[7].slice(1), 12],
+  [`  <${c[1]} style="width: 18rem">\n${specialBodyH()}\n  </${c[1]}>`, `  ${c[1]}(style="width: 18rem")\n${specialBodyP()}`, 12],
+  [s[8].slice(1), s[9].slice(1), 12],
+  [navCardH('tabs'), navCardP('tabs'), 13],
+  [navCardH('pills'), navCardP('pills'), 13],
+  [
+    `  <${c[1]} class="mb-3">\n    <${c[2]} orientation="top" src="${c[39]}" />\n${capBodyH}\n  </${c[1]}>\n  <${c[1]} class="mb-3">\n${capBodyH}\n    <${c[2]} orientation="bottom" src="${c[39]}" />\n  </${c[1]}>`,
+    `  ${c[1]}.mb-3\n    ${c[2]}(orientation="top" src="${c[39]}")\n${capBodyP}\n  ${c[1]}.mb-3\n${capBodyP}\n    ${c[2]}(orientation="bottom" src="${c[39]}")`,
+    14
+  ],
+  [
+    `  <${c[1]} class="mb-3 bg-dark text-white">\n    <${c[2]} src="${c[39]}" />\n    <${c[18]}>\n      <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(0)}\n      <${c[5]}>${c[38]}</${c[5]}>\n    </${c[18]}>\n  </${c[1]}>`,
+    `  ${c[1]}.mb-3.bg-dark.text-white\n    ${c[2]}(src="${c[39]}")\n    ${c[18]}\n      ${c[4]} ${c[21]}\n      ${c[5]} ${c[27][0]}\n      ${c[5]} ${c[38]}`,
+    15
+  ],
+  [
+    `  <${c[1]} class="mb-3" style="max-width: 540px">\n    <${c[13]} class="g-0">\n      <${c[14]} :md="4">\n        <${c[19]} class="rounded-start" fluid src="${c[39]}" />\n      </${c[14]}>\n      <${c[14]} :md="8">\n        <${c[3]}>\n          <${c[4]}>${c[21]}</${c[4]}>\n${widerTextH(0, '          ')}\n          <${c[5]}><small class="text-body-secondary">${c[38]}</small></${c[5]}>\n        </${c[3]}>\n      </${c[14]}>\n    </${c[13]}>\n  </${c[1]}>`,
+    `  ${c[1]}.mb-3(style="max-width: 540px")\n    ${c[13]}.g-0\n      ${c[14]}(:md="4")\n        ${c[19]}.rounded-start(fluid src="${c[39]}")\n      ${c[14]}(:md="8")\n        ${c[3]}\n          ${c[4]} ${c[21]}\n          ${c[5]} ${c[27][0]}\n          ${c[5]}\n            small.text-body-secondary ${c[38]}`,
+    16
+  ],
+  [
+    ...formatVFor(
+      bgColors,
+      `    <${c[1]} :color="item.color" :text-color="item.textColor" class="mb-3" style="max-width: 18rem">`,
+      `    ${c[1]}.mb-3(:color="item.color" :text-color="item.textColor" style="max-width: 18rem")`
+    ),
+    17
+  ],
+  [
+    ...formatVFor(
+      colors.map((color) => ({ color })),
+      `    <${c[1]} :text-bg-color="item.color" class="mb-3" style="max-width: 18rem">`,
+      `    ${c[1]}.mb-3(:text-bg-color="item.color" style="max-width: 18rem")`
+    ),
+    17
+  ],
+  [
+    ...formatVFor(
+      borderColors,
+      `    <${c[1]}\n      :text-color="item.textColor"\n      class="mb-3"\n      :class="'border-' + item.color"\n      style="max-width: 18rem"\n    >`,
+      `    ${c[1]}.mb-3(\n      :text-color="item.textColor"\n      :class="'border-' + item.color"\n      style="max-width: 18rem"\n    )`
+    ),
+    17
+  ],
+  [
+    ...formatVFor(
+      borderColors,
+      `    <${c[1]}\n      :text-color="item.textColor"\n      class="mb-3 border-top-3"\n      :class="'border-top-' + item.color"\n      style="max-width: 18rem"\n    >`,
+      `    ${c[1]}.mb-3.border-top-3(\n      :text-color="item.textColor"\n      :class="'border-top-' + item.color"\n      style="max-width: 18rem"\n    )`
+    ),
+    17
+  ],
+  [`  <${c[20]}>${s[12]}\n  </${c[20]}>`, `  ${c[20]}${s[13]}`, 18],
+  [`  <${c[20]}>${s[14]}\n  </${c[20]}>`, `  ${c[20]}${s[15]}`, 19],
+  [
+    `  <${c[13]} :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }">${s[16]}\n  </${c[13]}>`,
+    `  ${c[13]}(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 2 }")${s[17]}`,
+    20
+  ],
+  [
+    `  <${c[13]} :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">${s[16]}\n  </${c[13]}>`,
+    `  ${c[13]}(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")${s[17]}`,
+    20
+  ],
+  [
+    `  <${c[13]} :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">${s[18]}\n  </${c[13]}>`,
+    `  ${c[13]}(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")${s[19]}`,
+    21
+  ],
+  [
+    `  <${c[13]} :xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }">${s[20]}\n  </${c[13]}>`,
+    `  ${c[13]}(:xs="{ cols: 1, gutter: 4 }" :md="{ cols: 3 }")${s[21]}`,
+    20
+  ]
+].map(([h, p, i]) => [c[42](h, sc[i]), c[43](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CCard',
+    name: c[1],
     props: [
       {
         name: 'color',
@@ -2469,11 +691,11 @@ const apiItems = [
     ]
   },
   {
-    name: 'CCardHeader',
+    name: c[11],
     props: [{ name: 'as', type: 'string', default: "'div'", desc: '要渲染的 HTML 標籤。' }]
   },
   {
-    name: 'CCardImage',
+    name: c[2],
     props: [
       { name: 'as', type: 'string', default: "'img'", desc: '要渲染的 HTML 標籤。' },
       {
@@ -2484,21 +706,20 @@ const apiItems = [
     ]
   },
   {
-    name: 'CCardLink',
+    name: c[8],
     props: [{ name: 'href', type: 'string', default: "'#'", desc: '連結網址；值為 # 時點擊會阻止預設跳轉。' }]
   },
   {
-    name: 'CCardSubtitle',
+    name: c[7],
     props: [{ name: 'as', type: 'string', default: "'h6'", desc: '要渲染的 HTML 標籤。' }]
   },
   {
-    name: 'CCardText',
+    name: c[5],
     props: [{ name: 'as', type: 'string', default: "'p'", desc: '要渲染的 HTML 標籤。' }]
   },
   {
-    name: 'CCardTitle',
+    name: c[4],
     props: [{ name: 'as', type: 'string', default: "'h5'", desc: '要渲染的 HTML 標籤。' }]
   }
 ]
-
 </script>

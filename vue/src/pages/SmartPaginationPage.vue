@@ -1,22 +1,10 @@
 <template>
-  <h2 id="overview">Overview</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CSmartPagination :active-page="6" :pages="10" />
-  </TestDocCard>
-  <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CSmartPagination :active-page="6" :pages="10" size="lg" />
-  </TestDocCard>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CSmartPagination :active-page="6" :pages="10" size="sm" />
-  </TestDocCard>
-  <h2 id="alignment">Alignment</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CSmartPagination :active-page="6" :pages="10" align="center" />
-  </TestDocCard>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CSmartPagination :active-page="6" :pages="10" align="end" />
-  </TestDocCard>
+  <template v-for="(item, idx) in examples" :key="idx">
+    <h2 v-if="item.title" :id="item.id">{{ item.title }}</h2>
+    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
+      <CSmartPagination :active-page="6" :pages="10" :size="item.size" :align="item.align" />
+    </TestDocCard>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -25,91 +13,38 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import CSmartPagination from '@/coreui/components/CSmartPagination.vue'
 
-// ---- example code: generated verbatim from doc/smart-pagination.md; do not edit by hand ----
-const example1Code = `<template>
-  <CSmartPagination :active-page="6" :pages="10" />
-</template>
+const examples = [
+  { id: 'overview', title: 'Overview', attr: '' },
+  { id: 'sizing', title: 'Sizing', size: 'lg', attr: ' size="lg"' },
+  { size: 'sm', attr: ' size="sm"' },
+  { id: 'alignment', title: 'Alignment', align: 'center', attr: ' align="center"' },
+  { align: 'end', attr: ' align="end"' }
+]
 
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
+const c = [
+  'template',
+  'CSmartPagination',
+  ':active-page="6" :pages="10"',
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue-pro'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-const example1PugCode = `<template lang="pug">
-  CSmartPagination(:active-page="6" :pages="10")
-</template>
+const sc = [c[3]([c[1]])]
+const s = Array(2).fill('')
 
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example2Code = `<template>
-  <CSmartPagination :active-page="6" :pages="10" size="lg" />
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  CSmartPagination(:active-page="6" :pages="10" size="lg")
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example3Code = `<template>
-  <CSmartPagination :active-page="6" :pages="10" size="sm" />
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CSmartPagination(:active-page="6" :pages="10" size="sm")
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <CSmartPagination :active-page="6" :pages="10" align="center" />
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CSmartPagination(:active-page="6" :pages="10" align="center")
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example5Code = `<template>
-  <CSmartPagination :active-page="6" :pages="10" align="end" />
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CSmartPagination(:active-page="6" :pages="10" align="end")
-</template>
-
-<script setup>
-import { CSmartPagination } from '@coreui/vue-pro'
-<\/script>`
+const ex = examples
+  .map(({ attr }) => [
+    `  <${c[1]} ${c[2]}${attr} />`,
+    `  ${c[1]}(${c[2]}${attr})`,
+    0
+  ])
+  .map(([h, p, i]) => [c[4](h, sc[i]), c[5](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CSmartPagination',
+    name: c[1],
     props: [
       { name: 'activePage', type: 'number', default: '1', desc: '目前頁碼；prop 變動時會同步，點擊頁碼後元件內部也會更新，但不是 v-model，需自行監聽 activePageChange。' },
       { name: 'align', type: "'start' | 'center' | 'end'", default: "'start'", desc: '分頁列的水平對齊位置。' },
@@ -129,5 +64,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

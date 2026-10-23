@@ -1,268 +1,149 @@
 <template>
   <h2 id="basic-example">Basic example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CButtonGroup role="group" aria-label="Basic example">
-      <CButton color="primary">Left</CButton>
-      <CButton color="primary">Middle</CButton>
-      <CButton color="primary">Right</CButton>
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CButtonGroup role="group" :aria-label="c[13][0]">
+      <CButton v-for="d in dirs" :key="d" color="primary">{{ d }}</CButton>
     </CButtonGroup>
   </TestDocCard>
   <h5 id="ensure-the-correct-role-and-provide-a-label">Ensure the correct `role` and provide a label</h5>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CButtonGroup>
-      <CButton href="#" color="primary" active>Active link</CButton>
-      <CButton href="#" color="primary">Link</CButton>
-      <CButton href="#" color="primary">Link</CButton>
+      <CButton v-for="(lk, i) in links" :key="i" href="#" color="primary" :active="lk.active">
+        {{ lk.label }}
+      </CButton>
     </CButtonGroup>
   </TestDocCard>
   <h2 id="mixed-styles">Mixed styles</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CButtonGroup role="group" aria-label="Basic mixed styles example">
-      <CButton color="danger">Left</CButton>
-      <CButton color="warning">Middle</CButton>
-      <CButton color="success">Right</CButton>
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CButtonGroup role="group" :aria-label="c[13][1]">
+      <CButton v-for="(d, i) in dirs" :key="d" :color="mixedColors[i]">{{ d }}</CButton>
     </CButtonGroup>
   </TestDocCard>
   <h2 id="outlined-styles">Outlined styles</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CButtonGroup role="group" aria-label="Basic outlined example">
-      <CButton color="primary" variant="outline">Left</CButton>
-      <CButton color="primary" variant="outline">Middle</CButton>
-      <CButton color="primary" variant="outline">Right</CButton>
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CButtonGroup role="group" :aria-label="c[13][2]">
+      <CButton v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</CButton>
     </CButtonGroup>
   </TestDocCard>
   <h2 id="checkbox-and-radio-button-groups">Checkbox and radio button groups</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CButtonGroup role="group" aria-label="Basic checkbox toggle button group">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CButtonGroup role="group" :aria-label="c[13][3]">
       <CFormCheck
-        id="btncheck1"
+        v-for="n in 3"
+        :key="n"
+        :id="`btncheck${n}`"
         :button="{ color: 'primary', variant: 'outline' }"
         autocomplete="off"
-        label="Checkbox 1"
-      />
-      <CFormCheck
-        id="btncheck2"
-        :button="{ color: 'primary', variant: 'outline' }"
-        autocomplete="off"
-        label="Checkbox 2"
-      />
-      <CFormCheck
-        id="btncheck3"
-        :button="{ color: 'primary', variant: 'outline' }"
-        autocomplete="off"
-        label="Checkbox 3"
+        :label="`Checkbox ${n}`"
       />
     </CButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CButtonGroup role="group" aria-label="Basic checkbox toggle button group">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CButtonGroup role="group" :aria-label="c[13][3]">
       <CFormCheck
-        id="btnradio1"
+        v-for="n in 3"
+        :key="n"
+        :id="`btnradio${n}`"
         type="radio"
         :button="{ color: 'primary', variant: 'outline' }"
         name="btnradio"
         autocomplete="off"
-        label="Radio 1"
-        checked
-      />
-      <CFormCheck
-        id="btnradio2"
-        type="radio"
-        :button="{ color: 'primary', variant: 'outline' }"
-        name="btnradio"
-        autocomplete="off"
-        label="Radio 2"
-      />
-      <CFormCheck
-        id="btnradio3"
-        type="radio"
-        :button="{ color: 'primary', variant: 'outline' }"
-        name="btnradio"
-        autocomplete="off"
-        label="Radio 3"
+        :label="`Radio ${n}`"
+        :checked="n === 1"
       />
     </CButtonGroup>
   </TestDocCard>
   <h2 id="button-toolbar">Button toolbar</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CButtonToolbar role="toolbar" aria-label="Toolbar with button groups">
-      <CButtonGroup class="me-2" role="group" aria-label="First group">
-        <CButton color="primary">1</CButton>
-        <CButton color="primary">2</CButton>
-        <CButton color="primary">3</CButton>
-        <CButton color="primary">4</CButton>
-      </CButtonGroup>
-      <CButtonGroup class="me-2" role="group" aria-label="Second group">
-        <CButton color="secondary">5</CButton>
-        <CButton color="secondary">6</CButton>
-        <CButton color="secondary">7</CButton>
-      </CButtonGroup>
-      <CButtonGroup class="me-2" role="group" aria-label="Third group">
-        <CButton color="info">8</CButton>
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CButtonToolbar role="toolbar" :aria-label="c[13][4]">
+      <CButtonGroup
+        v-for="g in toolbarGroups"
+        :key="g.label"
+        class="me-2"
+        role="group"
+        :aria-label="g.label"
+      >
+        <CButton v-for="n in g.items" :key="n" :color="g.color">{{ n }}</CButton>
       </CButtonGroup>
     </CButtonToolbar>
   </TestDocCard>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CButtonToolbar class="mb-3" role="toolbar" aria-label="Toolbar with button groups">
-      <CButtonGroup class="me-2" role="group" aria-label="First group">
-        <CButton color="secondary" variant="outline">1</CButton>
-        <CButton color="secondary" variant="outline">2</CButton>
-        <CButton color="secondary" variant="outline">3</CButton>
-        <CButton color="secondary" variant="outline">4</CButton>
-      </CButtonGroup>
-      <CInputGroup>
-        <CInputGroupText>@</CInputGroupText>
-        <CFormInput
-          placeholder="Input group example"
-          aria-label="Input group example"
-          aria-describedby="btnGroupAddon"
-        />
-      </CInputGroup>
-    </CButtonToolbar>
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
     <CButtonToolbar
-      class="justify-content-between"
-      role="group"
-      aria-label="Toolbar with button groups"
+      v-for="tb in toolbarConfigs"
+      :key="tb.cls"
+      :class="tb.cls"
+      :role="tb.role"
+      :aria-label="c[13][4]"
     >
-      <CButtonGroup class="me-2" role="group" aria-label="First group">
-        <CButton color="secondary" variant="outline">1</CButton>
-        <CButton color="secondary" variant="outline">2</CButton>
-        <CButton color="secondary" variant="outline">3</CButton>
-        <CButton color="secondary" variant="outline">4</CButton>
+      <CButtonGroup class="me-2" role="group" :aria-label="toolbarGroups[0].label">
+        <CButton v-for="n in 4" :key="n" color="secondary" variant="outline">{{ n }}</CButton>
       </CButtonGroup>
       <CInputGroup>
         <CInputGroupText>@</CInputGroupText>
         <CFormInput
-          placeholder="Input group example"
-          aria-label="Input group example"
+          :placeholder="c[14]"
+          :aria-label="c[14]"
           aria-describedby="btnGroupAddon"
         />
       </CInputGroup>
     </CButtonToolbar>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <CButtonGroup size="lg" role="group" aria-label="Large button group">
-      <CButton color="primary" variant="outline">Left</CButton>
-      <CButton color="primary" variant="outline">Middle</CButton>
-      <CButton color="primary" variant="outline">Right</CButton>
-    </CButtonGroup>
-    <br />
-    <CButtonGroup role="group" aria-label="Default button group">
-      <CButton color="primary" variant="outline">Left</CButton>
-      <CButton color="primary" variant="outline">Middle</CButton>
-      <CButton color="primary" variant="outline">Right</CButton>
-    </CButtonGroup>
-    <br />
-    <CButtonGroup size="sm" role="group" aria-label="Small button group">
-      <CButton color="primary" variant="outline">Left</CButton>
-      <CButton color="primary" variant="outline">Middle</CButton>
-      <CButton color="primary" variant="outline">Right</CButton>
-    </CButtonGroup>
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+    <template v-for="(sg, idx) in sizeGroups" :key="sg.label">
+      <br v-if="idx > 0" />
+      <CButtonGroup :size="sg.size" role="group" :aria-label="sg.label">
+        <CButton v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</CButton>
+      </CButtonGroup>
+    </template>
   </TestDocCard>
   <h2 id="nesting">Nesting</h2>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <CButtonGroup role="group" aria-label="Button group with nested dropdown">
-      <CButton color="primary">1</CButton>
-      <CButton color="primary">2</CButton>
+  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+    <CButtonGroup role="group" :aria-label="c[13][5]">
+      <CButton v-for="n in 2" :key="n" color="primary">{{ n }}</CButton>
       <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
+        <CDropdownToggle color="primary">{{ c[15] }}</CDropdownToggle>
         <CDropdownMenu>
-          <CDropdownItem href="#">Action</CDropdownItem>
-          <CDropdownItem href="#">Another action</CDropdownItem>
-          <CDropdownItem href="#">Something else here</CDropdownItem>
+          <CDropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</CDropdownItem>
           <CDropdownDivider />
-          <CDropdownItem href="#">Separated link</CDropdownItem>
+          <CDropdownItem href="#">{{ c[16] }}</CDropdownItem>
         </CDropdownMenu>
       </CDropdown>
     </CButtonGroup>
   </TestDocCard>
   <h2 id="vertical-variation">Vertical variation</h2>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <CButtonGroup vertical role="group" aria-label="Vertical button group">
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
+  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
+    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
+      <CButton v-for="n in 7" :key="n" color="primary">{{ c[17] }}</CButton>
     </CButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <CButtonGroup vertical role="group" aria-label="Vertical button group">
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem href="#">Action</CDropdownItem>
-          <CDropdownItem href="#">Another action</CDropdownItem>
-          <CDropdownItem href="#">Something else here</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">Separated link</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CButton color="primary">Button</CButton>
-      <CButton color="primary">Button</CButton>
-      <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem href="#">Action</CDropdownItem>
-          <CDropdownItem href="#">Another action</CDropdownItem>
-          <CDropdownItem href="#">Something else here</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">Separated link</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem href="#">Action</CDropdownItem>
-          <CDropdownItem href="#">Another action</CDropdownItem>
-          <CDropdownItem href="#">Something else here</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">Separated link</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem href="#">Action</CDropdownItem>
-          <CDropdownItem href="#">Another action</CDropdownItem>
-          <CDropdownItem href="#">Something else here</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">Separated link</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
+  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
+      <template v-for="(isDd, idx) in verticalMix" :key="idx">
+        <CDropdown v-if="isDd" variant="btn-group">
+          <CDropdownToggle color="primary">{{ c[15] }}</CDropdownToggle>
+          <CDropdownMenu>
+            <CDropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</CDropdownItem>
+            <CDropdownDivider />
+            <CDropdownItem href="#">{{ c[16] }}</CDropdownItem>
+          </CDropdownMenu>
+        </CDropdown>
+        <CButton v-else color="primary">{{ c[17] }}</CButton>
+      </template>
     </CButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
-    <CButtonGroup vertical role="group" aria-label="Vertical button group">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
+    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
       <CFormCheck
-        id="vbtnradio1"
+        v-for="n in 3"
+        :key="n"
+        :id="`vbtnradio${n}`"
         type="radio"
         :button="{ color: 'danger', variant: 'outline' }"
         name="vbtnradio"
         autocomplete="off"
-        label="Radio 1"
-        checked
-      />
-      <CFormCheck
-        id="vbtnradio2"
-        type="radio"
-        :button="{ color: 'danger', variant: 'outline' }"
-        name="vbtnradio"
-        autocomplete="off"
-        label="Radio 2"
-      />
-      <CFormCheck
-        id="vbtnradio3"
-        type="radio"
-        :button="{ color: 'danger', variant: 'outline' }"
-        name="vbtnradio"
-        autocomplete="off"
-        label="Radio 3"
+        :label="`Radio ${n}`"
+        :checked="n === 1"
       />
     </CButtonGroup>
   </TestDocCard>
@@ -285,668 +166,193 @@ import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
 import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
 import CDropdownDivider from '@/coreui/components/CDropdownDivider.vue'
 
-// ---- example code: generated verbatim from doc/button-group.md; do not edit by hand ----
-const example1Code = `<template>
-  <CButtonGroup role="group" aria-label="Basic example">
-    <CButton color="primary">Left</CButton>
-    <CButton color="primary">Middle</CButton>
-    <CButton color="primary">Right</CButton>
-  </CButtonGroup>
-</template>
+const dirs = ['Left', 'Middle', 'Right']
+const mixedColors = ['danger', 'warning', 'success']
+const links = [
+  { label: 'Active link', active: true },
+  { label: 'Link', active: false },
+  { label: 'Link', active: false }
+]
+const toolbarGroups = [
+  { label: 'First group', color: 'primary', items: [1, 2, 3, 4] },
+  { label: 'Second group', color: 'secondary', items: [5, 6, 7] },
+  { label: 'Third group', color: 'info', items: [8] }
+]
+const toolbarConfigs = [
+  { cls: 'mb-3', role: 'toolbar' },
+  { cls: 'justify-content-between', role: 'group' }
+]
+const sizeGroups = [
+  { size: 'lg', label: 'Large button group' },
+  { size: undefined, label: 'Default button group' },
+  { size: 'sm', label: 'Small button group' }
+]
+const ddItems = ['Action', 'Another action', 'Something else here']
+const verticalMix = [0, 0, 1, 0, 0, 1, 1, 1]
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+const c = [
+  'template',
+  'CButtonGroup',
+  'CButton',
+  'CFormCheck',
+  'CButtonToolbar',
+  'CInputGroup',
+  'CInputGroupText',
+  'CFormInput',
+  'CDropdown',
+  'CDropdownToggle',
+  'CDropdownMenu',
+  'CDropdownItem',
+  'CDropdownDivider',
+  [
+    'Basic example',
+    'Basic mixed styles example',
+    'Basic outlined example',
+    'Basic checkbox toggle button group',
+    'Toolbar with button groups',
+    'Button group with nested dropdown',
+    'Vertical button group'
+  ],
+  'Input group example',
+  'Dropdown',
+  'Separated link',
+  'Button',
+  (list) =>
+    `<script setup>\nimport {${list.length > 3 ? `\n  ${list.join(',\n  ')},\n` : ` ${list.join(', ')} `}} from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-const example1PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Basic example")
-    CButton(color="primary") Left
-    CButton(color="primary") Middle
-    CButton(color="primary") Right
-</template>
+const sc = [
+  c[18]([c[1], c[2]]),
+  c[18]([c[1], c[3]]),
+  c[18]([c[4], c[1], c[2]]),
+  c[18]([c[4], c[1], c[2], c[5], c[6], c[7]]),
+  c[18]([c[1], c[2], c[8], c[9], c[10], c[11], c[12]])
+]
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+const s = Array(26).fill('')
 
-const example2Code = `<template>
-  <CButtonGroup>
-    <CButton href="#" color="primary" active>Active link</CButton>
-    <CButton href="#" color="primary">Link</CButton>
-    <CButton href="#" color="primary">Link</CButton>
-  </CButtonGroup>
-</template>
+for (let i = 0; i < dirs.length; i++) {
+  const d = dirs[i]
+  s[0] += `\n    <${c[2]} color="primary">${d}</${c[2]}>`
+  s[1] += `\n    ${c[2]}(color="primary") ${d}`
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+  s[2] += `\n    <${c[2]} color="${mixedColors[i]}">${d}</${c[2]}>`
+  s[3] += `\n    ${c[2]}(color="${mixedColors[i]}") ${d}`
 
-const example2PugCode = `<template lang="pug">
-  CButtonGroup
-    CButton(href="#" color="primary" active) Active link
-    CButton(href="#" color="primary") Link
-    CButton(href="#" color="primary") Link
-</template>
+  s[4] += `\n    <${c[2]} color="primary" variant="outline">${d}</${c[2]}>`
+  s[5] += `\n    ${c[2]}(color="primary" variant="outline") ${d}`
+}
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+for (const { label, active } of links) {
+  const act = active ? ' active' : ''
+  s[6] += `\n    <${c[2]} href="#" color="primary"${act}>${label}</${c[2]}>`
+  s[7] += `\n    ${c[2]}(href="#" color="primary"${act}) ${label}`
+}
 
-const example3Code = `<template>
-  <CButtonGroup role="group" aria-label="Basic mixed styles example">
-    <CButton color="danger">Left</CButton>
-    <CButton color="warning">Middle</CButton>
-    <CButton color="success">Right</CButton>
-  </CButtonGroup>
-</template>
+for (let n = 1; n <= 3; n++) {
+  s[8] += `\n    <${c[3]}\n      id="btncheck${n}"\n      :button="{ color: 'primary', variant: 'outline' }"\n      autocomplete="off"\n      label="Checkbox ${n}"\n    />`
+  s[9] += `\n    ${c[3]}#btncheck${n}(\n      :button="{ color: 'primary', variant: 'outline' }"\n      autocomplete="off"\n      label="Checkbox ${n}"\n    )`
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+  const chk = n === 1 ? '\n      checked' : ''
+  s[10] += `\n    <${c[3]}\n      id="btnradio${n}"\n      type="radio"\n      :button="{ color: 'primary', variant: 'outline' }"\n      name="btnradio"\n      autocomplete="off"\n      label="Radio ${n}"${chk}\n    />`
+  s[11] += `\n    ${c[3]}#btnradio${n}(\n      type="radio"\n      :button="{ color: 'primary', variant: 'outline' }"\n      name="btnradio"\n      autocomplete="off"\n      label="Radio ${n}"${chk}\n    )`
 
-const example3PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Basic mixed styles example")
-    CButton(color="danger") Left
-    CButton(color="warning") Middle
-    CButton(color="success") Right
-</template>
+  s[12] += `\n    <${c[3]}\n      id="vbtnradio${n}"\n      type="radio"\n      :button="{ color: 'danger', variant: 'outline' }"\n      name="vbtnradio"\n      autocomplete="off"\n      label="Radio ${n}"${chk}\n    />`
+  s[13] += `\n    ${c[3]}#vbtnradio${n}(\n      type="radio"\n      :button="{ color: 'danger', variant: 'outline' }"\n      name="vbtnradio"\n      autocomplete="off"\n      label="Radio ${n}"${chk}\n    )`
+}
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+for (const { label, color, items } of toolbarGroups) {
+  let bh = ''
+  let bp = ''
+  for (const n of items) {
+    bh += `\n      <${c[2]} color="${color}">${n}</${c[2]}>`
+    bp += `\n      ${c[2]}(color="${color}") ${n}`
+  }
+  s[14] += `\n    <${c[1]} class="me-2" role="group" aria-label="${label}">${bh}\n    </${c[1]}>`
+  s[15] += `\n    ${c[1]}.me-2(role="group" aria-label="${label}")${bp}`
+}
 
-const example4Code = `<template>
-  <CButtonGroup role="group" aria-label="Basic outlined example">
-    <CButton color="primary" variant="outline">Left</CButton>
-    <CButton color="primary" variant="outline">Middle</CButton>
-    <CButton color="primary" variant="outline">Right</CButton>
-  </CButtonGroup>
-</template>
+for (let n = 1; n <= 4; n++) {
+  s[16] += `\n      <${c[2]} color="secondary" variant="outline">${n}</${c[2]}>`
+  s[17] += `\n      ${c[2]}(color="secondary" variant="outline") ${n}`
+}
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+for (let i = 0; i < sizeGroups.length; i++) {
+  const { size, label } = sizeGroups[i]
+  const szH = size ? ` size="${size}"` : ''
+  const szP = size ? `size="${size}" ` : ''
+  if (i > 0) {
+    s[18] += '\n  <br />\n'
+    s[19] += '\n  br\n'
+  }
+  s[18] += `  <${c[1]}${szH} role="group" aria-label="${label}">${s[4]}\n  </${c[1]}>`
+  s[19] += `  ${c[1]}(${szP}role="group" aria-label="${label}")${s[5]}`
+}
 
-const example4PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Basic outlined example")
-    CButton(color="primary" variant="outline") Left
-    CButton(color="primary" variant="outline") Middle
-    CButton(color="primary" variant="outline") Right
-</template>
+for (const item of ddItems) {
+  s[20] += `\n        <${c[11]} href="#">${item}</${c[11]}>`
+  s[21] += `\n        ${c[11]}(href="#") ${item}`
+}
 
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
+const ddHtml = `\n    <${c[8]} variant="btn-group">\n      <${c[9]} color="primary">${c[15]}</${c[9]}>\n      <${c[10]}>${s[20]}\n        <${c[12]} />\n        <${c[11]} href="#">${c[16]}</${c[11]}>\n      </${c[10]}>\n    </${c[8]}>`
+const ddPug = `\n    ${c[8]}(variant="btn-group")\n      ${c[9]}(color="primary") ${c[15]}\n      ${c[10]}${s[21]}\n        ${c[12]}\n        ${c[11]}(href="#") ${c[16]}`
 
-const example5Code = `<template>
-  <CButtonGroup role="group" aria-label="Basic checkbox toggle button group">
-    <CFormCheck
-      id="btncheck1"
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 1"
-    />
-    <CFormCheck
-      id="btncheck2"
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 2"
-    />
-    <CFormCheck
-      id="btncheck3"
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 3"
-    />
-  </CButtonGroup>
-</template>
+for (let n = 1; n <= 7; n++) {
+  s[22] += `\n    <${c[2]} color="primary">${c[17]}</${c[2]}>`
+  s[23] += `\n    ${c[2]}(color="primary") ${c[17]}`
+}
 
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const isDd of verticalMix) {
+  s[24] += isDd ? ddHtml : `\n    <${c[2]} color="primary">${c[17]}</${c[2]}>`
+  s[25] += isDd ? ddPug : `\n    ${c[2]}(color="primary") ${c[17]}`
+}
 
-const example5PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Basic checkbox toggle button group")
-    CFormCheck#btncheck1(
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 1"
-    )
-    CFormCheck#btncheck2(
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 2"
-    )
-    CFormCheck#btncheck3(
-      :button="{ color: 'primary', variant: 'outline' }"
-      autocomplete="off"
-      label="Checkbox 3"
-    )
-</template>
+const tbInnerHtml = `\n    <${c[1]} class="me-2" role="group" aria-label="${toolbarGroups[0].label}">${s[16]}\n    </${c[1]}>\n    <${c[5]}>\n      <${c[6]}>@</${c[6]}>\n      <${c[7]}\n        placeholder="${c[14]}"\n        aria-label="${c[14]}"\n        aria-describedby="btnGroupAddon"\n      />\n    </${c[5]}>`
+const tbInnerPug = `\n    ${c[1]}.me-2(role="group" aria-label="${toolbarGroups[0].label}")${s[17]}\n    ${c[5]}\n      ${c[6]} @\n      ${c[7]}(placeholder="${c[14]}" aria-label="${c[14]}" aria-describedby="btnGroupAddon")`
 
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CButtonGroup role="group" aria-label="Basic checkbox toggle button group">
-    <CFormCheck
-      id="btnradio1"
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 1"
-      checked
-    />
-    <CFormCheck
-      id="btnradio2"
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 2"
-    />
-    <CFormCheck
-      id="btnradio3"
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 3"
-    />
-  </CButtonGroup>
-</template>
-
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Basic checkbox toggle button group")
-    CFormCheck#btnradio1(
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 1"
-      checked
-    )
-    CFormCheck#btnradio2(
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 2"
-    )
-    CFormCheck#btnradio3(
-      type="radio"
-      :button="{ color: 'primary', variant: 'outline' }"
-      name="btnradio"
-      autocomplete="off"
-      label="Radio 3"
-    )
-</template>
-
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CButtonToolbar role="toolbar" aria-label="Toolbar with button groups">
-    <CButtonGroup class="me-2" role="group" aria-label="First group">
-      <CButton color="primary">1</CButton>
-      <CButton color="primary">2</CButton>
-      <CButton color="primary">3</CButton>
-      <CButton color="primary">4</CButton>
-    </CButtonGroup>
-    <CButtonGroup class="me-2" role="group" aria-label="Second group">
-      <CButton color="secondary">5</CButton>
-      <CButton color="secondary">6</CButton>
-      <CButton color="secondary">7</CButton>
-    </CButtonGroup>
-    <CButtonGroup class="me-2" role="group" aria-label="Third group">
-      <CButton color="info">8</CButton>
-    </CButtonGroup>
-  </CButtonToolbar>
-</template>
-
-<script setup>
-import { CButtonToolbar, CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
-  CButtonToolbar(role="toolbar" aria-label="Toolbar with button groups")
-    CButtonGroup.me-2(role="group" aria-label="First group")
-      CButton(color="primary") 1
-      CButton(color="primary") 2
-      CButton(color="primary") 3
-      CButton(color="primary") 4
-    CButtonGroup.me-2(role="group" aria-label="Second group")
-      CButton(color="secondary") 5
-      CButton(color="secondary") 6
-      CButton(color="secondary") 7
-    CButtonGroup.me-2(role="group" aria-label="Third group")
-      CButton(color="info") 8
-</template>
-
-<script setup>
-import { CButtonToolbar, CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CButtonToolbar class="mb-3" role="toolbar" aria-label="Toolbar with button groups">
-    <CButtonGroup class="me-2" role="group" aria-label="First group">
-      <CButton color="secondary" variant="outline">1</CButton>
-      <CButton color="secondary" variant="outline">2</CButton>
-      <CButton color="secondary" variant="outline">3</CButton>
-      <CButton color="secondary" variant="outline">4</CButton>
-    </CButtonGroup>
-    <CInputGroup>
-      <CInputGroupText>@</CInputGroupText>
-      <CFormInput
-        placeholder="Input group example"
-        aria-label="Input group example"
-        aria-describedby="btnGroupAddon"
-      />
-    </CInputGroup>
-  </CButtonToolbar>
-  <CButtonToolbar
-    class="justify-content-between"
-    role="group"
-    aria-label="Toolbar with button groups"
-  >
-    <CButtonGroup class="me-2" role="group" aria-label="First group">
-      <CButton color="secondary" variant="outline">1</CButton>
-      <CButton color="secondary" variant="outline">2</CButton>
-      <CButton color="secondary" variant="outline">3</CButton>
-      <CButton color="secondary" variant="outline">4</CButton>
-    </CButtonGroup>
-    <CInputGroup>
-      <CInputGroupText>@</CInputGroupText>
-      <CFormInput
-        placeholder="Input group example"
-        aria-label="Input group example"
-        aria-describedby="btnGroupAddon"
-      />
-    </CInputGroup>
-  </CButtonToolbar>
-</template>
-
-<script setup>
-import {
-  CButtonToolbar,
-  CButtonGroup,
-  CButton,
-  CInputGroup,
-  CInputGroupText,
-  CFormInput,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CButtonToolbar.mb-3(role="toolbar" aria-label="Toolbar with button groups")
-    CButtonGroup.me-2(role="group" aria-label="First group")
-      CButton(color="secondary" variant="outline") 1
-      CButton(color="secondary" variant="outline") 2
-      CButton(color="secondary" variant="outline") 3
-      CButton(color="secondary" variant="outline") 4
-    CInputGroup
-      CInputGroupText @
-      CFormInput(placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon")
-  CButtonToolbar.justify-content-between(role="group" aria-label="Toolbar with button groups")
-    CButtonGroup.me-2(role="group" aria-label="First group")
-      CButton(color="secondary" variant="outline") 1
-      CButton(color="secondary" variant="outline") 2
-      CButton(color="secondary" variant="outline") 3
-      CButton(color="secondary" variant="outline") 4
-    CInputGroup
-      CInputGroupText @
-      CFormInput(placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon")
-</template>
-
-<script setup>
-import {
-  CButtonToolbar,
-  CButtonGroup,
-  CButton,
-  CInputGroup,
-  CInputGroupText,
-  CFormInput,
-} from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CButtonGroup size="lg" role="group" aria-label="Large button group">
-    <CButton color="primary" variant="outline">Left</CButton>
-    <CButton color="primary" variant="outline">Middle</CButton>
-    <CButton color="primary" variant="outline">Right</CButton>
-  </CButtonGroup>
-  <br />
-  <CButtonGroup role="group" aria-label="Default button group">
-    <CButton color="primary" variant="outline">Left</CButton>
-    <CButton color="primary" variant="outline">Middle</CButton>
-    <CButton color="primary" variant="outline">Right</CButton>
-  </CButtonGroup>
-  <br />
-  <CButtonGroup size="sm" role="group" aria-label="Small button group">
-    <CButton color="primary" variant="outline">Left</CButton>
-    <CButton color="primary" variant="outline">Middle</CButton>
-    <CButton color="primary" variant="outline">Right</CButton>
-  </CButtonGroup>
-</template>
-
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example9PugCode = `<template lang="pug">
-  CButtonGroup(size="lg" role="group" aria-label="Large button group")
-    CButton(color="primary" variant="outline") Left
-    CButton(color="primary" variant="outline") Middle
-    CButton(color="primary" variant="outline") Right
-  br
-  CButtonGroup(role="group" aria-label="Default button group")
-    CButton(color="primary" variant="outline") Left
-    CButton(color="primary" variant="outline") Middle
-    CButton(color="primary" variant="outline") Right
-  br
-  CButtonGroup(size="sm" role="group" aria-label="Small button group")
-    CButton(color="primary" variant="outline") Left
-    CButton(color="primary" variant="outline") Middle
-    CButton(color="primary" variant="outline") Right
-</template>
-
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-const example10Code = `<template>
-  <CButtonGroup role="group" aria-label="Button group with nested dropdown">
-    <CButton color="primary">1</CButton>
-    <CButton color="primary">2</CButton>
-    <CDropdown variant="btn-group">
-      <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem href="#">Action</CDropdownItem>
-        <CDropdownItem href="#">Another action</CDropdownItem>
-        <CDropdownItem href="#">Something else here</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">Separated link</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
-  </CButtonGroup>
-</template>
-
-<script setup>
-import {
-  CButtonGroup,
-  CButton,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-} from '@coreui/vue'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  CButtonGroup(role="group" aria-label="Button group with nested dropdown")
-    CButton(color="primary") 1
-    CButton(color="primary") 2
-    CDropdown(variant="btn-group")
-      CDropdownToggle(color="primary") Dropdown
-      CDropdownMenu
-        CDropdownItem(href="#") Action
-        CDropdownItem(href="#") Another action
-        CDropdownItem(href="#") Something else here
-        CDropdownDivider
-        CDropdownItem(href="#") Separated link
-</template>
-
-<script setup>
-import {
-  CButtonGroup,
-  CButton,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-} from '@coreui/vue'
-<\/script>`
-
-const example11Code = `<template>
-  <CButtonGroup vertical role="group" aria-label="Vertical button group">
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-  </CButtonGroup>
-</template>
-
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example11PugCode = `<template lang="pug">
-  CButtonGroup(vertical role="group" aria-label="Vertical button group")
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-</template>
-
-<script setup>
-import { CButtonGroup, CButton } from '@coreui/vue'
-<\/script>`
-
-const example12Code = `<template>
-  <CButtonGroup vertical role="group" aria-label="Vertical button group">
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CDropdown variant="btn-group">
-      <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem href="#">Action</CDropdownItem>
-        <CDropdownItem href="#">Another action</CDropdownItem>
-        <CDropdownItem href="#">Something else here</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">Separated link</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
-    <CButton color="primary">Button</CButton>
-    <CButton color="primary">Button</CButton>
-    <CDropdown variant="btn-group">
-      <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem href="#">Action</CDropdownItem>
-        <CDropdownItem href="#">Another action</CDropdownItem>
-        <CDropdownItem href="#">Something else here</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">Separated link</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
-    <CDropdown variant="btn-group">
-      <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem href="#">Action</CDropdownItem>
-        <CDropdownItem href="#">Another action</CDropdownItem>
-        <CDropdownItem href="#">Something else here</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">Separated link</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
-    <CDropdown variant="btn-group">
-      <CDropdownToggle color="primary">Dropdown</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem href="#">Action</CDropdownItem>
-        <CDropdownItem href="#">Another action</CDropdownItem>
-        <CDropdownItem href="#">Something else here</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">Separated link</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
-  </CButtonGroup>
-</template>
-
-<script setup>
-import {
-  CButtonGroup,
-  CButton,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example12PugCode = `<template lang="pug">
-  CButtonGroup(vertical role="group" aria-label="Vertical button group")
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CDropdown(variant="btn-group")
-      CDropdownToggle(color="primary") Dropdown
-      CDropdownMenu
-        CDropdownItem(href="#") Action
-        CDropdownItem(href="#") Another action
-        CDropdownItem(href="#") Something else here
-        CDropdownDivider
-        CDropdownItem(href="#") Separated link
-    CButton(color="primary") Button
-    CButton(color="primary") Button
-    CDropdown(variant="btn-group")
-      CDropdownToggle(color="primary") Dropdown
-      CDropdownMenu
-        CDropdownItem(href="#") Action
-        CDropdownItem(href="#") Another action
-        CDropdownItem(href="#") Something else here
-        CDropdownDivider
-        CDropdownItem(href="#") Separated link
-    CDropdown(variant="btn-group")
-      CDropdownToggle(color="primary") Dropdown
-      CDropdownMenu
-        CDropdownItem(href="#") Action
-        CDropdownItem(href="#") Another action
-        CDropdownItem(href="#") Something else here
-        CDropdownDivider
-        CDropdownItem(href="#") Separated link
-    CDropdown(variant="btn-group")
-      CDropdownToggle(color="primary") Dropdown
-      CDropdownMenu
-        CDropdownItem(href="#") Action
-        CDropdownItem(href="#") Another action
-        CDropdownItem(href="#") Something else here
-        CDropdownDivider
-        CDropdownItem(href="#") Separated link
-</template>
-
-<script setup>
-import {
-  CButtonGroup,
-  CButton,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-} from '@coreui/vue'
-<\/script>`
-
-const example13Code = `<template>
-  <CButtonGroup vertical role="group" aria-label="Vertical button group">
-    <CFormCheck
-      id="vbtnradio1"
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 1"
-      checked
-    />
-    <CFormCheck
-      id="vbtnradio2"
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 2"
-    />
-    <CFormCheck
-      id="vbtnradio3"
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 3"
-    />
-  </CButtonGroup>
-</template>
-
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  CButtonGroup(vertical role="group" aria-label="Vertical button group")
-    CFormCheck#vbtnradio1(
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 1"
-      checked
-    )
-    CFormCheck#vbtnradio2(
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 2"
-    )
-    CFormCheck#vbtnradio3(
-      type="radio"
-      :button="{ color: 'danger', variant: 'outline' }"
-      name="vbtnradio"
-      autocomplete="off"
-      label="Radio 3"
-    )
-</template>
-
-<script setup>
-import { CButtonGroup, CFormCheck } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [`  <${c[1]} role="group" aria-label="${c[13][0]}">${s[0]}\n  </${c[1]}>`, `  ${c[1]}(role="group" aria-label="${c[13][0]}")${s[1]}`, 0],
+  [`  <${c[1]}>${s[6]}\n  </${c[1]}>`, `  ${c[1]}${s[7]}`, 0],
+  [`  <${c[1]} role="group" aria-label="${c[13][1]}">${s[2]}\n  </${c[1]}>`, `  ${c[1]}(role="group" aria-label="${c[13][1]}")${s[3]}`, 0],
+  [`  <${c[1]} role="group" aria-label="${c[13][2]}">${s[4]}\n  </${c[1]}>`, `  ${c[1]}(role="group" aria-label="${c[13][2]}")${s[5]}`, 0],
+  [`  <${c[1]} role="group" aria-label="${c[13][3]}">${s[8]}\n  </${c[1]}>`, `  ${c[1]}(role="group" aria-label="${c[13][3]}")${s[9]}`, 1],
+  [`  <${c[1]} role="group" aria-label="${c[13][3]}">${s[10]}\n  </${c[1]}>`, `  ${c[1]}(role="group" aria-label="${c[13][3]}")${s[11]}`, 1],
+  [`  <${c[4]} role="toolbar" aria-label="${c[13][4]}">${s[14]}\n  </${c[4]}>`, `  ${c[4]}(role="toolbar" aria-label="${c[13][4]}")${s[15]}`, 2],
+  [
+    `  <${c[4]} class="mb-3" role="toolbar" aria-label="${c[13][4]}">${tbInnerHtml}\n  </${c[4]}>\n  <${c[4]}\n    class="justify-content-between"\n    role="group"\n    aria-label="${c[13][4]}"\n  >${tbInnerHtml}\n  </${c[4]}>`,
+    `  ${c[4]}.mb-3(role="toolbar" aria-label="${c[13][4]}")${tbInnerPug}\n  ${c[4]}.justify-content-between(role="group" aria-label="${c[13][4]}")${tbInnerPug}`,
+    3
+  ],
+  [s[18], s[19], 0],
+  [
+    `  <${c[1]} role="group" aria-label="${c[13][5]}">\n    <${c[2]} color="primary">1</${c[2]}>\n    <${c[2]} color="primary">2</${c[2]}>${ddHtml}\n  </${c[1]}>`,
+    `  ${c[1]}(role="group" aria-label="${c[13][5]}")\n    ${c[2]}(color="primary") 1\n    ${c[2]}(color="primary") 2${ddPug}`,
+    4
+  ],
+  [`  <${c[1]} vertical role="group" aria-label="${c[13][6]}">${s[22]}\n  </${c[1]}>`, `  ${c[1]}(vertical role="group" aria-label="${c[13][6]}")${s[23]}`, 0],
+  [`  <${c[1]} vertical role="group" aria-label="${c[13][6]}">${s[24]}\n  </${c[1]}>`, `  ${c[1]}(vertical role="group" aria-label="${c[13][6]}")${s[25]}`, 4],
+  [`  <${c[1]} vertical role="group" aria-label="${c[13][6]}">${s[12]}\n  </${c[1]}>`, `  ${c[1]}(vertical role="group" aria-label="${c[13][6]}")${s[13]}`, 1]
+].map(([h, p, i]) => [c[19](h, sc[i]), c[20](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    "name": "CButtonGroup",
-    "props": [
+    name: c[1],
+    props: [
       {
-        "name": "size",
-        "type": "'sm' | 'lg'",
-        "desc": "按鈕群組尺寸，套用 btn-group-sm／btn-group-lg。"
+        name: 'size',
+        type: "'sm' | 'lg'",
+        desc: '按鈕群組尺寸，套用 btn-group-sm／btn-group-lg。'
       },
       {
-        "name": "vertical",
-        "type": "boolean",
-        "default": "false",
-        "desc": "是否垂直排列（使用 btn-group-vertical）。"
+        name: 'vertical',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否垂直排列（使用 btn-group-vertical）。'
       }
     ]
   }
 ]
-
 </script>

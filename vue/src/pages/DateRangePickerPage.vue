@@ -1,30 +1,25 @@
 <template>
   <h2 id="example">Example</h2>
   <h3 id="days">Days</h3>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="Date range" locale="en-US" />
+      <div :class="c[11]">
+        <CDateRangePicker :label="c[2]" :locale="c[3]" />
       </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          start-date="2022/08/03"
-          end-date="2022/08/17"
-          label="Date range"
-          locale="en-US"
-        />
+      <div :class="c[12]">
+        <CDateRangePicker :start-date="c[7]" :end-date="c[8]" :label="c[2]" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h4 id="vmodel">vModel</h4>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <div class="row mb-3">
-      <div class="col-lg-6">
+      <div :class="c[14]">
         <CDateRangePicker
           v-model:start-date="vStartDate"
           v-model:end-date="vEndDate"
-          label="Date range"
-          locale="en-US"
+          :label="c[2]"
+          :locale="c[3]"
         />
       </div>
     </div>
@@ -34,149 +29,93 @@
     </div>
   </TestDocCard>
   <h4 id="with-timepicker">With timepicker</h4>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <div class="row">
       <div class="col-lg-7 mb-3">
-        <CDateRangePicker locale="en-US" timepicker />
+        <CDateRangePicker :locale="c[3]" timepicker />
       </div>
       <div class="col-lg-7">
-        <CDateRangePicker
-          start-date="2022/08/03 02:34:17 AM"
-          end-date="2022/09/17 11:29:41 PM"
-          locale="en-US"
-          timepicker
-        />
+        <CDateRangePicker :start-date="c[9]" :end-date="c[10]" :locale="c[3]" timepicker />
       </div>
     </div>
   </TestDocCard>
   <h4 id="with-footer">With footer</h4>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker footer locale="en-US" />
+      <div :class="c[11]">
+        <CDateRangePicker footer :locale="c[3]" />
       </div>
-      <div class="col-sm-6">
-        <CDateRangePicker start-date="2022/08/03" end-date="2022/08/17" footer locale="en-US" />
+      <div :class="c[12]">
+        <CDateRangePicker :start-date="c[7]" :end-date="c[8]" footer :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
-  <h3 id="weeks">Weeks</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="Date range" locale="en-US" selection-type="week" show-week-number />
+  <template v-for="item in selectionItems" :key="item.id">
+    <h3 :id="item.id">{{ item.title }}</h3>
+    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+      <div class="row">
+        <div :class="c[11]">
+          <CDateRangePicker
+            :label="c[2]"
+            :locale="c[3]"
+            :selection-type="item.type"
+            :show-week-number="item.weekNum"
+          />
+        </div>
+        <div :class="c[12]">
+          <CDateRangePicker
+            :start-date="item.start"
+            :end-date="item.end"
+            :label="c[2]"
+            :locale="c[3]"
+            :selection-type="item.type"
+            :show-week-number="item.weekNum"
+          />
+        </div>
       </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          start-date="2025W07"
-          end-date="2025W12"
-          label="Date range"
-          locale="en-US"
-          selection-type="week"
-          show-week-number
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="months">Months</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="Date range" locale="en-US" selection-type="month" />
-      </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          label="Date range"
-          locale="en-US"
-          selection-type="month"
-          start-date="2022-08"
-          end-date="2023-05"
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="quarters">Quarters</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="Date range" locale="en-US" selection-type="quarter" />
-      </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          label="Date range"
-          locale="en-US"
-          selection-type="quarter"
-          start-date="2025Q3"
-          end-date="2026Q2"
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="years">Years</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="Date range" locale="en-US" selection-type="year" />
-      </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          label="Date range"
-          locale="en-US"
-          selection-type="year"
-          start-date="2022"
-          end-date="2028"
-        />
-      </div>
-    </div>
-  </TestDocCard>
+    </TestDocCard>
+  </template>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <div class="row mb-4">
-      <div class="col-lg-6">
-        <CDateRangePicker locale="en-US" size="lg" />
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker locale="en-US" size="sm" />
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+    <div v-for="item in sizingItems" :key="item.size" :class="`row${item.rowCls}`">
+      <div :class="item.colCls">
+        <CDateRangePicker :locale="c[3]" :size="item.size" />
       </div>
     </div>
   </TestDocCard>
-  <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker disabled locale="en-US" />
+  <template v-for="item in stateItems" :key="item.id">
+    <h2 :id="item.id">{{ item.title }}</h2>
+    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+      <div class="row">
+        <div :class="c[13]">
+          <CDateRangePicker
+            :disabled="item.disabled"
+            :input-read-only="item.readOnly"
+            :locale="c[3]"
+          />
+        </div>
       </div>
-    </div>
-  </TestDocCard>
-  <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker input-read-only locale="en-US" />
-      </div>
-    </div>
-  </TestDocCard>
+    </TestDocCard>
+  </template>
   <h2 id="preview-date-on-hover">Preview date on hover</h2>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
+  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
     <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker label="With preview (default)" locale="en-US" />
+      <div :class="c[11]">
+        <CDateRangePicker :label="c[15]" :locale="c[3]" />
       </div>
-      <div class="col-sm-6">
-        <CDateRangePicker label="Without preview" locale="en-US" :preview-date-on-hover="false" />
+      <div :class="c[12]">
+        <CDateRangePicker :label="c[16]" :locale="c[3]" :preview-date-on-hover="false" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="disabled-dates">Disabled dates</h2>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
     <div class="row">
-      <div class="col-lg-5">
+      <div :class="c[13]">
         <CDateRangePicker
           :calendar-date="calendarDate"
           :disabled-dates="disabledDates"
-          locale="en-US"
+          :locale="c[3]"
           :max-date="maxDate"
           :min-date="minDate"
         />
@@ -184,223 +123,69 @@
     </div>
   </TestDocCard>
   <h3 id="disabling-weekends">Disabling weekends</h3>
-  <TestDocCard :code="example14Code" :pug-code="example14PugCode">
+  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
     <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker :disabled-dates="disableWeekends" locale="en-US" />
+      <div :class="c[13]">
+        <CDateRangePicker :disabled-dates="disableWeekends" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="custom-ranges">Custom ranges</h2>
-  <TestDocCard :code="example15Code" :pug-code="example15PugCode">
+  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
     <div class="row">
-      <div class="col-lg-5">
+      <div :class="c[13]">
         <CDateRangePicker :ranges="customRanges" />
       </div>
     </div>
   </TestDocCard>
-  <h2 id="non-english-locale">Non-english locale</h2>
-  <h3 id="auto">Auto</h3>
-  <TestDocCard :code="example16Code" :pug-code="example16PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="chinese">Chinese</h3>
-  <TestDocCard :code="example17Code" :pug-code="example17PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker locale="zh-CN" :placeholder="['入住日期', '退房日期']" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="japanese">Japanese</h3>
-  <TestDocCard :code="example18Code" :pug-code="example18PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker locale="ja" :placeholder="['日付を選択', '終了日']" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="korean">Korean</h3>
-  <TestDocCard :code="example19Code" :pug-code="example19PugCode">
-    <div class="row">
-      <div class="col-lg-5">
-        <CDateRangePicker locale="ko" :placeholder="['날짜 선택', '종료일']" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h2 id="right-to-left-support">Right to left support</h2>
-  <h3 id="hebrew">Hebrew</h3>
-  <TestDocCard :code="example20Code" :pug-code="example20PugCode">
-    <div class="row" dir="rtl">
-      <div class="col-lg-5">
-        <CDateRangePicker :placeholder="['בחר תאריך', 'תאריך סיום']" locale="he-IL" />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="persian">Persian</h3>
-  <TestDocCard :code="example21Code" :pug-code="example21PugCode">
-    <div class="row" dir="rtl">
-      <div class="col-lg-5">
-        <CDateRangePicker locale="fa-IR" :placeholder="['تاریخ شروع', 'تاریخ پایان']" />
-      </div>
-    </div>
-  </TestDocCard>
+  <template v-for="group in localeGroups" :key="group.id">
+    <h2 :id="group.id">{{ group.title }}</h2>
+    <template v-for="item in group.items" :key="item.id">
+      <h3 :id="item.id">{{ item.title }}</h3>
+      <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+        <div class="row" :dir="group.dir">
+          <div :class="c[13]">
+            <CDateRangePicker :locale="item.locale" :placeholder="item.placeholder" />
+          </div>
+        </div>
+      </TestDocCard>
+    </template>
+  </template>
   <h2 id="custom-formats">Custom formats</h2>
-  <TestDocCard :code="example22Code" :pug-code="example22PugCode">
-    <div class="row">
-      <div class="col-sm-6 mb-3 mb-sm-0">
-        <CDateRangePicker
-          start-date="2022/08/03"
-          end-date="2022/08/17"
-          label="Date range"
-          locale="en-US"
-          :input-date-parse="(date) => parse(date, 'MMMM dd, yyyy', new Date())"
-          :input-date-format="(date) => format(new Date(date), 'MMMM dd, yyyy')"
-        />
+  <template v-for="item in customFormatItems" :key="item.idx">
+    <h3 v-if="item.id" :id="item.id">{{ item.title }}</h3>
+    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+      <div class="row">
+        <div :class="item.col1">
+          <CDateRangePicker
+            :start-date="item.start"
+            :end-date="item.end"
+            :label="c[2]"
+            :locale="c[3]"
+            :timepicker="item.timepicker"
+            :input-date-parse="item.parseEn"
+            :input-date-format="item.formatEn"
+            :selection-type="item.type"
+            :show-week-number="item.weekNum"
+          />
+        </div>
+        <div :class="item.col2">
+          <CDateRangePicker
+            :start-date="item.start"
+            :end-date="item.end"
+            :label="c[4]"
+            :locale="c[5]"
+            :placeholder="item.placeholder"
+            :timepicker="item.timepicker"
+            :input-date-parse="item.parseEs"
+            :input-date-format="item.formatEs"
+            :selection-type="item.type"
+            :show-week-number="item.weekNum"
+          />
+        </div>
       </div>
-      <div class="col-sm-6">
-        <CDateRangePicker
-          start-date="2022/08/03"
-          end-date="2022/08/17"
-          label="Rango de fechas"
-          locale="es-ES"
-          :placeholder="['Fecha de inicio', 'Fecha de fin']"
-          :input-date-parse="(date) => parse(date, 'yyyy MMMM dd', new Date(), { locale: es })"
-          :input-date-format="(date) => format(new Date(date), 'yyyy MMMM dd', { locale: es })"
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="custom-formats-with-timepicker">With timepicker</h3>
-  <TestDocCard :code="example23Code" :pug-code="example23PugCode">
-    <div class="row">
-      <div class="col-lg-8 mb-3">
-        <CDateRangePicker
-          start-date="2022/08/03 02:34:17 AM"
-          end-date="2022/09/17 11:29:41 PM"
-          label="Date range"
-          locale="en-US"
-          timepicker
-          :input-date-parse="(date) => parse(date, 'MMM dd, yyyy h:mm:ss a', new Date())"
-          :input-date-format="(date) => format(new Date(date), 'MMM dd, yyyy h:mm:ss a')"
-        />
-      </div>
-      <div class="col-lg-8">
-        <CDateRangePicker
-          start-date="2022/08/03 02:34:17 AM"
-          end-date="2022/09/17 11:29:41 PM"
-          label="Rango de fechas"
-          locale="es-ES"
-          :placeholder="['Fecha de inicio', 'Fecha de fin']"
-          timepicker
-          :input-date-parse="
-            (date) => parse(date, 'yyyy MMM dd h:mm:ss a', new Date(), { locale: es })
-          "
-          :input-date-format="
-            (date) => format(new Date(date), 'yyyy MMM dd h:mm:ss a', { locale: es })
-          "
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="custom-formats-weeks">Weeks</h3>
-  <TestDocCard :code="example24Code" :pug-code="example24PugCode">
-    <div class="row">
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022W10"
-          end-date="2022W13"
-          label="Date range"
-          locale="en-US"
-          :input-date-parse="
-            (date) =>
-              parse(date, 'Io RRRR', new Date(), {
-                useAdditionalWeekYearTokens: true,
-              })
-          "
-          :input-date-format="(date) => format(new Date(date), 'Io RRRR')"
-          selection-type="week"
-          show-week-number
-        />
-      </div>
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022W10"
-          end-date="2022W13"
-          label="Rango de fechas"
-          locale="es-ES"
-          :input-date-parse="
-            (date) =>
-              parse(date, 'Io RRRR', new Date(), {
-                locale: es,
-                useAdditionalWeekYearTokens: true,
-              })
-          "
-          :input-date-format="(date) => format(new Date(date), 'Io RRRR', { locale: es })"
-          selection-type="week"
-          show-week-number
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="custom-formats-months">Months</h3>
-  <TestDocCard :code="example25Code" :pug-code="example25PugCode">
-    <div class="row">
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022-08"
-          end-date="2023-04"
-          label="Date range"
-          locale="en-US"
-          :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date())"
-          :input-date-format="(date) => format(new Date(date), 'MMM yyyy')"
-          selection-type="month"
-        />
-      </div>
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022-08"
-          end-date="2023-04"
-          label="Rango de fechas"
-          locale="es-ES"
-          :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date(), { locale: es })"
-          :input-date-format="(date) => format(new Date(date), 'MMM yyyy', { locale: es })"
-          selection-type="month"
-        />
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="custom-formats-years">Years</h3>
-  <TestDocCard :code="example26Code" :pug-code="example26PugCode">
-    <div class="row">
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022"
-          end-date="2024"
-          label="Date range"
-          locale="en-US"
-          :input-date-parse="(date) => parse(date, 'yy', new Date())"
-          :input-date-format="(date) => format(new Date(date), 'yy')"
-          selection-type="year"
-        />
-      </div>
-      <div class="col-lg-6">
-        <CDateRangePicker
-          start-date="2022"
-          end-date="2024"
-          label="Rango de fechas"
-          locale="es-ES"
-          :input-date-parse="(date) => parse(date, 'yy', new Date(), { locale: es })"
-          :input-date-format="(date) => format(new Date(date), 'yy', { locale: es })"
-          selection-type="year"
-        />
-      </div>
-    </div>
-  </TestDocCard>
+    </TestDocCard>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -412,6 +197,208 @@ import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
 import CDateRangePicker from '@/coreui/components/CDateRangePicker.vue'
 
+const c = [
+  'template',
+  'CDateRangePicker',
+  'Date range',
+  'en-US',
+  'Rango de fechas',
+  'es-ES',
+  ['Fecha de inicio', 'Fecha de fin'],
+  '2022/08/03',
+  '2022/08/17',
+  '2022/08/03 02:34:17 AM',
+  '2022/09/17 11:29:41 PM',
+  'col-sm-6 mb-3 mb-sm-0',
+  'col-sm-6',
+  'col-lg-5',
+  'col-lg-6',
+  'With preview (default)',
+  'Without preview',
+  "['Fecha de inicio', 'Fecha de fin']",
+  (extra = '') =>
+    `<script setup>\nimport { ${c[1]} } from '@coreui/vue-pro'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`,
+  (attrs = '', scIdx = 0, rtl = false) => [
+    `  <div class="row"${rtl ? ' dir="rtl"' : ''}>\n    <div class="${c[13]}">\n      <${c[1]}${attrs ? (attrs.startsWith('\n') ? `${attrs}/>` : ` ${attrs} />`) : ' />'}\n    </div>\n  </div>`,
+    `  div.row${rtl ? '(dir="rtl")' : ''}\n    div.${c[13]}\n      ${c[1]}${attrs ? `(${attrs})` : ''}`,
+    scIdx
+  ],
+  (col1, col2, a1, a2, scIdx = 0) => {
+    const toHtml = (a) => `<${c[1]}${a.startsWith('\n') ? `${a}/>` : ` ${a} />`}`
+    const toPug = (a) =>
+      `${c[1]}(${a.replace(/="\n([\s\S]*?)\n        "/g, (_, b) => `=\`\n${b.replace(/^/gm, '    ')}\n            \``)})`
+    return [
+      `  <div class="row">\n    <div class="${col1}">\n      ${toHtml(a1)}\n    </div>\n    <div class="${col2}">\n      ${toHtml(a2)}\n    </div>\n  </div>`,
+      `  div.row\n    div.${col1.replaceAll(' ', '.')}\n      ${toPug(a1)}\n    div.${col2.replaceAll(' ', '.')}\n      ${toPug(a2)}`,
+      scIdx
+    ]
+  },
+  (start, end, fmt, type) =>
+    c[22](
+      c[14],
+      c[14],
+      `\n        start-date="${start}"\n        end-date="${end}"\n        label="${c[2]}"\n        locale="${c[3]}"\n        :input-date-parse="(date) => parse(date, '${fmt}', new Date())"\n        :input-date-format="(date) => format(new Date(date), '${fmt}')"\n        selection-type="${type}"\n      `,
+      `\n        start-date="${start}"\n        end-date="${end}"\n        label="${c[4]}"\n        locale="${c[5]}"\n        :input-date-parse="(date) => parse(date, '${fmt}', new Date(), { locale: es })"\n        :input-date-format="(date) => format(new Date(date), '${fmt}', { locale: es })"\n        selection-type="${type}"\n      `,
+      5
+    )
+]
+
+const selectionItems = [
+  { id: 'weeks', title: 'Weeks', idx: 4, type: 'week', start: '2025W07', end: '2025W12', weekNum: true },
+  { id: 'months', title: 'Months', idx: 5, type: 'month', start: '2022-08', end: '2023-05' },
+  { id: 'quarters', title: 'Quarters', idx: 6, type: 'quarter', start: '2025Q3', end: '2026Q2' },
+  { id: 'years', title: 'Years', idx: 7, type: 'year', start: '2022', end: '2028' }
+]
+
+const sizingItems = [
+  { rowCls: ' mb-4', colCls: c[14], size: 'lg' },
+  { rowCls: '', colCls: c[13], size: 'sm' }
+]
+
+const stateItems = [
+  { id: 'disabled', title: 'Disabled', idx: 9, disabled: true, attr: `disabled locale="${c[3]}"` },
+  { id: 'readonly', title: 'Readonly', idx: 10, readOnly: true, attr: `input-read-only locale="${c[3]}"` }
+]
+
+const localeGroups = [
+  {
+    id: 'non-english-locale',
+    title: 'Non-english locale',
+    items: [
+      { id: 'auto', title: 'Auto', idx: 15, attr: '' },
+      {
+        id: 'chinese',
+        title: 'Chinese',
+        idx: 16,
+        locale: 'zh-CN',
+        placeholder: ['入住日期', '退房日期'],
+        attr: `locale="zh-CN" :placeholder="['入住日期', '退房日期']"`
+      },
+      {
+        id: 'japanese',
+        title: 'Japanese',
+        idx: 17,
+        locale: 'ja',
+        placeholder: ['日付を選択', '終了日'],
+        attr: `locale="ja" :placeholder="['日付を選択', '終了日']"`
+      },
+      {
+        id: 'korean',
+        title: 'Korean',
+        idx: 18,
+        locale: 'ko',
+        placeholder: ['날짜 선택', '종료일'],
+        attr: `locale="ko" :placeholder="['날짜 선택', '종료일']"`
+      }
+    ]
+  },
+  {
+    id: 'right-to-left-support',
+    title: 'Right to left support',
+    dir: 'rtl',
+    items: [
+      {
+        id: 'hebrew',
+        title: 'Hebrew',
+        idx: 19,
+        locale: 'he-IL',
+        placeholder: ['בחר תאריך', 'תאריך סיום'],
+        attr: `:placeholder="['בחר תאריך', 'תאריך סיום']" locale="he-IL"`
+      },
+      {
+        id: 'persian',
+        title: 'Persian',
+        idx: 20,
+        locale: 'fa-IR',
+        placeholder: ['تاریخ شروع', 'تاریخ پایان'],
+        attr: `locale="fa-IR" :placeholder="['تاریخ شروع', 'تاریخ پایان']"`
+      }
+    ]
+  }
+]
+
+const customFormatItems = [
+  {
+    idx: 21,
+    col1: c[11],
+    col2: c[12],
+    start: c[7],
+    end: c[8],
+    placeholder: c[6],
+    parseEn: (date) => parse(date, 'MMMM dd, yyyy', new Date()),
+    formatEn: (date) => format(new Date(date), 'MMMM dd, yyyy'),
+    parseEs: (date) => parse(date, 'yyyy MMMM dd', new Date(), { locale: es }),
+    formatEs: (date) => format(new Date(date), 'yyyy MMMM dd', { locale: es })
+  },
+  {
+    id: 'custom-formats-with-timepicker',
+    title: 'With timepicker',
+    idx: 22,
+    col1: 'col-lg-8 mb-3',
+    col2: 'col-lg-8',
+    start: c[9],
+    end: c[10],
+    placeholder: c[6],
+    timepicker: true,
+    parseEn: (date) => parse(date, 'MMM dd, yyyy h:mm:ss a', new Date()),
+    formatEn: (date) => format(new Date(date), 'MMM dd, yyyy h:mm:ss a'),
+    parseEs: (date) => parse(date, 'yyyy MMM dd h:mm:ss a', new Date(), { locale: es }),
+    formatEs: (date) => format(new Date(date), 'yyyy MMM dd h:mm:ss a', { locale: es })
+  },
+  {
+    id: 'custom-formats-weeks',
+    title: 'Weeks',
+    idx: 23,
+    col1: c[14],
+    col2: c[14],
+    start: '2022W10',
+    end: '2022W13',
+    type: 'week',
+    weekNum: true,
+    parseEn: (date) =>
+      parse(date, 'Io RRRR', new Date(), {
+        useAdditionalWeekYearTokens: true
+      }),
+    formatEn: (date) => format(new Date(date), 'Io RRRR'),
+    parseEs: (date) =>
+      parse(date, 'Io RRRR', new Date(), {
+        locale: es,
+        useAdditionalWeekYearTokens: true
+      }),
+    formatEs: (date) => format(new Date(date), 'Io RRRR', { locale: es })
+  },
+  {
+    id: 'custom-formats-months',
+    title: 'Months',
+    idx: 24,
+    col1: c[14],
+    col2: c[14],
+    start: '2022-08',
+    end: '2023-04',
+    type: 'month',
+    parseEn: (date) => parse(date, 'MMM yyyy', new Date()),
+    formatEn: (date) => format(new Date(date), 'MMM yyyy'),
+    parseEs: (date) => parse(date, 'MMM yyyy', new Date(), { locale: es }),
+    formatEs: (date) => format(new Date(date), 'MMM yyyy', { locale: es })
+  },
+  {
+    id: 'custom-formats-years',
+    title: 'Years',
+    idx: 25,
+    col1: c[14],
+    col2: c[14],
+    start: '2022',
+    end: '2024',
+    type: 'year',
+    parseEn: (date) => parse(date, 'yy', new Date()),
+    formatEn: (date) => format(new Date(date), 'yy'),
+    parseEs: (date) => parse(date, 'yy', new Date(), { locale: es }),
+    formatEs: (date) => format(new Date(date), 'yy', { locale: es })
+  }
+]
+
 // example 2
 const vStartDate = ref(new Date(2022, 2, 1))
 const vEndDate = ref(new Date(2022, 2, 7))
@@ -419,7 +406,7 @@ const options = {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-  weekday: 'long',
+  weekday: 'long'
 }
 
 // example 13
@@ -428,7 +415,7 @@ const disabledDates = [
   [new Date(2022, 2, 4), new Date(2022, 2, 7)],
   new Date(2022, 2, 16),
   new Date(2022, 3, 16),
-  [new Date(2022, 4, 2), new Date(2022, 4, 8)],
+  [new Date(2022, 4, 2), new Date(2022, 4, 8)]
 ]
 const maxDate = new Date(2022, 5, 0)
 const minDate = new Date(2022, 1, 1)
@@ -444,1059 +431,122 @@ const customRanges = {
   Today: [new Date(), new Date()],
   Yesterday: [
     new Date(new Date().setDate(new Date().getDate() - 1)),
-    new Date(new Date().setDate(new Date().getDate() - 1)),
+    new Date(new Date().setDate(new Date().getDate() - 1))
   ],
   'Last 7 Days': [new Date(new Date().setDate(new Date().getDate() - 6)), new Date(new Date())],
   'Last 30 Days': [new Date(new Date().setDate(new Date().getDate() - 29)), new Date(new Date())],
   'This Month': [
     new Date(new Date().setDate(1)),
-    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
+    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0)
   ],
   'Last Month': [
     new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
-    new Date(new Date().getFullYear(), new Date().getMonth(), 0),
-  ],
+    new Date(new Date().getFullYear(), new Date().getMonth(), 0)
+  ]
 }
 
-// ---- example code: generated verbatim from doc/date-range-picker.md; do not edit by hand ----
-const example1Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="Date range" locale="en-US" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Date range"
-        locale="en-US"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example1PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="Date range" locale="en-US")
-    div.col-sm-6
-      CDateRangePicker(
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Date range"
-        locale="en-US"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example2Code = `<template>
-  <div class="row mb-3">
-    <div class="col-lg-6">
-      <CDateRangePicker
-        v-model:start-date="vStartDate"
-        v-model:end-date="vEndDate"
-        label="Date range"
-        locale="en-US"
-      />
-    </div>
-  </div>
-  <div>
-    {{ vStartDate && vStartDate.toLocaleDateString([], options) }} -
-    {{ vEndDate && vEndDate.toLocaleDateString([], options) }}
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const vStartDate = ref(new Date(2022, 2, 1))
-const vEndDate = ref(new Date(2022, 2, 7))
-const options = {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  weekday: 'long',
-}
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  div.row.mb-3
-    div.col-lg-6
-      CDateRangePicker(
-        v-model:start-date="vStartDate"
-        v-model:end-date="vEndDate"
-        label="Date range"
-        locale="en-US"
-      )
-  div {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const vStartDate = ref(new Date(2022, 2, 1))
-const vEndDate = ref(new Date(2022, 2, 7))
-const options = {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  weekday: 'long',
-}
-<\/script>`
-
-const example3Code = `<template>
-  <div class="row">
-    <div class="col-lg-7 mb-3">
-      <CDateRangePicker locale="en-US" timepicker />
-    </div>
-    <div class="col-lg-7">
-      <CDateRangePicker
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        locale="en-US"
-        timepicker
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-7.mb-3
-      CDateRangePicker(locale="en-US" timepicker)
-    div.col-lg-7
-      CDateRangePicker(
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        locale="en-US"
-        timepicker
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker footer locale="en-US" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker start-date="2022/08/03" end-date="2022/08/17" footer locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(footer locale="en-US")
-    div.col-sm-6
-      CDateRangePicker(start-date="2022/08/03" end-date="2022/08/17" footer locale="en-US")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example5Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="Date range" locale="en-US" selection-type="week" show-week-number />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        start-date="2025W07"
-        end-date="2025W12"
-        label="Date range"
-        locale="en-US"
-        selection-type="week"
-        show-week-number
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="Date range" locale="en-US" selection-type="week" show-week-number)
-    div.col-sm-6
-      CDateRangePicker(
-        start-date="2025W07"
-        end-date="2025W12"
-        label="Date range"
-        locale="en-US"
-        selection-type="week"
-        show-week-number
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example6Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="Date range" locale="en-US" selection-type="month" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        label="Date range"
-        locale="en-US"
-        selection-type="month"
-        start-date="2022-08"
-        end-date="2023-05"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="Date range" locale="en-US" selection-type="month")
-    div.col-sm-6
-      CDateRangePicker(
-        label="Date range"
-        locale="en-US"
-        selection-type="month"
-        start-date="2022-08"
-        end-date="2023-05"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example7Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="Date range" locale="en-US" selection-type="quarter" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        label="Date range"
-        locale="en-US"
-        selection-type="quarter"
-        start-date="2025Q3"
-        end-date="2026Q2"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="Date range" locale="en-US" selection-type="quarter")
-    div.col-sm-6
-      CDateRangePicker(
-        label="Date range"
-        locale="en-US"
-        selection-type="quarter"
-        start-date="2025Q3"
-        end-date="2026Q2"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example8Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="Date range" locale="en-US" selection-type="year" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        label="Date range"
-        locale="en-US"
-        selection-type="year"
-        start-date="2022"
-        end-date="2028"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="Date range" locale="en-US" selection-type="year")
-    div.col-sm-6
-      CDateRangePicker(
-        label="Date range"
-        locale="en-US"
-        selection-type="year"
-        start-date="2022"
-        end-date="2028"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example9Code = `<template>
-  <div class="row mb-4">
-    <div class="col-lg-6">
-      <CDateRangePicker locale="en-US" size="lg" />
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker locale="en-US" size="sm" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  div.row.mb-4
-    div.col-lg-6
-      CDateRangePicker(locale="en-US" size="lg")
-  div.row
-    div.col-lg-5
-      CDateRangePicker(locale="en-US" size="sm")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example10Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker disabled locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(disabled locale="en-US")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example11Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker input-read-only locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(input-read-only locale="en-US")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example12Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker label="With preview (default)" locale="en-US" />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker label="Without preview" locale="en-US" :preview-date-on-hover="false" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example12PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(label="With preview (default)" locale="en-US")
-    div.col-sm-6
-      CDateRangePicker(label="Without preview" locale="en-US" :preview-date-on-hover="false")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example13Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker
-        :calendar-date="calendarDate"
-        :disabled-dates="disabledDates"
-        locale="en-US"
-        :max-date="maxDate"
-        :min-date="minDate"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const calendarDate = new Date(2022, 2, 1)
-const disabledDates = [
-  [new Date(2022, 2, 4), new Date(2022, 2, 7)],
-  new Date(2022, 2, 16),
-  new Date(2022, 3, 16),
-  [new Date(2022, 4, 2), new Date(2022, 4, 8)],
+const sc = [
+  c[18](),
+  c[18](
+    `import { ref } from 'vue'\nconst vStartDate = ref(new Date(2022, 2, 1))\nconst vEndDate = ref(new Date(2022, 2, 7))\nconst options = {\n  year: 'numeric',\n  month: 'long',\n  day: 'numeric',\n  weekday: 'long',\n}`
+  ),
+  c[18](
+    `const calendarDate = new Date(2022, 2, 1)\nconst disabledDates = [\n  [new Date(2022, 2, 4), new Date(2022, 2, 7)],\n  new Date(2022, 2, 16),\n  new Date(2022, 3, 16),\n  [new Date(2022, 4, 2), new Date(2022, 4, 8)],\n]\nconst maxDate = new Date(2022, 5, 0)\nconst minDate = new Date(2022, 1, 1)`
+  ),
+  c[18](
+    `const disableWeekends = (date) => {\n  const day = date.getDay()\n  return day === 0 || day === 6 // Disable Sundays (0) and Saturdays (6)\n}`
+  ),
+  c[18](
+    `const customRanges = {\n  Today: [new Date(), new Date()],\n  Yesterday: [\n    new Date(new Date().setDate(new Date().getDate() - 1)),\n    new Date(new Date().setDate(new Date().getDate() - 1)),\n  ],\n  'Last 7 Days': [new Date(new Date().setDate(new Date().getDate() - 6)), new Date(new Date())],\n  'Last 30 Days': [new Date(new Date().setDate(new Date().getDate() - 29)), new Date(new Date())],\n  'This Month': [\n    new Date(new Date().setDate(1)),\n    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),\n  ],\n  'Last Month': [\n    new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),\n    new Date(new Date().getFullYear(), new Date().getMonth(), 0),\n  ],\n}`
+  ),
+  c[18](`import { format, parse } from 'date-fns'\nimport { es } from 'date-fns/locale'`)
 ]
-const maxDate = new Date(2022, 5, 0)
-const minDate = new Date(2022, 1, 1)
-<\/script>`
 
-const example13PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(
-        :calendar-date="calendarDate"
-        :disabled-dates="disabledDates"
-        locale="en-US"
-        :max-date="maxDate"
-        :min-date="minDate"
-      )
-</template>
+const s = Array(2).fill('')
 
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const calendarDate = new Date(2022, 2, 1)
-const disabledDates = [
-  [new Date(2022, 2, 4), new Date(2022, 2, 7)],
-  new Date(2022, 2, 16),
-  new Date(2022, 3, 16),
-  [new Date(2022, 4, 2), new Date(2022, 4, 8)],
-]
-const maxDate = new Date(2022, 5, 0)
-const minDate = new Date(2022, 1, 1)
-<\/script>`
-
-const example14Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker :disabled-dates="disableWeekends" locale="en-US" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const disableWeekends = (date) => {
-  const day = date.getDay()
-  return day === 0 || day === 6 // Disable Sundays (0) and Saturdays (6)
+for (const { rowCls, colCls, size } of sizingItems) {
+  s[0] += `\n  <div class="row${rowCls}">\n    <div class="${colCls}">\n      <${c[1]} locale="${c[3]}" size="${size}" />\n    </div>\n  </div>`
+  s[1] += `\n  div.row${rowCls.replace(' ', '.')}\n    div.${colCls}\n      ${c[1]}(locale="${c[3]}" size="${size}")`
 }
-<\/script>`
 
-const example14PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(:disabled-dates="disableWeekends" locale="en-US")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const disableWeekends = (date) => {
-  const day = date.getDay()
-  return day === 0 || day === 6 // Disable Sundays (0) and Saturdays (6)
-}
-<\/script>`
-
-const example15Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker :ranges="customRanges" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const customRanges = {
-  Today: [new Date(), new Date()],
-  Yesterday: [
-    new Date(new Date().setDate(new Date().getDate() - 1)),
-    new Date(new Date().setDate(new Date().getDate() - 1)),
+const ex = [
+  c[22](
+    c[11],
+    c[12],
+    `label="${c[2]}" locale="${c[3]}"`,
+    `\n        start-date="${c[7]}"\n        end-date="${c[8]}"\n        label="${c[2]}"\n        locale="${c[3]}"\n      `
+  ),
+  [
+    `  <div class="row mb-3">\n    <div class="${c[14]}">\n      <${c[1]}\n        v-model:start-date="vStartDate"\n        v-model:end-date="vEndDate"\n        label="${c[2]}"\n        locale="${c[3]}"\n      />\n    </div>\n  </div>\n  <div>\n    {{ vStartDate && vStartDate.toLocaleDateString([], options) }} -\n    {{ vEndDate && vEndDate.toLocaleDateString([], options) }}\n  </div>`,
+    `  div.row.mb-3\n    div.${c[14]}\n      ${c[1]}(\n        v-model:start-date="vStartDate"\n        v-model:end-date="vEndDate"\n        label="${c[2]}"\n        locale="${c[3]}"\n      )\n  div {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}`,
+    1
   ],
-  'Last 7 Days': [new Date(new Date().setDate(new Date().getDate() - 6)), new Date(new Date())],
-  'Last 30 Days': [new Date(new Date().setDate(new Date().getDate() - 29)), new Date(new Date())],
-  'This Month': [
-    new Date(new Date().setDate(1)),
-    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
-  ],
-  'Last Month': [
-    new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
-    new Date(new Date().getFullYear(), new Date().getMonth(), 0),
-  ],
-}
-<\/script>`
-
-const example15PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(:ranges="customRanges")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-const customRanges = {
-  Today: [new Date(), new Date()],
-  Yesterday: [
-    new Date(new Date().setDate(new Date().getDate() - 1)),
-    new Date(new Date().setDate(new Date().getDate() - 1)),
-  ],
-  'Last 7 Days': [new Date(new Date().setDate(new Date().getDate() - 6)), new Date(new Date())],
-  'Last 30 Days': [new Date(new Date().setDate(new Date().getDate() - 29)), new Date(new Date())],
-  'This Month': [
-    new Date(new Date().setDate(1)),
-    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
-  ],
-  'Last Month': [
-    new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
-    new Date(new Date().getFullYear(), new Date().getMonth(), 0),
-  ],
-}
-<\/script>`
-
-const example16Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example16PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example17Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker locale="zh-CN" :placeholder="['入住日期', '退房日期']" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example17PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(locale="zh-CN" :placeholder="['入住日期', '退房日期']")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example18Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker locale="ja" :placeholder="['日付を選択', '終了日']" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example18PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(locale="ja" :placeholder="['日付を選択', '終了日']")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example19Code = `<template>
-  <div class="row">
-    <div class="col-lg-5">
-      <CDateRangePicker locale="ko" :placeholder="['날짜 선택', '종료일']" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example19PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-5
-      CDateRangePicker(locale="ko" :placeholder="['날짜 선택', '종료일']")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example20Code = `<template>
-  <div class="row" dir="rtl">
-    <div class="col-lg-5">
-      <CDateRangePicker :placeholder="['בחר תאריך', 'תאריך סיום']" locale="he-IL" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example20PugCode = `<template lang="pug">
-  div.row(dir="rtl")
-    div.col-lg-5
-      CDateRangePicker(:placeholder="['בחר תאריך', 'תאריך סיום']" locale="he-IL")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example21Code = `<template>
-  <div class="row" dir="rtl">
-    <div class="col-lg-5">
-      <CDateRangePicker locale="fa-IR" :placeholder="['تاریخ شروع', 'تاریخ پایان']" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example21PugCode = `<template lang="pug">
-  div.row(dir="rtl")
-    div.col-lg-5
-      CDateRangePicker(locale="fa-IR" :placeholder="['تاریخ شروع', 'تاریخ پایان']")
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-<\/script>`
-
-const example22Code = `<template>
-  <div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
-      <CDateRangePicker
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'MMMM dd, yyyy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMMM dd, yyyy')"
-      />
-    </div>
-    <div class="col-sm-6">
-      <CDateRangePicker
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Rango de fechas"
-        locale="es-ES"
-        :placeholder="['Fecha de inicio', 'Fecha de fin']"
-        :input-date-parse="(date) => parse(date, 'yyyy MMMM dd', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'yyyy MMMM dd', { locale: es })"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example22PugCode = `<template lang="pug">
-  div.row
-    div.col-sm-6.mb-3.mb-sm-0
-      CDateRangePicker(
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'MMMM dd, yyyy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMMM dd, yyyy')"
-      )
-    div.col-sm-6
-      CDateRangePicker(
-        start-date="2022/08/03"
-        end-date="2022/08/17"
-        label="Rango de fechas"
-        locale="es-ES"
-        :placeholder="['Fecha de inicio', 'Fecha de fin']"
-        :input-date-parse="(date) => parse(date, 'yyyy MMMM dd', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'yyyy MMMM dd', { locale: es })"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example23Code = `<template>
-  <div class="row">
-    <div class="col-lg-8 mb-3">
-      <CDateRangePicker
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        label="Date range"
-        locale="en-US"
-        timepicker
-        :input-date-parse="(date) => parse(date, 'MMM dd, yyyy h:mm:ss a', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMM dd, yyyy h:mm:ss a')"
-      />
-    </div>
-    <div class="col-lg-8">
-      <CDateRangePicker
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        label="Rango de fechas"
-        locale="es-ES"
-        :placeholder="['Fecha de inicio', 'Fecha de fin']"
-        timepicker
-        :input-date-parse="
-          (date) => parse(date, 'yyyy MMM dd h:mm:ss a', new Date(), { locale: es })
-        "
-        :input-date-format="
-          (date) => format(new Date(date), 'yyyy MMM dd h:mm:ss a', { locale: es })
-        "
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example23PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-8.mb-3
-      CDateRangePicker(
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        label="Date range"
-        locale="en-US"
-        timepicker
-        :input-date-parse="(date) => parse(date, 'MMM dd, yyyy h:mm:ss a', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMM dd, yyyy h:mm:ss a')"
-      )
-    div.col-lg-8
-      CDateRangePicker(
-        start-date="2022/08/03 02:34:17 AM"
-        end-date="2022/09/17 11:29:41 PM"
-        label="Rango de fechas"
-        locale="es-ES"
-        :placeholder="['Fecha de inicio', 'Fecha de fin']"
-        timepicker
-        :input-date-parse=\`
-              (date) => parse(date, 'yyyy MMM dd h:mm:ss a', new Date(), { locale: es })
-            \`
-        :input-date-format=\`
-              (date) => format(new Date(date), 'yyyy MMM dd h:mm:ss a', { locale: es })
-            \`
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example24Code = `<template>
-  <div class="row">
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022W10"
-        end-date="2022W13"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="
-          (date) =>
-            parse(date, 'Io RRRR', new Date(), {
-              useAdditionalWeekYearTokens: true,
-            })
-        "
-        :input-date-format="(date) => format(new Date(date), 'Io RRRR')"
-        selection-type="week"
-        show-week-number
-      />
-    </div>
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022W10"
-        end-date="2022W13"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse="
-          (date) =>
-            parse(date, 'Io RRRR', new Date(), {
-              locale: es,
-              useAdditionalWeekYearTokens: true,
-            })
-        "
-        :input-date-format="(date) => format(new Date(date), 'Io RRRR', { locale: es })"
-        selection-type="week"
-        show-week-number
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example24PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022W10"
-        end-date="2022W13"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse=\`
-              (date) =>
-                parse(date, 'Io RRRR', new Date(), {
-                  useAdditionalWeekYearTokens: true,
-                })
-            \`
-        :input-date-format="(date) => format(new Date(date), 'Io RRRR')"
-        selection-type="week"
-        show-week-number
-      )
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022W10"
-        end-date="2022W13"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse=\`
-              (date) =>
-                parse(date, 'Io RRRR', new Date(), {
-                  locale: es,
-                  useAdditionalWeekYearTokens: true,
-                })
-            \`
-        :input-date-format="(date) => format(new Date(date), 'Io RRRR', { locale: es })"
-        selection-type="week"
-        show-week-number
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example25Code = `<template>
-  <div class="row">
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022-08"
-        end-date="2023-04"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMM yyyy')"
-        selection-type="month"
-      />
-    </div>
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022-08"
-        end-date="2023-04"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'MMM yyyy', { locale: es })"
-        selection-type="month"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example25PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022-08"
-        end-date="2023-04"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'MMM yyyy')"
-        selection-type="month"
-      )
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022-08"
-        end-date="2023-04"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse="(date) => parse(date, 'MMM yyyy', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'MMM yyyy', { locale: es })"
-        selection-type="month"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example26Code = `<template>
-  <div class="row">
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022"
-        end-date="2024"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'yy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'yy')"
-        selection-type="year"
-      />
-    </div>
-    <div class="col-lg-6">
-      <CDateRangePicker
-        start-date="2022"
-        end-date="2024"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse="(date) => parse(date, 'yy', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'yy', { locale: es })"
-        selection-type="year"
-      />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
-
-const example26PugCode = `<template lang="pug">
-  div.row
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022"
-        end-date="2024"
-        label="Date range"
-        locale="en-US"
-        :input-date-parse="(date) => parse(date, 'yy', new Date())"
-        :input-date-format="(date) => format(new Date(date), 'yy')"
-        selection-type="year"
-      )
-    div.col-lg-6
-      CDateRangePicker(
-        start-date="2022"
-        end-date="2024"
-        label="Rango de fechas"
-        locale="es-ES"
-        :input-date-parse="(date) => parse(date, 'yy', new Date(), { locale: es })"
-        :input-date-format="(date) => format(new Date(date), 'yy', { locale: es })"
-        selection-type="year"
-      )
-</template>
-
-<script setup>
-import { CDateRangePicker } from '@coreui/vue-pro'
-import { format, parse } from 'date-fns'
-import { es } from 'date-fns/locale'
-<\/script>`
+  c[22](
+    'col-lg-7 mb-3',
+    'col-lg-7',
+    `locale="${c[3]}" timepicker`,
+    `\n        start-date="${c[9]}"\n        end-date="${c[10]}"\n        locale="${c[3]}"\n        timepicker\n      `
+  ),
+  c[22](
+    c[11],
+    c[12],
+    `footer locale="${c[3]}"`,
+    `start-date="${c[7]}" end-date="${c[8]}" footer locale="${c[3]}"`
+  ),
+  ...selectionItems.map(({ type, start, end, weekNum }) =>
+    c[22](
+      c[11],
+      c[12],
+      `label="${c[2]}" locale="${c[3]}" selection-type="${type}"${weekNum ? ' show-week-number' : ''}`,
+      weekNum
+        ? `\n        start-date="${start}"\n        end-date="${end}"\n        label="${c[2]}"\n        locale="${c[3]}"\n        selection-type="${type}"\n        show-week-number\n      `
+        : `\n        label="${c[2]}"\n        locale="${c[3]}"\n        selection-type="${type}"\n        start-date="${start}"\n        end-date="${end}"\n      `
+    )
+  ),
+  [s[0].slice(1), s[1].slice(1), 0],
+  ...stateItems.map(({ attr }) => c[21](attr)),
+  c[22](
+    c[11],
+    c[12],
+    `label="${c[15]}" locale="${c[3]}"`,
+    `label="${c[16]}" locale="${c[3]}" :preview-date-on-hover="false"`
+  ),
+  c[21](
+    `\n        :calendar-date="calendarDate"\n        :disabled-dates="disabledDates"\n        locale="${c[3]}"\n        :max-date="maxDate"\n        :min-date="minDate"\n      `,
+    2
+  ),
+  c[21](`:disabled-dates="disableWeekends" locale="${c[3]}"`, 3),
+  c[21](':ranges="customRanges"', 4),
+  ...localeGroups.flatMap((g) => g.items.map((item) => c[21](item.attr, 0, Boolean(g.dir)))),
+  c[22](
+    c[11],
+    c[12],
+    `\n        start-date="${c[7]}"\n        end-date="${c[8]}"\n        label="${c[2]}"\n        locale="${c[3]}"\n        :input-date-parse="(date) => parse(date, 'MMMM dd, yyyy', new Date())"\n        :input-date-format="(date) => format(new Date(date), 'MMMM dd, yyyy')"\n      `,
+    `\n        start-date="${c[7]}"\n        end-date="${c[8]}"\n        label="${c[4]}"\n        locale="${c[5]}"\n        :placeholder="${c[17]}"\n        :input-date-parse="(date) => parse(date, 'yyyy MMMM dd', new Date(), { locale: es })"\n        :input-date-format="(date) => format(new Date(date), 'yyyy MMMM dd', { locale: es })"\n      `,
+    5
+  ),
+  c[22](
+    'col-lg-8 mb-3',
+    'col-lg-8',
+    `\n        start-date="${c[9]}"\n        end-date="${c[10]}"\n        label="${c[2]}"\n        locale="${c[3]}"\n        timepicker\n        :input-date-parse="(date) => parse(date, 'MMM dd, yyyy h:mm:ss a', new Date())"\n        :input-date-format="(date) => format(new Date(date), 'MMM dd, yyyy h:mm:ss a')"\n      `,
+    `\n        start-date="${c[9]}"\n        end-date="${c[10]}"\n        label="${c[4]}"\n        locale="${c[5]}"\n        :placeholder="${c[17]}"\n        timepicker\n        :input-date-parse="\n          (date) => parse(date, 'yyyy MMM dd h:mm:ss a', new Date(), { locale: es })\n        "\n        :input-date-format="\n          (date) => format(new Date(date), 'yyyy MMM dd h:mm:ss a', { locale: es })\n        "\n      `,
+    5
+  ),
+  c[22](
+    c[14],
+    c[14],
+    `\n        start-date="2022W10"\n        end-date="2022W13"\n        label="${c[2]}"\n        locale="${c[3]}"\n        :input-date-parse="\n          (date) =>\n            parse(date, 'Io RRRR', new Date(), {\n              useAdditionalWeekYearTokens: true,\n            })\n        "\n        :input-date-format="(date) => format(new Date(date), 'Io RRRR')"\n        selection-type="week"\n        show-week-number\n      `,
+    `\n        start-date="2022W10"\n        end-date="2022W13"\n        label="${c[4]}"\n        locale="${c[5]}"\n        :input-date-parse="\n          (date) =>\n            parse(date, 'Io RRRR', new Date(), {\n              locale: es,\n              useAdditionalWeekYearTokens: true,\n            })\n        "\n        :input-date-format="(date) => format(new Date(date), 'Io RRRR', { locale: es })"\n        selection-type="week"\n        show-week-number\n      `,
+    5
+  ),
+  c[23]('2022-08', '2023-04', 'MMM yyyy', 'month'),
+  c[23]('2022', '2024', 'yy', 'year')
+].map(([h, p, i]) => [c[19](h, sc[i]), c[20](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CDateRangePicker',
+    name: c[1],
     note: '根元素為 CFormControlWrapper（inheritAttrs: false），未宣告為 props 的屬性（含 class、style）不會落在任何元素上，只有 aria-describedby 會被讀取並傳給說明文字／回饋訊息；其餘請使用 props。輸入框的 id、name 由 props 的 id、name 決定。',
     props: [
       { name: 'ariaNavNextMonthLabel', type: 'string', default: "'Next month'", desc: '日曆「下個月」導覽按鈕的 aria-label，傳給 CCalendar。' },
@@ -1593,5 +643,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

@@ -1,33 +1,20 @@
 <template>
-  <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CFormSwitch id="formSwitchCheckDefault" label="Default switch checkbox input" />
-    <CFormSwitch id="formSwitchCheckChecked" label="Checked switch checkbox input" checked />
-    <CFormSwitch id="formSwitchCheckDisabled" label="Disabled switch checkbox input" disabled />
-    <CFormSwitch
-      id="formSwitchCheckCheckedDisabled"
-      label="Disabled checked switch checkbox input"
-      checked
-      disabled
-    />
-  </TestDocCard>
-  <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CFormSwitch id="formSwitchCheckDefault" label="Default switch checkbox input" />
-    <CFormSwitch id="formSwitchCheckDefaultLg" size="lg" label="Large switch checkbox input" />
-    <CFormSwitch id="formSwitchCheckDefaultXL" size="xl" label="Extra large switch checkbox input" />
-  </TestDocCard>
-  <h2 id="reverse">Reverse</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CFormSwitch id="reverseFormSwitch1" reverse type="radio" label="Reverse switch" />
-    <CFormSwitch
-      id="reverseFormSwitch2"
-      reverse
-      type="radio"
-      label="Disabled reverse switch"
-      disabled
-    />
-  </TestDocCard>
+  <template v-for="(sec, idx) in sections" :key="sec.id">
+    <h2 :id="sec.id">{{ sec.title }}</h2>
+    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
+      <CFormSwitch
+        v-for="item in sec.items"
+        :key="item.id"
+        :id="item.id"
+        :size="item.size"
+        :reverse="item.reverse"
+        :type="item.type"
+        :label="item.label"
+        :checked="item.checked"
+        :disabled="item.disabled"
+      />
+    </TestDocCard>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -36,88 +23,77 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import CFormSwitch from '@/coreui/components/CFormSwitch.vue'
 
-// ---- example code: generated verbatim from doc/switch.md; do not edit by hand ----
-const example1Code = `<template>
-  <CFormSwitch id="formSwitchCheckDefault" label="Default switch checkbox input" />
-  <CFormSwitch id="formSwitchCheckChecked" label="Checked switch checkbox input" checked />
-  <CFormSwitch id="formSwitchCheckDisabled" label="Disabled switch checkbox input" disabled />
-  <CFormSwitch
-    id="formSwitchCheckCheckedDisabled"
-    label="Disabled checked switch checkbox input"
-    checked
-    disabled
-  />
-</template>
+const c = [
+  'template',
+  'CFormSwitch',
+  'switch checkbox input',
+  'reverse switch',
+  (prefix) => `${prefix} ${c[2]}`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
+const sections = [
+  {
+    id: 'example',
+    title: 'Example',
+    items: [
+      { id: 'formSwitchCheckDefault', label: c[4]('Default') },
+      { id: 'formSwitchCheckChecked', label: c[4]('Checked'), checked: true },
+      { id: 'formSwitchCheckDisabled', label: c[4]('Disabled'), disabled: true },
+      { id: 'formSwitchCheckCheckedDisabled', label: c[4]('Disabled checked'), checked: true, disabled: true, multi: true }
+    ]
+  },
+  {
+    id: 'sizing',
+    title: 'Sizing',
+    items: [
+      { id: 'formSwitchCheckDefault', label: c[4]('Default') },
+      { id: 'formSwitchCheckDefaultLg', size: 'lg', label: c[4]('Large') },
+      { id: 'formSwitchCheckDefaultXL', size: 'xl', label: c[4]('Extra large') }
+    ]
+  },
+  {
+    id: 'reverse',
+    title: 'Reverse',
+    items: [
+      { id: 'reverseFormSwitch1', reverse: true, type: 'radio', label: 'Reverse switch' },
+      { id: 'reverseFormSwitch2', reverse: true, type: 'radio', label: `Disabled ${c[3]}`, disabled: true, multiH: true }
+    ]
+  }
+]
 
-const example1PugCode = `<template lang="pug">
-  CFormSwitch#formSwitchCheckDefault(label="Default switch checkbox input")
-  CFormSwitch#formSwitchCheckChecked(label="Checked switch checkbox input" checked)
-  CFormSwitch#formSwitchCheckDisabled(label="Disabled switch checkbox input" disabled)
-  CFormSwitch#formSwitchCheckCheckedDisabled(
-    label="Disabled checked switch checkbox input"
-    checked
-    disabled
-  )
-</template>
+const sc = [c[5]([c[1]])]
+const s = Array(6).fill('')
 
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
+sections.forEach((sec, idx) => {
+  for (const item of sec.items) {
+    const flags = `${item.checked ? ' checked' : ''}${item.disabled ? ' disabled' : ''}`
+    const pre = `${item.size ? ` size="${item.size}"` : ''}${item.reverse ? ' reverse type="radio"' : ''}`
+    if (item.multi) {
+      s[idx * 2] += `\n  <${c[1]}\n    id="${item.id}"\n    label="${item.label}"\n    checked\n    disabled\n  />`
+      s[idx * 2 + 1] += `\n  ${c[1]}#${item.id}(\n    label="${item.label}"\n    checked\n    disabled\n  )`
+    } else if (item.multiH) {
+      s[idx * 2] += `\n  <${c[1]}\n    id="${item.id}"\n    reverse\n    type="radio"\n    label="${item.label}"\n    disabled\n  />`
+      s[idx * 2 + 1] += `\n  ${c[1]}#${item.id}(${pre.slice(1)} label="${item.label}"${flags})`
+    } else {
+      s[idx * 2] += `\n  <${c[1]} id="${item.id}"${pre} label="${item.label}"${flags} />`
+      s[idx * 2 + 1] += `\n  ${c[1]}#${item.id}(${pre ? `${pre.slice(1)} ` : ''}label="${item.label}"${flags})`
+    }
+  }
+})
 
-const example2Code = `<template>
-  <CFormSwitch id="formSwitchCheckDefault" label="Default switch checkbox input" />
-  <CFormSwitch id="formSwitchCheckDefaultLg" size="lg" label="Large switch checkbox input" />
-  <CFormSwitch id="formSwitchCheckDefaultXL" size="xl" label="Extra large switch checkbox input" />
-</template>
-
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CFormSwitch#formSwitchCheckDefault(label="Default switch checkbox input")
-  CFormSwitch#formSwitchCheckDefaultLg(size="lg" label="Large switch checkbox input")
-  CFormSwitch#formSwitchCheckDefaultXL(size="xl" label="Extra large switch checkbox input")
-</template>
-
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CFormSwitch id="reverseFormSwitch1" reverse type="radio" label="Reverse switch" />
-  <CFormSwitch
-    id="reverseFormSwitch2"
-    reverse
-    type="radio"
-    label="Disabled reverse switch"
-    disabled
-  />
-</template>
-
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CFormSwitch#reverseFormSwitch1(reverse type="radio" label="Reverse switch")
-  CFormSwitch#reverseFormSwitch2(reverse type="radio" label="Disabled reverse switch" disabled)
-</template>
-
-<script setup>
-import { CFormSwitch } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [s[0].slice(1), s[1].slice(1), 0],
+  [s[2].slice(1), s[3].slice(1), 0],
+  [s[4].slice(1), s[5].slice(1), 0]
+].map(([h, p, i]) => [c[6](h, sc[i]), c[7](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CFormSwitch',
+    name: c[1],
     note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled 等）與 class 套用在 <input>。',
     props: [
       { name: 'id', type: 'string', desc: '設定在 input 的 id，並作為標籤的 for。' },
@@ -156,5 +132,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

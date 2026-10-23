@@ -1,394 +1,166 @@
 <template>
   <h2 id="how-to-use-vue-table-component">How to use Vue Table Component</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CTable :columns="columns1" :items="items1" />
   </TestDocCard>
+
   <h2 id="variants">Variants</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CTable :columns="columnsVariantExample" :items="itemsVariantExample" />
   </TestDocCard>
+
   <h2 id="accented-tables">Accented tables</h2>
   <h3 id="striped-rows">Striped rows</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CTable striped>
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in defaultRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+          <template v-else>
+            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          </template>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
+
   <h3 id="striped-columns">Striped columns</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CTable striped-columns>
+  <TestDocCard
+    v-for="card in stripedCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props">
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell col-span="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in defaultRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+          <template v-else>
+            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          </template>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CTable color="dark" striped>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CTable color="dark" striped-columns>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CTable color="success" striped>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CTable color="success" striped-columns>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
+
   <h3 id="hoverable-rows">Hoverable rows</h3>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <CTable hover>
+  <TestDocCard
+    v-for="card in hoverCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props">
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in defaultRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+          <template v-else>
+            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          </template>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <CTable color="dark" hover>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <CTable striped hover>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
+
   <h3 id="active-tables">Active tables</h3>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <CTable :columns="columnsActiveTableExample12" :items="itemsActiveTableExample12" />
+  <TestDocCard
+    v-for="card in activeCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props" :columns="columns1" :items="itemsActiveTableExample" />
   </TestDocCard>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
-    <CTable color="dark" :columns="columnsActiveTableExample13" :items="itemsActiveTableExample13" />
-  </TestDocCard>
+
   <h2 id="table-borders">Table borders</h2>
   <h3 id="bordered-tables">Bordered tables</h3>
-  <TestDocCard :code="example14Code" :pug-code="example14PugCode">
-    <CTable bordered :columns="columns14" :items="items14" />
+  <TestDocCard
+    v-for="card in borderCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props" :columns="columns1" :items="items1" />
   </TestDocCard>
-  <TestDocCard :code="example15Code" :pug-code="example15PugCode">
-    <CTable bordered border-color="primary" :columns="columns15" :items="items15" />
-  </TestDocCard>
+
   <h3 id="tables-without-borders">Tables without borders</h3>
-  <TestDocCard :code="example16Code" :pug-code="example16PugCode">
-    <CTable borderless :columns="columns16" :items="items16" />
+  <TestDocCard
+    v-for="card in borderlessCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props" :columns="columns1" :items="items1" />
   </TestDocCard>
-  <TestDocCard :code="example17Code" :pug-code="example17PugCode">
-    <CTable color="dark" borderless :columns="columns17" :items="items17" />
-  </TestDocCard>
+
   <h2 id="small-tables">Small tables</h2>
-  <TestDocCard :code="example18Code" :pug-code="example18PugCode">
-    <CTable small :columns="columns18" :items="items18" />
+  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
+    <CTable small :columns="columns1" :items="items1" />
   </TestDocCard>
+
   <h2 id="vertical-alignment">Vertical alignment</h2>
-  <TestDocCard :code="example19Code" :pug-code="example19PugCode">
+  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
     <CTable align="middle" reponsive>
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col" class="w-25">Heading 1</CTableHeaderCell>
-          <CTableHeaderCell scope="col" class="w-25">Heading 2</CTableHeaderCell>
-          <CTableHeaderCell scope="col" class="w-25">Heading 3</CTableHeaderCell>
-          <CTableHeaderCell scope="col" class="w-25">Heading 4</CTableHeaderCell>
+          <CTableHeaderCell v-for="i in 4" :key="i" scope="col" class="w-25">{{ c[10] }} {{ i }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
         <CTableRow>
-          <CTableDataCell
+          <CTableDataCell v-for="n in 3" :key="n"
             >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
           >
-          <CTableDataCell
-            >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-          >
-          <CTableDataCell
-            >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-          >
-          <CTableDataCell
-            >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-            demonsCTableRowate how the vertical alignment works in the preceding
-            cells.</CTableDataCell
-          >
+          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
         </CTableRow>
         <CTableRow align="bottom">
-          <CTableDataCell
+          <CTableDataCell v-for="n in 3" :key="n"
             >This cell inherits <code>vertical-align: bottom;</code> from the table
             row</CTableDataCell
           >
-          <CTableDataCell
-            >This cell inherits <code>vertical-align: bottom;</code> from the table
-            row</CTableDataCell
-          >
-          <CTableDataCell
-            >This cell inherits <code>vertical-align: bottom;</code> from the table
-            row</CTableDataCell
-          >
-          <CTableDataCell
-            >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-            demonsCTableRowate how the vertical alignment works in the preceding
-            cells.</CTableDataCell
-          >
+          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
         </CTableRow>
         <CTableRow>
-          <CTableDataCell
-            >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-          >
-          <CTableDataCell
+          <CTableDataCell v-for="n in 2" :key="n"
             >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
           >
           <CTableDataCell align="top">This cell is aligned to the top.</CTableDataCell>
-          <CTableDataCell
-            >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-            demonsCTableRowate how the vertical alignment works in the preceding
-            cells.</CTableDataCell
-          >
+          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
+
   <h2 id="nesting">Nesting</h2>
-  <TestDocCard :code="example20Code" :pug-code="example20PugCode">
+  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
     <CTable striped>
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
@@ -403,24 +175,12 @@
             <CTable>
               <CTableHead>
                 <CTableRow>
-                  <CTableHeaderCell scope="col">Header</CTableHeaderCell>
-                  <CTableHeaderCell scope="col">Header</CTableHeaderCell>
-                  <CTableHeaderCell scope="col">Header</CTableHeaderCell>
+                  <CTableHeaderCell v-for="n in 3" :key="n" scope="col">Header</CTableHeaderCell>
                 </CTableRow>
               </CTableHead>
               <CTableBody>
-                <CTableRow>
-                  <CTableHeaderCell scope="row">A</CTableHeaderCell>
-                  <CTableDataCell>First</CTableDataCell>
-                  <CTableDataCell>Last</CTableDataCell>
-                </CTableRow>
-                <CTableRow>
-                  <CTableHeaderCell scope="row">B</CTableHeaderCell>
-                  <CTableDataCell>First</CTableDataCell>
-                  <CTableDataCell>Last</CTableDataCell>
-                </CTableRow>
-                <CTableRow>
-                  <CTableHeaderCell scope="row">C</CTableHeaderCell>
+                <CTableRow v-for="letter in ['A', 'B', 'C']" :key="letter">
+                  <CTableHeaderCell scope="row">{{ letter }}</CTableHeaderCell>
                   <CTableDataCell>First</CTableDataCell>
                   <CTableDataCell>Last</CTableDataCell>
                 </CTableRow>
@@ -430,489 +190,123 @@
         </CTableRow>
         <CTableRow>
           <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
+          <CTableDataCell colspan="2">{{ c[13] }}</CTableDataCell>
           <CTableDataCell>@twitter</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
+
   <h2 id="anatomy">Anatomy</h2>
   <h3 id="table-head">Table head</h3>
-  <TestDocCard :code="example21Code" :pug-code="example21PugCode">
+  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
     <CTable>
       <CTableHead color="light">
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Larry</CTableDataCell>
-          <CTableDataCell>the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in anatomyRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+          <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
-  <TestDocCard :code="example22Code" :pug-code="example22PugCode">
+  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
     <CTable>
       <CTableHead color="dark">
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in defaultRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+          <template v-else>
+            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          </template>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
+
   <h3 id="table-foot">Table foot</h3>
-  <TestDocCard :code="example23Code" :pug-code="example23PugCode">
+  <TestDocCard :code="ex[22][0]" :pug-code="ex[22][1]">
     <CTable>
       <CTableHead color="light">
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in defaultRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+          <template v-else>
+            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          </template>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
+
   <h3 id="captions">Captions</h3>
-  <TestDocCard :code="example24Code" :pug-code="example24PugCode">
-    <CTable>
-      <CTableCaption>List of users</CTableCaption>
+  <TestDocCard
+    v-for="card in captionCards"
+    :key="card.ex"
+    :code="ex[card.ex][0]"
+    :pug-code="ex[card.ex][1]"
+  >
+    <CTable v-bind="card.props">
+      <CTableCaption>{{ c[12] }}</CTableCaption>
       <CTableHead>
         <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Larry</CTableDataCell>
-          <CTableDataCell>the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
+        <CTableRow v-for="r in anatomyRows" :key="r.id">
+          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
+          <CTableDataCell>{{ r.c1 }}</CTableDataCell>
+          <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
-  <TestDocCard :code="example25Code" :pug-code="example25PugCode">
-    <CTable caption="top">
-      <CTableCaption>List of users</CTableCaption>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Jacob</CTableDataCell>
-          <CTableDataCell>Thornton</CTableDataCell>
-          <CTableDataCell>@fat</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Larry</CTableDataCell>
-          <CTableDataCell>the Bird</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
+
   <h2 id="responsive-tables">Responsive tables</h2>
-  <TestDocCard :code="example26Code" :pug-code="example26PugCode">
-    <CTable responsive>
+  <TestDocCard
+    v-for="(r, idx) in responsiveBreakpoints"
+    :key="idx"
+    :code="ex[25 + idx][0]"
+    :pug-code="ex[25 + idx][1]"
+  >
+    <CTable :responsive="r">
       <CTableHead>
         <CTableRow>
           <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
+          <CTableHeaderCell v-for="n in 8" :key="n" scope="col">{{ c[10] }}</CTableHeaderCell>
         </CTableRow>
       </CTableHead>
       <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
+        <CTableRow v-for="row in 3" :key="row">
+          <CTableHeaderCell scope="row">{{ row }}</CTableHeaderCell>
+          <CTableDataCell v-for="cell in 8" :key="cell">{{ c[11] }}</CTableDataCell>
         </CTableRow>
       </CTableBody>
     </CTable>
   </TestDocCard>
-  <TestDocCard :code="example27Code" :pug-code="example27PugCode">
-    <CTable responsive="sm">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example28Code" :pug-code="example28PugCode">
-    <CTable responsive="md">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example29Code" :pug-code="example29PugCode">
-    <CTable responsive="lg">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example30Code" :pug-code="example30PugCode">
-    <CTable responsive="xl">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
-  <TestDocCard :code="example31Code" :pug-code="example31PugCode">
-    <CTable responsive="xxl">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-          <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">2</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-          <CTableDataCell>Cell</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
-  </TestDocCard>
+
   <ApiTable :items="apiItems" />
 </template>
 
@@ -927,7 +321,86 @@ import CTableBody from '@/coreui/components/CTableBody.vue'
 import CTableDataCell from '@/coreui/components/CTableDataCell.vue'
 import CTableCaption from '@/coreui/components/CTableCaption.vue'
 
-// example 1 (renamed: columns->columns1, items->items1)
+const c = [
+  'template',
+  'CTable',
+  'CTableHead',
+  'CTableRow',
+  'CTableHeaderCell',
+  'CTableBody',
+  'CTableDataCell',
+  'CTableCaption',
+  'CTableFoot',
+  'Class',
+  'Heading',
+  'Cell',
+  'List of users',
+  'Larry the Bird',
+  (list, extra = '') => {
+    const imp =
+      list.length === 1
+        ? `import { ${list[0]} } from '@coreui/vue'`
+        : `import {\n  ${list.join(',\n  ')},\n} from '@coreui/vue'`
+    return `<script setup>\n${imp}${extra ? `\n${extra}` : ''}\n<\/script>`
+  },
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const defaultHeadCols = ['#', c[9], c[10], c[10]]
+
+const defaultRows = [
+  { id: 1, c1: 'Mark', c2: 'Otto', c3: '@mdo' },
+  { id: 2, c1: 'Jacob', c2: 'Thornton', c3: '@fat' },
+  { id: 3, c1: c[13], c3: '@twitter', span: 2 }
+]
+
+const anatomyRows = [
+  { id: 1, c1: 'Mark', c2: 'Otto', c3: '@mdo' },
+  { id: 2, c1: 'Jacob', c2: 'Thornton', c3: '@fat' },
+  { id: 3, c1: 'Larry', c2: 'the Bird', c3: '@twitter' }
+]
+
+const stripedCards = [
+  { props: { stripedColumns: true }, ex: 3 },
+  { props: { color: 'dark', striped: true }, ex: 4 },
+  { props: { color: 'dark', stripedColumns: true }, ex: 5 },
+  { props: { color: 'success', striped: true }, ex: 6 },
+  { props: { color: 'success', stripedColumns: true }, ex: 7 }
+]
+
+const hoverCards = [
+  { props: { hover: true }, ex: 8 },
+  { props: { color: 'dark', hover: true }, ex: 9 },
+  { props: { striped: true, hover: true }, ex: 10 }
+]
+
+const activeCards = [
+  { props: {}, ex: 11 },
+  { props: { color: 'dark' }, ex: 12 }
+]
+
+const borderCards = [
+  { props: { bordered: true }, ex: 13 },
+  { props: { bordered: true, borderColor: 'primary' }, ex: 14 }
+]
+
+const borderlessCards = [
+  { props: { borderless: true }, ex: 15 },
+  { props: { color: 'dark', borderless: true }, ex: 16 }
+]
+
+const captionCards = [
+  { props: {}, ex: 23 },
+  { props: { caption: 'top' }, ex: 24 }
+]
+
+const responsiveBreakpoints = [true, 'sm', 'md', 'lg', 'xl', 'xxl']
+
+const vaPlaceholder =
+  'This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.'
+
+// example 1
 const columns1 = [
   {
     key: 'id',
@@ -1043,29 +516,8 @@ const itemsVariantExample = [
   },
 ]
 
-// example 12 (renamed: columnsActiveTableExample->columnsActiveTableExample12, itemsActiveTableExample->itemsActiveTableExample12)
-const columnsActiveTableExample12 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const itemsActiveTableExample12 = [
+// example 12 / 13 items
+const itemsActiveTableExample = [
   {
     id: 1,
     class: 'Mark',
@@ -1089,285 +541,8 @@ const itemsActiveTableExample12 = [
   },
 ]
 
-// example 13 (renamed: columnsActiveTableExample->columnsActiveTableExample13, itemsActiveTableExample->itemsActiveTableExample13)
-const columnsActiveTableExample13 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const itemsActiveTableExample13 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _props: { active: true },
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { active: true, colSpan: 2 } },
-  },
-]
-
-// example 14 (renamed: columns->columns14, items->items14)
-const columns14 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items14 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-
-// example 15 (renamed: columns->columns15, items->items15)
-const columns15 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items15 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-
-// example 16 (renamed: columns->columns16, items->items16)
-const columns16 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items16 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-
-// example 17 (renamed: columns->columns17, items->items17)
-const columns17 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items17 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-
-// example 18 (renamed: columns->columns18, items->items18)
-const columns18 = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items18 = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-
-// ---- example code: generated verbatim from doc/table.md; do not edit by hand ----
-const example1Code = `<template>
-  <CTable :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
+// script blocks
+const extraColumnsItems = `const columns = [
   {
     key: 'id',
     label: '#',
@@ -1409,67 +584,9 @@ const items = [
     heading_2: '@twitter',
     _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
   },
-]
-<\/script>`
+]`
 
-const example1PugCode = `<template lang="pug">
-  CTable(:columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example2Code = `<template>
-  <CTable :columns="columnsVariantExample" :items="itemsVariantExample" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsVariantExample = [
+const extraVariant = `const columnsVariantExample = [
   { key: 'class', _props: { scope: 'col' } },
   { key: 'heading_1', label: 'Heading', _props: { scope: 'col' } },
   { key: 'heading_2', label: 'Heading', _props: { scope: 'col' } },
@@ -1537,804 +654,9 @@ const itemsVariantExample = [
     _cellProps: { class: { scope: 'row' } },
     _props: { color: 'dark' },
   },
-]
-<\/script>`
+]`
 
-const example2PugCode = `<template lang="pug">
-  CTable(:columns="columnsVariantExample" :items="itemsVariantExample")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsVariantExample = [
-  { key: 'class', _props: { scope: 'col' } },
-  { key: 'heading_1', label: 'Heading', _props: { scope: 'col' } },
-  { key: 'heading_2', label: 'Heading', _props: { scope: 'col' } },
-]
-const itemsVariantExample = [
-  {
-    class: 'Default',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-  },
-  {
-    class: 'Primary',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'primary' },
-  },
-  {
-    class: 'Secondary',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'secondary' },
-  },
-  {
-    class: 'Success',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'success' },
-  },
-  {
-    class: 'Danger',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'danger' },
-  },
-  {
-    class: 'Warning',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'warning' },
-  },
-  {
-    class: 'Info',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'info' },
-  },
-  {
-    class: 'Light',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'light' },
-  },
-  {
-    class: 'Dark',
-    heading_1: 'Cell',
-    heading_2: 'Cell',
-    _cellProps: { class: { scope: 'row' } },
-    _props: { color: 'dark' },
-  },
-]
-<\/script>`
-
-const example3Code = `<template>
-  <CTable striped>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CTable(striped)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CTable striped-columns>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell col-span="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CTable(striped-columns)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(col-span="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CTable color="dark" striped>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CTable(color="dark" striped)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CTable color="dark" striped-columns>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CTable(color="dark" striped-columns)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CTable color="success" striped>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CTable(color="success" striped)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CTable color="success" striped-columns>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  CTable(color="success" striped-columns)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CTable hover>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  CTable(hover)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example10Code = `<template>
-  <CTable color="dark" hover>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  CTable(color="dark" hover)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example11Code = `<template>
-  <CTable striped hover>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  CTable(striped hover)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example12Code = `<template>
-  <CTable :columns="columnsActiveTableExample" :items="itemsActiveTableExample" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsActiveTableExample = [
+const extraActive = `const columnsActiveTableExample = [
   {
     key: 'id',
     label: '#',
@@ -2377,2061 +699,261 @@ const itemsActiveTableExample = [
     heading_2: '@twitter',
     _cellProps: { id: { scope: 'row' }, class: { active: true, colSpan: 2 } },
   },
+]`
+
+const sc = [
+  c[14]([c[1]], extraColumnsItems),
+  c[14]([c[1]], extraVariant),
+  c[14]([c[1], c[2], c[3], c[4], c[5], c[6]]),
+  c[14]([c[1]], extraActive),
+  c[14]([c[1], c[7], c[2], c[3], c[4], c[5], c[6]])
 ]
-<\/script>`
 
-const example12PugCode = `<template lang="pug">
-  CTable(:columns="columnsActiveTableExample" :items="itemsActiveTableExample")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsActiveTableExample = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const itemsActiveTableExample = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _props: { active: true },
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { active: true, colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example13Code = `<template>
-  <CTable color="dark" :columns="columnsActiveTableExample" :items="itemsActiveTableExample" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsActiveTableExample = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const itemsActiveTableExample = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _props: { active: true },
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { active: true, colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  CTable(color="dark" :columns="columnsActiveTableExample" :items="itemsActiveTableExample")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columnsActiveTableExample = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const itemsActiveTableExample = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _props: { active: true },
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { active: true, colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example14Code = `<template>
-  <CTable bordered :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example14PugCode = `<template lang="pug">
-  CTable(bordered :columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example15Code = `<template>
-  <CTable bordered border-color="primary" :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example15PugCode = `<template lang="pug">
-  CTable(bordered border-color="primary" :columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example16Code = `<template>
-  <CTable borderless :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example16PugCode = `<template lang="pug">
-  CTable(borderless :columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example17Code = `<template>
-  <CTable color="dark" borderless :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example17PugCode = `<template lang="pug">
-  CTable(color="dark" borderless :columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example18Code = `<template>
-  <CTable small :columns="columns" :items="items" />
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example18PugCode = `<template lang="pug">
-  CTable(small :columns="columns" :items="items")
-</template>
-
-<script setup>
-import { CTable } from '@coreui/vue'
-const columns = [
-  {
-    key: 'id',
-    label: '#',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'class',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_1',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-  {
-    key: 'heading_2',
-    label: 'Heading',
-    _props: { scope: 'col' },
-  },
-]
-const items = [
-  {
-    id: 1,
-    class: 'Mark',
-    heading_1: 'Otto',
-    heading_2: '@mdo',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 2,
-    class: 'Jacob',
-    heading_1: 'Thornton',
-    heading_2: '@fat',
-    _cellProps: { id: { scope: 'row' } },
-  },
-  {
-    id: 3,
-    class: 'Larry the Bird',
-    heading_2: '@twitter',
-    _cellProps: { id: { scope: 'row' }, class: { colSpan: 2 } },
-  },
-]
-<\/script>`
-
-const example19Code = `<template>
-  <CTable align="middle" reponsive>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col" class="w-25">Heading 1</CTableHeaderCell>
-        <CTableHeaderCell scope="col" class="w-25">Heading 2</CTableHeaderCell>
-        <CTableHeaderCell scope="col" class="w-25">Heading 3</CTableHeaderCell>
-        <CTableHeaderCell scope="col" class="w-25">Heading 4</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-        >
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-        >
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-        >
-        <CTableDataCell
-          >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-          demonsCTableRowate how the vertical alignment works in the preceding
-          cells.</CTableDataCell
-        >
-      </CTableRow>
-      <CTableRow align="bottom">
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: bottom;</code> from the table
-          row</CTableDataCell
-        >
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: bottom;</code> from the table
-          row</CTableDataCell
-        >
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: bottom;</code> from the table
-          row</CTableDataCell
-        >
-        <CTableDataCell
-          >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-          demonsCTableRowate how the vertical alignment works in the preceding
-          cells.</CTableDataCell
-        >
-      </CTableRow>
-      <CTableRow>
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-        >
-        <CTableDataCell
-          >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
-        >
-        <CTableDataCell align="top">This cell is aligned to the top.</CTableDataCell>
-        <CTableDataCell
-          >This here is some placeholder text, intended to take up quite a bit of vertical space, to
-          demonsCTableRowate how the vertical alignment works in the preceding
-          cells.</CTableDataCell
-        >
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example19PugCode = `<template lang="pug">
-  CTable(align="middle" reponsive)
-    CTableHead
-      CTableRow
-        CTableHeaderCell.w-25(scope="col") Heading 1
-        CTableHeaderCell.w-25(scope="col") Heading 2
-        CTableHeaderCell.w-25(scope="col") Heading 3
-        CTableHeaderCell.w-25(scope="col") Heading 4
-    CTableBody
-      CTableRow
-        CTableDataCell This cell inherits 
-          code vertical-align: middle;
-          |  from the table
-        CTableDataCell This cell inherits 
-          code vertical-align: middle;
-          |  from the table
-        CTableDataCell This cell inherits 
-          code vertical-align: middle;
-          |  from the table
-        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
-      CTableRow(align="bottom")
-        CTableDataCell This cell inherits 
-          code vertical-align: bottom;
-          |  from the table row
-        CTableDataCell This cell inherits 
-          code vertical-align: bottom;
-          |  from the table row
-        CTableDataCell This cell inherits 
-          code vertical-align: bottom;
-          |  from the table row
-        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
-      CTableRow
-        CTableDataCell This cell inherits 
-          code vertical-align: middle;
-          |  from the table
-        CTableDataCell This cell inherits 
-          code vertical-align: middle;
-          |  from the table
-        CTableDataCell(align="top") This cell is aligned to the top.
-        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example20Code = `<template>
-  <CTable striped>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell colspan="4">
-          <CTable>
-            <CTableHead>
-              <CTableRow>
-                <CTableHeaderCell scope="col">Header</CTableHeaderCell>
-                <CTableHeaderCell scope="col">Header</CTableHeaderCell>
-                <CTableHeaderCell scope="col">Header</CTableHeaderCell>
-              </CTableRow>
-            </CTableHead>
-            <CTableBody>
-              <CTableRow>
-                <CTableHeaderCell scope="row">A</CTableHeaderCell>
-                <CTableDataCell>First</CTableDataCell>
-                <CTableDataCell>Last</CTableDataCell>
-              </CTableRow>
-              <CTableRow>
-                <CTableHeaderCell scope="row">B</CTableHeaderCell>
-                <CTableDataCell>First</CTableDataCell>
-                <CTableDataCell>Last</CTableDataCell>
-              </CTableRow>
-              <CTableRow>
-                <CTableHeaderCell scope="row">C</CTableHeaderCell>
-                <CTableDataCell>First</CTableDataCell>
-                <CTableDataCell>Last</CTableDataCell>
-              </CTableRow>
-            </CTableBody>
-          </CTable>
-        </CTableHeaderCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example20PugCode = `<template lang="pug">
-  CTable(striped)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(colspan="4")
-          CTable
-            CTableHead
-              CTableRow
-                CTableHeaderCell(scope="col") Header
-                CTableHeaderCell(scope="col") Header
-                CTableHeaderCell(scope="col") Header
-            CTableBody
-              CTableRow
-                CTableHeaderCell(scope="row") A
-                CTableDataCell First
-                CTableDataCell Last
-              CTableRow
-                CTableHeaderCell(scope="row") B
-                CTableDataCell First
-                CTableDataCell Last
-              CTableRow
-                CTableHeaderCell(scope="row") C
-                CTableDataCell First
-                CTableDataCell Last
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example21Code = `<template>
-  <CTable>
-    <CTableHead color="light">
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Larry</CTableDataCell>
-        <CTableDataCell>the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example21PugCode = `<template lang="pug">
-  CTable
-    CTableHead(color="light")
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Larry
-        CTableDataCell the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example22Code = `<template>
-  <CTable>
-    <CTableHead color="dark">
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example22PugCode = `<template lang="pug">
-  CTable
-    CTableHead(color="dark")
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example23Code = `<template>
-  <CTable>
-    <CTableHead color="light">
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell colspan="2">Larry the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example23PugCode = `<template lang="pug">
-  CTable
-    CTableHead(color="light")
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example24Code = `<template>
-  <CTable>
-    <CTableCaption>List of users</CTableCaption>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Larry</CTableDataCell>
-        <CTableDataCell>the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableCaption,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example24PugCode = `<template lang="pug">
-  CTable
-    CTableCaption List of users
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Larry
-        CTableDataCell the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableCaption,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example25Code = `<template>
-  <CTable caption="top">
-    <CTableCaption>List of users</CTableCaption>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Class</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Mark</CTableDataCell>
-        <CTableDataCell>Otto</CTableDataCell>
-        <CTableDataCell>@mdo</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Jacob</CTableDataCell>
-        <CTableDataCell>Thornton</CTableDataCell>
-        <CTableDataCell>@fat</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Larry</CTableDataCell>
-        <CTableDataCell>the Bird</CTableDataCell>
-        <CTableDataCell>@twitter</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableCaption,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example25PugCode = `<template lang="pug">
-  CTable(caption="top")
-    CTableCaption List of users
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Class
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Mark
-        CTableDataCell Otto
-        CTableDataCell @mdo
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Jacob
-        CTableDataCell Thornton
-        CTableDataCell @fat
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Larry
-        CTableDataCell the Bird
-        CTableDataCell @twitter
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableCaption,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example26Code = `<template>
-  <CTable responsive>
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example26PugCode = `<template lang="pug">
-  CTable(responsive)
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example27Code = `<template>
-  <CTable responsive="sm">
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example27PugCode = `<template lang="pug">
-  CTable(responsive="sm")
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example28Code = `<template>
-  <CTable responsive="md">
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example28PugCode = `<template lang="pug">
-  CTable(responsive="md")
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example29Code = `<template>
-  <CTable responsive="lg">
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example29PugCode = `<template lang="pug">
-  CTable(responsive="lg")
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example30Code = `<template>
-  <CTable responsive="xl">
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example30PugCode = `<template lang="pug">
-  CTable(responsive="xl")
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example31Code = `<template>
-  <CTable responsive="xxl">
-    <CTableHead>
-      <CTableRow>
-        <CTableHeaderCell scope="col">#</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-        <CTableHeaderCell scope="col">Heading</CTableHeaderCell>
-      </CTableRow>
-    </CTableHead>
-    <CTableBody>
-      <CTableRow>
-        <CTableHeaderCell scope="row">1</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">2</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-      <CTableRow>
-        <CTableHeaderCell scope="row">3</CTableHeaderCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-        <CTableDataCell>Cell</CTableDataCell>
-      </CTableRow>
-    </CTableBody>
-  </CTable>
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
-
-const example31PugCode = `<template lang="pug">
-  CTable(responsive="xxl")
-    CTableHead
-      CTableRow
-        CTableHeaderCell(scope="col") #
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-        CTableHeaderCell(scope="col") Heading
-    CTableBody
-      CTableRow
-        CTableHeaderCell(scope="row") 1
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 2
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-      CTableRow
-        CTableHeaderCell(scope="row") 3
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-        CTableDataCell Cell
-</template>
-
-<script setup>
-import {
-  CTable,
-  CTableHead,
-  CTableRow,
-  CTableHeaderCell,
-  CTableBody,
-  CTableDataCell,
-} from '@coreui/vue'
-<\/script>`
+const s = Array(6).fill('')
+
+const headInnerH = `      <${c[3]}>
+        <${c[4]} scope="col">#</${c[4]}>
+        <${c[4]} scope="col">${c[9]}</${c[4]}>
+        <${c[4]} scope="col">${c[10]}</${c[4]}>
+        <${c[4]} scope="col">${c[10]}</${c[4]}>
+      </${c[3]}>`
+
+const headInnerP = `      ${c[3]}
+        ${c[4]}(scope="col") #
+        ${c[4]}(scope="col") ${c[9]}
+        ${c[4]}(scope="col") ${c[10]}
+        ${c[4]}(scope="col") ${c[10]}`
+
+const stdHeadH = `    <${c[2]}>\n${headInnerH}\n    </${c[2]}>`
+const stdHeadP = `    ${c[2]}\n${headInnerP}`
+const lightHeadH = `    <${c[2]} color="light">\n${headInnerH}\n    </${c[2]}>`
+const lightHeadP = `    ${c[2]}(color="light")\n${headInnerP}`
+const darkHeadH = `    <${c[2]} color="dark">\n${headInnerH}\n    </${c[2]}>`
+const darkHeadP = `    ${c[2]}(color="dark")\n${headInnerP}`
+
+const row1H = `      <${c[3]}>
+        <${c[4]} scope="row">1</${c[4]}>
+        <${c[6]}>Mark</${c[6]}>
+        <${c[6]}>Otto</${c[6]}>
+        <${c[6]}>@mdo</${c[6]}>
+      </${c[3]}>`
+
+const row1P = `      ${c[3]}
+        ${c[4]}(scope="row") 1
+        ${c[6]} Mark
+        ${c[6]} Otto
+        ${c[6]} @mdo`
+
+const row12H = `${row1H}
+      <${c[3]}>
+        <${c[4]} scope="row">2</${c[4]}>
+        <${c[6]}>Jacob</${c[6]}>
+        <${c[6]}>Thornton</${c[6]}>
+        <${c[6]}>@fat</${c[6]}>
+      </${c[3]}>`
+
+const row12P = `${row1P}
+      ${c[3]}
+        ${c[4]}(scope="row") 2
+        ${c[6]} Jacob
+        ${c[6]} Thornton
+        ${c[6]} @fat`
+
+const row3AH = `      <${c[3]}>
+        <${c[4]} scope="row">3</${c[4]}>
+        <${c[6]} colspan="2">${c[13]}</${c[6]}>
+        <${c[6]}>@twitter</${c[6]}>
+      </${c[3]}>`
+
+const row3AP = `      ${c[3]}
+        ${c[4]}(scope="row") 3
+        ${c[6]}(colspan="2") ${c[13]}
+        ${c[6]} @twitter`
+
+const row3BH = `      <${c[3]}>
+        <${c[4]} scope="row">3</${c[4]}>
+        <${c[6]} col-span="2">${c[13]}</${c[6]}>
+        <${c[6]}>@twitter</${c[6]}>
+      </${c[3]}>`
+
+const row3BP = `      ${c[3]}
+        ${c[4]}(scope="row") 3
+        ${c[6]}(col-span="2") ${c[13]}
+        ${c[6]} @twitter`
+
+const row3CH = `      <${c[3]}>
+        <${c[4]} scope="row">3</${c[4]}>
+        <${c[6]}>Larry</${c[6]}>
+        <${c[6]}>the Bird</${c[6]}>
+        <${c[6]}>@twitter</${c[6]}>
+      </${c[3]}>`
+
+const row3CP = `      ${c[3]}
+        ${c[4]}(scope="row") 3
+        ${c[6]} Larry
+        ${c[6]} the Bird
+        ${c[6]} @twitter`
+
+const bodyAH = `    <${c[5]}>\n${row12H}\n${row3AH}\n    </${c[5]}>`
+const bodyAP = `    ${c[5]}\n${row12P}\n${row3AP}`
+const bodyBH = `    <${c[5]}>\n${row12H}\n${row3BH}\n    </${c[5]}>`
+const bodyBP = `    ${c[5]}\n${row12P}\n${row3BP}`
+const bodyCH = `    <${c[5]}>\n${row12H}\n${row3CH}\n    </${c[5]}>`
+const bodyCP = `    ${c[5]}\n${row12P}\n${row3CP}`
+
+s[0] = `${stdHeadH}\n${bodyAH}`
+s[1] = `${stdHeadP}\n${bodyAP}`
+s[2] = `${stdHeadH}\n${bodyBH}`
+s[3] = `${stdHeadP}\n${bodyBP}`
+
+// Responsive table s[4], s[5]
+const respThH = `\n        <${c[4]} scope="col">${c[10]}</${c[4]}>`
+const respThP = `\n        ${c[4]}(scope="col") ${c[10]}`
+const respTdH = `\n        <${c[6]}>${c[11]}</${c[6]}>`
+const respTdP = `\n        ${c[6]} ${c[11]}`
+
+let respHeadH = `\n        <${c[4]} scope="col">#</${c[4]}>`
+let respHeadP = `\n        ${c[4]}(scope="col") #`
+for (let i = 0; i < 8; i++) {
+  respHeadH += respThH
+  respHeadP += respThP
+}
+
+let respRowCellsH = ''
+let respRowCellsP = ''
+for (let i = 0; i < 8; i++) {
+  respRowCellsH += respTdH
+  respRowCellsP += respTdP
+}
+
+let respBodyH = ''
+let respBodyP = ''
+for (let i = 1; i <= 3; i++) {
+  respBodyH += `\n      <${c[3]}>\n        <${c[4]} scope="row">${i}</${c[4]}>${respRowCellsH}\n      </${c[3]}>`
+  respBodyP += `\n      ${c[3]}\n        ${c[4]}(scope="row") ${i}${respRowCellsP}`
+}
+
+s[4] = `    <${c[2]}>\n      <${c[3]}>${respHeadH}\n      </${c[3]}>\n    </${c[2]}>\n    <${c[5]}>${respBodyH}\n    </${c[5]}>`
+s[5] = `    ${c[2]}\n      ${c[3]}${respHeadP}\n    ${c[5]}${respBodyP}`
+
+// Example 19 (Vertical alignment)
+let vaHeadH = ''
+let vaHeadP = ''
+for (let i = 1; i <= 4; i++) {
+  vaHeadH += `\n        <${c[4]} scope="col" class="w-25">Heading ${i}</${c[4]}>`
+  vaHeadP += `\n        ${c[4]}.w-25(scope="col") Heading ${i}`
+}
+
+const vaCellMidH = `\n        <${c[6]}\n          >This cell inherits <code>vertical-align: middle;</code> from the table</${c[6]}\n        >`
+const vaCellMidP = `\n        ${c[6]} This cell inherits \n          code vertical-align: middle;\n          |  from the table`
+
+const vaCellBotH = `\n        <${c[6]}\n          >This cell inherits <code>vertical-align: bottom;</code> from the table\n          row</${c[6]}\n        >`
+const vaCellBotP = `\n        ${c[6]} This cell inherits \n          code vertical-align: bottom;\n          |  from the table row`
+
+const vaCellHolderH = `\n        <${c[6]}\n          >This here is some placeholder text, intended to take up quite a bit of vertical space, to\n          demonsCTableRowate how the vertical alignment works in the preceding\n          cells.</${c[6]}\n        >`
+const vaCellHolderP = `\n        ${c[6]} This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.`
+
+const vaCellTopH = `\n        <${c[6]} align="top">This cell is aligned to the top.</${c[6]}>`
+const vaCellTopP = `\n        ${c[6]}(align="top") This cell is aligned to the top.`
+
+const vaRow1H = `      <${c[3]}>${vaCellMidH.repeat(3)}${vaCellHolderH}\n      </${c[3]}>`
+const vaRow1P = `      ${c[3]}${vaCellMidP.repeat(3)}${vaCellHolderP}`
+
+const vaRow2H = `      <${c[3]} align="bottom">${vaCellBotH.repeat(3)}${vaCellHolderH}\n      </${c[3]}>`
+const vaRow2P = `      ${c[3]}(align="bottom")${vaCellBotP.repeat(3)}${vaCellHolderP}`
+
+const vaRow3H = `      <${c[3]}>${vaCellMidH.repeat(2)}${vaCellTopH}${vaCellHolderH}\n      </${c[3]}>`
+const vaRow3P = `      ${c[3]}${vaCellMidP.repeat(2)}${vaCellTopP}${vaCellHolderP}`
+
+const vaHtml = `  <${c[1]} align="middle" reponsive>\n    <${c[2]}>\n      <${c[3]}>${vaHeadH}\n      </${c[3]}>\n    </${c[2]}>\n    <${c[5]}>\n${vaRow1H}\n${vaRow2H}\n${vaRow3H}\n    </${c[5]}>\n  </${c[1]}>`
+const vaPug = `  ${c[1]}(align="middle" reponsive)\n    ${c[2]}\n      ${c[3]}${vaHeadP}\n    ${c[5]}\n${vaRow1P}\n${vaRow2P}\n${vaRow3P}`
+
+// Example 20 (Nesting)
+let nestRowsH = ''
+let nestRowsP = ''
+for (const letter of ['A', 'B', 'C']) {
+  nestRowsH += `\n              <${c[3]}>\n                <${c[4]} scope="row">${letter}</${c[4]}>\n                <${c[6]}>First</${c[6]}>\n                <${c[6]}>Last</${c[6]}>\n              </${c[3]}>`
+  nestRowsP += `\n              ${c[3]}\n                ${c[4]}(scope="row") ${letter}\n                ${c[6]} First\n                ${c[6]} Last`
+}
+
+const nestInnerH = `          <${c[1]}>\n            <${c[2]}>\n              <${c[3]}>\n                <${c[4]} scope="col">Header</${c[4]}>\n                <${c[4]} scope="col">Header</${c[4]}>\n                <${c[4]} scope="col">Header</${c[4]}>\n              </${c[3]}>\n            </${c[2]}>\n            <${c[5]}>${nestRowsH}\n            </${c[5]}>\n          </${c[1]}>`
+const nestInnerP = `          ${c[1]}\n            ${c[2]}\n              ${c[3]}\n                ${c[4]}(scope="col") Header\n                ${c[4]}(scope="col") Header\n                ${c[4]}(scope="col") Header\n            ${c[5]}${nestRowsP}`
+
+const nestRow2H = `      <${c[3]}>\n        <${c[4]} colspan="4">\n${nestInnerH}\n        </${c[4]}>\n      </${c[3]}>`
+const nestRow2P = `      ${c[3]}\n        ${c[4]}(colspan="4")\n${nestInnerP}`
+
+const nestHtml = `  <${c[1]} striped>\n${stdHeadH}\n    <${c[5]}>\n${row1H}\n${nestRow2H}\n${row3AH}\n    </${c[5]}>\n  </${c[1]}>`
+const nestPug = `  ${c[1]}(striped)\n${stdHeadP}\n    ${c[5]}\n${row1P}\n${nestRow2P}\n${row3AP}`
+
+const ex = [
+  // 1
+  [`  <${c[1]} :columns="columns" :items="items" />`, `  ${c[1]}(:columns="columns" :items="items")`, 0],
+  // 2
+  [`  <${c[1]} :columns="columnsVariantExample" :items="itemsVariantExample" />`, `  ${c[1]}(:columns="columnsVariantExample" :items="itemsVariantExample")`, 1],
+  // 3
+  [`  <${c[1]} striped>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(striped)\n${s[1]}`, 2],
+  // 4
+  [`  <${c[1]} striped-columns>\n${s[2]}\n  </${c[1]}>`, `  ${c[1]}(striped-columns)\n${s[3]}`, 2],
+  // 5
+  [`  <${c[1]} color="dark" striped>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(color="dark" striped)\n${s[1]}`, 2],
+  // 6
+  [`  <${c[1]} color="dark" striped-columns>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(color="dark" striped-columns)\n${s[1]}`, 2],
+  // 7
+  [`  <${c[1]} color="success" striped>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(color="success" striped)\n${s[1]}`, 2],
+  // 8
+  [`  <${c[1]} color="success" striped-columns>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(color="success" striped-columns)\n${s[1]}`, 2],
+  // 9
+  [`  <${c[1]} hover>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(hover)\n${s[1]}`, 2],
+  // 10
+  [`  <${c[1]} color="dark" hover>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(color="dark" hover)\n${s[1]}`, 2],
+  // 11
+  [`  <${c[1]} striped hover>\n${s[0]}\n  </${c[1]}>`, `  ${c[1]}(striped hover)\n${s[1]}`, 2],
+  // 12
+  [`  <${c[1]} :columns="columnsActiveTableExample" :items="itemsActiveTableExample" />`, `  ${c[1]}(:columns="columnsActiveTableExample" :items="itemsActiveTableExample")`, 3],
+  // 13
+  [`  <${c[1]} color="dark" :columns="columnsActiveTableExample" :items="itemsActiveTableExample" />`, `  ${c[1]}(color="dark" :columns="columnsActiveTableExample" :items="itemsActiveTableExample")`, 3],
+  // 14
+  [`  <${c[1]} bordered :columns="columns" :items="items" />`, `  ${c[1]}(bordered :columns="columns" :items="items")`, 0],
+  // 15
+  [`  <${c[1]} bordered border-color="primary" :columns="columns" :items="items" />`, `  ${c[1]}(bordered border-color="primary" :columns="columns" :items="items")`, 0],
+  // 16
+  [`  <${c[1]} borderless :columns="columns" :items="items" />`, `  ${c[1]}(borderless :columns="columns" :items="items")`, 0],
+  // 17
+  [`  <${c[1]} color="dark" borderless :columns="columns" :items="items" />`, `  ${c[1]}(color="dark" borderless :columns="columns" :items="items")`, 0],
+  // 18
+  [`  <${c[1]} small :columns="columns" :items="items" />`, `  ${c[1]}(small :columns="columns" :items="items")`, 0],
+  // 19
+  [vaHtml, vaPug, 2],
+  // 20
+  [nestHtml, nestPug, 2],
+  // 21
+  [`  <${c[1]}>\n${lightHeadH}\n${bodyCH}\n  </${c[1]}>`, `  ${c[1]}\n${lightHeadP}\n${bodyCP}`, 2],
+  // 22
+  [`  <${c[1]}>\n${darkHeadH}\n${bodyAH}\n  </${c[1]}>`, `  ${c[1]}\n${darkHeadP}\n${bodyAP}`, 2],
+  // 23
+  [`  <${c[1]}>\n${lightHeadH}\n${bodyAH}\n  </${c[1]}>`, `  ${c[1]}\n${lightHeadP}\n${bodyAP}`, 2],
+  // 24
+  [`  <${c[1]}>\n    <${c[7]}>${c[12]}</${c[7]}>\n${stdHeadH}\n${bodyCH}\n  </${c[1]}>`, `  ${c[1]}\n    ${c[7]} ${c[12]}\n${stdHeadP}\n${bodyCP}`, 4],
+  // 25
+  [`  <${c[1]} caption="top">\n    <${c[7]}>${c[12]}</${c[7]}>\n${stdHeadH}\n${bodyCH}\n  </${c[1]}>`, `  ${c[1]}(caption="top")\n    ${c[7]} ${c[12]}\n${stdHeadP}\n${bodyCP}`, 4],
+  // 26
+  [`  <${c[1]} responsive>\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive)\n${s[5]}`, 2],
+  // 27
+  [`  <${c[1]} responsive="sm">\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive="sm")\n${s[5]}`, 2],
+  // 28
+  [`  <${c[1]} responsive="md">\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive="md")\n${s[5]}`, 2],
+  // 29
+  [`  <${c[1]} responsive="lg">\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive="lg")\n${s[5]}`, 2],
+  // 30
+  [`  <${c[1]} responsive="xl">\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive="xl")\n${s[5]}`, 2],
+  // 31
+  [`  <${c[1]} responsive="xxl">\n${s[4]}\n  </${c[1]}>`, `  ${c[1]}(responsive="xxl")\n${s[5]}`, 2],
+].map(([h, p, i]) => [c[15](h, sc[i]), c[16](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CTable',
+    name: c[1],
     note: 'class 會套用在 table 元素上（啟用 responsive 時不會加在外層 div）；其他未宣告的屬性不會被套用。',
     props: [
       { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '整張表格內容的垂直對齊，加上 align-* class。' },
@@ -4441,7 +963,7 @@ const apiItems = [
       {
         name: 'caption',
         type: 'string',
-        desc: '表格標題文字，渲染在 caption 元素；值為 \'top\' 時不渲染文字，只加上 caption-top 讓標題顯示在表格上方。'
+        desc: "表格標題文字，渲染在 caption 元素；值為 'top' 時不渲染文字，只加上 caption-top 讓標題顯示在表格上方。"
       },
       { name: 'captionTop', type: 'string', desc: '顯示在表格上方的標題文字，加上 caption-top 並渲染 caption 元素。' },
       {
@@ -4474,23 +996,23 @@ const apiItems = [
     ]
   },
   {
-    name: 'CTableHead',
+    name: c[2],
     props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表頭背景色，加上 table-{color} class。' }]
   },
   {
-    name: 'CTableBody',
+    name: c[5],
     props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表身背景色，加上 table-{color} class。' }]
   },
   {
-    name: 'CTableFoot',
+    name: c[8],
     props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表尾背景色，加上 table-{color} class。' }]
   },
   {
-    name: 'CTableHeaderCell',
+    name: c[4],
     props: [{ name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '表頭儲存格背景色，加上 table-{color} class。' }]
   },
   {
-    name: 'CTableRow',
+    name: c[3],
     props: [
       { name: 'active', type: 'boolean', default: 'false', desc: '將整列標示為作用中（table-active）。' },
       { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '該列內容的垂直對齊，加上 align-* class。' },
@@ -4498,14 +1020,13 @@ const apiItems = [
     ]
   },
   {
-    name: 'CTableDataCell',
+    name: c[6],
     props: [
       { name: 'active', type: 'boolean', default: 'false', desc: '將儲存格標示為作用中（table-active）。' },
       { name: 'align', type: "'bottom' | 'middle' | 'top'", desc: '儲存格內容的垂直對齊，加上 align-* class。' },
       { name: 'color', type: "'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light' | 'link' | 'transparent' | 'primary-gradient' | 'secondary-gradient' | 'success-gradient' | 'danger-gradient' | 'warning-gradient' | 'info-gradient' | 'dark-gradient' | 'light-gradient'", desc: '儲存格背景色，加上 table-{color} class。' },
-      { name: 'scope', type: 'string', desc: '有設定時改渲染為 th 元素並帶上此 scope 屬性（例如 \'row\'），未設定則渲染 td。' }
+      { name: 'scope', type: 'string', desc: "有設定時改渲染為 th 元素並帶上此 scope 屬性（例如 'row'），未設定則渲染 td。" }
     ]
   }
 ]
-
 </script>

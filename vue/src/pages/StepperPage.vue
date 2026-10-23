@@ -1,473 +1,120 @@
 <template>
-  <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <div>
-      <CStepper
-        ref="stepperRef1"
-        :steps="steps1"
-        @finish="finish1 = true"
-        @reset="finish1 = false"
-        @step-change="(step) => (currentStep1 = step)"
-      >
-        <template #step-1="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="4">
-              <CFormInput type="text" value="Łukasz" label="First name" />
-            </CCol>
-            <CCol :md="4">
-              <CFormInput type="text" value="Holeczek" label="Last name" />
-            </CCol>
-            <CCol :md="4">
-              <CFormLabel :for="`validationCustomUsername-${uid1}-01`">Username</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText :id="`inputGroupPrependFeedback-${uid1}`">@</CInputGroupText>
-                <CFormInput
-                  :id="`validationCustomUsername-${uid1}-01`"
-                  type="text"
-                  :aria-describedby="`inputGroupPrependFeedback-${uid1}`"
-                />
-              </CInputGroup>
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-2="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="text" label="City" />
-            </CCol>
-            <CCol :md="3">
-              <CFormSelect label="State">
-                <option disabled>Choose...</option>
-                <option>...</option>
-              </CFormSelect>
-            </CCol>
-            <CCol :md="3">
-              <CFormInput type="text" label="Zip" />
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-3="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="email" label="Email" />
-            </CCol>
-            <CCol :md="6">
-              <CPasswordInput label="Password" />
-            </CCol>
-            <CCol :xs="12">
-              <CFormCheck type="checkbox" label="Agree to terms and conditions" />
-            </CCol>
-          </form>
-        </template>
-      </CStepper>
-      <div v-if="finish1">All steps are complete—you're finished.</div>
-
-      <div class="d-flex gap-2 mt-4">
-        <CButton v-if="!finish1 && currentStep1 > 1" color="secondary" @click="stepperRef1?.prev()">
-          Previous
-        </CButton>
-        <CButton
-          v-if="!finish1 && currentStep1 < steps1.length"
-          color="primary"
-          @click="stepperRef1?.next()"
+  <template v-for="(d, idx) in demos" :key="idx">
+    <h2 v-if="d.h2" :id="d.h2[0]">{{ d.h2[1] }}</h2>
+    <h3 v-if="d.h3" :id="d.h3[0]">{{ d.h3[1] }}</h3>
+    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
+      <div v-if="d.wiz">
+        <CStepper
+          :ref="(el) => (d.wiz.stepperRef.value = el)"
+          :steps="c[11]"
+          :layout="d.wiz.layout"
+          :validation="d.wiz.validation"
+          @finish="d.wiz.finish.value = true"
+          @reset="d.wiz.finish.value = false"
+          @step-change="(step) => (d.wiz.currentStep.value = step)"
+          @step-validation-complete="
+            ({ stepNumber }) => {
+              if (d.wiz.customVal) validationState = stepNumber
+            }
+          "
         >
-          Next
-        </CButton>
-        <CButton
-          v-if="!finish1 && currentStep1 === steps1.length"
-          color="primary"
-          @click="stepperRef1?.finish()"
-        >
-          Finish
-        </CButton>
-        <CButton v-if="finish1" color="danger" @click="stepperRef1?.reset()"> Reset </CButton>
+          <template #step-1="{ formRef }">
+            <form
+              :ref="formRef"
+              :class="[
+                'row g-3',
+                d.wiz.layout ? 'py-3' : '',
+                d.wiz.customVal && validationState === 1 ? 'was-validated' : ''
+              ]"
+              :novalidate="d.wiz.novalidate"
+            >
+              <CCol v-for="f in step1Fields" :key="f[1]" :md="4">
+                <CFormInput type="text" :value="f[0]" :label="f[1]" :required="d.wiz.req" />
+              </CCol>
+              <CCol :md="4">
+                <CFormLabel :for="c[26](d.wiz.uid)">{{ c[13] }}</CFormLabel>
+                <CInputGroup>
+                  <CInputGroupText :id="c[27](d.wiz.uid)">@</CInputGroupText>
+                  <CFormInput
+                    :id="c[26](d.wiz.uid)"
+                    type="text"
+                    :aria-describedby="c[27](d.wiz.uid)"
+                    :required="d.wiz.req"
+                  />
+                </CInputGroup>
+              </CCol>
+            </form>
+          </template>
+
+          <template #step-2="{ formRef }">
+            <form
+              :ref="formRef"
+              :class="[
+                'row g-3',
+                d.wiz.layout ? 'py-3' : '',
+                d.wiz.customVal && validationState === 2 ? 'was-validated' : ''
+              ]"
+              :novalidate="d.wiz.novalidate"
+            >
+              <CCol :md="6">
+                <CFormInput type="text" :label="c[14]" />
+              </CCol>
+              <CCol :md="3">
+                <CFormSelect :label="c[15]">
+                  <option disabled>{{ c[16] }}</option>
+                  <option>...</option>
+                </CFormSelect>
+              </CCol>
+              <CCol :md="3">
+                <CFormInput type="text" :label="c[17]" />
+              </CCol>
+            </form>
+          </template>
+
+          <template #step-3="{ formRef }">
+            <form
+              :ref="formRef"
+              :class="[
+                'row g-3',
+                d.wiz.layout ? 'pt-3' : '',
+                d.wiz.customVal && validationState === 3 ? 'was-validated' : ''
+              ]"
+              :novalidate="d.wiz.novalidate"
+            >
+              <CCol :md="6">
+                <CFormInput type="email" :label="c[18]" :required="d.wiz.req" />
+              </CCol>
+              <CCol :md="6">
+                <CPasswordInput :label="c[19]" :required="d.wiz.req" />
+              </CCol>
+              <CCol :xs="12">
+                <CFormCheck type="checkbox" :label="c[20]" :required="d.wiz.req" />
+              </CCol>
+            </form>
+          </template>
+        </CStepper>
+        <div v-if="d.wiz.finish.value">{{ c[21] }}</div>
+
+        <div class="d-flex gap-2 mt-4">
+          <template v-for="b in navBtns" :key="b.act">
+            <CButton
+              v-if="b.show(d.wiz)"
+              :color="b.color"
+              @click="d.wiz.stepperRef.value?.[b.act]()"
+            >
+              {{ b.label }}
+            </CButton>
+          </template>
+        </div>
       </div>
-    </div>
-  </TestDocCard>
-  <h2 id="vertical-indicator-layout">Vertical indicator layout</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CStepper :steps="['Step 1', 'Step 2', 'Step 3']" step-button-layout="vertical" />
-  </TestDocCard>
-  <h2 id="vertical-layout">Vertical layout</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <div>
       <CStepper
-        ref="stepperRef3"
-        :steps="steps3"
-        layout="vertical"
-        @finish="finish3 = true"
-        @reset="finish3 = false"
-        @step-change="(step) => (currentStep3 = step)"
-      >
-        <template #step-1="{ formRef }">
-          <form :ref="formRef" class="row g-3 py-3" novalidate>
-            <CCol :md="4">
-              <CFormInput type="text" value="Łukasz" label="First name" />
-            </CCol>
-            <CCol :md="4">
-              <CFormInput type="text" value="Holeczek" label="Last name" />
-            </CCol>
-            <CCol :md="4">
-              <CFormLabel :for="`validationCustomUsername-${uid3}-01`">Username</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText :id="`inputGroupPrependFeedback-${uid3}`">@</CInputGroupText>
-                <CFormInput
-                  :id="`validationCustomUsername-${uid3}-01`"
-                  type="text"
-                  :aria-describedby="`inputGroupPrependFeedback-${uid3}`"
-                />
-              </CInputGroup>
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-2="{ formRef }">
-          <form :ref="formRef" class="row g-3 py-3" novalidate>
-            <CCol :md="6">
-              <CFormInput type="text" label="City" />
-            </CCol>
-            <CCol :md="3">
-              <CFormSelect label="State">
-                <option disabled>Choose...</option>
-                <option>...</option>
-              </CFormSelect>
-            </CCol>
-            <CCol :md="3">
-              <CFormInput type="text" label="Zip" />
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-3="{ formRef }">
-          <form :ref="formRef" class="row g-3 pt-3" novalidate>
-            <CCol :md="6">
-              <CFormInput type="email" label="Email" />
-            </CCol>
-            <CCol :md="6">
-              <CPasswordInput label="Password" />
-            </CCol>
-            <CCol :xs="12">
-              <CFormCheck type="checkbox" label="Agree to terms and conditions" />
-            </CCol>
-          </form>
-        </template>
-      </CStepper>
-      <div v-if="finish3">All steps are complete—you're finished.</div>
-
-      <div class="d-flex gap-2 mt-4">
-        <CButton v-if="!finish3 && currentStep3 > 1" color="secondary" @click="stepperRef3?.prev()">
-          Previous
-        </CButton>
-        <CButton
-          v-if="!finish3 && currentStep3 < steps3.length"
-          color="primary"
-          @click="stepperRef3?.next()"
-        >
-          Next
-        </CButton>
-        <CButton
-          v-if="!finish3 && currentStep3 === steps3.length"
-          color="primary"
-          @click="stepperRef3?.finish()"
-        >
-          Finish
-        </CButton>
-        <CButton v-if="finish3" color="danger" @click="stepperRef3?.reset()"> Reset </CButton>
-      </div>
-    </div>
-  </TestDocCard>
-  <h2 id="linear-stepper-form-wizard">Linear stepper (Form Wizard)</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CStepper :steps="['Step 1', 'Step 2', 'Step 3']" />
-  </TestDocCard>
-  <h2 id="non-linear-stepper">Non-linear stepper</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CStepper :linear="false" :steps="['Step 1', 'Step 2', 'Step 3']" />
-  </TestDocCard>
-  <h2 id="form-validation">Form validation</h2>
-  <h3 id="native-browser-validation">Native browser validation</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <div>
-      <CStepper
-        ref="stepperRef6"
-        :steps="steps6"
-        @finish="finish6 = true"
-        @reset="finish6 = false"
-        @step-change="(step) => (currentStep6 = step)"
-      >
-        <template #step-1="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="4">
-              <CFormInput type="text" value="Łukasz" label="First name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormInput type="text" value="Holeczek" label="Last name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormLabel :for="`validationCustomUsername-${uid6}-01`">Username</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText :id="`inputGroupPrependFeedback-${uid6}`">@</CInputGroupText>
-                <CFormInput
-                  :id="`validationCustomUsername-${uid6}-01`"
-                  type="text"
-                  :aria-describedby="`inputGroupPrependFeedback-${uid6}`"
-                  required
-                />
-              </CInputGroup>
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-2="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="text" label="City" />
-            </CCol>
-            <CCol :md="3">
-              <CFormSelect label="State">
-                <option disabled>Choose...</option>
-                <option>...</option>
-              </CFormSelect>
-            </CCol>
-            <CCol :md="3">
-              <CFormInput type="text" label="Zip" />
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-3="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="email" label="Email" required />
-            </CCol>
-            <CCol :md="6">
-              <CPasswordInput label="Password" required />
-            </CCol>
-            <CCol :xs="12">
-              <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-            </CCol>
-          </form>
-        </template>
-      </CStepper>
-      <div v-if="finish6">All steps are complete—you're finished.</div>
-
-      <div class="d-flex gap-2 mt-4">
-        <CButton v-if="!finish6 && currentStep6 > 1" color="secondary" @click="stepperRef6?.prev()">
-          Previous
-        </CButton>
-        <CButton
-          v-if="!finish6 && currentStep6 < steps6.length"
-          color="primary"
-          @click="stepperRef6?.next()"
-        >
-          Next
-        </CButton>
-        <CButton
-          v-if="!finish6 && currentStep6 === steps6.length"
-          color="primary"
-          @click="stepperRef6?.finish()"
-        >
-          Finish
-        </CButton>
-        <CButton v-if="finish6" color="danger" @click="stepperRef6?.reset()"> Reset </CButton>
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="custom-validation">Custom validation</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <div>
-      <CStepper
-        ref="stepperRef7"
-        :steps="steps7"
-        @finish="finish7 = true"
-        @reset="finish7 = false"
-        @step-change="(step) => (currentStep7 = step)"
-        @step-validation-complete="({ stepNumber }) => (validationState = stepNumber)"
-      >
-        <template #step-1="{ formRef }">
-          <form
-            :ref="formRef"
-            class="row g-3"
-            :class="{ 'was-validated': validationState === 1 }"
-            novalidate
-          >
-            <CCol :md="4">
-              <CFormInput type="text" value="Łukasz" label="First name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormInput type="text" value="Holeczek" label="Last name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormLabel :for="`validationCustomUsername-${uid7}-01`">Username</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText :id="`inputGroupPrependFeedback-${uid7}`">@</CInputGroupText>
-                <CFormInput
-                  :id="`validationCustomUsername-${uid7}-01`"
-                  type="text"
-                  :aria-describedby="`inputGroupPrependFeedback-${uid7}`"
-                  required
-                />
-              </CInputGroup>
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-2="{ formRef }">
-          <form
-            :ref="formRef"
-            class="row g-3"
-            :class="{ 'was-validated': validationState === 2 }"
-            novalidate
-          >
-            <CCol :md="6">
-              <CFormInput type="text" label="City" />
-            </CCol>
-            <CCol :md="3">
-              <CFormSelect label="State">
-                <option disabled>Choose...</option>
-                <option>...</option>
-              </CFormSelect>
-            </CCol>
-            <CCol :md="3">
-              <CFormInput type="text" label="Zip" />
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-3="{ formRef }">
-          <form
-            :ref="formRef"
-            class="row g-3"
-            :class="{ 'was-validated': validationState === 3 }"
-            novalidate
-          >
-            <CCol :md="6">
-              <CFormInput type="email" label="Email" required />
-            </CCol>
-            <CCol :md="6">
-              <CPasswordInput label="Password" required />
-            </CCol>
-            <CCol :xs="12">
-              <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-            </CCol>
-          </form>
-        </template>
-      </CStepper>
-      <div v-if="finish7">All steps are complete—you're finished.</div>
-
-      <div class="d-flex gap-2 mt-4">
-        <CButton v-if="!finish7 && currentStep7 > 1" color="secondary" @click="stepperRef7?.prev()">
-          Previous
-        </CButton>
-        <CButton
-          v-if="!finish7 && currentStep7 < steps7.length"
-          color="primary"
-          @click="stepperRef7?.next()"
-        >
-          Next
-        </CButton>
-        <CButton
-          v-if="!finish7 && currentStep7 === steps7.length"
-          color="primary"
-          @click="stepperRef7?.finish()"
-        >
-          Finish
-        </CButton>
-        <CButton v-if="finish7" color="danger" @click="stepperRef7?.reset()"> Reset </CButton>
-      </div>
-    </div>
-  </TestDocCard>
-  <h3 id="disable-validation">Disable validation</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <div>
-      <CStepper
-        ref="stepperRef8"
-        :steps="steps8"
-        :validation="false"
-        @finish="finish8 = true"
-        @reset="finish8 = false"
-        @step-change="(step) => (currentStep8 = step)"
-      >
-        <template #step-1="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="4">
-              <CFormInput type="text" value="Łukasz" label="First name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormInput type="text" value="Holeczek" label="Last name" required />
-            </CCol>
-            <CCol :md="4">
-              <CFormLabel :for="`validationCustomUsername-${uid8}-01`">Username</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText :id="`inputGroupPrependFeedback-${uid8}`">@</CInputGroupText>
-                <CFormInput
-                  :id="`validationCustomUsername-${uid8}-01`"
-                  type="text"
-                  :aria-describedby="`inputGroupPrependFeedback-${uid8}`"
-                  required
-                />
-              </CInputGroup>
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-2="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="text" label="City" />
-            </CCol>
-            <CCol :md="3">
-              <CFormSelect label="State">
-                <option disabled>Choose...</option>
-                <option>...</option>
-              </CFormSelect>
-            </CCol>
-            <CCol :md="3">
-              <CFormInput type="text" label="Zip" />
-            </CCol>
-          </form>
-        </template>
-
-        <template #step-3="{ formRef }">
-          <form :ref="formRef" class="row g-3">
-            <CCol :md="6">
-              <CFormInput type="email" label="Email" required />
-            </CCol>
-            <CCol :md="6">
-              <CPasswordInput label="Password" required />
-            </CCol>
-            <CCol :xs="12">
-              <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-            </CCol>
-          </form>
-        </template>
-      </CStepper>
-      <div v-if="finish8">All steps are complete—you're finished.</div>
-
-      <div class="d-flex gap-2 mt-4">
-        <CButton v-if="!finish8 && currentStep8 > 1" color="secondary" @click="stepperRef8?.prev()">
-          Previous
-        </CButton>
-        <CButton
-          v-if="!finish8 && currentStep8 < steps8.length"
-          color="primary"
-          @click="stepperRef8?.next()"
-        >
-          Next
-        </CButton>
-        <CButton
-          v-if="!finish8 && currentStep8 === steps8.length"
-          color="primary"
-          @click="stepperRef8?.finish()"
-        >
-          Finish
-        </CButton>
-        <CButton v-if="finish8" color="danger" @click="stepperRef8?.reset()"> Reset </CButton>
-      </div>
-    </div>
-  </TestDocCard>
+        v-else
+        :linear="d.linear"
+        :steps="c[11]"
+        :step-button-layout="d.stepButtonLayout"
+      />
+    </TestDocCard>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -486,1096 +133,210 @@ import CInputGroupText from '@/coreui/components/CInputGroupText.vue'
 import CPasswordInput from '@/coreui/components/CPasswordInput.vue'
 import CStepper from '@/coreui/components/CStepper.vue'
 
-// example 1 (renamed: stepperRef->stepperRef1, currentStep->currentStep1, finish->finish1, uid->uid1, steps->steps1)
-const stepperRef1 = ref()
-const currentStep1 = ref(1)
-const finish1 = ref(false)
-const uid1 = useId()
+const step1Fields = [
+  ['Łukasz', 'First name'],
+  ['Holeczek', 'Last name']
+]
 
-const steps1 = ['Step 1', 'Step 2', 'Step 3']
+const c = [
+  'template',
+  'CStepper',
+  'CButton',
+  'CCol',
+  'CFormCheck',
+  'CFormInput',
+  'CFormLabel',
+  'CFormSelect',
+  'CInputGroup',
+  'CInputGroupText',
+  'CPasswordInput',
+  ['Step 1', 'Step 2', 'Step 3'],
+  "['Step 1', 'Step 2', 'Step 3']",
+  'Username',
+  'City',
+  'State',
+  'Choose...',
+  'Zip',
+  'Email',
+  'Password',
+  'Agree to terms and conditions',
+  "All steps are complete—you're finished.",
+  'Previous',
+  'Next',
+  'Finish',
+  'Reset',
+  (uid) => `validationCustomUsername-${uid}-01`,
+  (uid) => `inputGroupPrependFeedback-${uid}`,
+  (extra) =>
+    extra === undefined
+      ? `<script setup>\nimport { ${c[1]} } from '@coreui/vue-pro'\n<\/script>`
+      : `<script setup>\nimport { ref, useId } from 'vue'\nimport {\n  ${[...c.slice(2, 11), c[1]].join(',\n  ')},\n} from '@coreui/vue-pro'\n\nconst stepperRef = ref()\nconst currentStep = ref(1)\n${extra}const finish = ref(false)\nconst uid = useId()\n\nconst steps = ${c[12]}\n<\/script>`,
+  (body, script) =>
+    script === sc[0]
+      ? `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`
+      : `${script}\n\n<${c[0]}>\n${body}\n</${c[0]}>`,
+  (body, script) =>
+    script === sc[0]
+      ? `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+      : `${script}\n\n<${c[0]} lang="pug">\n${body}\n</${c[0]}>`
+]
 
-// example 3 (renamed: stepperRef->stepperRef3, currentStep->currentStep3, finish->finish3, uid->uid3, steps->steps3)
-const stepperRef3 = ref()
-const currentStep3 = ref(1)
-const finish3 = ref(false)
-const uid3 = useId()
-
-const steps3 = ['Step 1', 'Step 2', 'Step 3']
-
-// example 6 (renamed: stepperRef->stepperRef6, currentStep->currentStep6, finish->finish6, uid->uid6, steps->steps6)
-const stepperRef6 = ref()
-const currentStep6 = ref(1)
-const finish6 = ref(false)
-const uid6 = useId()
-
-const steps6 = ['Step 1', 'Step 2', 'Step 3']
-
-// example 7 (renamed: stepperRef->stepperRef7, currentStep->currentStep7, finish->finish7, uid->uid7, steps->steps7)
-const stepperRef7 = ref()
-const currentStep7 = ref(1)
 const validationState = ref(0)
-const finish7 = ref(false)
-const uid7 = useId()
 
-const steps7 = ['Step 1', 'Step 2', 'Step 3']
-
-// example 8 (renamed: stepperRef->stepperRef8, currentStep->currentStep8, finish->finish8, uid->uid8, steps->steps8)
-const stepperRef8 = ref()
-const currentStep8 = ref(1)
-const finish8 = ref(false)
-const uid8 = useId()
-
-const steps8 = ['Step 1', 'Step 2', 'Step 3']
-
-// ---- example code: generated verbatim from doc/stepper.md; do not edit by hand ----
-const example1Code = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template>
-  <div>
-    <CStepper
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    >
-      <template #step-1="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="4">
-            <CFormInput type="text" value="Łukasz" label="First name" />
-          </CCol>
-          <CCol :md="4">
-            <CFormInput type="text" value="Holeczek" label="Last name" />
-          </CCol>
-          <CCol :md="4">
-            <CFormLabel :for="\`validationCustomUsername-\${uid}-01\`">Username</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText :id="\`inputGroupPrependFeedback-\${uid}\`">@</CInputGroupText>
-              <CFormInput
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-              />
-            </CInputGroup>
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-2="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="text" label="City" />
-          </CCol>
-          <CCol :md="3">
-            <CFormSelect label="State">
-              <option disabled>Choose...</option>
-              <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol :md="3">
-            <CFormInput type="text" label="Zip" />
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-3="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="email" label="Email" />
-          </CCol>
-          <CCol :md="6">
-            <CPasswordInput label="Password" />
-          </CCol>
-          <CCol :xs="12">
-            <CFormCheck type="checkbox" label="Agree to terms and conditions" />
-          </CCol>
-        </form>
-      </template>
-    </CStepper>
-    <div v-if="finish">All steps are complete—you're finished.</div>
-
-    <div class="d-flex gap-2 mt-4">
-      <CButton v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">
-        Previous
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      >
-        Next
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      >
-        Finish
-      </CButton>
-      <CButton v-if="finish" color="danger" @click="stepperRef?.reset()"> Reset </CButton>
-    </div>
-  </div>
-</template>`
-
-const example1PugCode = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template lang="pug">
-  div
-    CStepper(
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    )
-      template(#step-1="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="4")
-            CFormInput(type="text" value="Łukasz" label="First name")
-          CCol(:md="4")
-            CFormInput(type="text" value="Holeczek" label="Last name")
-          CCol(:md="4")
-            CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
-            CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
-              CFormInput(
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-              )
-      template(#step-2="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="text" label="City")
-          CCol(:md="3")
-            CFormSelect(label="State")
-              option(disabled) Choose...
-              option ...
-          CCol(:md="3")
-            CFormInput(type="text" label="Zip")
-      template(#step-3="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="email" label="Email")
-          CCol(:md="6")
-            CPasswordInput(label="Password")
-          CCol(:xs="12")
-            CFormCheck(type="checkbox" label="Agree to terms and conditions")
-    div(v-if="finish") All steps are complete—you're finished.
-    div.d-flex.gap-2.mt-4
-      CButton(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") Previous
-      CButton(
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      ) Next
-      CButton(
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      ) Finish
-      CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
-</template>`
-
-const example2Code = `<template>
-  <CStepper :steps="['Step 1', 'Step 2', 'Step 3']" step-button-layout="vertical" />
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  CStepper(:steps="['Step 1', 'Step 2', 'Step 3']" step-button-layout="vertical")
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example3Code = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template>
-  <div>
-    <CStepper
-      ref="stepperRef"
-      :steps="steps"
-      layout="vertical"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    >
-      <template #step-1="{ formRef }">
-        <form :ref="formRef" class="row g-3 py-3" novalidate>
-          <CCol :md="4">
-            <CFormInput type="text" value="Łukasz" label="First name" />
-          </CCol>
-          <CCol :md="4">
-            <CFormInput type="text" value="Holeczek" label="Last name" />
-          </CCol>
-          <CCol :md="4">
-            <CFormLabel :for="\`validationCustomUsername-\${uid}-01\`">Username</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText :id="\`inputGroupPrependFeedback-\${uid}\`">@</CInputGroupText>
-              <CFormInput
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-              />
-            </CInputGroup>
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-2="{ formRef }">
-        <form :ref="formRef" class="row g-3 py-3" novalidate>
-          <CCol :md="6">
-            <CFormInput type="text" label="City" />
-          </CCol>
-          <CCol :md="3">
-            <CFormSelect label="State">
-              <option disabled>Choose...</option>
-              <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol :md="3">
-            <CFormInput type="text" label="Zip" />
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-3="{ formRef }">
-        <form :ref="formRef" class="row g-3 pt-3" novalidate>
-          <CCol :md="6">
-            <CFormInput type="email" label="Email" />
-          </CCol>
-          <CCol :md="6">
-            <CPasswordInput label="Password" />
-          </CCol>
-          <CCol :xs="12">
-            <CFormCheck type="checkbox" label="Agree to terms and conditions" />
-          </CCol>
-        </form>
-      </template>
-    </CStepper>
-    <div v-if="finish">All steps are complete—you're finished.</div>
-
-    <div class="d-flex gap-2 mt-4">
-      <CButton v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">
-        Previous
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      >
-        Next
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      >
-        Finish
-      </CButton>
-      <CButton v-if="finish" color="danger" @click="stepperRef?.reset()"> Reset </CButton>
-    </div>
-  </div>
-</template>`
-
-const example3PugCode = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template lang="pug">
-  div
-    CStepper(
-      ref="stepperRef"
-      :steps="steps"
-      layout="vertical"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    )
-      template(#step-1="{ formRef }")
-        form.row.g-3.py-3(:ref="formRef" novalidate)
-          CCol(:md="4")
-            CFormInput(type="text" value="Łukasz" label="First name")
-          CCol(:md="4")
-            CFormInput(type="text" value="Holeczek" label="Last name")
-          CCol(:md="4")
-            CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
-            CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
-              CFormInput(
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-              )
-      template(#step-2="{ formRef }")
-        form.row.g-3.py-3(:ref="formRef" novalidate)
-          CCol(:md="6")
-            CFormInput(type="text" label="City")
-          CCol(:md="3")
-            CFormSelect(label="State")
-              option(disabled) Choose...
-              option ...
-          CCol(:md="3")
-            CFormInput(type="text" label="Zip")
-      template(#step-3="{ formRef }")
-        form.row.g-3.pt-3(:ref="formRef" novalidate)
-          CCol(:md="6")
-            CFormInput(type="email" label="Email")
-          CCol(:md="6")
-            CPasswordInput(label="Password")
-          CCol(:xs="12")
-            CFormCheck(type="checkbox" label="Agree to terms and conditions")
-    div(v-if="finish") All steps are complete—you're finished.
-    div.d-flex.gap-2.mt-4
-      CButton(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") Previous
-      CButton(
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      ) Next
-      CButton(
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      ) Finish
-      CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
-</template>`
-
-const example4Code = `<template>
-  <CStepper :steps="['Step 1', 'Step 2', 'Step 3']" />
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CStepper(:steps="['Step 1', 'Step 2', 'Step 3']")
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example5Code = `<template>
-  <CStepper :linear="false" :steps="['Step 1', 'Step 2', 'Step 3']" />
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CStepper(:linear="false" :steps="['Step 1', 'Step 2', 'Step 3']")
-</template>
-
-<script setup>
-import { CStepper } from '@coreui/vue-pro'
-<\/script>`
-
-const example6Code = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template>
-  <div>
-    <CStepper
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    >
-      <template #step-1="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="4">
-            <CFormInput type="text" value="Łukasz" label="First name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormInput type="text" value="Holeczek" label="Last name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormLabel :for="\`validationCustomUsername-\${uid}-01\`">Username</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText :id="\`inputGroupPrependFeedback-\${uid}\`">@</CInputGroupText>
-              <CFormInput
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              />
-            </CInputGroup>
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-2="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="text" label="City" />
-          </CCol>
-          <CCol :md="3">
-            <CFormSelect label="State">
-              <option disabled>Choose...</option>
-              <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol :md="3">
-            <CFormInput type="text" label="Zip" />
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-3="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="email" label="Email" required />
-          </CCol>
-          <CCol :md="6">
-            <CPasswordInput label="Password" required />
-          </CCol>
-          <CCol :xs="12">
-            <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-          </CCol>
-        </form>
-      </template>
-    </CStepper>
-    <div v-if="finish">All steps are complete—you're finished.</div>
-
-    <div class="d-flex gap-2 mt-4">
-      <CButton v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">
-        Previous
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      >
-        Next
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      >
-        Finish
-      </CButton>
-      <CButton v-if="finish" color="danger" @click="stepperRef?.reset()"> Reset </CButton>
-    </div>
-  </div>
-</template>`
-
-const example6PugCode = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template lang="pug">
-  div
-    CStepper(
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    )
-      template(#step-1="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="4")
-            CFormInput(type="text" value="Łukasz" label="First name" required)
-          CCol(:md="4")
-            CFormInput(type="text" value="Holeczek" label="Last name" required)
-          CCol(:md="4")
-            CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
-            CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
-              CFormInput(
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              )
-      template(#step-2="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="text" label="City")
-          CCol(:md="3")
-            CFormSelect(label="State")
-              option(disabled) Choose...
-              option ...
-          CCol(:md="3")
-            CFormInput(type="text" label="Zip")
-      template(#step-3="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="email" label="Email" required)
-          CCol(:md="6")
-            CPasswordInput(label="Password" required)
-          CCol(:xs="12")
-            CFormCheck(type="checkbox" label="Agree to terms and conditions" required)
-    div(v-if="finish") All steps are complete—you're finished.
-    div.d-flex.gap-2.mt-4
-      CButton(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") Previous
-      CButton(
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      ) Next
-      CButton(
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      ) Finish
-      CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
-</template>`
-
-const example7Code = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const validationState = ref(0)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template>
-  <div>
-    <CStepper
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-      @step-validation-complete="({ stepNumber }) => (validationState = stepNumber)"
-    >
-      <template #step-1="{ formRef }">
-        <form
-          :ref="formRef"
-          class="row g-3"
-          :class="{ 'was-validated': validationState === 1 }"
-          novalidate
-        >
-          <CCol :md="4">
-            <CFormInput type="text" value="Łukasz" label="First name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormInput type="text" value="Holeczek" label="Last name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormLabel :for="\`validationCustomUsername-\${uid}-01\`">Username</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText :id="\`inputGroupPrependFeedback-\${uid}\`">@</CInputGroupText>
-              <CFormInput
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              />
-            </CInputGroup>
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-2="{ formRef }">
-        <form
-          :ref="formRef"
-          class="row g-3"
-          :class="{ 'was-validated': validationState === 2 }"
-          novalidate
-        >
-          <CCol :md="6">
-            <CFormInput type="text" label="City" />
-          </CCol>
-          <CCol :md="3">
-            <CFormSelect label="State">
-              <option disabled>Choose...</option>
-              <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol :md="3">
-            <CFormInput type="text" label="Zip" />
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-3="{ formRef }">
-        <form
-          :ref="formRef"
-          class="row g-3"
-          :class="{ 'was-validated': validationState === 3 }"
-          novalidate
-        >
-          <CCol :md="6">
-            <CFormInput type="email" label="Email" required />
-          </CCol>
-          <CCol :md="6">
-            <CPasswordInput label="Password" required />
-          </CCol>
-          <CCol :xs="12">
-            <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-          </CCol>
-        </form>
-      </template>
-    </CStepper>
-    <div v-if="finish">All steps are complete—you're finished.</div>
-
-    <div class="d-flex gap-2 mt-4">
-      <CButton v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">
-        Previous
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      >
-        Next
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      >
-        Finish
-      </CButton>
-      <CButton v-if="finish" color="danger" @click="stepperRef?.reset()"> Reset </CButton>
-    </div>
-  </div>
-</template>`
-
-const example7PugCode = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const validationState = ref(0)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template lang="pug">
-  div
-    CStepper(
-      ref="stepperRef"
-      :steps="steps"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-      @step-validation-complete="({ stepNumber }) => (validationState = stepNumber)"
-    )
-      template(#step-1="{ formRef }")
-        form.row.g-3(
-          :ref="formRef"
-          :class="{ 'was-validated': validationState === 1 }"
-          novalidate
-        )
-          CCol(:md="4")
-            CFormInput(type="text" value="Łukasz" label="First name" required)
-          CCol(:md="4")
-            CFormInput(type="text" value="Holeczek" label="Last name" required)
-          CCol(:md="4")
-            CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
-            CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
-              CFormInput(
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              )
-      template(#step-2="{ formRef }")
-        form.row.g-3(
-          :ref="formRef"
-          :class="{ 'was-validated': validationState === 2 }"
-          novalidate
-        )
-          CCol(:md="6")
-            CFormInput(type="text" label="City")
-          CCol(:md="3")
-            CFormSelect(label="State")
-              option(disabled) Choose...
-              option ...
-          CCol(:md="3")
-            CFormInput(type="text" label="Zip")
-      template(#step-3="{ formRef }")
-        form.row.g-3(
-          :ref="formRef"
-          :class="{ 'was-validated': validationState === 3 }"
-          novalidate
-        )
-          CCol(:md="6")
-            CFormInput(type="email" label="Email" required)
-          CCol(:md="6")
-            CPasswordInput(label="Password" required)
-          CCol(:xs="12")
-            CFormCheck(type="checkbox" label="Agree to terms and conditions" required)
-    div(v-if="finish") All steps are complete—you're finished.
-    div.d-flex.gap-2.mt-4
-      CButton(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") Previous
-      CButton(
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      ) Next
-      CButton(
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      ) Finish
-      CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
-</template>`
-
-const example8Code = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template>
-  <div>
-    <CStepper
-      ref="stepperRef"
-      :steps="steps"
-      :validation="false"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    >
-      <template #step-1="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="4">
-            <CFormInput type="text" value="Łukasz" label="First name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormInput type="text" value="Holeczek" label="Last name" required />
-          </CCol>
-          <CCol :md="4">
-            <CFormLabel :for="\`validationCustomUsername-\${uid}-01\`">Username</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText :id="\`inputGroupPrependFeedback-\${uid}\`">@</CInputGroupText>
-              <CFormInput
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              />
-            </CInputGroup>
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-2="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="text" label="City" />
-          </CCol>
-          <CCol :md="3">
-            <CFormSelect label="State">
-              <option disabled>Choose...</option>
-              <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol :md="3">
-            <CFormInput type="text" label="Zip" />
-          </CCol>
-        </form>
-      </template>
-
-      <template #step-3="{ formRef }">
-        <form :ref="formRef" class="row g-3">
-          <CCol :md="6">
-            <CFormInput type="email" label="Email" required />
-          </CCol>
-          <CCol :md="6">
-            <CPasswordInput label="Password" required />
-          </CCol>
-          <CCol :xs="12">
-            <CFormCheck type="checkbox" label="Agree to terms and conditions" required />
-          </CCol>
-        </form>
-      </template>
-    </CStepper>
-    <div v-if="finish">All steps are complete—you're finished.</div>
-
-    <div class="d-flex gap-2 mt-4">
-      <CButton v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">
-        Previous
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      >
-        Next
-      </CButton>
-      <CButton
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      >
-        Finish
-      </CButton>
-      <CButton v-if="finish" color="danger" @click="stepperRef?.reset()"> Reset </CButton>
-    </div>
-  </div>
-</template>`
-
-const example8PugCode = `<script setup>
-import { ref, useId } from 'vue'
-import {
-  CButton,
-  CCol,
-  CFormCheck,
-  CFormInput,
-  CFormLabel,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
-  CPasswordInput,
-  CStepper,
-} from '@coreui/vue-pro'
-
-const stepperRef = ref()
-const currentStep = ref(1)
-const finish = ref(false)
-const uid = useId()
-
-const steps = ['Step 1', 'Step 2', 'Step 3']
-<\/script>
-
-<template lang="pug">
-  div
-    CStepper(
-      ref="stepperRef"
-      :steps="steps"
-      :validation="false"
-      @finish="finish = true"
-      @reset="finish = false"
-      @step-change="(step) => (currentStep = step)"
-    )
-      template(#step-1="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="4")
-            CFormInput(type="text" value="Łukasz" label="First name" required)
-          CCol(:md="4")
-            CFormInput(type="text" value="Holeczek" label="Last name" required)
-          CCol(:md="4")
-            CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
-            CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
-              CFormInput(
-                :id="\`validationCustomUsername-\${uid}-01\`"
-                type="text"
-                :aria-describedby="\`inputGroupPrependFeedback-\${uid}\`"
-                required
-              )
-      template(#step-2="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="text" label="City")
-          CCol(:md="3")
-            CFormSelect(label="State")
-              option(disabled) Choose...
-              option ...
-          CCol(:md="3")
-            CFormInput(type="text" label="Zip")
-      template(#step-3="{ formRef }")
-        form.row.g-3(:ref="formRef")
-          CCol(:md="6")
-            CFormInput(type="email" label="Email" required)
-          CCol(:md="6")
-            CPasswordInput(label="Password" required)
-          CCol(:xs="12")
-            CFormCheck(type="checkbox" label="Agree to terms and conditions" required)
-    div(v-if="finish") All steps are complete—you're finished.
-    div.d-flex.gap-2.mt-4
-      CButton(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") Previous
-      CButton(
-        v-if="!finish && currentStep < steps.length"
-        color="primary"
-        @click="stepperRef?.next()"
-      ) Next
-      CButton(
-        v-if="!finish && currentStep === steps.length"
-        color="primary"
-        @click="stepperRef?.finish()"
-      ) Finish
-      CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
-</template>`
+const mkWiz = (opts = {}) => ({
+  stepperRef: ref(),
+  currentStep: ref(1),
+  finish: ref(false),
+  uid: useId(),
+  ...opts
+})
+
+const demos = [
+  { h2: ['example', 'Example'], wiz: mkWiz() },
+  {
+    h2: ['vertical-indicator-layout', 'Vertical indicator layout'],
+    stepButtonLayout: 'vertical'
+  },
+  {
+    h2: ['vertical-layout', 'Vertical layout'],
+    wiz: mkWiz({ layout: 'vertical', novalidate: true })
+  },
+  { h2: ['linear-stepper-form-wizard', 'Linear stepper (Form Wizard)'] },
+  { h2: ['non-linear-stepper', 'Non-linear stepper'], linear: false },
+  {
+    h2: ['form-validation', 'Form validation'],
+    h3: ['native-browser-validation', 'Native browser validation'],
+    wiz: mkWiz({ req: true })
+  },
+  {
+    h3: ['custom-validation', 'Custom validation'],
+    wiz: mkWiz({ req: true, customVal: true, novalidate: true })
+  },
+  {
+    h3: ['disable-validation', 'Disable validation'],
+    wiz: mkWiz({ req: true, validation: false })
+  }
+]
+
+const navBtns = [
+  {
+    act: 'prev',
+    color: 'secondary',
+    label: c[22],
+    show: (w) => !w.finish.value && w.currentStep.value > 1
+  },
+  {
+    act: 'next',
+    color: 'primary',
+    label: c[23],
+    show: (w) => !w.finish.value && w.currentStep.value < c[11].length
+  },
+  {
+    act: 'finish',
+    color: 'primary',
+    label: c[24],
+    show: (w) => !w.finish.value && w.currentStep.value === c[11].length
+  },
+  {
+    act: 'reset',
+    color: 'danger',
+    label: c[25],
+    show: (w) => w.finish.value
+  }
+]
+
+const sc = [c[28](), c[28](''), c[28]('const validationState = ref(0)\n')]
+const s = Array(14).fill('')
+
+for (const [val, label] of step1Fields) {
+  for (const [rIdx, req] of ['', ' required'].entries()) {
+    s[rIdx * 2] += `          <${c[3]} :md="4">\n            <${c[5]} type="text" value="${val}" label="${label}"${req} />\n          </${c[3]}>\n`
+    s[rIdx * 2 + 1] += `          ${c[3]}(:md="4")\n            ${c[5]}(type="text" value="${val}" label="${label}"${req})\n`
+  }
+}
+
+const wizConfigs = [
+  ['', '', 0, 0],
+  ['\n      layout="vertical"', '', 1, 0],
+  ['', '', 0, 1],
+  ['', '\n      @step-validation-complete="({ stepNumber }) => (validationState = stepNumber)"', 2, 1],
+  ['\n      :validation="false"', '', 0, 1]
+]
+
+for (const [wIdx, [extraProp, extraEvent, formMode, rIdx]] of wizConfigs.entries()) {
+  const req = rIdx ? ' required' : ''
+  const reqLine = rIdx ? '\n                required' : ''
+  const uId = c[26]('${uid}')
+  const fId = c[27]('${uid}')
+
+  const innersH = [
+    `${s[rIdx * 2]}          <${c[3]} :md="4">\n            <${c[6]} :for="\`${uId}\`">${c[13]}</${c[6]}>\n            <${c[8]}>\n              <${c[9]} :id="\`${fId}\`">@</${c[9]}>\n              <${c[5]}\n                :id="\`${uId}\`"\n                type="text"\n                :aria-describedby="\`${fId}\`"${reqLine}\n              />\n            </${c[8]}>\n          </${c[3]}>`,
+    `          <${c[3]} :md="6">\n            <${c[5]} type="text" label="${c[14]}" />\n          </${c[3]}>\n          <${c[3]} :md="3">\n            <${c[7]} label="${c[15]}">\n              <option disabled>${c[16]}</option>\n              <option>...</option>\n            </${c[7]}>\n          </${c[3]}>\n          <${c[3]} :md="3">\n            <${c[5]} type="text" label="${c[17]}" />\n          </${c[3]}>`,
+    `          <${c[3]} :md="6">\n            <${c[5]} type="email" label="${c[18]}"${req} />\n          </${c[3]}>\n          <${c[3]} :md="6">\n            <${c[10]} label="${c[19]}"${req} />\n          </${c[3]}>\n          <${c[3]} :xs="12">\n            <${c[4]} type="checkbox" label="${c[20]}"${req} />\n          </${c[3]}>`
+  ]
+
+  const innersP = [
+    `${s[rIdx * 2 + 1]}          ${c[3]}(:md="4")\n            ${c[6]}(:for="\`${uId}\`") ${c[13]}\n            ${c[8]}\n              ${c[9]}(:id="\`${fId}\`") @\n              ${c[5]}(\n                :id="\`${uId}\`"\n                type="text"\n                :aria-describedby="\`${fId}\`"${reqLine}\n              )`,
+    `          ${c[3]}(:md="6")\n            ${c[5]}(type="text" label="${c[14]}")\n          ${c[3]}(:md="3")\n            ${c[7]}(label="${c[15]}")\n              option(disabled) ${c[16]}\n              option ...\n          ${c[3]}(:md="3")\n            ${c[5]}(type="text" label="${c[17]}")`,
+    `          ${c[3]}(:md="6")\n            ${c[5]}(type="email" label="${c[18]}"${req})\n          ${c[3]}(:md="6")\n            ${c[10]}(label="${c[19]}"${req})\n          ${c[3]}(:xs="12")\n            ${c[4]}(type="checkbox" label="${c[20]}"${req})`
+  ]
+
+  const stepsH = [1, 2, 3]
+    .map((n) => {
+      const pad = n < 3 ? 'py-3' : 'pt-3'
+      const fOpen =
+        formMode === 0
+          ? '<form :ref="formRef" class="row g-3">'
+          : formMode === 1
+            ? `<form :ref="formRef" class="row g-3 ${pad}" novalidate>`
+            : `<form\n          :ref="formRef"\n          class="row g-3"\n          :class="{ 'was-validated': validationState === ${n} }"\n          novalidate\n        >`
+      return `      <${c[0]} #step-${n}="{ formRef }">\n        ${fOpen}\n${innersH[n - 1]}\n        </form>\n      </${c[0]}>`
+    })
+    .join('\n\n')
+
+  const stepsP = [1, 2, 3]
+    .map((n) => {
+      const pad = n < 3 ? 'py-3' : 'pt-3'
+      const fOpen =
+        formMode === 0
+          ? 'form.row.g-3(:ref="formRef")'
+          : formMode === 1
+            ? `form.row.g-3.${pad}(:ref="formRef" novalidate)`
+            : `form.row.g-3(\n          :ref="formRef"\n          :class="{ 'was-validated': validationState === ${n} }"\n          novalidate\n        )`
+      return `      ${c[0]}(#step-${n}="{ formRef }")\n        ${fOpen}\n${innersP[n - 1]}`
+    })
+    .join('\n')
+
+  const attrs = `      ref="stepperRef"\n      :steps="steps"${extraProp}\n      @finish="finish = true"\n      @reset="finish = false"\n      @step-change="(step) => (currentStep = step)"${extraEvent}`
+
+  s[4 + wIdx * 2] = `  <div>\n    <${c[1]}\n${attrs}\n    >\n${stepsH}\n    </${c[1]}>\n    <div v-if="finish">${c[21]}</div>\n\n    <div class="d-flex gap-2 mt-4">\n      <${c[2]} v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">\n        ${c[22]}\n      </${c[2]}>\n      <${c[2]}\n        v-if="!finish && currentStep < steps.length"\n        color="primary"\n        @click="stepperRef?.next()"\n      >\n        ${c[23]}\n      </${c[2]}>\n      <${c[2]}\n        v-if="!finish && currentStep === steps.length"\n        color="primary"\n        @click="stepperRef?.finish()"\n      >\n        ${c[24]}\n      </${c[2]}>\n      <${c[2]} v-if="finish" color="danger" @click="stepperRef?.reset()"> ${c[25]} </${c[2]}>\n    </div>\n  </div>`
+
+  s[5 + wIdx * 2] = `  div\n    ${c[1]}(\n${attrs}\n    )\n${stepsP}\n    div(v-if="finish") ${c[21]}\n    div.d-flex.gap-2.mt-4\n      ${c[2]}(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") ${c[22]}\n      ${c[2]}(\n        v-if="!finish && currentStep < steps.length"\n        color="primary"\n        @click="stepperRef?.next()"\n      ) ${c[23]}\n      ${c[2]}(\n        v-if="!finish && currentStep === steps.length"\n        color="primary"\n        @click="stepperRef?.finish()"\n      ) ${c[24]}\n      ${c[2]}(v-if="finish" color="danger" @click="stepperRef?.reset()") ${c[25]}`
+}
+
+const ex = [
+  [s[4], s[5], 1],
+  [
+    `  <${c[1]} :steps="${c[12]}" step-button-layout="vertical" />`,
+    `  ${c[1]}(:steps="${c[12]}" step-button-layout="vertical")`,
+    0
+  ],
+  [s[6], s[7], 1],
+  [`  <${c[1]} :steps="${c[12]}" />`, `  ${c[1]}(:steps="${c[12]}")`, 0],
+  [
+    `  <${c[1]} :linear="false" :steps="${c[12]}" />`,
+    `  ${c[1]}(:linear="false" :steps="${c[12]}")`,
+    0
+  ],
+  [s[8], s[9], 1],
+  [s[10], s[11], 2],
+  [s[12], s[13], 1]
+].map(([h, p, i]) => [c[29](h, sc[i]), c[30](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CStepper',
+    name: c[1],
     note: 'inheritAttrs: false：額外的屬性（含 class、style）會套用到最外層的 div.stepper。',
     props: [
       {
@@ -1584,22 +345,40 @@ const apiItems = [
         default: '1',
         desc: '初始的作用中步驟（從 1 起算，未使用 v-model 時有效）；呼叫 reset() 時也會回到此步驟。'
       },
-      { name: 'id', type: 'string', desc: '用於產生各步驟按鈕與面板的 id（step-{id}-{n}、panel-{id}-{n}）；未提供時使用 "stepper"。' },
-      { name: 'layout', type: "'horizontal' | 'vertical'", default: "'horizontal'", desc: "排列方式；設為 'vertical' 時每個步驟的內容會顯示在該步驟下方（以 CCollapse 展開），其他值皆視為水平。" },
+      {
+        name: 'id',
+        type: 'string',
+        desc: '用於產生各步驟按鈕與面板的 id（step-{id}-{n}、panel-{id}-{n}）；未提供時使用 "stepper"。'
+      },
+      {
+        name: 'layout',
+        type: "'horizontal' | 'vertical'",
+        default: "'horizontal'",
+        desc: "排列方式；設為 'vertical' 時每個步驟的內容會顯示在該步驟下方（以 CCollapse 展開），其他值皆視為水平。"
+      },
       {
         name: 'linear',
         type: 'boolean',
         default: 'true',
         desc: '線性流程：只能前進到下一步，後面更遠的步驟按鈕會停用；往後點擊步驟按鈕時會先驗證目前步驟。設為 false 則可直接點選任一步驟。'
       },
-      { name: 'modelValue', type: 'number', desc: '目前的步驟編號（從 1 起算），搭配 v-model 使用；有傳入時元件進入受控模式，步驟變動才會回寫 update:modelValue。' },
+      {
+        name: 'modelValue',
+        type: 'number',
+        desc: '目前的步驟編號（從 1 起算），搭配 v-model 使用；有傳入時元件進入受控模式，步驟變動才會回寫 update:modelValue。'
+      },
       {
         name: 'steps',
         type: '(string | { label: string, indicator?: string | number })[]',
         required: true,
         desc: '步驟清單。每一項可為字串（作為標籤），或物件：label 為標籤文字、indicator 為步驟圓圈內顯示的內容（未提供時顯示步驟編號）。'
       },
-      { name: 'stepButtonLayout', type: 'string', default: "'horizontal'", desc: "步驟按鈕內指示器與標籤的排列方式，直接作為每個步驟 li 的 class（例如 'horizontal'、'vertical'）。" },
+      {
+        name: 'stepButtonLayout',
+        type: 'string',
+        default: "'horizontal'",
+        desc: "步驟按鈕內指示器與標籤的排列方式，直接作為每個步驟 li 的 class（例如 'horizontal'、'vertical'）。"
+      },
       {
         name: 'validation',
         type: 'boolean',
@@ -1608,12 +387,24 @@ const apiItems = [
       }
     ],
     models: [
-      { name: 'v-model', prop: 'modelValue', event: 'update:modelValue', desc: '雙向綁定目前的步驟編號；僅在有傳入 modelValue（受控模式）時才會回寫。' }
+      {
+        name: 'v-model',
+        prop: 'modelValue',
+        event: 'update:modelValue',
+        desc: '雙向綁定目前的步驟編號；僅在有傳入 modelValue（受控模式）時才會回寫。'
+      }
     ],
     events: [
-      { name: 'finish', desc: '在最後一個步驟呼叫 finish() 且驗證通過後觸發，之後所有步驟會變為已完成。' },
+      {
+        name: 'finish',
+        desc: '在最後一個步驟呼叫 finish() 且驗證通過後觸發，之後所有步驟會變為已完成。'
+      },
       { name: 'reset', desc: '呼叫 reset() 後觸發，隨後會再觸發 stepChange。' },
-      { name: 'stepChange', args: '(step: number)', desc: '步驟切換後觸發，回傳新的步驟編號；reset() 時回傳 activeStepNumber。' },
+      {
+        name: 'stepChange',
+        args: '(step: number)',
+        desc: '步驟切換後觸發，回傳新的步驟編號；reset() 時回傳 activeStepNumber。'
+      },
       {
         name: 'stepValidationComplete',
         args: '(result: { stepNumber: number, isValid: boolean })',
@@ -1627,12 +418,23 @@ const apiItems = [
       }
     ],
     exposed: [
-      { name: 'next', type: '() => void', desc: '前進到下一步（需通過目前步驟的驗證）；已在最後一步時沒有作用，需改呼叫 finish()。' },
+      {
+        name: 'next',
+        type: '() => void',
+        desc: '前進到下一步（需通過目前步驟的驗證）；已在最後一步時沒有作用，需改呼叫 finish()。'
+      },
       { name: 'prev', type: '() => void', desc: '回到上一步，不做驗證；已在第一步時沒有作用。' },
-      { name: 'finish', type: '() => void', desc: '在最後一步且驗證通過時完成流程並觸發 finish；不在最後一步時沒有作用。' },
-      { name: 'reset', type: '() => void', desc: '重置所有已註冊的 form、回到 activeStepNumber 並取消完成狀態，觸發 reset 與 stepChange，並將焦點移到該步驟按鈕。' }
+      {
+        name: 'finish',
+        type: '() => void',
+        desc: '在最後一步且驗證通過時完成流程並觸發 finish；不在最後一步時沒有作用。'
+      },
+      {
+        name: 'reset',
+        type: '() => void',
+        desc: '重置所有已註冊的 form、回到 activeStepNumber 並取消完成狀態，觸發 reset 與 stepChange，並將焦點移到該步驟按鈕。'
+      }
     ]
   }
 ]
-
 </script>

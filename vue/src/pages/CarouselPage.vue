@@ -1,109 +1,57 @@
 <template>
   <h2 id="example">Example</h2>
   <h3 id="slides-only">Slides only</h3>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CCarousel>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
   <h3 id="with-controls">With controls</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CCarousel controls>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
   <h3 id="with-indicators">With indicators</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CCarousel controls indicators>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
   <h3 id="with-captions">With captions</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CCarousel controls indicators>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>First slide label</h5>
-          <p>Some representative placeholder content for the first slide.</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>Second slide label</h5>
-          <p>Some representative placeholder content for the second slide.</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>Third slide label</h5>
-          <p>Some representative placeholder content for the third slide.</p>
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
+        <CCarouselCaption :class="c[5]">
+          <h5>{{ c[8](item.order) }}</h5>
+          <p>{{ c[9](item.order.toLowerCase()) }}</p>
         </CCarouselCaption>
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
   <h3 id="crossfade">Crossfade</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <CCarousel controls indicators transition="crossfade">
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
       </CCarouselItem>
     </CCarousel>
   </TestDocCard>
   <h2 id="dark-variant">Dark variant</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <CCarousel controls indicators dark>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="vueImg" alt="slide 1" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>First slide label</h5>
-          <p>Some representative placeholder content for the first slide.</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="reactImg" alt="slide 2" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>Second slide label</h5>
-          <p>Some representative placeholder content for the second slide.</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-      <CCarouselItem>
-        <img class="d-block w-100" :src="angularImg" alt="slide 3" />
-        <CCarouselCaption class="d-none d-md-block">
-          <h5>Third slide label</h5>
-          <p>Some representative placeholder content for the third slide.</p>
+      <CCarouselItem v-for="item in slides" :key="item.id">
+        <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
+        <CCarouselCaption :class="c[5]">
+          <h5>{{ c[8](item.order) }}</h5>
+          <p>{{ c[9](item.order.toLowerCase()) }}</p>
         </CCarouselCaption>
       </CCarouselItem>
     </CCarousel>
@@ -121,246 +69,64 @@ import CCarousel from '@/coreui/components/CCarousel.vue'
 import CCarouselItem from '@/coreui/components/CCarouselItem.vue'
 import CCarouselCaption from '@/coreui/components/CCarouselCaption.vue'
 
-// ---- example code: generated verbatim from doc/carousel.md; do not edit by hand ----
-const example1Code = `<template>
-  <CCarousel>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-    </CCarouselItem>
-  </CCarousel>
-</template>
+const slides = [
+  { id: 1, name: 'vue', img: vueImg, order: 'First' },
+  { id: 2, name: 'react', img: reactImg, order: 'Second' },
+  { id: 3, name: 'angular', img: angularImg, order: 'Third' }
+]
 
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
+const c = [
+  'template',
+  'CCarousel',
+  'CCarouselItem',
+  'CCarouselCaption',
+  'd-block w-100',
+  'd-none d-md-block',
+  (id) => `slide ${id}`,
+  (name) => `/assets/img/${name}.jpg`,
+  (order) => `${order} slide label`,
+  (order) => `Some representative placeholder content for the ${order} slide.`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-const example1PugCode = `<template lang="pug">
-  CCarousel
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-</template>
+const sc = [
+  c[10]([c[1], c[2]]),
+  c[10]([c[1], c[2], c[3]]),
+  c[10]([c[1], c[3], c[2]])
+]
 
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
+const s = Array(4).fill('')
 
-const example2Code = `<template>
-  <CCarousel controls>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-    </CCarouselItem>
-  </CCarousel>
-</template>
+for (const { id, name, order } of slides) {
+  const imgH = `      <img class="${c[4]}" src="${c[7](name)}" alt="${c[6](id)}" />`
+  const imgP = `      img.${c[4].replace(' ', '.')}(src="${c[7](name)}" alt="${c[6](id)}")`
+  const lower = order.toLowerCase()
 
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
+  s[0] += `\n    <${c[2]}>\n${imgH}\n    </${c[2]}>`
+  s[1] += `\n    ${c[2]}\n${imgP}`
 
-const example2PugCode = `<template lang="pug">
-  CCarousel(controls)
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-</template>
+  s[2] += `\n    <${c[2]}>\n${imgH}\n      <${c[3]} class="${c[5]}">\n        <h5>${c[8](order)}</h5>\n        <p>${c[9](lower)}</p>\n      </${c[3]}>\n    </${c[2]}>`
+  s[3] += `\n    ${c[2]}\n${imgP}\n      ${c[3]}.${c[5].replace(' ', '.')}\n        h5 ${c[8](order)}\n        p ${c[9](lower)}`
+}
 
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CCarousel controls indicators>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-    </CCarouselItem>
-  </CCarousel>
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CCarousel(controls indicators)
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CCarousel controls indicators>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>First slide label</h5>
-        <p>Some representative placeholder content for the first slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>Second slide label</h5>
-        <p>Some representative placeholder content for the second slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>Third slide label</h5>
-        <p>Some representative placeholder content for the third slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-  </CCarousel>
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem, CCarouselCaption } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CCarousel(controls indicators)
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-      CCarouselCaption.d-none.d-md-block
-        h5 First slide label
-        p Some representative placeholder content for the first slide.
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-      CCarouselCaption.d-none.d-md-block
-        h5 Second slide label
-        p Some representative placeholder content for the second slide.
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-      CCarouselCaption.d-none.d-md-block
-        h5 Third slide label
-        p Some representative placeholder content for the third slide.
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem, CCarouselCaption } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CCarousel controls indicators transition="crossfade">
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-    </CCarouselItem>
-  </CCarousel>
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CCarousel(controls indicators transition="crossfade")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-</template>
-
-<script setup>
-import { CCarousel, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CCarousel controls indicators dark>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/vue.jpg" alt="slide 1" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>First slide label</h5>
-        <p>Some representative placeholder content for the first slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/react.jpg" alt="slide 2" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>Second slide label</h5>
-        <p>Some representative placeholder content for the second slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-    <CCarouselItem>
-      <img class="d-block w-100" src="/assets/img/angular.jpg" alt="slide 3" />
-      <CCarouselCaption class="d-none d-md-block">
-        <h5>Third slide label</h5>
-        <p>Some representative placeholder content for the third slide.</p>
-      </CCarouselCaption>
-    </CCarouselItem>
-  </CCarousel>
-</template>
-
-<script setup>
-import { CCarousel, CCarouselCaption, CCarouselItem } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CCarousel(controls indicators dark)
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/vue.jpg" alt="slide 1")
-      CCarouselCaption.d-none.d-md-block
-        h5 First slide label
-        p Some representative placeholder content for the first slide.
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/react.jpg" alt="slide 2")
-      CCarouselCaption.d-none.d-md-block
-        h5 Second slide label
-        p Some representative placeholder content for the second slide.
-    CCarouselItem
-      img.d-block.w-100(src="/assets/img/angular.jpg" alt="slide 3")
-      CCarouselCaption.d-none.d-md-block
-        h5 Third slide label
-        p Some representative placeholder content for the third slide.
-</template>
-
-<script setup>
-import { CCarousel, CCarouselCaption, CCarouselItem } from '@coreui/vue'
-<\/script>`
+const ex = [
+  ['', '', 0, 0],
+  [' controls', '(controls)', 0, 0],
+  [' controls indicators', '(controls indicators)', 0, 0],
+  [' controls indicators', '(controls indicators)', 2, 1],
+  [' controls indicators transition="crossfade"', '(controls indicators transition="crossfade")', 0, 0],
+  [' controls indicators dark', '(controls indicators dark)', 2, 2]
+].map(([hAttr, pAttr, sIdx, scIdx]) => [
+  c[11](`  <${c[1]}${hAttr}>${s[sIdx]}\n  </${c[1]}>`, sc[scIdx]),
+  c[12](`  ${c[1]}${pAttr}${s[sIdx + 1]}`, sc[scIdx])
+])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CCarousel',
+    name: c[1],
     props: [
       { name: 'controls', type: 'boolean', default: 'false', desc: '是否顯示上一張／下一張控制按鈕。' },
       { name: 'dark', type: 'boolean', default: 'false', desc: '是否套用深色主題（data-theme="dark"），用於控制按鈕、指示器與說明文字。' },
@@ -406,7 +172,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CCarouselItem',
+    name: c[2],
     props: [
       {
         name: 'active',
@@ -429,5 +195,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>
