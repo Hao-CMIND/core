@@ -91,44 +91,46 @@
           </div>
 
           <!-- Scrollspy：只在目前頁面的 nav-item 內顯示，可折疊 -->
-          <nav
-            v-if="currentPath === item.path && currentTocItems.length && tocOpen"
-            class="toc-nav mt-1"
+          <CCollapse
+            v-if="currentPath === item.path && currentTocItems.length"
+            :visible="tocOpen"
           >
-            <ul class="list-unstyled m-0">
-              <li v-for="h2 in currentTocItems" :key="h2.id" class="mb-1">
-                <!-- 一級選單 (Level 2) -->
-                <a
-                  href="javascript:void(0)"
-                  class="toc-link d-block text-decoration-none fw-semibold rounded"
-                  :class="{
-                    active: activeId === h2.id,
-                    'is-parent': isParentOf(h2.id)
-                  }"
-                  @click="scrollToItem(h2)"
-                >
-                  {{ h2.title }}
-                </a>
+            <nav class="toc-nav mt-1">
+              <ul class="list-unstyled m-0">
+                <li v-for="h2 in currentTocItems" :key="h2.id" class="mb-1">
+                  <!-- 一級選單 (Level 2) -->
+                  <a
+                    href="javascript:void(0)"
+                    class="toc-link d-block text-decoration-none fw-semibold rounded"
+                    :class="{
+                      active: activeId === h2.id,
+                      'is-parent': isParentOf(h2.id)
+                    }"
+                    @click="scrollToItem(h2)"
+                  >
+                    {{ h2.title }}
+                  </a>
 
-                <!-- 二級選單 (Level 3) -->
-                <ul
-                  v-if="h2.children && h2.children.length"
-                  class="list-unstyled ps-1 mt-1 border-start border-secondary ms-1"
-                >
-                  <li v-for="h3 in h2.children" :key="h3.id" class="mb-1">
-                    <a
-                      href="javascript:void(0)"
-                      class="toc-link toc-link-sub d-block text-decoration-none rounded"
-                      :class="{ active: activeId === h3.id }"
-                      @click="scrollToItem(h3)"
-                    >
-                      {{ h3.title }}
-                    </a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </nav>
+                  <!-- 二級選單 (Level 3) -->
+                  <ul
+                    v-if="h2.children && h2.children.length"
+                    class="list-unstyled ps-1 mt-1 border-start border-secondary ms-1"
+                  >
+                    <li v-for="h3 in h2.children" :key="h3.id" class="mb-1">
+                      <a
+                        href="javascript:void(0)"
+                        class="toc-link toc-link-sub d-block text-decoration-none rounded"
+                        :class="{ active: activeId === h3.id }"
+                        @click="scrollToItem(h3)"
+                      >
+                        {{ h3.title }}
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </CCollapse>
         </li>
         <li
           v-if="filteredRoutes.length === 0"
@@ -192,6 +194,7 @@ import { tocData } from './data/tocData.js'
 import { useSyntaxMode } from './composables/useSyntaxMode.js'
 import { useScrollSpy } from './composables/useScrollSpy.js'
 import { apiTocItem } from './composables/useApiToc.js'
+import CCollapse from '@/coreui/components/CCollapse.vue'
 
 const route = useRoute()
 const router = useRouter()
