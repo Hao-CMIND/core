@@ -5,6 +5,7 @@ const root = process.argv[2] || process.cwd()
 
 const MAX_FILES = Infinity
 
+const INCLUDE_ROOT_FILES = false
 const IGNORE_DIRS = new Set([
   'node_modules',
   '.git',
@@ -16,15 +17,18 @@ const IGNORE_DIRS = new Set([
   'router',
   'public',
   'doc',
-  'vue',
   'fetch',
   'scss',
-  'js',
   'origin',
   '.ai-handoff',
   'logs',
   'md',
-  'vue_dist'
+  'dist',
+  'assets',
+  'pages',
+  'data',
+  'vue_dist',
+  'react'
 ])
 
 const lines = []
@@ -42,8 +46,14 @@ function printTree(dir, prefix = '') {
     .filter(e => e.isDirectory() && !IGNORE_DIRS.has(e.name))
     .sort((a, b) => a.name.localeCompare(b.name))
 
+  const isRoot = path.resolve(dir) === path.resolve(root)
+
   const files = entries
-    .filter(e => e.isFile() && e.name !== 'PROJECT_STRUCTURE.md')
+    .filter(e =>
+      e.isFile() &&
+      e.name !== 'filetree.md' &&
+      (INCLUDE_ROOT_FILES || !isRoot)
+    )
     .sort((a, b) => a.name.localeCompare(b.name))
 
   const visibleFiles = files //.slice(0, MAX_FILES)

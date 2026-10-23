@@ -40,9 +40,9 @@
 
 ## 基本原則
 
-- Git 分支：`vue-dev`。
-- 只允許自動提交 `vue/` 內的異動，排除 `vue/doc/`。
-- 不得自動加入或提交 `react/`、`vanilla/`、`vue/doc/`。
+- Git 分支：`react-dev`。
+- 只允許自動提交 `vanilla/react_src/` 內的異動。
+- 不得自動加入或提交 `vue/`、`react/`、`vanilla/react_dist/`。
 - 不得自動提交 `.ai-handoff/` 中的 Claude 工作紀錄。
 - 根據本次實際修改內容產生 Commit Summary 與 Commit Description。
 - Commit Summary 使用 Conventional Commits 格式。
@@ -73,12 +73,12 @@
 
 ### 3. 自動建立 Git Commit
 
-確認目前分支為 `vue-dev`。
+確認目前分支為 `react-dev`。
 
 只允許暫存指定範圍：
 
 ```powershell
-git add -A -- vue/ ':(exclude)vue/doc/'
+git add -A -- vanilla/react_src/
 ```
 
 Commit 前必須執行：
