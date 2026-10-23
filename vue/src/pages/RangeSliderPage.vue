@@ -1,127 +1,109 @@
 <template>
   <h2 id="overview">Overview</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CRangeSlider :value="[25, 75]" :labels="['Low', 'Medium', 'High']" />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CRangeSlider :value="[25, 75]" :labels="c[2]" />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CRangeSlider v-model="selected" :labels="['Low', 'Medium', 'High']" />
-    <div class="mt-3">Selected value: {{ selected }}</div>
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CRangeSlider v-model="selected" :labels="c[2]" />
+    <div class="mt-3">{{ c[3] }}{{ selected }}</div>
   </TestDocCard>
   <h2 id="basic-vue-range-slider">Basic Vue Range Slider</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CRangeSlider :value="50" />
   </TestDocCard>
   <h2 id="multiple-handles">Multiple handles</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CRangeSlider class="mb-3" :value="[20, 40]" />
-    <CRangeSlider class="mb-3" :value="[20, 40, 60]" />
-    <CRangeSlider class="mb-3" :value="[20, 40, 60, 80]" />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CRangeSlider v-for="(v, i) in multiVals" :key="i" class="mb-3" :value="v" />
   </TestDocCard>
   <h2 id="vertical-range-slider">Vertical Range Slider</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <div class="d-flex">
-      <CRangeSlider class="me-3" :value="20" vertical />
-      <CRangeSlider class="me-3" :value="[20, 80]" vertical />
-      <CRangeSlider :value="[20, 80, 100]" vertical />
+      <CRangeSlider
+        v-for="(v, i) in vertVals"
+        :key="i"
+        :class="i < 2 ? 'me-3' : undefined"
+        :value="v"
+        vertical
+      />
     </div>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CRangeSlider class="mb-3" :value="50" disabled />
-    <CRangeSlider :value="[50, 75]" disabled />
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CRangeSlider
+      v-for="(v, i) in pairVals"
+      :key="i"
+      :class="i === 0 ? 'mb-3' : undefined"
+      :value="v"
+      disabled
+    />
   </TestDocCard>
   <h2 id="min-and-max">Min and max</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CRangeSlider class="mb-3" :min="-50" :max="150" :value="50" />
-    <CRangeSlider :min="-50" :max="150" :value="[50, 75]" />
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CRangeSlider
+      v-for="(v, i) in pairVals"
+      :key="i"
+      :class="i === 0 ? 'mb-3' : undefined"
+      :min="-50"
+      :max="150"
+      :value="v"
+    />
   </TestDocCard>
   <h2 id="steps">Steps</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CRangeSlider class="mb-3" :step="0.25" :value="50" />
-    <CRangeSlider :step="0.25" :value="[50, 75]" />
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+    <CRangeSlider
+      v-for="(v, i) in pairVals"
+      :key="i"
+      :class="i === 0 ? 'mb-3' : undefined"
+      :step="0.25"
+      :value="v"
+    />
   </TestDocCard>
   <h2 id="distance">Distance</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
     <CRangeSlider :distance="10" :value="[50, 75]" />
   </TestDocCard>
   <h2 id="labels">Labels</h2>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <CRangeSlider :labels="['Start', 'Middle', 'End']" :value="[30, 70]" />
+  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+    <CRangeSlider :labels="c[4]" :value="[30, 70]" />
   </TestDocCard>
   <h3 id="labels-customization">Labels customization</h3>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
+  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
     <CRangeSlider
       :min="-50"
       :max="100"
-      :labels="[
-        {
-          value: -50,
-          label: '-50°C',
-          className: 'text-info',
-        },
-        {
-          value: 0,
-          label: '0°C',
-          style: {
-            fontWeight: 'bold',
-          },
-        },
-        {
-          value: 20,
-          label: '20°C',
-          className: ['text-warning'],
-        },
-        {
-          value: 100,
-          label: '100°C',
-          className: 'text-danger',
-        },
-      ]"
+      :labels="tempLabels"
       :tooltips-format="(value) => `${value}°C`"
       :value="[-10, 40]"
     />
   </TestDocCard>
   <h3 id="clickable-labels">Clickable labels</h3>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <CRangeSlider :clickable-labels="false" :labels="['Low', 'Medium', 'High']" :value="[20, 80]" />
+  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+    <CRangeSlider :clickable-labels="false" :labels="c[2]" :value="[20, 80]" />
   </TestDocCard>
   <h2 id="tooltips">Tooltips</h2>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
     <CRangeSlider :tooltips="false" :value="[40, 60]" />
   </TestDocCard>
   <h3 id="tooltips-formatting">Tooltips formatting</h3>
-  <TestDocCard :code="example14Code" :pug-code="example14PugCode">
+  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
     <CRangeSlider
       :max="1000"
-      :labels="[
-        {
-          value: 0,
-          label: '$0',
-        },
-        {
-          value: 250,
-          label: '$250',
-        },
-        {
-          value: 500,
-          label: '$500',
-        },
-        {
-          value: 1000,
-          label: '$1000',
-        },
-      ]"
+      :labels="priceLabels"
       :tooltips-format="(value) => `$${value}`"
       :value="[100, 350]"
     />
   </TestDocCard>
   <h2 id="track">Track</h2>
   <h3 id="disable-filling">Disable filling</h3>
-  <TestDocCard :code="example15Code" :pug-code="example15PugCode">
-    <CRangeSlider class="mb-3" :track="false" :value="50" />
-    <CRangeSlider class="mb-3" :track="false" :value="[50, 75]" />
-    <CRangeSlider :track="false" :value="[25, 50, 75]" />
+  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
+    <CRangeSlider
+      v-for="(v, i) in trackVals"
+      :key="i"
+      :class="i < 2 ? 'mb-3' : undefined"
+      :track="false"
+      :value="v"
+    />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -132,387 +114,119 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CRangeSlider from '@/coreui/components/CRangeSlider.vue'
 
-// example 2
 const selected = ref(2)
 
-// ---- example code: generated verbatim from doc/range-slider.md; do not edit by hand ----
-const example1Code = `<template>
-  <CRangeSlider :value="[25, 75]" :labels="['Low', 'Medium', 'High']" />
-</template>
+const multiVals = [
+  [20, 40],
+  [20, 40, 60],
+  [20, 40, 60, 80]
+]
+const vertVals = [20, [20, 80], [20, 80, 100]]
+const pairVals = [50, [50, 75]]
+const trackVals = [50, [50, 75], [25, 50, 75]]
+const prices = [0, 250, 500, 1000]
+const priceLabels = prices.map((value) => ({ value, label: `$${value}` }))
+const tempLabels = [
+  { value: -50, label: '-50°C', className: 'text-info' },
+  { value: 0, label: '0°C', style: { fontWeight: 'bold' } },
+  { value: 20, label: '20°C', className: ['text-warning'] },
+  { value: 100, label: '100°C', className: 'text-danger' }
+]
 
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
+const c = [
+  'template',
+  'CRangeSlider',
+  ['Low', 'Medium', 'High'],
+  'Selected value: ',
+  ['Start', 'Middle', 'End'],
+  ":labels=\"['Low', 'Medium', 'High']\"",
+  `:labels="['Start', 'Middle', 'End']"`,
+  `[\n      {\n        value: -50,\n        label: '-50°C',\n        className: 'text-info',\n      },\n      {\n        value: 0,\n        label: '0°C',\n        style: {\n          fontWeight: 'bold',\n        },\n      },\n      {\n        value: 20,\n        label: '20°C',\n        className: ['text-warning'],\n      },\n      {\n        value: 100,\n        label: '100°C',\n        className: 'text-danger',\n      },\n    ]`,
+  (v) => (Array.isArray(v) ? `[${v.join(', ')}]` : v),
+  (str) => str.replace(/\n/g, '\n    '),
+  (extra = '') =>
+    `<script setup>\nimport { ${c[1]} } from '@coreui/vue-pro'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-const example1PugCode = `<template lang="pug">
-  CRangeSlider(:value="[25, 75]" :labels="['Low', 'Medium', 'High']")
-</template>
+const sc = [c[10](), c[10]("import { ref } from 'vue'\nconst selected = ref(2)")]
 
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
+const s = Array(13).fill('')
 
-const example2Code = `<template>
-  <CRangeSlider v-model="selected" :labels="['Low', 'Medium', 'High']" />
-  <div class="mt-3">Selected value: {{ selected }}</div>
-</template>
+for (const v of multiVals) {
+  const fv = c[8](v)
+  s[0] += `\n  <${c[1]} class="mb-3" :value="${fv}" />`
+  s[1] += `\n  ${c[1]}.mb-3(:value="${fv}")`
+}
 
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const selected = ref(2)
-<\/script>`
+vertVals.forEach((v, i) => {
+  const fv = c[8](v)
+  s[2] += `\n    <${c[1]}${i < 2 ? ' class="me-3"' : ''} :value="${fv}" vertical />`
+  s[3] += `\n    ${c[1]}${i < 2 ? '.me-3' : ''}(:value="${fv}" vertical)`
+})
 
-const example2PugCode = `<template lang="pug">
-  CRangeSlider(v-model="selected" :labels="['Low', 'Medium', 'High']")
-  div.mt-3 Selected value: {{ selected }}
-</template>
+pairVals.forEach((v, i) => {
+  const fv = c[8](v)
+  const hCls = i === 0 ? ' class="mb-3"' : ''
+  const pCls = i === 0 ? '.mb-3' : ''
+  s[4] += `\n  <${c[1]}${hCls} :value="${fv}" disabled />`
+  s[5] += `\n  ${c[1]}${pCls}(:value="${fv}" disabled)`
+  s[6] += `\n  <${c[1]}${hCls} :min="-50" :max="150" :value="${fv}" />`
+  s[7] += `\n  ${c[1]}${pCls}(:min="-50" :max="150" :value="${fv}")`
+  s[8] += `\n  <${c[1]}${hCls} :step="0.25" :value="${fv}" />`
+  s[9] += `\n  ${c[1]}${pCls}(:step="0.25" :value="${fv}")`
+})
 
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const selected = ref(2)
-<\/script>`
+trackVals.forEach((v, i) => {
+  const fv = c[8](v)
+  s[10] += `\n  <${c[1]}${i < 2 ? ' class="mb-3"' : ''} :track="false" :value="${fv}" />`
+  s[11] += `\n  ${c[1]}${i < 2 ? '.mb-3' : ''}(:track="false" :value="${fv}")`
+})
 
-const example3Code = `<template>
-  <CRangeSlider :value="50" />
-</template>
+for (const v of prices) {
+  s[12] += `\n      {\n        value: ${v},\n        label: '$${v}',\n      },`
+}
+const priceLabelsStr = `[${s[12]}\n    ]`
 
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CRangeSlider(:value="50")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <CRangeSlider class="mb-3" :value="[20, 40]" />
-  <CRangeSlider class="mb-3" :value="[20, 40, 60]" />
-  <CRangeSlider class="mb-3" :value="[20, 40, 60, 80]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CRangeSlider.mb-3(:value="[20, 40]")
-  CRangeSlider.mb-3(:value="[20, 40, 60]")
-  CRangeSlider.mb-3(:value="[20, 40, 60, 80]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example5Code = `<template>
-  <div class="d-flex">
-    <CRangeSlider class="me-3" :value="20" vertical />
-    <CRangeSlider class="me-3" :value="[20, 80]" vertical />
-    <CRangeSlider :value="[20, 80, 100]" vertical />
-  </div>
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  div.d-flex
-    CRangeSlider.me-3(:value="20" vertical)
-    CRangeSlider.me-3(:value="[20, 80]" vertical)
-    CRangeSlider(:value="[20, 80, 100]" vertical)
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example6Code = `<template>
-  <CRangeSlider class="mb-3" :value="50" disabled />
-  <CRangeSlider :value="[50, 75]" disabled />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CRangeSlider.mb-3(:value="50" disabled)
-  CRangeSlider(:value="[50, 75]" disabled)
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example7Code = `<template>
-  <CRangeSlider class="mb-3" :min="-50" :max="150" :value="50" />
-  <CRangeSlider :min="-50" :max="150" :value="[50, 75]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CRangeSlider.mb-3(:min="-50" :max="150" :value="50")
-  CRangeSlider(:min="-50" :max="150" :value="[50, 75]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example8Code = `<template>
-  <CRangeSlider class="mb-3" :step="0.25" :value="50" />
-  <CRangeSlider :step="0.25" :value="[50, 75]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  CRangeSlider.mb-3(:step="0.25" :value="50")
-  CRangeSlider(:step="0.25" :value="[50, 75]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example9Code = `<template>
-  <CRangeSlider :distance="10" :value="[50, 75]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  CRangeSlider(:distance="10" :value="[50, 75]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example10Code = `<template>
-  <CRangeSlider :labels="['Start', 'Middle', 'End']" :value="[30, 70]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example10PugCode = `<template lang="pug">
-  CRangeSlider(:labels="['Start', 'Middle', 'End']" :value="[30, 70]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example11Code = `<template>
-  <CRangeSlider
-    :min="-50"
-    :max="100"
-    :labels="[
-      {
-        value: -50,
-        label: '-50°C',
-        className: 'text-info',
-      },
-      {
-        value: 0,
-        label: '0°C',
-        style: {
-          fontWeight: 'bold',
-        },
-      },
-      {
-        value: 20,
-        label: '20°C',
-        className: ['text-warning'],
-      },
-      {
-        value: 100,
-        label: '100°C',
-        className: 'text-danger',
-      },
-    ]"
-    :tooltips-format="(value) => \`\${value}°C\`"
-    :value="[-10, 40]"
-  />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example11PugCode = `<template lang="pug">
-  CRangeSlider(
-    :min="-50"
-    :max="100"
-    :labels=\`[
-          {
-            value: -50,
-            label: '-50°C',
-            className: 'text-info',
-          },
-          {
-            value: 0,
-            label: '0°C',
-            style: {
-              fontWeight: 'bold',
-            },
-          },
-          {
-            value: 20,
-            label: '20°C',
-            className: ['text-warning'],
-          },
-          {
-            value: 100,
-            label: '100°C',
-            className: 'text-danger',
-          },
-        ]\`
-    :tooltips-format="(value) => \`\${value}°C\`"
-    :value="[-10, 40]"
-  )
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example12Code = `<template>
-  <CRangeSlider :clickable-labels="false" :labels="['Low', 'Medium', 'High']" :value="[20, 80]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example12PugCode = `<template lang="pug">
-  CRangeSlider(
-    :clickable-labels="false"
-    :labels="['Low', 'Medium', 'High']"
-    :value="[20, 80]"
-  )
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example13Code = `<template>
-  <CRangeSlider :tooltips="false" :value="[40, 60]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example13PugCode = `<template lang="pug">
-  CRangeSlider(:tooltips="false" :value="[40, 60]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example14Code = `<template>
-  <CRangeSlider
-    :max="1000"
-    :labels="[
-      {
-        value: 0,
-        label: '$0',
-      },
-      {
-        value: 250,
-        label: '$250',
-      },
-      {
-        value: 500,
-        label: '$500',
-      },
-      {
-        value: 1000,
-        label: '$1000',
-      },
-    ]"
-    :tooltips-format="(value) => \`$\${value}\`"
-    :value="[100, 350]"
-  />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example14PugCode = `<template lang="pug">
-  CRangeSlider(
-    :max="1000"
-    :labels=\`[
-          {
-            value: 0,
-            label: '$0',
-          },
-          {
-            value: 250,
-            label: '$250',
-          },
-          {
-            value: 500,
-            label: '$500',
-          },
-          {
-            value: 1000,
-            label: '$1000',
-          },
-        ]\`
-    :tooltips-format="(value) => \`$\${value}\`"
-    :value="[100, 350]"
-  )
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example15Code = `<template>
-  <CRangeSlider class="mb-3" :track="false" :value="50" />
-  <CRangeSlider class="mb-3" :track="false" :value="[50, 75]" />
-  <CRangeSlider :track="false" :value="[25, 50, 75]" />
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
-
-const example15PugCode = `<template lang="pug">
-  CRangeSlider.mb-3(:track="false" :value="50")
-  CRangeSlider.mb-3(:track="false" :value="[50, 75]")
-  CRangeSlider(:track="false" :value="[25, 50, 75]")
-</template>
-
-<script setup>
-import { CRangeSlider } from '@coreui/vue-pro'
-<\/script>`
+const ex = [
+  [`  <${c[1]} :value="[25, 75]" ${c[5]} />`, `  ${c[1]}(:value="[25, 75]" ${c[5]})`, 0],
+  [
+    `  <${c[1]} v-model="selected" ${c[5]} />\n  <div class="mt-3">${c[3]}{{ selected }}</div>`,
+    `  ${c[1]}(v-model="selected" ${c[5]})\n  div.mt-3 ${c[3]}{{ selected }}`,
+    1
+  ],
+  [`  <${c[1]} :value="50" />`, `  ${c[1]}(:value="50")`, 0],
+  [s[0].slice(1), s[1].slice(1), 0],
+  [`  <div class="d-flex">${s[2]}\n  </div>`, `  div.d-flex${s[3]}`, 0],
+  [s[4].slice(1), s[5].slice(1), 0],
+  [s[6].slice(1), s[7].slice(1), 0],
+  [s[8].slice(1), s[9].slice(1), 0],
+  [`  <${c[1]} :distance="10" :value="[50, 75]" />`, `  ${c[1]}(:distance="10" :value="[50, 75]")`, 0],
+  [`  <${c[1]} ${c[6]} :value="[30, 70]" />`, `  ${c[1]}(${c[6]} :value="[30, 70]")`, 0],
+  [
+    `  <${c[1]}\n    :min="-50"\n    :max="100"\n    :labels="${c[7]}"\n    :tooltips-format="(value) => \`\${value}°C\`"\n    :value="[-10, 40]"\n  />`,
+    `  ${c[1]}(\n    :min="-50"\n    :max="100"\n    :labels=\`${c[9](c[7])}\`\n    :tooltips-format="(value) => \`\${value}°C\`"\n    :value="[-10, 40]"\n  )`,
+    0
+  ],
+  [
+    `  <${c[1]} :clickable-labels="false" ${c[5]} :value="[20, 80]" />`,
+    `  ${c[1]}(\n    :clickable-labels="false"\n    ${c[5]}\n    :value="[20, 80]"\n  )`,
+    0
+  ],
+  [`  <${c[1]} :tooltips="false" :value="[40, 60]" />`, `  ${c[1]}(:tooltips="false" :value="[40, 60]")`, 0],
+  [
+    `  <${c[1]}\n    :max="1000"\n    :labels="${priceLabelsStr}"\n    :tooltips-format="(value) => \`$\${value}\`"\n    :value="[100, 350]"\n  />`,
+    `  ${c[1]}(\n    :max="1000"\n    :labels=\`${c[9](priceLabelsStr)}\`\n    :tooltips-format="(value) => \`$\${value}\`"\n    :value="[100, 350]"\n  )`,
+    0
+  ],
+  [s[10].slice(1), s[11].slice(1), 0]
+].map(([h, p, i]) => [c[11](h, sc[i]), c[12](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CRangeSlider',
+    name: c[1],
     props: [
       {
         name: 'ariaLabels',
@@ -576,5 +290,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

@@ -1,111 +1,63 @@
 <template>
   <h2 id="example">Example</h2>
   <h3 id="component">Component</h3>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CPopover
-      title="Popover title"
-      content="And here\’s some amazing content. It’s very engaging. Right?"
-      placement="right"
-    >
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CPopover :title="c[4]" :content="c[5]" placement="right">
       <template #toggler="{ id, on }">
-        <CButton color="danger" size="lg" :aria-describedby="id" v-on="on"
-          >Click to toggle popover</CButton
-        >
+        <CButton color="danger" size="lg" :aria-describedby="id" v-on="on">{{ c[6] }}</CButton>
       </template>
     </CPopover>
   </TestDocCard>
   <h3 id="directive">Directive</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CButton
       v-c-popover="{
-        header: 'Popover title',
-        content: 'And here\’s some amazing content. It’s very engaging. Right?',
-        placement: 'right',
+        header: c[4],
+        content: c[5],
+        placement: 'right'
       }"
       color="danger"
       size="lg"
-      >Click to toggle popover</CButton
+      >{{ c[6] }}</CButton
     >
   </TestDocCard>
   <h3 id="four-directions">Four directions</h3>
   <h4 id="four-directions-component">Component</h4>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="top">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CPopover v-for="dir in directions" :key="dir" :content="c[7]" :placement="dir">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on top</CButton>
-      </template>
-    </CPopover>
-    <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="right">
-      <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on right</CButton>
-      </template>
-    </CPopover>
-    <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="bottom">
-      <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on bottom</CButton>
-      </template>
-    </CPopover>
-    <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="left">
-      <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on left</CButton>
+        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[12](dir) }}</CButton>
       </template>
     </CPopover>
   </TestDocCard>
   <h4 id="four-directions-directive">Directive</h4>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CButton
+      v-for="dir in directions"
+      :key="dir"
       v-c-popover="{
-        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-        placement: 'top',
+        content: `${c[7]}.`,
+        placement: dir
       }"
       color="secondary"
-      >Popover on top</CButton
-    >
-    <CButton
-      v-c-popover="{
-        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-        placement: 'right',
-      }"
-      color="secondary"
-      >Popover on right</CButton
-    >
-    <CButton
-      v-c-popover="{
-        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-        placement: 'bottom',
-      }"
-      color="secondary"
-      >Popover on bottom</CButton
-    >
-    <CButton
-      v-c-popover="{
-        content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-        placement: 'left',
-      }"
-      color="secondary"
-      >Popover on left</CButton
+      >{{ c[12](dir) }}</CButton
     >
   </TestDocCard>
   <h3 id="custom-popovers">Custom popovers</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CPopover
-      content="This popover is themed via CSS variables."
-      placement="right"
-      title="Custom popover"
-      :style="customPopoverStyle"
-    >
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CPopover :content="c[9]" placement="right" :title="c[8]" :style="customPopoverStyle">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">Custom popover</CButton>
+        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[8] }}</CButton>
       </template>
     </CPopover>
   </TestDocCard>
   <h2 id="usage">Usage</h2>
   <h3 id="disabled-elements">Disabled elements</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CPopover content="Disabled popover" placement="right" :trigger="['hover', 'focus']">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CPopover :content="c[10]" placement="right" :trigger="['hover', 'focus']">
       <template #toggler="{ id, on }">
         <span class="d-inline-block" :tabindex="0" :aria-describedby="id" v-on="on">
-          <CButton color="primary" disabled>Disabled button</CButton>
+          <CButton color="primary" disabled>{{ c[11] }}</CButton>
         </span>
       </template>
     </CPopover>
@@ -120,6 +72,28 @@ import CPopover from '@/coreui/components/CPopover.vue'
 import CButton from '@/coreui/components/CButton.vue'
 import { vCPopover } from '@/coreui/directives/vcPopover.js'
 
+const directions = ['top', 'right', 'bottom', 'left']
+
+const c = [
+  'template',
+  'CPopover',
+  'CButton',
+  'v-c-popover',
+  'Popover title',
+  'And here\\’s some amazing content. It’s very engaging. Right?',
+  'Click to toggle popover',
+  'Vivamus sagittis lacus vel augue laoreet rutrum faucibus',
+  'Custom popover',
+  'This popover is themed via CSS variables.',
+  'Disabled popover',
+  'Disabled button',
+  (dir) => `Popover on ${dir}`,
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
 // example 5
 const customPopoverStyle = {
   '--cui-popover-max-width': '200px',
@@ -127,278 +101,106 @@ const customPopoverStyle = {
   '--cui-popover-header-bg': 'var(--cui-primary)',
   '--cui-popover-header-color': 'var(--cui-white)',
   '--cui-popover-body-padding-x': '1rem',
-  '--cui-popover-body-padding-y': '.5rem',
+  '--cui-popover-body-padding-y': '.5rem'
 }
 
-// ---- example code: generated verbatim from doc/popover.md; do not edit by hand ----
-const example1Code = `<template>
-  <CPopover
-    title="Popover title"
-    content="And here\\’s some amazing content. It’s very engaging. Right?"
+const styleDef = `const customPopoverStyle = {\n${Object.entries(customPopoverStyle)
+  .map(([k, v]) => `  '${k}': '${v}',`)
+  .join('\n')}\n}`
+
+const sc = [
+  c[13]([c[1], c[2]]),
+  c[13]([c[2], `vcpopover as vCPopover`]),
+  c[13]([c[1], c[2]], styleDef)
+]
+
+const s = Array(4).fill('')
+
+for (const dir of directions) {
+  s[0] += `\n  <${c[1]} content="${c[7]}" placement="${dir}">\n    <${c[0]} #toggler="{ id, on }">\n      <${c[2]} color="secondary" :aria-describedby="id" v-on="on">${c[12](dir)}</${c[2]}>\n    </${c[0]}>\n  </${c[1]}>`
+  s[1] += `\n  ${c[1]}(\n    content="${c[7]}"\n    placement="${dir}"\n  )\n    ${c[0]}(#toggler="{ id, on }")\n      ${c[2]}(color="secondary" :aria-describedby="id" v-on="on") ${c[12](dir)}`
+  s[2] += `\n  <${c[2]}\n    ${c[3]}="{\n      content: '${c[7]}.',\n      placement: '${dir}',\n    }"\n    color="secondary"\n    >${c[12](dir)}</${c[2]}\n  >`
+  s[3] += `\n  ${c[2]}(\n    ${c[3]}=\`{\n          content: '${c[7]}.',\n          placement: '${dir}',\n        }\`\n    color="secondary"\n  ) ${c[12](dir)}`
+}
+
+const ex = [
+  [
+    `  <${c[1]}
+    title="${c[4]}"
+    content="${c[5]}"
     placement="right"
   >
-    <template #toggler="{ id, on }">
-      <CButton color="danger" size="lg" :aria-describedby="id" v-on="on"
-        >Click to toggle popover</CButton
+    <${c[0]} #toggler="{ id, on }">
+      <${c[2]} color="danger" size="lg" :aria-describedby="id" v-on="on"
+        >${c[6]}</${c[2]}
       >
-    </template>
-  </CPopover>
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CPopover(title="Popover title" content="And here\\’s some amazing content. It’s very engaging. Right?" placement="right")
-    template(#toggler="{ id, on }")
-      CButton(color="danger" size="lg" :aria-describedby="id" v-on="on") Click to toggle popover
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <CButton
-    v-c-popover="{
-      header: 'Popover title',
-      content: 'And here\\’s some amazing content. It’s very engaging. Right?',
+    </${c[0]}>
+  </${c[1]}>`,
+    `  ${c[1]}(title="${c[4]}" content="${c[5]}" placement="right")
+    ${c[0]}(#toggler="{ id, on }")
+      ${c[2]}(color="danger" size="lg" :aria-describedby="id" v-on="on") ${c[6]}`,
+    0
+  ],
+  [
+    `  <${c[2]}
+    ${c[3]}="{
+      header: '${c[4]}',
+      content: '${c[5]}',
       placement: 'right',
     }"
     color="danger"
     size="lg"
-    >Click to toggle popover</CButton
-  >
-</template>
-
-<script setup>
-import { CButton, vcpopover as vCPopover } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CButton(
-    v-c-popover=\`{
-      header: 'Popover title',
-      content: 'And here\\’s some amazing content. It’s very engaging. Right?',
+    >${c[6]}</${c[2]}
+  >`,
+    `  ${c[2]}(
+    ${c[3]}=\`{
+      header: '${c[4]}',
+      content: '${c[5]}',
       placement: 'right',
     }\`
     color="danger"
     size="lg"
-  ) Click to toggle popover
-</template>
-
-<script setup>
-import { CButton, vcpopover as vCPopover } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="top">
-    <template #toggler="{ id, on }">
-      <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on top</CButton>
-    </template>
-  </CPopover>
-  <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="right">
-    <template #toggler="{ id, on }">
-      <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on right</CButton>
-    </template>
-  </CPopover>
-  <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="bottom">
-    <template #toggler="{ id, on }">
-      <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on bottom</CButton>
-    </template>
-  </CPopover>
-  <CPopover content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus" placement="left">
-    <template #toggler="{ id, on }">
-      <CButton color="secondary" :aria-describedby="id" v-on="on">Popover on left</CButton>
-    </template>
-  </CPopover>
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CPopover(
-    content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus"
-    placement="top"
-  )
-    template(#toggler="{ id, on }")
-      CButton(color="secondary" :aria-describedby="id" v-on="on") Popover on top
-  CPopover(
-    content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus"
+  ) ${c[6]}`,
+    1
+  ],
+  [s[0].slice(1), s[1].slice(1), 0],
+  [s[2].slice(1), s[3].slice(1), 1],
+  [
+    `  <${c[1]}
+    content="${c[9]}"
     placement="right"
-  )
-    template(#toggler="{ id, on }")
-      CButton(color="secondary" :aria-describedby="id" v-on="on") Popover on right
-  CPopover(
-    content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus"
-    placement="bottom"
-  )
-    template(#toggler="{ id, on }")
-      CButton(color="secondary" :aria-describedby="id" v-on="on") Popover on bottom
-  CPopover(
-    content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus"
-    placement="left"
-  )
-    template(#toggler="{ id, on }")
-      CButton(color="secondary" :aria-describedby="id" v-on="on") Popover on left
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CButton
-    v-c-popover="{
-      content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-      placement: 'top',
-    }"
-    color="secondary"
-    >Popover on top</CButton
-  >
-  <CButton
-    v-c-popover="{
-      content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-      placement: 'right',
-    }"
-    color="secondary"
-    >Popover on right</CButton
-  >
-  <CButton
-    v-c-popover="{
-      content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-      placement: 'bottom',
-    }"
-    color="secondary"
-    >Popover on bottom</CButton
-  >
-  <CButton
-    v-c-popover="{
-      content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-      placement: 'left',
-    }"
-    color="secondary"
-    >Popover on left</CButton
-  >
-</template>
-
-<script setup>
-import { CButton, vcpopover as vCPopover } from '@coreui/vue'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CButton(
-    v-c-popover=\`{
-          content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-          placement: 'top',
-        }\`
-    color="secondary"
-  ) Popover on top
-  CButton(
-    v-c-popover=\`{
-          content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-          placement: 'right',
-        }\`
-    color="secondary"
-  ) Popover on right
-  CButton(
-    v-c-popover=\`{
-          content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-          placement: 'bottom',
-        }\`
-    color="secondary"
-  ) Popover on bottom
-  CButton(
-    v-c-popover=\`{
-          content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
-          placement: 'left',
-        }\`
-    color="secondary"
-  ) Popover on left
-</template>
-
-<script setup>
-import { CButton, vcpopover as vCPopover } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CPopover
-    content="This popover is themed via CSS variables."
-    placement="right"
-    title="Custom popover"
+    title="${c[8]}"
     :style="customPopoverStyle"
   >
-    <template #toggler="{ id, on }">
-      <CButton color="secondary" :aria-describedby="id" v-on="on">Custom popover</CButton>
-    </template>
-  </CPopover>
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-const customPopoverStyle = {
-  '--cui-popover-max-width': '200px',
-  '--cui-popover-border-color': 'var(--cui-primary)',
-  '--cui-popover-header-bg': 'var(--cui-primary)',
-  '--cui-popover-header-color': 'var(--cui-white)',
-  '--cui-popover-body-padding-x': '1rem',
-  '--cui-popover-body-padding-y': '.5rem',
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CPopover(content="This popover is themed via CSS variables." placement="right" title="Custom popover" :style="customPopoverStyle")
-    template(#toggler="{ id, on }")
-      CButton(color="secondary" :aria-describedby="id" v-on="on") Custom popover
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-const customPopoverStyle = {
-  '--cui-popover-max-width': '200px',
-  '--cui-popover-border-color': 'var(--cui-primary)',
-  '--cui-popover-header-bg': 'var(--cui-primary)',
-  '--cui-popover-header-color': 'var(--cui-white)',
-  '--cui-popover-body-padding-x': '1rem',
-  '--cui-popover-body-padding-y': '.5rem',
-}
-<\/script>`
-
-const example6Code = `<template>
-  <CPopover content="Disabled popover" placement="right" :trigger="['hover', 'focus']">
-    <template #toggler="{ id, on }">
+    <${c[0]} #toggler="{ id, on }">
+      <${c[2]} color="secondary" :aria-describedby="id" v-on="on">${c[8]}</${c[2]}>
+    </${c[0]}>
+  </${c[1]}>`,
+    `  ${c[1]}(content="${c[9]}" placement="right" title="${c[8]}" :style="customPopoverStyle")
+    ${c[0]}(#toggler="{ id, on }")
+      ${c[2]}(color="secondary" :aria-describedby="id" v-on="on") ${c[8]}`,
+    2
+  ],
+  [
+    `  <${c[1]} content="${c[10]}" placement="right" :trigger="['hover', 'focus']">
+    <${c[0]} #toggler="{ id, on }">
       <span class="d-inline-block" :tabindex="0" :aria-describedby="id" v-on="on">
-        <CButton color="primary" disabled>Disabled button</CButton>
+        <${c[2]} color="primary" disabled>${c[11]}</${c[2]}>
       </span>
-    </template>
-  </CPopover>
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CPopover(content="Disabled popover" placement="right" :trigger="['hover', 'focus']")
-    template(#toggler="{ id, on }")
+    </${c[0]}>
+  </${c[1]}>`,
+    `  ${c[1]}(content="${c[10]}" placement="right" :trigger="['hover', 'focus']")
+    ${c[0]}(#toggler="{ id, on }")
       span.d-inline-block(:tabindex="0" :aria-describedby="id" v-on="on")
-        CButton(color="primary" disabled) Disabled button
-</template>
-
-<script setup>
-import { CPopover, CButton } from '@coreui/vue'
-<\/script>`
+        ${c[2]}(color="primary" disabled) ${c[11]}`,
+    0
+  ]
+].map(([h, p, i]) => [c[14](h, sc[i]), c[15](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CPopover',
+    name: c[1],
     note: '此元件設定 inheritAttrs: false，class、style 等原生屬性會套用在 .popover 元素（預設傳送到 container），而不是觸發元素。觸發元素需放在 toggler slot，並自行綁定 slot 提供的 on 事件。placement、offset、fallbackPlacements、popperConfig、delay 只在元件建立時讀取一次，之後變更不會生效。',
     props: [
       { name: 'animation', type: 'boolean', default: 'true', desc: '是否加上 fade 淡入淡出動畫。' },
@@ -461,7 +263,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'v-c-popover',
+    name: c[3],
     props: [
       {
         name: 'value',
@@ -487,5 +289,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

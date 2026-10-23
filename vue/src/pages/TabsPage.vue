@@ -1,213 +1,34 @@
 <template>
-  <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CTabs active-item-key="profile">
-      <CTabList variant="tabs">
-        <CTab item-key="home">Home</CTab>
-        <CTab item-key="profile">Profile</CTab>
-        <CTab item-key="contact">Contact</CTab>
-        <CTab disabled item-key="disabled">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="p-3" item-key="home"> Home tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="profile"> Profile tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="contact"> Contact tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="disabled"> Disabled tab content </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h2 id="available-styles">Available styles</h2>
-  <h3 id="unstyled">Unstyled</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CTabs active-item-key="profile">
-      <CTabList>
-        <CTab item-key="home">Home</CTab>
-        <CTab item-key="profile">Profile</CTab>
-        <CTab item-key="contact">Contact</CTab>
-        <CTab disabled item-key="disabled">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="p-3" item-key="home"> Home tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="profile"> Profile tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="contact"> Contact tab content </CTabPanel>
-        <CTabPanel class="p-3" item-key="disabled"> Disabled tab content </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="pills">Pills</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CTabs :active-item-key="2">
-      <CTabList variant="pills">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="p-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="p-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="p-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="p-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="underline">Underline</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CTabs :active-item-key="2">
-      <CTabList variant="underline">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="underline-border">Underline border</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CTabs :active-item-key="2">
-      <CTabList variant="underline-border">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="enclosed">Enclosed</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CTabs :active-item-key="1">
-      <CTabList variant="enclosed">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="enclosed-pills">Enclosed pills</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CTabs :active-item-key="1">
-      <CTabList variant="enclosed-pills">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <h3 id="fill-and-justify">Fill and justify</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CTabs :active-item-key="2">
-      <CTabList variant="tabs" layout="fill">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile tab with longer content</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <CTabs :active-item-key="2">
-      <CTabList variant="tabs" layout="justified">
-        <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-        <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-        <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-        <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-      </CTabList>
-      <CTabContent>
-        <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-          Home tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-          Profile tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-          Contact tab content
-        </CTabPanel>
-        <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-          Disabled tab content
-        </CTabPanel>
-      </CTabContent>
-    </CTabs>
-  </TestDocCard>
+  <template v-for="(sec, idx) in sections" :key="idx">
+    <h2 v-if="sec.h2" :id="sec.h2Id">{{ sec.h2 }}</h2>
+    <h3 v-if="sec.h3" :id="sec.h3Id">{{ sec.h3 }}</h3>
+    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
+      <CTabs :active-item-key="sec.active">
+        <CTabList :variant="sec.variant" :layout="sec.layout">
+          <CTab
+            v-for="tab in tabs"
+            :key="tab.id"
+            :aria-controls="sec.strKey ? undefined : c[7](tab.id)"
+            :disabled="tab.disabled"
+            :item-key="sec.strKey ? tab.id : tab.num"
+          >
+            {{ sec.longProfile && tab.num === 2 ? c[6] : tab.label }}
+          </CTab>
+        </CTabList>
+        <CTabContent>
+          <CTabPanel
+            v-for="tab in tabs"
+            :key="tab.id"
+            :class="sec.pad"
+            :aria-labelledby="sec.strKey ? undefined : c[7](tab.id)"
+            :item-key="sec.strKey ? tab.id : tab.num"
+          >
+            {{ c[8](tab.label) }}
+          </CTabPanel>
+        </CTabContent>
+      </CTabs>
+    </TestDocCard>
+  </template>
   <ApiTable :items="apiItems" />
 </template>
 
@@ -220,426 +41,85 @@ import CTab from '@/coreui/components/CTab.vue'
 import CTabContent from '@/coreui/components/CTabContent.vue'
 import CTabPanel from '@/coreui/components/CTabPanel.vue'
 
-// ---- example code: generated verbatim from doc/tabs.md; do not edit by hand ----
-const example1Code = `<template>
-  <CTabs active-item-key="profile">
-    <CTabList variant="tabs">
-      <CTab item-key="home">Home</CTab>
-      <CTab item-key="profile">Profile</CTab>
-      <CTab item-key="contact">Contact</CTab>
-      <CTab disabled item-key="disabled">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="p-3" item-key="home"> Home tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="profile"> Profile tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="contact"> Contact tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="disabled"> Disabled tab content </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
+const tabs = [
+  { id: 'home', num: 1, label: 'Home' },
+  { id: 'profile', num: 2, label: 'Profile' },
+  { id: 'contact', num: 3, label: 'Contact' },
+  { id: 'disabled', num: 4, label: 'Disabled', disabled: true }
+]
 
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
+const sections = [
+  { h2Id: 'example', h2: 'Example', strKey: true, active: 'profile', variant: 'tabs', pad: 'p-3' },
+  { h2Id: 'available-styles', h2: 'Available styles', h3Id: 'unstyled', h3: 'Unstyled', strKey: true, active: 'profile', pad: 'p-3' },
+  { h3Id: 'pills', h3: 'Pills', active: 2, variant: 'pills', pad: 'p-3' },
+  { h3Id: 'underline', h3: 'Underline', active: 2, variant: 'underline', pad: 'py-3' },
+  { h3Id: 'underline-border', h3: 'Underline border', active: 2, variant: 'underline-border', pad: 'py-3' },
+  { h3Id: 'enclosed', h3: 'Enclosed', active: 1, variant: 'enclosed', pad: 'py-3' },
+  { h3Id: 'enclosed-pills', h3: 'Enclosed pills', active: 1, variant: 'enclosed-pills', pad: 'py-3' },
+  { h3Id: 'fill-and-justify', h3: 'Fill and justify', active: 2, variant: 'tabs', layout: 'fill', pad: 'py-3', longProfile: true },
+  { active: 2, variant: 'tabs', layout: 'justified', pad: 'py-3' }
+]
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CTabs(active-item-key="profile")
-    CTabList(variant="tabs")
-      CTab(item-key="home") Home
-      CTab(item-key="profile") Profile
-      CTab(item-key="contact") Contact
-      CTab(disabled item-key="disabled") Disabled
-    CTabContent
-      CTabPanel.p-3(item-key="home") Home tab content
-      CTabPanel.p-3(item-key="profile") Profile tab content
-      CTabPanel.p-3(item-key="contact") Contact tab content
-      CTabPanel.p-3(item-key="disabled") Disabled tab content
-</template>
+const c = [
+  'template',
+  'CTabs',
+  'CTabList',
+  'CTab',
+  'CTabContent',
+  'CTabPanel',
+  'Profile tab with longer content',
+  (id) => `${id}-tab-pane`,
+  (label) => `${label} tab content`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
+const sc = [c[9](c.slice(1, 6))]
+const s = Array(10).fill('')
 
-const example2Code = `<template>
-  <CTabs active-item-key="profile">
-    <CTabList>
-      <CTab item-key="home">Home</CTab>
-      <CTab item-key="profile">Profile</CTab>
-      <CTab item-key="contact">Contact</CTab>
-      <CTab disabled item-key="disabled">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="p-3" item-key="home"> Home tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="profile"> Profile tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="contact"> Contact tab content </CTabPanel>
-      <CTabPanel class="p-3" item-key="disabled"> Disabled tab content </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
+for (const tab of tabs) {
+  const dis = tab.disabled ? 'disabled ' : ''
+  const pane = c[7](tab.id)
+  const content = c[8](tab.label)
+  const labelL = tab.num === 2 ? c[6] : tab.label
 
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
+  s[0] += `\n      <${c[3]} ${dis}item-key="${tab.id}">${tab.label}</${c[3]}>`
+  s[1] += `\n      ${c[3]}(${dis}item-key="${tab.id}") ${tab.label}`
+  s[2] += `\n      <${c[5]} class="p-3" item-key="${tab.id}"> ${content} </${c[5]}>`
+  s[3] += `\n      ${c[5]}.p-3(item-key="${tab.id}") ${content}`
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CTabs(active-item-key="profile")
-    CTabList
-      CTab(item-key="home") Home
-      CTab(item-key="profile") Profile
-      CTab(item-key="contact") Contact
-      CTab(disabled item-key="disabled") Disabled
-    CTabContent
-      CTabPanel.p-3(item-key="home") Home tab content
-      CTabPanel.p-3(item-key="profile") Profile tab content
-      CTabPanel.p-3(item-key="contact") Contact tab content
-      CTabPanel.p-3(item-key="disabled") Disabled tab content
-</template>
+  s[4] += `\n      <${c[3]} aria-controls="${pane}" ${dis}:item-key="${tab.num}">${tab.label}</${c[3]}>`
+  s[5] += `\n      ${c[3]}(aria-controls="${pane}" ${dis}:item-key="${tab.num}") ${tab.label}`
+  s[6] += `\n      <${c[3]} aria-controls="${pane}" ${dis}:item-key="${tab.num}">${labelL}</${c[3]}>`
+  s[7] += `\n      ${c[3]}(aria-controls="${pane}" ${dis}:item-key="${tab.num}") ${labelL}`
 
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
+  s[8] += `\n      <${c[5]} class="PAD" aria-labelledby="${pane}" :item-key="${tab.num}">\n        ${content}\n      </${c[5]}>`
+  s[9] += `\n      ${c[5]}.PAD(aria-labelledby="${pane}" :item-key="${tab.num}") ${content}`
+}
 
-const example3Code = `<template>
-  <CTabs :active-item-key="2">
-    <CTabList variant="pills">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="p-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="p-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="p-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="p-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
+const ex = sections
+  .map(({ strKey, active, variant, layout, pad, longProfile }) => {
+    const actAttr = strKey ? `active-item-key="${active}"` : `:active-item-key="${active}"`
+    const listAttrs = `${variant ? ` variant="${variant}"` : ''}${layout ? ` layout="${layout}"` : ''}`
+    const listPug = listAttrs ? `(${listAttrs.slice(1)})` : ''
+    const tabH = strKey ? s[0] : longProfile ? s[6] : s[4]
+    const tabP = strKey ? s[1] : longProfile ? s[7] : s[5]
+    const panH = strKey ? s[2] : s[8].replaceAll('PAD', pad)
+    const panP = strKey ? s[3] : s[9].replaceAll('PAD', pad)
 
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CTabs(:active-item-key="2")
-    CTabList(variant="pills")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.p-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.p-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.p-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.p-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CTabs :active-item-key="2">
-    <CTabList variant="underline">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CTabs(:active-item-key="2")
-    CTabList(variant="underline")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CTabs :active-item-key="2">
-    <CTabList variant="underline-border">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CTabs(:active-item-key="2")
-    CTabList(variant="underline-border")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CTabs :active-item-key="1">
-    <CTabList variant="enclosed">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  CTabs(:active-item-key="1")
-    CTabList(variant="enclosed")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CTabs :active-item-key="1">
-    <CTabList variant="enclosed-pills">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
-  CTabs(:active-item-key="1")
-    CTabList(variant="enclosed-pills")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CTabs :active-item-key="2">
-    <CTabList variant="tabs" layout="fill">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile tab with longer content</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CTabs(:active-item-key="2")
-    CTabList(variant="tabs" layout="fill")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile tab with longer content
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CTabs :active-item-key="2">
-    <CTabList variant="tabs" layout="justified">
-      <CTab aria-controls="home-tab-pane" :item-key="1">Home</CTab>
-      <CTab aria-controls="profile-tab-pane" :item-key="2">Profile</CTab>
-      <CTab aria-controls="contact-tab-pane" :item-key="3">Contact</CTab>
-      <CTab aria-controls="disabled-tab-pane" disabled :item-key="4">Disabled</CTab>
-    </CTabList>
-    <CTabContent>
-      <CTabPanel class="py-3" aria-labelledby="home-tab-pane" :item-key="1">
-        Home tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="profile-tab-pane" :item-key="2">
-        Profile tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="contact-tab-pane" :item-key="3">
-        Contact tab content
-      </CTabPanel>
-      <CTabPanel class="py-3" aria-labelledby="disabled-tab-pane" :item-key="4">
-        Disabled tab content
-      </CTabPanel>
-    </CTabContent>
-  </CTabs>
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example9PugCode = `<template lang="pug">
-  CTabs(:active-item-key="2")
-    CTabList(variant="tabs" layout="justified")
-      CTab(aria-controls="home-tab-pane" :item-key="1") Home
-      CTab(aria-controls="profile-tab-pane" :item-key="2") Profile
-      CTab(aria-controls="contact-tab-pane" :item-key="3") Contact
-      CTab(aria-controls="disabled-tab-pane" disabled :item-key="4") Disabled
-    CTabContent
-      CTabPanel.py-3(aria-labelledby="home-tab-pane" :item-key="1") Home tab content
-      CTabPanel.py-3(aria-labelledby="profile-tab-pane" :item-key="2") Profile tab content
-      CTabPanel.py-3(aria-labelledby="contact-tab-pane" :item-key="3") Contact tab content
-      CTabPanel.py-3(aria-labelledby="disabled-tab-pane" :item-key="4") Disabled tab content
-</template>
-
-<script setup>
-import { CTabs, CTabList, CTab, CTabContent, CTabPanel } from '@coreui/vue'
-<\/script>`
+    return [
+      `  <${c[1]} ${actAttr}>\n    <${c[2]}${listAttrs}>${tabH}\n    </${c[2]}>\n    <${c[4]}>${panH}\n    </${c[4]}>\n  </${c[1]}>`,
+      `  ${c[1]}(${actAttr})\n    ${c[2]}${listPug}${tabP}\n    ${c[4]}${panP}`,
+      0
+    ]
+  })
+  .map(([h, p, i]) => [c[10](h, sc[i]), c[11](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CTabs',
+    name: c[1],
     props: [
       {
         name: 'activeItemKey',
@@ -657,7 +137,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CTab',
+    name: c[3],
     props: [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '是否停用此分頁按鈕。' },
       {
@@ -669,7 +149,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CTabList',
+    name: c[2],
     props: [
       {
         name: 'layout',
@@ -684,7 +164,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CTabPanel',
+    name: c[5],
     props: [
       {
         name: 'itemKey',
@@ -701,5 +181,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

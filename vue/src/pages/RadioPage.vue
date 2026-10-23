@@ -1,188 +1,115 @@
 <template>
   <h2 id="radios">Radios</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CFormCheck id="flexRadioDefault1" type="radio" name="flexRadioDefault" label="Default radio" />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormCheck
-      id="flexRadioDefault2"
-      type="radio"
+      v-for="item in defaultRadios"
+      :id="item.id"
+      :key="item.id"
+      :type="c[2]"
       name="flexRadioDefault"
-      label="Checked radio"
-      checked
+      :label="item.label"
+      :checked="item.checked"
     />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CFormCheck id="flexRadioVModel1" v-model="picked" type="radio" inline label="One" value="One" />
-    <CFormCheck id="flexRadioVModel2" v-model="picked" type="radio" inline label="Two" value="Two" />
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CFormCheck
-      id="flexRadioVModel3"
+      v-for="(val, idx) in vModelRadios"
+      :id="`flexRadioVModel${idx + 1}`"
+      :key="val"
       v-model="picked"
-      type="radio"
+      :type="c[2]"
       inline
-      label="Three"
-      value="Three"
-    />
-    <CFormCheck
-      id="flexRadioVModel4"
-      v-model="picked"
-      type="radio"
-      inline
-      label="Four"
-      value="Four"
-    />
-    <CFormCheck
-      id="flexRadioVModel5"
-      v-model="picked"
-      type="radio"
-      inline
-      label="Five"
-      value="Five"
+      :label="val"
+      :value="val"
     />
     <div>Picked: {{ picked }}</div>
   </TestDocCard>
   <h3 id="disabled">Disabled</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CFormCheck
-      id="flexRadioDisabled"
-      type="radio"
+      v-for="item in disabledRadios"
+      :id="item.id"
+      :key="item.id"
+      :type="c[2]"
       name="flexRadioDisabled"
-      label="Disabled radio"
-      disabled
-    />
-    <CFormCheck
-      id="flexRadioCheckedDisabled"
-      type="radio"
-      name="flexRadioDisabled"
-      label="Disabled checked radio"
-      checked
+      :label="item.label"
+      :checked="item.checked"
       disabled
     />
   </TestDocCard>
   <h2 id="default-stacked">Default (stacked)</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CFormCheck
-      id="exampleRadios1"
-      type="radio"
+      v-for="item in stackedRadios"
+      :id="item.id"
+      :key="item.id"
+      :type="c[2]"
       name="exampleRadios"
-      value="option1"
-      label="Default radio"
-      checked
-    />
-    <CFormCheck
-      id="exampleRadios2"
-      type="radio"
-      name="exampleRadios"
-      value="option2"
-      label="Second default radio"
-    />
-    <CFormCheck
-      id="exampleRadios3"
-      type="radio"
-      name="exampleRadios"
-      value="option3"
-      label="Disabled radio"
-      disabled
+      :value="item.value"
+      :label="item.label"
+      :checked="item.checked"
+      :disabled="item.disabled"
     />
   </TestDocCard>
   <h2 id="inline">Inline</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <CFormCheck
-      id="inlineCheckbox1"
+      v-for="item in inlineRadios"
+      :id="item.id"
+      :key="item.id"
       inline
-      type="radio"
+      :type="c[2]"
       name="inlineRadioOptions"
-      value="option1"
-      label="1"
-    />
-    <CFormCheck
-      id="inlineCheckbox2"
-      inline
-      type="radio"
-      name="inlineRadioOptions"
-      value="option2"
-      label="2"
-    />
-    <CFormCheck
-      id="inlineCheckbox3"
-      inline
-      type="radio"
-      name="inlineRadioOptions"
-      value="option3"
-      label="3 (disabled)"
-      disabled
+      :value="item.value"
+      :label="item.label"
+      :disabled="item.disabled"
     />
   </TestDocCard>
   <h2 id="reverse">Reverse</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CFormCheck id="reverseOption1" reverse type="radio" value="option1" label="Reverse radio" />
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <CFormCheck
-      id="reverseOption2"
+      v-for="item in reverseRadios"
+      :id="item.id"
+      :key="item.id"
       reverse
-      type="radio"
-      value="option2"
-      label="Disabled reverse radio"
-      disabled
+      :type="c[2]"
+      :value="item.value"
+      :label="item.label"
+      :disabled="item.disabled"
     />
   </TestDocCard>
   <h2 id="without-labels">Without labels</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CFormCheck id="radioNoLabel" type="radio" name="radioNoLabel" value="" aria-label="..." />
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CFormCheck id="radioNoLabel" :type="c[2]" name="radioNoLabel" value="" aria-label="..." />
   </TestDocCard>
   <h2 id="toggle-buttons">Toggle buttons</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
     <CFormCheck
-      id="option1"
+      v-for="item in toggleRadios"
+      :id="item.id"
+      :key="item.id"
       :button="{ color: 'secondary' }"
-      type="radio"
+      :type="c[2]"
       name="options"
       autocomplete="off"
-      label="Checked"
-      checked
-    />
-    <CFormCheck
-      id="option2"
-      :button="{ color: 'secondary' }"
-      type="radio"
-      name="options"
-      autocomplete="off"
-      label="Radio"
-    />
-    <CFormCheck
-      id="option3"
-      :button="{ color: 'secondary' }"
-      type="radio"
-      name="options"
-      autocomplete="off"
-      label="Radio"
-      disabled
-    />
-    <CFormCheck
-      id="option4"
-      :button="{ color: 'secondary' }"
-      type="radio"
-      name="options"
-      autocomplete="off"
-      label="Radio"
+      :label="item.label"
+      :checked="item.checked"
+      :disabled="item.disabled"
     />
   </TestDocCard>
   <h3 id="outlined-styles">Outlined styles</h3>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
     <CFormCheck
-      id="success-outlined"
-      :button="{ color: 'success', variant: 'outline' }"
-      type="radio"
+      v-for="item in outlinedRadios"
+      :id="item.id"
+      :key="item.id"
+      :button="{ color: item.color, variant: 'outline' }"
+      :type="c[2]"
       name="options-outlined"
       autocomplete="off"
-      label="Radio"
-      checked
-    />
-    <CFormCheck
-      id="danger-outlined"
-      :button="{ color: 'danger', variant: 'outline' }"
-      type="radio"
-      name="options-outlined"
-      autocomplete="off"
-      label="Radio"
+      :label="c[11]"
+      :checked="item.checked"
     />
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -197,423 +124,155 @@ import CFormCheck from '@/coreui/components/CFormCheck.vue'
 // example 2
 const picked = ref('Four')
 
-// ---- example code: generated verbatim from doc/radio.md; do not edit by hand ----
-const example1Code = `<template>
-  <CFormCheck id="flexRadioDefault1" type="radio" name="flexRadioDefault" label="Default radio" />
-  <CFormCheck
-    id="flexRadioDefault2"
-    type="radio"
-    name="flexRadioDefault"
-    label="Checked radio"
-    checked
-  />
-</template>
+const c = [
+  'template',
+  'CFormCheck',
+  'radio',
+  'Default radio',
+  'Checked radio',
+  'Disabled radio',
+  'Disabled checked radio',
+  'Second default radio',
+  'Reverse radio',
+  'Disabled reverse radio',
+  'Checked',
+  'Radio',
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const defaultRadios = [
+  { id: 'flexRadioDefault1', label: c[3] },
+  { id: 'flexRadioDefault2', label: c[4], checked: true }
+]
 
-const example1PugCode = `<template lang="pug">
-  CFormCheck#flexRadioDefault1(type="radio" name="flexRadioDefault" label="Default radio")
-  CFormCheck#flexRadioDefault2(
-    type="radio"
-    name="flexRadioDefault"
-    label="Checked radio"
-    checked
-  )
-</template>
+const vModelRadios = ['One', 'Two', 'Three', 'Four', 'Five']
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const disabledRadios = [
+  { id: 'flexRadioDisabled', label: c[5] },
+  { id: 'flexRadioCheckedDisabled', label: c[6], checked: true }
+]
 
-const example2Code = `<template>
-  <CFormCheck id="flexRadioVModel1" v-model="picked" type="radio" inline label="One" value="One" />
-  <CFormCheck id="flexRadioVModel2" v-model="picked" type="radio" inline label="Two" value="Two" />
-  <CFormCheck
-    id="flexRadioVModel3"
-    v-model="picked"
-    type="radio"
-    inline
-    label="Three"
-    value="Three"
-  />
-  <CFormCheck
-    id="flexRadioVModel4"
-    v-model="picked"
-    type="radio"
-    inline
-    label="Four"
-    value="Four"
-  />
-  <CFormCheck
-    id="flexRadioVModel5"
-    v-model="picked"
-    type="radio"
-    inline
-    label="Five"
-    value="Five"
-  />
-  <div>Picked: {{ picked }}</div>
-</template>
+const stackedRadios = [
+  { id: 'exampleRadios1', value: 'option1', label: c[3], checked: true },
+  { id: 'exampleRadios2', value: 'option2', label: c[7] },
+  { id: 'exampleRadios3', value: 'option3', label: c[5], disabled: true }
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const picked = ref('Four')
-<\/script>`
+const inlineRadios = [
+  { id: 'inlineCheckbox1', value: 'option1', label: '1' },
+  { id: 'inlineCheckbox2', value: 'option2', label: '2' },
+  { id: 'inlineCheckbox3', value: 'option3', label: '3 (disabled)', disabled: true }
+]
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CFormCheck#flexRadioVModel1(v-model="picked" type="radio" inline label="One" value="One")
-  CFormCheck#flexRadioVModel2(v-model="picked" type="radio" inline label="Two" value="Two")
-  CFormCheck#flexRadioVModel3(v-model="picked" type="radio" inline label="Three" value="Three")
-  CFormCheck#flexRadioVModel4(v-model="picked" type="radio" inline label="Four" value="Four")
-  CFormCheck#flexRadioVModel5(v-model="picked" type="radio" inline label="Five" value="Five")
-  div Picked: {{ picked }}
-</template>
+const reverseRadios = [
+  { id: 'reverseOption1', value: 'option1', label: c[8] },
+  { id: 'reverseOption2', value: 'option2', label: c[9], disabled: true }
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-import { ref } from 'vue'
-const picked = ref('Four')
-<\/script>`
+const toggleRadios = [
+  { id: 'option1', label: c[10], checked: true },
+  { id: 'option2', label: c[11] },
+  { id: 'option3', label: c[11], disabled: true },
+  { id: 'option4', label: c[11] }
+]
 
-const example3Code = `<template>
-  <CFormCheck
-    id="flexRadioDisabled"
-    type="radio"
-    name="flexRadioDisabled"
-    label="Disabled radio"
-    disabled
-  />
-  <CFormCheck
-    id="flexRadioCheckedDisabled"
-    type="radio"
-    name="flexRadioDisabled"
-    label="Disabled checked radio"
-    checked
-    disabled
-  />
-</template>
+const outlinedRadios = [
+  { id: 'success-outlined', color: 'success', checked: true },
+  { id: 'danger-outlined', color: 'danger' }
+]
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const sc = [
+  c[12]([c[1]]),
+  c[12]([c[1]], "import { ref } from 'vue'\nconst picked = ref('Four')")
+]
 
-const example3PugCode = `<template lang="pug">
-  CFormCheck#flexRadioDisabled(
-    type="radio"
-    name="flexRadioDisabled"
-    label="Disabled radio"
-    disabled
-  )
-  CFormCheck#flexRadioCheckedDisabled(
-    type="radio"
-    name="flexRadioDisabled"
-    label="Disabled checked radio"
-    checked
-    disabled
-  )
-</template>
+const s = Array(16).fill('')
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const { id, label, checked } of defaultRadios) {
+  if (checked) {
+    s[0] += `\n  <${c[1]}\n    id="${id}"\n    type="${c[2]}"\n    name="flexRadioDefault"\n    label="${label}"\n    checked\n  />`
+    s[1] += `\n  ${c[1]}#${id}(\n    type="${c[2]}"\n    name="flexRadioDefault"\n    label="${label}"\n    checked\n  )`
+  } else {
+    s[0] += `\n  <${c[1]} id="${id}" type="${c[2]}" name="flexRadioDefault" label="${label}" />`
+    s[1] += `\n  ${c[1]}#${id}(type="${c[2]}" name="flexRadioDefault" label="${label}")`
+  }
+}
 
-const example4Code = `<template>
-  <CFormCheck
-    id="exampleRadios1"
-    type="radio"
-    name="exampleRadios"
-    value="option1"
-    label="Default radio"
-    checked
-  />
-  <CFormCheck
-    id="exampleRadios2"
-    type="radio"
-    name="exampleRadios"
-    value="option2"
-    label="Second default radio"
-  />
-  <CFormCheck
-    id="exampleRadios3"
-    type="radio"
-    name="exampleRadios"
-    value="option3"
-    label="Disabled radio"
-    disabled
-  />
-</template>
+for (const [idx, val] of vModelRadios.entries()) {
+  const id = `flexRadioVModel${idx + 1}`
+  if (idx < 2) {
+    s[2] += `\n  <${c[1]} id="${id}" v-model="picked" type="${c[2]}" inline label="${val}" value="${val}" />`
+  } else {
+    s[2] += `\n  <${c[1]}\n    id="${id}"\n    v-model="picked"\n    type="${c[2]}"\n    inline\n    label="${val}"\n    value="${val}"\n  />`
+  }
+  s[3] += `\n  ${c[1]}#${id}(v-model="picked" type="${c[2]}" inline label="${val}" value="${val}")`
+}
+s[2] += '\n  <div>Picked: {{ picked }}</div>'
+s[3] += '\n  div Picked: {{ picked }}'
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const { id, label, checked } of disabledRadios) {
+  const chk = checked ? '\n    checked' : ''
+  s[4] += `\n  <${c[1]}\n    id="${id}"\n    type="${c[2]}"\n    name="flexRadioDisabled"\n    label="${label}"${chk}\n    disabled\n  />`
+  s[5] += `\n  ${c[1]}#${id}(\n    type="${c[2]}"\n    name="flexRadioDisabled"\n    label="${label}"${chk}\n    disabled\n  )`
+}
 
-const example4PugCode = `<template lang="pug">
-  CFormCheck#exampleRadios1(
-    type="radio"
-    name="exampleRadios"
-    value="option1"
-    label="Default radio"
-    checked
-  )
-  CFormCheck#exampleRadios2(
-    type="radio"
-    name="exampleRadios"
-    value="option2"
-    label="Second default radio"
-  )
-  CFormCheck#exampleRadios3(
-    type="radio"
-    name="exampleRadios"
-    value="option3"
-    label="Disabled radio"
-    disabled
-  )
-</template>
+for (const { id, value, label, checked, disabled } of stackedRadios) {
+  const extra = `${checked ? '\n    checked' : ''}${disabled ? '\n    disabled' : ''}`
+  s[6] += `\n  <${c[1]}\n    id="${id}"\n    type="${c[2]}"\n    name="exampleRadios"\n    value="${value}"\n    label="${label}"${extra}\n  />`
+  s[7] += `\n  ${c[1]}#${id}(\n    type="${c[2]}"\n    name="exampleRadios"\n    value="${value}"\n    label="${label}"${extra}\n  )`
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const { id, value, label, disabled } of inlineRadios) {
+  const dis = disabled ? '\n    disabled' : ''
+  s[8] += `\n  <${c[1]}\n    id="${id}"\n    inline\n    type="${c[2]}"\n    name="inlineRadioOptions"\n    value="${value}"\n    label="${label}"${dis}\n  />`
+  s[9] += `\n  ${c[1]}#${id}(\n    inline\n    type="${c[2]}"\n    name="inlineRadioOptions"\n    value="${value}"\n    label="${label}"${dis}\n  )`
+}
 
-const example5Code = `<template>
-  <CFormCheck
-    id="inlineCheckbox1"
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option1"
-    label="1"
-  />
-  <CFormCheck
-    id="inlineCheckbox2"
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option2"
-    label="2"
-  />
-  <CFormCheck
-    id="inlineCheckbox3"
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option3"
-    label="3 (disabled)"
-    disabled
-  />
-</template>
+for (const { id, value, label, disabled } of reverseRadios) {
+  if (disabled) {
+    s[10] += `\n  <${c[1]}\n    id="${id}"\n    reverse\n    type="${c[2]}"\n    value="${value}"\n    label="${label}"\n    disabled\n  />`
+    s[11] += `\n  ${c[1]}#${id}(\n    reverse\n    type="${c[2]}"\n    value="${value}"\n    label="${label}"\n    disabled\n  )`
+  } else {
+    s[10] += `\n  <${c[1]} id="${id}" reverse type="${c[2]}" value="${value}" label="${label}" />`
+    s[11] += `\n  ${c[1]}#${id}(reverse type="${c[2]}" value="${value}" label="${label}")`
+  }
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+for (const { id, label, checked, disabled } of toggleRadios) {
+  const extra = `${checked ? '\n    checked' : ''}${disabled ? '\n    disabled' : ''}`
+  s[12] += `\n  <${c[1]}\n    id="${id}"\n    :button="{ color: 'secondary' }"\n    type="${c[2]}"\n    name="options"\n    autocomplete="off"\n    label="${label}"${extra}\n  />`
+  s[13] += `\n  ${c[1]}#${id}(\n    :button="{ color: 'secondary' }"\n    type="${c[2]}"\n    name="options"\n    autocomplete="off"\n    label="${label}"${extra}\n  )`
+}
 
-const example5PugCode = `<template lang="pug">
-  CFormCheck#inlineCheckbox1(
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option1"
-    label="1"
-  )
-  CFormCheck#inlineCheckbox2(
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option2"
-    label="2"
-  )
-  CFormCheck#inlineCheckbox3(
-    inline
-    type="radio"
-    name="inlineRadioOptions"
-    value="option3"
-    label="3 (disabled)"
-    disabled
-  )
-</template>
+for (const { id, color, checked } of outlinedRadios) {
+  const chk = checked ? '\n    checked' : ''
+  s[14] += `\n  <${c[1]}\n    id="${id}"\n    :button="{ color: '${color}', variant: 'outline' }"\n    type="${c[2]}"\n    name="options-outlined"\n    autocomplete="off"\n    label="${c[11]}"${chk}\n  />`
+  s[15] += `\n  ${c[1]}#${id}(\n    :button="{ color: '${color}', variant: 'outline' }"\n    type="${c[2]}"\n    name="options-outlined"\n    autocomplete="off"\n    label="${c[11]}"${chk}\n  )`
+}
 
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CFormCheck id="reverseOption1" reverse type="radio" value="option1" label="Reverse radio" />
-  <CFormCheck
-    id="reverseOption2"
-    reverse
-    type="radio"
-    value="option2"
-    label="Disabled reverse radio"
-    disabled
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CFormCheck#reverseOption1(reverse type="radio" value="option1" label="Reverse radio")
-  CFormCheck#reverseOption2(
-    reverse
-    type="radio"
-    value="option2"
-    label="Disabled reverse radio"
-    disabled
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example7Code = `<template>
-  <CFormCheck id="radioNoLabel" type="radio" name="radioNoLabel" value="" aria-label="..." />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example7PugCode = `<template lang="pug">
-  CFormCheck#radioNoLabel(type="radio" name="radioNoLabel" value="" aria-label="...")
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CFormCheck
-    id="option1"
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Checked"
-    checked
-  />
-  <CFormCheck
-    id="option2"
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-  />
-  <CFormCheck
-    id="option3"
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-    disabled
-  />
-  <CFormCheck
-    id="option4"
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example8PugCode = `<template lang="pug">
-  CFormCheck#option1(
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Checked"
-    checked
-  )
-  CFormCheck#option2(
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-  )
-  CFormCheck#option3(
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-    disabled
-  )
-  CFormCheck#option4(
-    :button="{ color: 'secondary' }"
-    type="radio"
-    name="options"
-    autocomplete="off"
-    label="Radio"
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example9Code = `<template>
-  <CFormCheck
-    id="success-outlined"
-    :button="{ color: 'success', variant: 'outline' }"
-    type="radio"
-    name="options-outlined"
-    autocomplete="off"
-    label="Radio"
-    checked
-  />
-  <CFormCheck
-    id="danger-outlined"
-    :button="{ color: 'danger', variant: 'outline' }"
-    type="radio"
-    name="options-outlined"
-    autocomplete="off"
-    label="Radio"
-  />
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
-
-const example9PugCode = `<template lang="pug">
-  CFormCheck#success-outlined(
-    :button="{ color: 'success', variant: 'outline' }"
-    type="radio"
-    name="options-outlined"
-    autocomplete="off"
-    label="Radio"
-    checked
-  )
-  CFormCheck#danger-outlined(
-    :button="{ color: 'danger', variant: 'outline' }"
-    type="radio"
-    name="options-outlined"
-    autocomplete="off"
-    label="Radio"
-  )
-</template>
-
-<script setup>
-import { CFormCheck } from '@coreui/vue'
-<\/script>`
+const ex = [
+  [s[0].slice(1), s[1].slice(1), 0],
+  [s[2].slice(1), s[3].slice(1), 1],
+  [s[4].slice(1), s[5].slice(1), 0],
+  [s[6].slice(1), s[7].slice(1), 0],
+  [s[8].slice(1), s[9].slice(1), 0],
+  [s[10].slice(1), s[11].slice(1), 0],
+  [
+    `  <${c[1]} id="radioNoLabel" type="${c[2]}" name="radioNoLabel" value="" aria-label="..." />`,
+    `  ${c[1]}#radioNoLabel(type="${c[2]}" name="radioNoLabel" value="" aria-label="...")`,
+    0
+  ],
+  [s[12].slice(1), s[13].slice(1), 0],
+  [s[14].slice(1), s[15].slice(1), 0]
+].map(([h, p, i]) => [c[13](h, sc[i]), c[14](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CFormCheck',
+    name: c[1],
     note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled、style 等）套用在 <input>；class 例外，會套在外層容器（有 label 時為 div.form-check，hitArea 為 full 時為 <label>），沒有 label 或使用 button 時 class 不會生效。',
     props: [
       {
@@ -695,8 +354,7 @@ const apiItems = [
     events: [
       { name: 'change', args: '(event: Event)', desc: 'input 的 change 事件，先於 update:modelValue 觸發。' }
     ],
-    slots: [ { name: 'label', desc: '自訂標籤內容，取代 label prop；使用 button 時為 CButton 的內容。' } ]
+    slots: [{ name: 'label', desc: '自訂標籤內容，取代 label prop；使用 button 時為 CButton 的內容。' }]
   }
 ]
-
 </script>
