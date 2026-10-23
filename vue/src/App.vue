@@ -70,7 +70,7 @@
           <li v-for="item in filteredRoutes" :key="item.path" class="nav-item">
             <router-link
               :to="item.path"
-              class="nav-link py-2 px-3 text-light d-flex align-items-center rounded"
+              class="nav-link py-2 px-3 text-light rounded"
               :class="{ 'active fw-bold': currentPath === item.path }"
             >
               {{ item.meta.title }}
