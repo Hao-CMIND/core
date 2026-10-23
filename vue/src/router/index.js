@@ -366,7 +366,7 @@ export const docRoutes = [
     name: 'OneTimePasswordInputPage',
     component: () => import('@/pages/OneTimePasswordInputPage.vue'),
     meta: {
-      title: 'One-Time Password Input',
+      title: 'OTP Input',
       doc: 'one-time-password-input.md'
     }
   },
