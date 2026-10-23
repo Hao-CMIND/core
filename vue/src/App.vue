@@ -1,203 +1,191 @@
 <template>
-  <div class="app-layout">
-    <!-- 側邊欄 (Side Menu) -->
-    <aside class="sidebar-container bg-dark text-white border-end">
-      <!-- 側邊欄頂部標題 -->
-      <div
-        class="sidebar-header p-3 border-bottom border-secondary d-flex align-items-center justify-content-between"
+  <!-- 側邊欄 (Side Menu) -->
+  <aside class="sidebar-container d-flex flex-column flex-shrink-0 bg-dark">
+    <!-- 側邊欄頂部標題 -->
+    <div class="sidebar-header p-3 border-bottom border-secondary">
+      <div>
+        <h5 class="m-0 fw-bold text-white">CoreUI Vue 測試</h5>
+        <small class="text-secondary">共 {{ allRoutes.length }} 個組件</small>
+      </div>
+    </div>
+
+    <!-- 語法切換 Switch (HTML / PUG) -->
+    <div
+      class="px-3 py-2 border-bottom border-secondary d-flex align-items-center justify-content-between"
+    >
+      <span
+        class="small fw-bold user-select-none"
+        :class="syntaxMode === 'html' ? 'text-primary' : 'text-secondary'"
+        style="cursor: pointer"
+        @click="setMode('html')"
       >
-        <div>
-          <h5 class="m-0 fw-bold text-white">CoreUI Vue 測試</h5>
-          <small class="text-secondary">共 {{ allRoutes.length }} 個組件</small>
-        </div>
+        HTML
+      </span>
+      <div class="form-check form-switch m-0 d-flex align-items-center">
+        <input
+          id="templateSyntaxSwitch"
+          class="form-check-input cursor-pointer"
+          type="checkbox"
+          role="switch"
+          :checked="syntaxMode === 'pug'"
+          @change="toggleMode"
+        />
       </div>
-
-      <!-- 語法切換 Switch (HTML / PUG) -->
-      <div
-        class="syntax-switch-container px-3 py-2 border-bottom border-secondary bg-dark bg-opacity-75 d-flex align-items-center justify-content-between"
+      <span
+        class="small fw-bold user-select-none"
+        :class="syntaxMode === 'pug' ? 'text-warning' : 'text-secondary'"
+        style="cursor: pointer"
+        @click="setMode('pug')"
       >
-        <span
-          class="small fw-bold user-select-none"
-          :class="syntaxMode === 'html' ? 'text-primary' : 'text-secondary'"
-          style="cursor: pointer"
-          @click="setMode('html')"
+        PUG
+      </span>
+    </div>
+
+    <!-- 即時關鍵字搜尋框 -->
+    <div class="p-3 border-bottom border-secondary">
+      <div class="input-group input-group-sm">
+        <input
+          v-model="searchQuery"
+          type="text"
+          class="form-control form-control-sm bg-secondary text-white border-secondary"
+          placeholder="搜尋組件 (如 alert, table)..."
+        />
+        <button
+          v-if="searchQuery"
+          class="btn btn-outline-light btn-sm"
+          type="button"
+          @click="searchQuery = ''"
         >
-          HTML
-        </span>
-        <div class="form-check form-switch m-0 d-flex align-items-center">
-          <input
-            id="templateSyntaxSwitch"
-            class="form-check-input cursor-pointer"
-            type="checkbox"
-            role="switch"
-            :checked="syntaxMode === 'pug'"
-            @change="toggleMode"
-          />
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 頁面清單 -->
+    <nav class="sidebar-nav flex-grow-1 p-2 overflow-auto">
+      <ul class="nav nav-pills flex-column gap-1">
+        <li v-for="item in filteredRoutes" :key="item.path" class="nav-item">
+          <router-link
+            :to="item.path"
+            class="nav-link py-2 px-3 text-light rounded"
+            :class="{ 'active fw-bold': currentPath === item.path }"
+          >
+            {{ item.meta.title }}
+          </router-link>
+        </li>
+        <li
+          v-if="filteredRoutes.length === 0"
+          class="p-3 text-center text-muted"
+        >
+          查無符合「{{ searchQuery }}」的組件
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- 主要內容區 (Main Content) -->
+  <main class="flex-grow-1 d-flex flex-column overflow-hidden">
+    <!-- 頂部導航列 -->
+    <header class="navbar bg-white border-bottom px-4 py-2">
+      <h1 class="m-0 fs-4 fw-bold text-dark">
+        {{ currentTitle }}
+      </h1>
+      <div class="d-flex gap-2">
+        <button
+          class="btn btn-sm btn-outline-secondary"
+          :disabled="currentIndex <= 0"
+          @click="navigateOffset(-1)"
+        >
+          ← 上一個
+        </button>
+        <button
+          class="btn btn-sm btn-outline-secondary"
+          :disabled="currentIndex >= allRoutes.length - 1"
+          @click="navigateOffset(1)"
+        >
+          下一個 →
+        </button>
+      </div>
+    </header>
+
+    <!-- 內容區與右側目錄區域 -->
+    <div class="flex-grow-1 d-flex overflow-hidden">
+      <!-- 頁面主體渲染區 -->
+      <div
+        ref="scrollContainer"
+        class="content-body flex-grow-1 p-4 overflow-auto"
+      >
+        <div v-if="pageError" class="alert alert-danger">
+          <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
+          <p class="mb-1 fw-bold">{{ pageError.message }}</p>
+          <p class="mb-0 small text-muted">{{ pageError.source }}</p>
         </div>
-        <span
-          class="small fw-bold user-select-none"
-          :class="syntaxMode === 'pug' ? 'text-warning' : 'text-secondary'"
-          style="cursor: pointer"
-          @click="setMode('pug')"
-        >
-          PUG
-        </span>
+        <router-view v-slot="{ Component, route: viewRoute }">
+          <div :key="viewRoute.path" class="doc-page">
+            <component :is="Component" />
+          </div>
+        </router-view>
       </div>
 
-      <!-- 即時關鍵字搜尋框 -->
-      <div class="p-3 border-bottom border-secondary bg-dark">
-        <div class="input-group input-group-sm">
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="form-control form-control-sm bg-secondary text-white border-secondary"
-            placeholder="搜尋組件 (如 alert, table)..."
-          />
-          <button
-            v-if="searchQuery"
-            class="btn btn-outline-light btn-sm"
-            type="button"
-            @click="searchQuery = ''"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- 頁面清單 -->
-      <nav class="sidebar-nav flex-grow-1 p-2 overflow-auto">
-        <ul class="nav nav-pills flex-column gap-1">
-          <li v-for="item in filteredRoutes" :key="item.path" class="nav-item">
-            <router-link
-              :to="item.path"
-              class="nav-link py-2 px-3 text-light rounded"
-              :class="{ 'active fw-bold': currentPath === item.path }"
-            >
-              {{ item.meta.title }}
-            </router-link>
-          </li>
-          <li
-            v-if="filteredRoutes.length === 0"
-            class="p-3 text-center text-muted"
-          >
-            查無符合「{{ searchQuery }}」的組件
-          </li>
-        </ul>
-      </nav>
-    </aside>
-
-    <!-- 主要內容區 (Main Content) -->
-    <main class="main-container flex-grow-1 d-flex flex-column bg-light">
-      <!-- 頂部導航列 -->
-      <header
-        class="navbar navbar-expand navbar-light bg-white border-bottom px-4 py-2 sticky-top"
+      <!-- 右側目錄次導航 (Right Aside Nav / On this page) -->
+      <aside
+        v-if="currentTocItems && currentTocItems.length"
+        class="right-aside-nav d-none d-xl-flex flex-column flex-shrink-0 border-start bg-white"
       >
         <div
-          class="container-fluid p-0 d-flex justify-content-between align-items-center"
+          class="d-flex px-3 py-2 border-bottom"
         >
-          <div>
-            <h1 class="m-0 fs-4 fw-bold text-dark">
-              {{ currentTitle }}
-            </h1>
-          </div>
-          <div class="d-flex gap-2">
-            <button
-              class="btn btn-sm btn-outline-secondary"
-              :disabled="currentIndex <= 0"
-              @click="navigateOffset(-1)"
-            >
-              ← 上一個
-            </button>
-            <button
-              class="btn btn-sm btn-outline-secondary"
-              :disabled="currentIndex >= allRoutes.length - 1"
-              @click="navigateOffset(1)"
-            >
-              下一個 →
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <!-- 內容區與右側目錄區域 -->
-      <div class="page-content-wrapper flex-grow-1 d-flex overflow-hidden">
-        <!-- 頁面主體渲染區 -->
-        <div
-          ref="scrollContainer"
-          class="content-body flex-grow-1 p-4 overflow-auto"
-        >
-          <div v-if="pageError" class="alert alert-danger">
-            <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
-            <p class="mb-1 fw-bold">{{ pageError.message }}</p>
-            <p class="mb-0 small text-muted">{{ pageError.source }}</p>
-          </div>
-          <router-view v-slot="{ Component, route: viewRoute }">
-            <div :key="viewRoute.path" class="doc-page">
-              <component :is="Component" />
-            </div>
-          </router-view>
+          <span class="fw-bold text-uppercase text-secondary toc-heading">
+            On this page
+          </span>
         </div>
 
-        <!-- 右側目錄次導航 (Right Aside Nav / On this page) -->
-        <aside
-          v-if="currentTocItems && currentTocItems.length"
-          class="right-aside-nav border-start bg-white d-none d-xl-flex flex-column"
-        >
-          <div
-            class="toc-header px-3 py-2 border-bottom d-flex align-items-center justify-content-between"
-          >
-            <span class="fw-bold text-uppercase text-secondary toc-heading">
-              On this page
-            </span>
-          </div>
-
-          <nav class="toc-nav flex-grow-1 p-2 overflow-auto">
-            <ul class="list-unstyled m-0 p-0">
-              <li
-                v-for="h2 in currentTocItems"
-                :key="h2.id"
-                class="toc-item mb-1"
+        <nav class="toc-nav flex-grow-1 p-2 overflow-auto">
+          <ul class="list-unstyled m-0">
+            <li
+              v-for="h2 in currentTocItems"
+              :key="h2.id"
+              class="mb-1"
+            >
+              <!-- 一級選單 (Level 2) -->
+              <a
+                href="javascript:void(0)"
+                class="toc-link d-block text-decoration-none fw-semibold rounded text-dark"
+                :class="{
+                  active: activeId === h2.id,
+                  'is-parent': isParentOf(h2.id)
+                }"
+                @click="scrollToItem(h2)"
               >
-                <!-- 一級選單 (Level 2) -->
-                <a
-                  href="javascript:void(0)"
-                  class="toc-link d-block text-decoration-none fw-semibold rounded text-dark"
-                  :class="{
-                    active: activeId === h2.id,
-                    'is-parent': isParentOf(h2.id)
-                  }"
-                  @click="scrollToItem(h2)"
-                >
-                  {{ h2.title }}
-                </a>
+                {{ h2.title }}
+              </a>
 
-                <!-- 二級選單 (Level 3) -->
-                <ul
-                  v-if="h2.children && h2.children.length"
-                  class="toc-sublist list-unstyled ps-1 mt-1 border-start ms-1"
+              <!-- 二級選單 (Level 3) -->
+              <ul
+                v-if="h2.children && h2.children.length"
+                class="list-unstyled ps-1 mt-1 border-start ms-1"
+              >
+                <li
+                  v-for="h3 in h2.children"
+                  :key="h3.id"
+                  class="mb-1"
                 >
-                  <li
-                    v-for="h3 in h2.children"
-                    :key="h3.id"
-                    class="toc-subitem mb-1"
+                  <a
+                    href="javascript:void(0)"
+                    class="toc-link toc-link-sub d-block text-decoration-none rounded text-secondary"
+                    :class="{ active: activeId === h3.id }"
+                    @click="scrollToItem(h3)"
                   >
-                    <a
-                      href="javascript:void(0)"
-                      class="toc-link toc-link-sub d-block text-decoration-none rounded text-secondary"
-                      :class="{ active: activeId === h3.id }"
-                      @click="scrollToItem(h3)"
-                    >
-                      {{ h3.title }}
-                    </a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </nav>
-        </aside>
-      </div>
-    </main>
-  </div>
+                    {{ h3.title }}
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </main>
 </template>
 
 <script setup>
@@ -285,19 +273,8 @@ const navigateOffset = offset => {
 </script>
 
 <style>
-.app-layout {
-  display: flex;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-}
-
 .sidebar-container {
   width: 200px;
-  min-width: 200px;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
 }
 
 .sidebar-nav {
@@ -313,25 +290,12 @@ const navigateOffset = offset => {
   border-radius: 3px;
 }
 
-.main-container {
-  height: 100vh;
-  overflow: hidden;
-}
-
-.page-content-wrapper {
-  position: relative;
-  height: 100%;
-}
-
 .content-body {
   background-color: #f8f9fa;
 }
 
 .right-aside-nav {
   width: 200px;
-  min-width: 200px;
-  max-width: 200px;
-  height: 100%;
 }
 
 .toc-heading {
@@ -398,10 +362,6 @@ const navigateOffset = offset => {
 
 .cursor-pointer {
   cursor: pointer;
-}
-
-.syntax-switch-container {
-  background-color: rgba(33, 37, 41, 0.6);
 }
 
 </style>
