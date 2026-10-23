@@ -4,7 +4,7 @@
     <!-- 側邊欄頂部標題 -->
     <div class="sidebar-header p-3 border-bottom border-secondary">
       <div>
-        <h5 class="m-0 fw-bold text-white">CoreUI Vue 測試</h5>
+        <h5 class="m-0 text-white">CoreUI Vue</h5>
         <small class="text-secondary">共 {{ allRoutes.length }} 個組件</small>
       </div>
     </div>
@@ -83,7 +83,7 @@
             </router-link>
             <button
               v-if="showToc(item)"
-              class="btn btn-sm text-light toc-toggle"
+              class="btn text-light toc-toggle"
               type="button"
               :aria-expanded="tocOpen"
               aria-label="切換頁面目錄"
@@ -94,22 +94,19 @@
           </CButtonGroup>
 
           <!-- Scrollspy：只在目前頁面的 nav-item 內顯示，可折疊 -->
-          <CCollapse
-            v-if="showToc(item)"
-            :visible="tocOpen"
-          >
+          <CCollapse v-if="showToc(item)" :visible="tocOpen">
             <nav class="toc-nav mt-1">
               <ul class="list-unstyled m-0">
-                <li v-for="h2 in currentTocItems" :key="h2.id" class="mb-1">
+                <li v-for="h2 in currentTocItems" :key="h2.id">
                   <!-- 一級選單 (Level 2) -->
                   <a
-                    href="javascript:void(0)"
+                    :href="`#${h2.id}`"
                     class="toc-link d-block text-decoration-none fw-semibold rounded"
                     :class="{
                       active: activeId === h2.id,
                       'is-parent': isParentOf(h2.id)
                     }"
-                    @click="scrollToItem(h2)"
+                    @click.prevent="scrollToItem(h2)"
                   >
                     {{ h2.title }}
                   </a>
@@ -119,12 +116,12 @@
                     v-if="h2.children && h2.children.length"
                     class="list-unstyled ps-1 mt-1 border-start border-secondary ms-1"
                   >
-                    <li v-for="h3 in h2.children" :key="h3.id" class="mb-1">
+                    <li v-for="h3 in h2.children" :key="h3.id">
                       <a
-                        href="javascript:void(0)"
+                        :href="`#${h3.id}`"
                         class="toc-link toc-link-sub d-block text-decoration-none rounded"
                         :class="{ active: activeId === h3.id }"
-                        @click="scrollToItem(h3)"
+                        @click.prevent="scrollToItem(h3)"
                       >
                         {{ h3.title }}
                       </a>
@@ -135,20 +132,14 @@
             </nav>
           </CCollapse>
         </li>
-        <li
-          v-if="filteredRoutes.length === 0"
-          class="p-3 text-center text-muted"
-        >
-          查無符合「{{ searchQuery }}」的組件
-        </li>
       </ul>
     </nav>
   </aside>
 
   <!-- 主要內容區 (Main Content) -->
-  <main class="flex-grow-1 d-flex flex-column overflow-hidden">
+  <main class="d-flex flex-column overflow-hidden">
     <!-- 頂部導航列 -->
-    <header class="navbar bg-white border-bottom px-4 py-2">
+    <header class="navbar border-bottom px-4 py-2">
       <h1 class="m-0 fs-4 fw-bold text-dark">
         {{ currentTitle }}
       </h1>
@@ -171,10 +162,7 @@
     </header>
 
     <!-- 頁面主體渲染區 -->
-    <div
-      ref="scrollContainer"
-      class="content-body flex-grow-1 p-4 overflow-auto"
-    >
+    <div ref="scrollContainer" class="content-body p-4 overflow-auto">
       <div v-if="pageError" class="alert alert-danger">
         <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
         <p class="mb-1 fw-bold">{{ pageError.message }}</p>
@@ -221,7 +209,8 @@ const filteredRoutes = computed(() => {
 
 const currentPath = computed(() => route.path)
 
-const showToc = item => currentPath.value === item.path && currentTocItems.value.length > 0
+const showToc = item =>
+  currentPath.value === item.path && currentTocItems.value.length > 0
 
 const currentTitle = computed(
   () => tocData[route.path]?.heading || 'CoreUI Vue components'
@@ -257,8 +246,12 @@ const { activeId, isParentOf, scrollToItem } = useScrollSpy(
 // Page-level error boundary: a page that throws in setup/render must not take the whole router-view down
 const pageError = ref(null)
 onErrorCaptured((err, instance, info) => {
-  const name = instance?.$options?.name || instance?.$options?.__name || 'anonymous'
-  pageError.value = { message: err?.message || String(err), source: `<${name}> · ${info}` }
+  const name =
+    instance?.$options?.name || instance?.$options?.__name || 'anonymous'
+  pageError.value = {
+    message: err?.message || String(err),
+    source: `<${name}> · ${info}`
+  }
   console.error(`[Page error] <${name}> (${info}):`, err)
   return false
 })
@@ -359,5 +352,4 @@ const navigateOffset = offset => {
 .cursor-pointer {
   cursor: pointer;
 }
-
 </style>
