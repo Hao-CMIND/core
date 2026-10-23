@@ -1,8 +1,8 @@
 <template>
   <!-- 側邊欄 (Side Menu) -->
-  <aside class="sidebar-container d-flex flex-column flex-shrink-0 bg-dark">
+  <aside class="sidebar-container">
     <!-- 側邊欄頂部標題 -->
-    <div class="sidebar-header p-3 border-bottom border-secondary">
+    <div class="sidebar-header">
       <div>
         <h5 class="m-0 text-white">CoreUI Vue</h5>
         <small class="text-secondary">共 {{ allRoutes.length }} 個組件</small>
@@ -10,18 +10,15 @@
     </div>
 
     <!-- 語法切換 Switch (HTML / PUG) -->
-    <div
-      class="px-3 py-2 border-bottom border-secondary d-flex align-items-center justify-content-between"
-    >
+    <div class="syntax-switch">
       <span
-        class="small fw-bold user-select-none"
+        class="syntax-label"
         :class="syntaxMode === 'html' ? 'text-primary' : 'text-secondary'"
-        style="cursor: pointer"
         @click="setMode('html')"
       >
         HTML
       </span>
-      <div class="form-check form-switch m-0 d-flex align-items-center">
+      <div class="form-check form-switch syntax-toggle">
         <input
           id="templateSyntaxSwitch"
           class="form-check-input cursor-pointer"
@@ -32,9 +29,8 @@
         />
       </div>
       <span
-        class="small fw-bold user-select-none"
+        class="syntax-label"
         :class="syntaxMode === 'pug' ? 'text-warning' : 'text-secondary'"
-        style="cursor: pointer"
         @click="setMode('pug')"
       >
         PUG
@@ -42,12 +38,12 @@
     </div>
 
     <!-- 即時關鍵字搜尋框 -->
-    <div class="p-3 border-bottom border-secondary">
+    <div class="sidebar-search">
       <div class="input-group input-group-sm">
         <input
           v-model="searchQuery"
           type="text"
-          class="form-control form-control-sm bg-secondary text-white border-secondary"
+          class="form-control form-control-sm sidebar-search-input"
           placeholder="搜尋組件 (如 alert, forms)..."
         />
         <button
@@ -62,7 +58,7 @@
     </div>
 
     <!-- 頁面清單 -->
-    <nav class="sidebar-nav flex-grow-1 p-2 overflow-auto">
+    <nav class="sidebar-nav">
       <ul class="nav nav-pills flex-column gap-1">
         <li
           v-for="item in filteredRoutes"
@@ -73,7 +69,7 @@
           <CButtonGroup class="w-100">
             <router-link
               :to="item.path"
-              class="nav-link flex-grow-1 py-2 px-3 text-light rounded"
+              class="nav-link sidebar-link"
               :class="{
                 'active fw-bold': currentPath === item.path,
                 'rounded-end-0': showToc(item)
@@ -101,7 +97,7 @@
                   <!-- 一級選單 (Level 2) -->
                   <a
                     :href="`#${h2.id}`"
-                    class="toc-link d-block text-decoration-none fw-semibold rounded"
+                    class="toc-link fw-semibold"
                     :class="{
                       active: activeId === h2.id,
                       'is-parent': isParentOf(h2.id)
@@ -114,12 +110,12 @@
                   <!-- 二級選單 (Level 3) -->
                   <ul
                     v-if="h2.children && h2.children.length"
-                    class="list-unstyled ps-1 mt-1 border-start border-secondary ms-1"
+                    class="toc-sub"
                   >
                     <li v-for="h3 in h2.children" :key="h3.id">
                       <a
                         :href="`#${h3.id}`"
-                        class="toc-link toc-link-sub d-block text-decoration-none rounded"
+                        class="toc-link toc-link-sub"
                         :class="{ active: activeId === h3.id }"
                         @click.prevent="scrollToItem(h3)"
                       >
@@ -137,10 +133,10 @@
   </aside>
 
   <!-- 主要內容區 (Main Content) -->
-  <main class="d-flex flex-column overflow-hidden">
+  <main class="main-content">
     <!-- 頂部導航列 -->
-    <header class="navbar border-bottom px-4 py-2">
-      <h1 class="m-0 fs-4 fw-bold text-dark">
+    <header class="navbar main-header">
+      <h1 class="main-title fs-4">
         {{ currentTitle }}
       </h1>
       <div class="d-flex gap-2">
@@ -166,7 +162,7 @@
       <div v-if="pageError" class="alert alert-danger">
         <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
         <p class="mb-1 fw-bold">{{ pageError.message }}</p>
-        <p class="mb-0 small text-muted">{{ pageError.source }}</p>
+        <p class="page-error-source">{{ pageError.source }}</p>
       </div>
       <router-view v-slot="{ Component, route: viewRoute }">
         <div :key="viewRoute.path" class="doc-page">
@@ -278,10 +274,57 @@ const navigateOffset = offset => {
 
 <style>
 .sidebar-container {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
   width: 200px;
+  background-color: rgba(var(--dark-rgb), 1);
+}
+
+.sidebar-header {
+  padding: 1rem;
+  border-bottom: var(--border-width) var(--border-style)
+    rgba(var(--secondary-rgb), 1);
+}
+
+.syntax-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-bottom: var(--border-width) var(--border-style)
+    rgba(var(--secondary-rgb), 1);
+}
+
+.syntax-label {
+  font-size: 0.875em;
+  font-weight: 700;
+  user-select: none;
+  cursor: pointer;
+}
+
+.syntax-toggle {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.sidebar-search {
+  padding: 1rem;
+  border-bottom: var(--border-width) var(--border-style)
+    rgba(var(--secondary-rgb), 1);
+}
+
+.sidebar-search-input {
+  background-color: rgba(var(--secondary-rgb), 1) !important;
+  border-color: rgba(var(--secondary-rgb), 1) !important;
+  color: rgba(var(--white-rgb), 1) !important;
 }
 
 .sidebar-nav {
+  flex-grow: 1;
+  padding: 0.5rem;
+  overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: #6c757d #212529;
 }
@@ -294,8 +337,31 @@ const navigateOffset = offset => {
   border-radius: 3px;
 }
 
+.main-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-header {
+  padding: 0.5rem 1.5rem;
+  border-bottom: var(--border-width) var(--border-style) var(--border-color);
+}
+
+.main-title {
+  margin: 0;
+  font-weight: 700;
+  color: rgba(var(--dark-rgb), 1);
+}
+
 .content-body {
   background-color: #f8f9fa;
+}
+
+.page-error-source {
+  margin-bottom: 0;
+  font-size: 0.875em;
+  color: var(--secondary-color);
 }
 
 .toc-toggle {
@@ -306,11 +372,27 @@ const navigateOffset = offset => {
 }
 
 .toc-link {
+  display: block;
+  border-radius: var(--border-radius);
   transition: all 0.15s ease-in-out;
   font-size: 0.78rem;
   padding: 0.25rem 0.5rem;
   line-height: 1.35;
   color: #adb5bd;
+}
+
+.toc-link,
+.toc-link:hover {
+  text-decoration: none;
+}
+
+.toc-sub {
+  margin-top: 0.25rem;
+  margin-left: 0.25rem;
+  padding-left: 0.25rem;
+  list-style: none;
+  border-left: var(--border-width) var(--border-style)
+    rgba(var(--secondary-rgb), 1);
 }
 
 .toc-link-sub {
@@ -338,6 +420,13 @@ const navigateOffset = offset => {
 
 .sidebar-nav .nav-link {
   transition: all 0.15s ease-in-out;
+}
+
+.sidebar-nav .sidebar-link {
+  flex-grow: 1;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  color: rgba(var(--light-rgb), 1) !important;
 }
 
 .sidebar-nav .nav-link:hover {
