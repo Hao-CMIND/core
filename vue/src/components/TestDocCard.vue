@@ -1,5 +1,5 @@
 <template>
-  <div class="card mb-4 test-doc-card">
+  <div class="card test-doc-card">
     <div class="card-body">
       <!-- 缺漏組件警示 -->
       <div v-if="missingList.length" class="alert alert-warning mb-3">
@@ -152,6 +152,10 @@ onErrorCaptured((err, instance, info) => {
 </script>
 
 <style>
+.test-doc-card{
+  margin-bottom: 1.5rem;
+}
+
 .code-copy-btn {
   position: absolute;
   top: 1.25rem;
