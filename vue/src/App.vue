@@ -293,8 +293,8 @@ const navigateOffset = offset => {
 }
 
 .sidebar-container {
-  width: 240px;
-  min-width: 240px;
+  width: 200px;
+  min-width: 200px;
   display: flex;
   flex-direction: column;
   height: 100vh;
