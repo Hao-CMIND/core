@@ -204,7 +204,7 @@ watch(
 onBeforeUnmount(() => clearApiToc(registered))
 </script>
 
-<style scoped>
+<style>
 .api-table {
   margin-top: 2rem;
 }

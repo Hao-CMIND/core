@@ -151,7 +151,7 @@ onErrorCaptured((err, instance, info) => {
 })
 </script>
 
-<style scoped>
+<style>
 .code-copy-btn {
   position: absolute;
   top: 1.25rem;
@@ -166,14 +166,14 @@ onErrorCaptured((err, instance, info) => {
   opacity: 1;
 }
 
-.shiki-container :deep(pre) {
+.shiki-container pre {
   margin: 0;
   padding: 1rem;
   font-size: 0.85rem;
   border-radius: 0.375rem;
 }
 
-.shiki-container :deep(code) {
+.shiki-container code {
   font-family:
     SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;

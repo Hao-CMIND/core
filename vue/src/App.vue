@@ -284,7 +284,7 @@ const navigateOffset = offset => {
 }
 </script>
 
-<style scoped>
+<style>
 .app-layout {
   display: flex;
   height: 100vh;
@@ -383,15 +383,15 @@ const navigateOffset = offset => {
   box-shadow: inset 2px 0 0 rgba(13, 110, 253, 0.45);
 }
 
-.nav-link {
+.sidebar-nav .nav-link {
   transition: all 0.15s ease-in-out;
 }
 
-.nav-link:hover {
+.sidebar-nav .nav-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-.nav-link.active {
+.sidebar-nav .nav-link.active {
   background-color: #0d6efd !important;
   color: #fff !important;
 }
