@@ -28,15 +28,5 @@ export function useSyntaxMode() {
     }
   }
 
-  const toggleSyntaxMode = () => {
-    setSyntaxMode(syntaxMode.value === 'html' ? 'pug' : 'html')
-  }
-
-  return {
-    syntaxMode,
-    setSyntaxMode,
-    toggleSyntaxMode,
-    setMode: setSyntaxMode,
-    toggleMode: toggleSyntaxMode
-  }
+  return { syntaxMode, setSyntaxMode }
 }

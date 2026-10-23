@@ -3,38 +3,31 @@
   <aside class="sidebar-container">
     <!-- 側邊欄頂部標題 -->
     <div class="sidebar-header">
-      <div>
-        <h5 class="m-0 text-white">CoreUI Vue</h5>
-        <small class="text-secondary">共 {{ allRoutes.length }} 個組件</small>
-      </div>
+      <h5 class="m-0 text-white">CoreUI Vue</h5>
     </div>
 
     <!-- 語法切換 Switch (HTML / PUG) -->
     <div class="syntax-switch">
-      <span
-        class="syntax-label"
-        :class="syntaxMode === 'html' ? 'text-primary' : 'text-secondary'"
-        @click="setMode('html')"
-      >
-        HTML
-      </span>
-      <div class="form-check form-switch syntax-toggle">
-        <input
-          id="templateSyntaxSwitch"
-          class="form-check-input cursor-pointer"
-          type="checkbox"
-          role="switch"
-          :checked="syntaxMode === 'pug'"
-          @change="toggleMode"
-        />
-      </div>
-      <span
-        class="syntax-label"
-        :class="syntaxMode === 'pug' ? 'text-warning' : 'text-secondary'"
-        @click="setMode('pug')"
-      >
-        PUG
-      </span>
+      <CNav variant="enclosed-pills">
+        <CNavItem>
+          <CNavLink
+            href="#"
+            :active="syntaxMode === 'html'"
+            @click="setSyntaxMode('html')"
+          >
+            HTML
+          </CNavLink>
+        </CNavItem>
+        <CNavItem>
+          <CNavLink
+            href="#"
+            :active="syntaxMode === 'pug'"
+            @click="setSyntaxMode('pug')"
+          >
+            PUG
+          </CNavLink>
+        </CNavItem>
+      </CNav>
     </div>
 
     <!-- 即時關鍵字搜尋框 -->
@@ -59,7 +52,7 @@
 
     <!-- 頁面清單 -->
     <nav class="sidebar-nav">
-      <ul class="nav nav-pills flex-column gap-1">
+      <ul class="nav nav-pills flex-column">
         <li
           v-for="item in filteredRoutes"
           :key="item.path"
@@ -79,7 +72,7 @@
             </router-link>
             <button
               v-if="showToc(item)"
-              class="btn text-light toc-toggle"
+              class="btn text-light flex-grow-0 toc-toggle"
               type="button"
               :aria-expanded="tocOpen"
               aria-label="切換頁面目錄"
@@ -108,10 +101,7 @@
                   </a>
 
                   <!-- 二級選單 (Level 3) -->
-                  <ul
-                    v-if="h2.children && h2.children.length"
-                    class="toc-sub"
-                  >
+                  <ul v-if="h2.children && h2.children.length" class="toc-sub">
                     <li v-for="h3 in h2.children" :key="h3.id">
                       <a
                         :href="`#${h3.id}`"
@@ -183,10 +173,13 @@ import { useScrollSpy } from './composables/useScrollSpy.js'
 import { apiTocItem } from './composables/useApiToc.js'
 import CCollapse from '@/coreui/components/CCollapse.vue'
 import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
+import CNav from '@/coreui/components/CNav.vue'
+import CNavItem from '@/coreui/components/CNavItem.vue'
+import CNavLink from '@/coreui/components/CNavLink.vue'
 
 const route = useRoute()
 const router = useRouter()
-const { syntaxMode, toggleMode, setMode } = useSyntaxMode()
+const { syntaxMode, setSyntaxMode } = useSyntaxMode()
 
 const allRoutes = docRoutes
 const searchQuery = ref('')
@@ -277,7 +270,7 @@ const navigateOffset = offset => {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 200px;
+  width: 230px;
   background-color: rgba(var(--dark-rgb), 1);
 }
 
@@ -289,24 +282,10 @@ const navigateOffset = offset => {
 
 .syntax-switch {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 0.5rem 1rem;
   border-bottom: var(--border-width) var(--border-style)
     rgba(var(--secondary-rgb), 1);
-}
-
-.syntax-label {
-  font-size: 0.875em;
-  font-weight: 700;
-  user-select: none;
-  cursor: pointer;
-}
-
-.syntax-toggle {
-  display: flex;
-  align-items: center;
-  margin: 0;
 }
 
 .sidebar-search {
@@ -436,9 +415,5 @@ const navigateOffset = offset => {
 .sidebar-nav .nav-link.active {
   background-color: #0d6efd !important;
   color: #fff !important;
-}
-
-.cursor-pointer {
-  cursor: pointer;
 }
 </style>
