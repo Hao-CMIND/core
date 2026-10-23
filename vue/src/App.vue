@@ -73,7 +73,7 @@
               class="nav-link py-2 px-3 text-light d-flex align-items-center rounded"
               :class="{ 'active fw-bold': currentPath === item.path }"
             >
-              <span class="text-truncate">{{ item.meta.title }}</span>
+              <span>{{ item.meta.title }}</span>
             </router-link>
           </li>
           <li
