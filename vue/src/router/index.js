@@ -69,7 +69,7 @@ export const docRoutes = [
     name: 'ButtonPage',
     component: () => import('@/pages/ButtonPage.vue'),
     meta: {
-      title: 'Button',
+      title: 'Buttons',
       doc: 'button.md'
     }
   },

@@ -1527,7 +1527,7 @@ export const tocData = {
   "/pages/floating-labels": {
     "title": "floating-labels",
     "doc": "floating-labels.md",
-    "heading": "Vue component - Floating labels",
+    "heading": "Vue component - Floating Labels",
     "items": [
       {
         "title": "Example",
@@ -1857,7 +1857,7 @@ export const tocData = {
   "/pages/input": {
     "title": "input",
     "doc": "input.md",
-    "heading": "Vue component - Form Input",
+    "heading": "Vue component - Input",
     "items": [
       {
         "title": "Example",
@@ -1899,7 +1899,7 @@ export const tocData = {
   "/pages/layout": {
     "title": "layout",
     "doc": "layout.md",
-    "heading": "Vue component - Form Layout",
+    "heading": "Vue component - Layout",
     "items": [
       {
         "title": "Form grid",
@@ -2682,7 +2682,7 @@ export const tocData = {
   "/pages/radio": {
     "title": "radio",
     "doc": "radio.md",
-    "heading": "Vue component - Checkbox & Radio",
+    "heading": "Vue component - Radio",
     "items": [
       {
         "title": "Radios",
@@ -3386,7 +3386,7 @@ export const tocData = {
   "/pages/textarea": {
     "title": "textarea",
     "doc": "textarea.md",
-    "heading": "Vue component - Form Text",
+    "heading": "Vue component - Textarea",
     "items": [
       {
         "title": "Example",
@@ -3588,7 +3588,7 @@ export const tocData = {
   "/pages/validation": {
     "title": "validation",
     "doc": "validation.md",
-    "heading": "Vue component - Form Validation",
+    "heading": "Vue component - Validation",
     "items": [
       {
         "title": "Example",
