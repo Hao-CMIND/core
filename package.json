@@ -7,11 +7,14 @@
     "preview": "vite preview",
     "format": "oxfmt src/",
     "vue": "vite --config vite.vue.config.js",
-    "react": "vite --config vite.react.config.js"
+    "react": "vite --config vite.react.config.js",
+    "vue:build": "vite build --config vite.vue.config.js",
+    "react:build": "vite build --config vite.react.config.js"
   },
   "dependencies": {
     "@coreui/icons": "^3.1.0",
     "@popperjs/core": "^2.11.6",
+    "date-fns": "^4.4.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "shiki": "^4.5.0",
