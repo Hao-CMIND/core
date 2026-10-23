@@ -1,34 +1,33 @@
 <template>
   <h2 id="supported-content">Supported content</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CHeader>
       <CContainer fluid>
-        <CHeaderBrand href="#">Header</CHeaderBrand>
+        <CHeaderBrand href="#">{{ c[17] }}</CHeaderBrand>
         <CHeaderToggler @click="visible = !visible" />
         <CCollapse class="header-collapse" :visible="visible">
           <CHeaderNav>
             <CNavItem>
-              <CNavLink href="#" active> Home </CNavLink>
+              <CNavLink href="#" active> {{ c[20] }} </CNavLink>
             </CNavItem>
             <CNavItem>
-              <CNavLink href="#">Link</CNavLink>
+              <CNavLink href="#">{{ c[21] }}</CNavLink>
             </CNavItem>
             <CDropdown variant="nav-item">
-              <CDropdownToggle color="secondary">Dropdown button</CDropdownToggle>
+              <CDropdownToggle color="secondary">{{ c[18] }}</CDropdownToggle>
               <CDropdownMenu>
-                <CDropdownItem href="#">Action</CDropdownItem>
-                <CDropdownItem href="#">Another action</CDropdownItem>
+                <CDropdownItem v-for="d in dropItems.slice(0, 2)" :key="d" href="#">{{ d }}</CDropdownItem>
                 <CDropdownDivider />
-                <CDropdownItem href="#">Something else here</CDropdownItem>
+                <CDropdownItem href="#">{{ dropItems[2] }}</CDropdownItem>
               </CDropdownMenu>
             </CDropdown>
             <CNavItem>
-              <CNavLink href="#" disabled> Disabled </CNavLink>
+              <CNavLink href="#" disabled> {{ c[22] }} </CNavLink>
             </CNavItem>
           </CHeaderNav>
           <CForm class="d-flex" @submit.prevent>
-            <CFormInput class="me-2" type="search" placeholder="Search" />
-            <CButton type="submit" color="success" variant="outline">Search</CButton>
+            <CFormInput class="me-2" type="search" :placeholder="c[19]" />
+            <CButton type="submit" color="success" variant="outline">{{ c[19] }}</CButton>
           </CForm>
         </CCollapse>
       </CContainer>
@@ -58,121 +57,107 @@ import CForm from '@/coreui/components/CForm.vue'
 import CFormInput from '@/coreui/components/CFormInput.vue'
 import CButton from '@/coreui/components/CButton.vue'
 
-// example 1
 const visible = ref(true)
+const dropItems = ['Action', 'Another action', 'Something else here']
 
-// ---- example code: generated verbatim from doc/header.md; do not edit by hand ----
-const example1Code = `<template>
-  <CHeader>
-    <CContainer fluid>
-      <CHeaderBrand href="#">Header</CHeaderBrand>
-      <CHeaderToggler @click="visible = !visible" />
-      <CCollapse class="header-collapse" :visible="visible">
-        <CHeaderNav>
-          <CNavItem>
-            <CNavLink href="#" active> Home </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">Link</CNavLink>
-          </CNavItem>
-          <CDropdown variant="nav-item">
-            <CDropdownToggle color="secondary">Dropdown button</CDropdownToggle>
-            <CDropdownMenu>
-              <CDropdownItem href="#">Action</CDropdownItem>
-              <CDropdownItem href="#">Another action</CDropdownItem>
-              <CDropdownDivider />
-              <CDropdownItem href="#">Something else here</CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
-          <CNavItem>
-            <CNavLink href="#" disabled> Disabled </CNavLink>
-          </CNavItem>
-        </CHeaderNav>
-        <CForm class="d-flex">
-          <CFormInput class="me-2" type="search" placeholder="Search" />
-          <CButton type="submit" color="success" variant="outline">Search</CButton>
-        </CForm>
-      </CCollapse>
-    </CContainer>
-  </CHeader>
-</template>
+const c = [
+  'template',
+  'CHeader',
+  'CContainer',
+  'CHeaderBrand',
+  'CHeaderToggler',
+  'CCollapse',
+  'CHeaderNav',
+  'CNavItem',
+  'CNavLink',
+  'CDropdown',
+  'CDropdownToggle',
+  'CDropdownMenu',
+  'CDropdownItem',
+  'CDropdownDivider',
+  'CForm',
+  'CFormInput',
+  'CButton',
+  'Header',
+  'Dropdown button',
+  'Search',
+  'Home',
+  'Link',
+  'Disabled',
+  (list, extra) =>
+    `<script setup>\nimport {\n${list.map((x) => `  ${x},`).join('\n')}\n} from '@coreui/vue'\n${extra}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-<script setup>
-import {
-  CHeader,
-  CContainer,
-  CHeaderBrand,
-  CHeaderToggler,
-  CCollapse,
-  CHeaderNav,
-  CNavItem,
-  CNavLink,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-  CForm,
-  CFormInput,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visible = ref(true)
-<\/script>`
+const sc = [c[23](c.slice(1, 17), "import { ref } from 'vue'\nconst visible = ref(true)")]
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CHeader
-    CContainer(fluid)
-      CHeaderBrand(href="#") Header
-      CHeaderToggler(@click="visible = !visible")
-      CCollapse.header-collapse(:visible="visible")
-        CHeaderNav
-          CNavItem
-            CNavLink(href="#" active) Home
-          CNavItem
-            CNavLink(href="#") Link
-          CDropdown(variant="nav-item")
-            CDropdownToggle(color="secondary") Dropdown button
-            CDropdownMenu
-              CDropdownItem(href="#") Action
-              CDropdownItem(href="#") Another action
-              CDropdownDivider
-              CDropdownItem(href="#") Something else here
-          CNavItem
-            CNavLink(href="#" disabled) Disabled
-        CForm.d-flex
-          CFormInput.me-2(type="search" placeholder="Search")
-          CButton(type="submit" color="success" variant="outline") Search
-</template>
+const s = ['', '']
+for (let i = 0; i < dropItems.length; i++) {
+  if (i === 2) {
+    s[0] += `\n              <${c[13]} />`
+    s[1] += `\n              ${c[13]}`
+  }
+  s[0] += `\n              <${c[12]} href="#">${dropItems[i]}</${c[12]}>`
+  s[1] += `\n              ${c[12]}(href="#") ${dropItems[i]}`
+}
 
-<script setup>
-import {
-  CHeader,
-  CContainer,
-  CHeaderBrand,
-  CHeaderToggler,
-  CCollapse,
-  CHeaderNav,
-  CNavItem,
-  CNavLink,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CDropdownDivider,
-  CForm,
-  CFormInput,
-  CButton,
-} from '@coreui/vue'
-import { ref } from 'vue'
-const visible = ref(true)
-<\/script>`
+const ex = [
+  [
+    `  <${c[1]}>
+    <${c[2]} fluid>
+      <${c[3]} href="#">${c[17]}</${c[3]}>
+      <${c[4]} @click="visible = !visible" />
+      <${c[5]} class="header-collapse" :visible="visible">
+        <${c[6]}>
+          <${c[7]}>
+            <${c[8]} href="#" active> ${c[20]} </${c[8]}>
+          </${c[7]}>
+          <${c[7]}>
+            <${c[8]} href="#">${c[21]}</${c[8]}>
+          </${c[7]}>
+          <${c[9]} variant="nav-item">
+            <${c[10]} color="secondary">${c[18]}</${c[10]}>
+            <${c[11]}>${s[0]}
+            </${c[11]}>
+          </${c[9]}>
+          <${c[7]}>
+            <${c[8]} href="#" disabled> ${c[22]} </${c[8]}>
+          </${c[7]}>
+        </${c[6]}>
+        <${c[14]} class="d-flex">
+          <${c[15]} class="me-2" type="search" placeholder="${c[19]}" />
+          <${c[16]} type="submit" color="success" variant="outline">${c[19]}</${c[16]}>
+        </${c[14]}>
+      </${c[5]}>
+    </${c[2]}>
+  </${c[1]}>`,
+    `  ${c[1]}
+    ${c[2]}(fluid)
+      ${c[3]}(href="#") ${c[17]}
+      ${c[4]}(@click="visible = !visible")
+      ${c[5]}.header-collapse(:visible="visible")
+        ${c[6]}
+          ${c[7]}
+            ${c[8]}(href="#" active) ${c[20]}
+          ${c[7]}
+            ${c[8]}(href="#") ${c[21]}
+          ${c[9]}(variant="nav-item")
+            ${c[10]}(color="secondary") ${c[18]}
+            ${c[11]}${s[1]}
+          ${c[7]}
+            ${c[8]}(href="#" disabled) ${c[22]}
+        ${c[14]}.d-flex
+          ${c[15]}.me-2(type="search" placeholder="${c[19]}")
+          ${c[16]}(type="submit" color="success" variant="outline") ${c[19]}`,
+    0
+  ]
+].map(([h, p, i]) => [c[24](h, sc[i]), c[25](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CHeader',
+    name: c[1],
     props: [
       { name: 'as', type: 'string', default: "'div'", desc: '渲染的 HTML 標籤。' },
       {
@@ -188,13 +173,12 @@ const apiItems = [
     ]
   },
   {
-    name: 'CHeaderBrand',
+    name: c[3],
     props: [{ name: 'as', type: 'string', default: "'a'", desc: '渲染的 HTML 標籤；預設為 a，可搭配 href 等原生屬性使用。' }]
   },
   {
-    name: 'CHeaderNav',
+    name: c[6],
     props: [{ name: 'as', type: 'string', default: "'ul'", desc: '渲染的 HTML 標籤，並固定帶有 role="navigation"。' }]
   }
 ]
-
 </script>

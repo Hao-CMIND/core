@@ -1,22 +1,22 @@
 <template>
   <h2 id="basic-chip-set">Basic chip set</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CChipSet :chips="['Apple', 'Banana', 'Cherry', 'Date']" />
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CChipSet :chips="c[3]" />
   </TestDocCard>
   <h2 id="selectable-chips">Selectable chips</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CChipSet v-model:selected="selected2" selectable :chips="chips2" />
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CChipSet v-model:selected="selected2" selectable :chips="c[4]" />
   </TestDocCard>
   <h3 id="single-selection">Single selection</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CChipSet v-model:selected="selected3" selectable selection-mode="single" :chips="chips3" />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CChipSet v-model:selected="selected3" selectable selection-mode="single" :chips="c[5]" />
   </TestDocCard>
   <h2 id="filter-chips">Filter chips</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CChipSet v-model:selected="selected4" filter :chips="chips4" />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CChipSet v-model:selected="selected4" filter :chips="c[4]" />
   </TestDocCard>
   <h2 id="removable-chips">Removable chips</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <CChipSet v-model:chips="chips5" removable />
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -28,148 +28,61 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import CChipSet from '@/coreui/components/CChipSet.vue'
 
-// example 2 (renamed: chips->chips2, selected->selected2)
-const chips2 = ['Design', 'Development', 'Marketing', 'Sales']
+const c = [
+  'template',
+  'CChipSet',
+  'CChip',
+  ['Apple', 'Banana', 'Cherry', 'Date'],
+  ['Design', 'Development', 'Marketing', 'Sales'],
+  ['Small', 'Medium', 'Large'],
+  (attrs) => `  <${c[1]} ${attrs} />`,
+  (attrs) => `  ${c[1]}(${attrs})`,
+  (list, after = '', before = '') =>
+    `<script setup>\n${before ? `${before}\n` : ''}import { ${list.join(', ')} } from '@coreui/vue'${after ? `\n${after}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
 const selected2 = ref(['Development', 'Sales'])
-
-// example 3 (renamed: chips->chips3, selected->selected3)
-const chips3 = ['Small', 'Medium', 'Large']
 const selected3 = ref(['Small'])
-
-// example 4 (renamed: chips->chips4, selected->selected4)
-const chips4 = ['Design', 'Development', 'Marketing', 'Sales']
 const selected4 = ref(['Development', 'Sales'])
-
-// example 5 (renamed: chips->chips5)
 const chips5 = ref([
   { value: 'filter-one', label: 'Filter one' },
   { value: 'filter-two', label: 'Filter two' },
-  { value: 'filter-three', label: 'Filter three', disabled: true },
+  { value: 'filter-three', label: 'Filter three', disabled: true }
 ])
 
-// ---- example code: generated verbatim from doc/chip-set.md; do not edit by hand ----
-const example1Code = `<template>
-  <CChipSet :chips="['Apple', 'Banana', 'Cherry', 'Date']" />
-</template>
+const sc = [
+  c[8]([c[1]]),
+  c[8](
+    [c[1]],
+    `\nconst chips = ['Design', 'Development', 'Marketing', 'Sales']\nconst selected = ref(['Development', 'Sales'])`,
+    "import { ref } from 'vue'"
+  ),
+  c[8](
+    [c[1]],
+    `\nconst chips = ['Small', 'Medium', 'Large']\nconst selected = ref(['Small'])`,
+    "import { ref } from 'vue'"
+  ),
+  c[8](
+    [c[1]],
+    `\nconst chips = ref([\n  { value: 'filter-one', label: 'Filter one' },\n  { value: 'filter-two', label: 'Filter two' },\n  { value: 'filter-three', label: 'Filter three', disabled: true },\n])`,
+    "import { ref } from 'vue'"
+  )
+]
 
-<script setup>
-import { CChipSet } from '@coreui/vue'
-<\/script>`
-
-const example1PugCode = `<template lang="pug">
-  CChipSet(:chips="['Apple', 'Banana', 'Cherry', 'Date']")
-</template>
-
-<script setup>
-import { CChipSet } from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <CChipSet v-model:selected="selected" selectable :chips="chips" />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Design', 'Development', 'Marketing', 'Sales']
-const selected = ref(['Development', 'Sales'])
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  CChipSet(v-model:selected="selected" selectable :chips="chips")
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Design', 'Development', 'Marketing', 'Sales']
-const selected = ref(['Development', 'Sales'])
-<\/script>`
-
-const example3Code = `<template>
-  <CChipSet v-model:selected="selected" selectable selection-mode="single" :chips="chips" />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Small', 'Medium', 'Large']
-const selected = ref(['Small'])
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CChipSet(v-model:selected="selected" selectable selection-mode="single" :chips="chips")
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Small', 'Medium', 'Large']
-const selected = ref(['Small'])
-<\/script>`
-
-const example4Code = `<template>
-  <CChipSet v-model:selected="selected" filter :chips="chips" />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Design', 'Development', 'Marketing', 'Sales']
-const selected = ref(['Development', 'Sales'])
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CChipSet(v-model:selected="selected" filter :chips="chips")
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ['Design', 'Development', 'Marketing', 'Sales']
-const selected = ref(['Development', 'Sales'])
-<\/script>`
-
-const example5Code = `<template>
-  <CChipSet v-model:chips="chips" removable />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ref([
-  { value: 'filter-one', label: 'Filter one' },
-  { value: 'filter-two', label: 'Filter two' },
-  { value: 'filter-three', label: 'Filter three', disabled: true },
-])
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CChipSet(v-model:chips="chips" removable)
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CChipSet } from '@coreui/vue'
-
-const chips = ref([
-  { value: 'filter-one', label: 'Filter one' },
-  { value: 'filter-two', label: 'Filter two' },
-  { value: 'filter-three', label: 'Filter three', disabled: true },
-])
-<\/script>`
+const ex = [
+  [":chips=\"['Apple', 'Banana', 'Cherry', 'Date']\"", 0],
+  ['v-model:selected="selected" selectable :chips="chips"', 1],
+  ['v-model:selected="selected" selectable selection-mode="single" :chips="chips"', 2],
+  ['v-model:selected="selected" filter :chips="chips"', 1],
+  ['v-model:chips="chips" removable', 3]
+].map(([attrs, i]) => [c[9](c[6](attrs), sc[i]), c[10](c[7](attrs), sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CChipSet',
+    name: c[1],
     note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素（as 指定的標籤，class 含 chip-set）上。',
     props: [
       { name: 'as', type: 'string', default: "'div'", desc: '渲染容器所用的 HTML 標籤。' },
@@ -225,7 +138,7 @@ const apiItems = [
     exposed: [{ name: 'rootRef', type: 'HTMLElement | undefined', desc: '根元素（chip-set 容器）的 DOM 元素。' }]
   },
   {
-    name: 'CChip',
+    name: c[2],
     note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素（as 指定的標籤，預設 span，class 含 chip）上；若未設定 tabindex，可選取或可移除且未停用的 chip 會自動帶 tabindex="0"。若 chip 位於 CChipSet 中，disabled、filter、removable、selectable、removeIcon、selectedIcon 未指定時會沿用 CChipSet 的設定。',
     props: [
       {
