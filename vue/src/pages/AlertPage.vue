@@ -1,17 +1,12 @@
 <template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
-    <CAlert color="primary">A simple primary alert—check it out!</CAlert>
-    <CAlert color="secondary">A simple secondary alert—check it out!</CAlert>
-    <CAlert color="success">A simple success alert—check it out!</CAlert>
-    <CAlert color="danger">A simple danger alert—check it out!</CAlert>
-    <CAlert color="warning">A simple warning alert—check it out!</CAlert>
-    <CAlert color="info">A simple info alert—check it out!</CAlert>
-    <CAlert color="light">A simple light alert—check it out!</CAlert>
-    <CAlert color="dark">A simple dark alert—check it out!</CAlert>
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+    <CAlert v-for="color in colors" :key="color" :color="color">
+      {{ c[15](color) }}
+    </CAlert>
   </TestDocCard>
   <h3 id="live-example">Live example</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CAlert
       color="primary"
       :visible="liveExampleVisible"
@@ -21,7 +16,7 @@
           liveExampleVisible = false
         }
       "
-      >A simple primary alert—check it out!</CAlert
+      >{{ c[15](colors[0]) }}</CAlert
     >
     <CButton
       color="primary"
@@ -30,126 +25,73 @@
           liveExampleVisible = true
         }
       "
-      >Show live alert</CButton
+      >{{ c[6] }}</CButton
     >
   </TestDocCard>
   <h3 id="link-color">Link color</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CAlert color="primary">
-      A simple primary alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-      if you like.
-    </CAlert>
-    <CAlert color="secondary">
-      A simple secondary alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-      if you like.
-    </CAlert>
-    <CAlert color="success">
-      A simple success alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-      if you like.
-    </CAlert>
-    <CAlert color="danger">
-      A simple danger alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-      you like.
-    </CAlert>
-    <CAlert color="warning">
-      A simple warning alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-      if you like.
-    </CAlert>
-    <CAlert color="info">
-      A simple info alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-      you like.
-    </CAlert>
-    <CAlert color="light">
-      A simple light alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-      you like.
-    </CAlert>
-    <CAlert color="dark">
-      A simple dark alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-      you like.
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CAlert v-for="color in colors" :key="color" :color="color">
+      {{ c[17](color) }}<CAlertLink href="#">{{ c[7] }}</CAlertLink
+      >{{ c[8] }}
     </CAlert>
   </TestDocCard>
   <h3 id="additional-content">Additional content</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CAlert color="success">
-      <CAlertHeading>Well done!</CAlertHeading>
+      <CAlertHeading>{{ c[9] }}</CAlertHeading>
 
-      <p>
-        Aww yeah, you successfully read this important alert message. This example text is going to
-        run a bit longer so that you can see how spacing within an alert works with this kind of
-        content.
-      </p>
+      <p>{{ c[10] }}</p>
       <hr />
-      <p class="mb-0">
-        Whenever you need to, be sure to use margin utilities to keep things nice and tidy.
-      </p>
+      <p class="mb-0">{{ c[11] }}</p>
     </CAlert>
   </TestDocCard>
   <h3 id="icons">Icons</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
     <CAlert color="primary" class="d-flex align-items-center">
       <svg class="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 512 512">
         <rect
+          v-for="(r, idx) in svgRects"
+          :key="idx"
           width="32"
-          height="176"
+          :height="r.height"
           x="240"
-          y="176"
-          fill="var(--ci-primary-color, currentColor)"
+          :y="r.y"
+          :fill="c[12]"
           class="ci-primary"
         ></rect>
-        <rect
-          width="32"
-          height="32"
-          x="240"
-          y="384"
-          fill="var(--ci-primary-color, currentColor)"
-          class="ci-primary"
-        ></rect>
-        <path
-          fill="var(--ci-primary-color, currentColor)"
-          d="M274.014,16H237.986L16,445.174V496H496V445.174ZM464,464H48V452.959L256,50.826,464,452.959Z"
-          class="ci-primary"
-        ></path>
+        <path :fill="c[12]" :d="c[13]" class="ci-primary"></path>
       </svg>
 
-      <div>An example alert with an icon</div>
+      <div>{{ c[18]('') }}</div>
     </CAlert>
   </TestDocCard>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CAlert color="primary" class="d-flex align-items-center">
-      <CIcon :icon="cilInfo" class="flex-shrink-0 me-2" width="24" height="24" />
-
-      <div>An example alert with an icon</div>
-    </CAlert>
-    <CAlert color="success" class="d-flex align-items-center">
-      <CIcon :icon="cilCheckCircle" class="flex-shrink-0 me-2" width="24" height="24" />
-      <div>An example success alert with an icon</div>
-    </CAlert>
-    <CAlert color="warning" class="d-flex align-items-center">
-      <CIcon :icon="cilWarning" class="flex-shrink-0 me-2" width="24" height="24" />
-      <div>An example warning alert with an icon</div>
-    </CAlert>
-    <CAlert color="danger" class="d-flex align-items-center">
-      <CIcon :icon="cilBurn" class="flex-shrink-0 me-2" width="24" height="24" />
-      <div>An example danger alert with an icon</div>
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CAlert
+      v-for="item in iconAlerts"
+      :key="item.color"
+      :color="item.color"
+      class="d-flex align-items-center"
+    >
+      <CIcon :icon="item.icon" class="flex-shrink-0 me-2" width="24" height="24" />
+      <div>{{ c[18](item.label) }}</div>
     </CAlert>
   </TestDocCard>
   <h3 id="solid">Solid</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CAlert color="primary" variant="solid">A simple solid primary alert—check it out!</CAlert>
-    <CAlert color="secondary" variant="solid">A simple solid secondary alert—check it out!</CAlert>
-    <CAlert color="success" variant="solid">A simple solid success alert—check it out!</CAlert>
-    <CAlert color="danger" variant="solid">A simple solid danger alert—check it out!</CAlert>
-    <CAlert color="warning" variant="solid">A simple solid warning alert—check it out!</CAlert>
-    <CAlert color="info" variant="solid">A simple solid info alert—check it out!</CAlert>
-    <CAlert color="light" variant="solid" class="text-high-emphasis"
-      >A simple solid light alert—check it out!</CAlert
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+    <CAlert
+      v-for="color in colors"
+      :key="color"
+      :color="color"
+      variant="solid"
+      :class="color === 'light' ? 'text-high-emphasis' : undefined"
     >
-    <CAlert color="dark" variant="solid">A simple solid dark alert—check it out!</CAlert>
+      {{ c[16](color) }}
+    </CAlert>
   </TestDocCard>
   <h3 id="dismissing">Dismissing</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
     <CAlert color="warning" dismissible @close="message">
-      <strong>Go right ahead</strong> and click that dismiss over there on the right.
+      <strong>{{ c[14][0] }}</strong> {{ c[14][1] }}
     </CAlert>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -166,47 +108,103 @@ import CAlertLink from '@/coreui/components/CAlertLink.vue'
 import CAlertHeading from '@/coreui/components/CAlertHeading.vue'
 import CIcon from '@/coreui/components/CIcon.vue'
 
+const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
+
+const svgRects = [
+  { height: 176, y: 176 },
+  { height: 32, y: 384 }
+]
+
+const iconAlerts = [
+  { color: 'primary', icon: cilInfo, iconName: 'cilInfo', label: '' },
+  { color: 'success', icon: cilCheckCircle, iconName: 'cilCheckCircle', label: ' success' },
+  { color: 'warning', icon: cilWarning, iconName: 'cilWarning', label: ' warning' },
+  { color: 'danger', icon: cilBurn, iconName: 'cilBurn', label: ' danger' }
+]
+
+const c = [
+  'template',
+  'CAlert',
+  'CButton',
+  'CAlertLink',
+  'CAlertHeading',
+  'CIcon',
+  'Show live alert',
+  'an example link',
+  '. Give it a click if you like.',
+  'Well done!',
+  'Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.',
+  'Whenever you need to, be sure to use margin utilities to keep things nice and tidy.',
+  'var(--ci-primary-color, currentColor)',
+  'M274.014,16H237.986L16,445.174V496H496V445.174ZM464,464H48V452.959L256,50.826,464,452.959Z',
+  [
+    'Go right ahead',
+    'and click that dismiss over there on the right.',
+    '👋 Well, hi there! Thanks for dismissing me.'
+  ],
+  (color) => `A simple ${color} alert—check it out!`,
+  (color) => `A simple solid ${color} alert—check it out!`,
+  (color) => `A simple ${color} alert with `,
+  (label) => `An example${label} alert with an icon`,
+  (list, extra = '') =>
+    `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'${extra ? `\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
 // example 2
 const liveExampleVisible = ref(false)
 
 // example 8
 const message = () => {
-  alert('👋 Well, hi there! Thanks for dismissing me.')
+  alert(c[14][2])
 }
 
-// ---- example code: generated verbatim from doc/alert.md; do not edit by hand ----
-const example1Code = `<template>
-  <CAlert color="primary">A simple primary alert—check it out!</CAlert>
-  <CAlert color="secondary">A simple secondary alert—check it out!</CAlert>
-  <CAlert color="success">A simple success alert—check it out!</CAlert>
-  <CAlert color="danger">A simple danger alert—check it out!</CAlert>
-  <CAlert color="warning">A simple warning alert—check it out!</CAlert>
-  <CAlert color="info">A simple info alert—check it out!</CAlert>
-  <CAlert color="light">A simple light alert—check it out!</CAlert>
-  <CAlert color="dark">A simple dark alert—check it out!</CAlert>
-</template>
+const sc = [
+  c[19]([c[1]]),
+  c[19]([c[1], c[2]], "import { ref } from 'vue'\nconst liveExampleVisible = ref(false)"),
+  c[19]([c[1], c[3]]),
+  c[19]([c[1], c[4]]),
+  c[19](
+    [c[1]],
+    `import { ${c[5]} } from '@coreui/icons-vue'\nimport { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'`
+  ),
+  c[19]([c[1]], `const message = () => {\n  alert('${c[14][2]}')\n}`)
+]
 
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
+const s = Array(10).fill('')
 
-const example1PugCode = `<template lang="pug">
-  CAlert(color="primary") A simple primary alert—check it out!
-  CAlert(color="secondary") A simple secondary alert—check it out!
-  CAlert(color="success") A simple success alert—check it out!
-  CAlert(color="danger") A simple danger alert—check it out!
-  CAlert(color="warning") A simple warning alert—check it out!
-  CAlert(color="info") A simple info alert—check it out!
-  CAlert(color="light") A simple light alert—check it out!
-  CAlert(color="dark") A simple dark alert—check it out!
-</template>
+for (const color of colors) {
+  s[0] += `\n  <${c[1]} color="${color}">${c[15](color)}</${c[1]}>`
+  s[1] += `\n  ${c[1]}(color="${color}") ${c[15](color)}`
 
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
+  s[2] += `\n  <${c[1]} color="${color}">\n    ${c[17](color)}<${c[3]} href="#">${c[7]}</${c[3]}>${c[8]}\n  </${c[1]}>`
+  s[3] += `\n  ${c[1]}(color="${color}") ${c[17](color)}\n    ${c[3]}(href="#") ${c[7]}\n    | ${c[8]}`
 
-const example2Code = `<template>
-  <CAlert
+  const solidText = c[16](color)
+  if (color === 'light') {
+    s[4] += `\n  <${c[1]} color="${color}" variant="solid" class="text-high-emphasis"\n    >${solidText}</${c[1]}\n  >`
+    s[5] += `\n  ${c[1]}.text-high-emphasis(color="${color}" variant="solid") ${solidText}`
+  } else {
+    s[4] += `\n  <${c[1]} color="${color}" variant="solid">${solidText}</${c[1]}>`
+    s[5] += `\n  ${c[1]}(color="${color}" variant="solid") ${solidText}`
+  }
+}
+
+for (const r of svgRects) {
+  s[6] += `\n      <rect\n        width="32"\n        height="${r.height}"\n        x="240"\n        y="${r.y}"\n        fill="${c[12]}"\n        class="ci-primary"\n      ></rect>`
+  s[7] += `\n      rect.ci-primary(width="32" height="${r.height}" x="240" y="${r.y}" fill="${c[12]}")`
+}
+
+for (const item of iconAlerts) {
+  s[8] += `\n  <${c[1]} color="${item.color}" class="d-flex align-items-center">\n    <${c[5]} :icon="${item.iconName}" class="flex-shrink-0 me-2" width="24" height="24" />\n    <div>${c[18](item.label)}</div>\n  </${c[1]}>`
+  s[9] += `\n  ${c[1]}.d-flex.align-items-center(color="${item.color}")\n    ${c[5]}.flex-shrink-0.me-2(:icon="${item.iconName}" width="24" height="24")\n    div ${c[18](item.label)}`
+}
+
+const ex = [
+  [s[0].slice(1), s[1].slice(1), 0],
+  [
+    `  <${c[1]}
     color="primary"
     :visible="liveExampleVisible"
     dismissible
@@ -215,28 +213,18 @@ const example2Code = `<template>
         liveExampleVisible = false
       }
     "
-    >A simple primary alert—check it out!</CAlert
+    >${c[15](colors[0])}</${c[1]}
   >
-  <CButton
+  <${c[2]}
     color="primary"
     @click="
       () => {
         liveExampleVisible = true
       }
     "
-    >Show live alert</CButton
-  >
-</template>
-
-<script setup>
-import { CAlert, CButton } from '@coreui/vue'
-import { ref } from 'vue'
-const liveExampleVisible = ref(false)
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CAlert(
+    >${c[6]}</${c[2]}
+  >`,
+    `  ${c[1]}(
     color="primary"
     :visible="liveExampleVisible"
     dismissible
@@ -245,287 +233,72 @@ const example2PugCode = `<template lang="pug">
         liveExampleVisible = false
       }
     \`
-  ) A simple primary alert—check it out!
-  CButton(
+  ) ${c[15](colors[0])}
+  ${c[2]}(
     color="primary"
     @click=\`
       () => {
         liveExampleVisible = true
       }
     \`
-  ) Show live alert
-</template>
-
-<script setup>
-import { CAlert, CButton } from '@coreui/vue'
-import { ref } from 'vue'
-const liveExampleVisible = ref(false)
-<\/script>`
-
-const example3Code = `<template>
-  <CAlert color="primary">
-    A simple primary alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-    if you like.
-  </CAlert>
-  <CAlert color="secondary">
-    A simple secondary alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-    if you like.
-  </CAlert>
-  <CAlert color="success">
-    A simple success alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-    if you like.
-  </CAlert>
-  <CAlert color="danger">
-    A simple danger alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-    you like.
-  </CAlert>
-  <CAlert color="warning">
-    A simple warning alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click
-    if you like.
-  </CAlert>
-  <CAlert color="info">
-    A simple info alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-    you like.
-  </CAlert>
-  <CAlert color="light">
-    A simple light alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-    you like.
-  </CAlert>
-  <CAlert color="dark">
-    A simple dark alert with <CAlertLink href="#">an example link</CAlertLink>. Give it a click if
-    you like.
-  </CAlert>
-</template>
-
-<script setup>
-import { CAlert, CAlertLink } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CAlert(color="primary") A simple primary alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="secondary") A simple secondary alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="success") A simple success alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="danger") A simple danger alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="warning") A simple warning alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="info") A simple info alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="light") A simple light alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-  CAlert(color="dark") A simple dark alert with 
-    CAlertLink(href="#") an example link
-    | . Give it a click if you like.
-</template>
-
-<script setup>
-import { CAlert, CAlertLink } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CAlert color="success">
-    <CAlertHeading>Well done!</CAlertHeading>
+  ) ${c[6]}`,
+    1
+  ],
+  [s[2].slice(1), s[3].slice(1), 2],
+  [
+    `  <${c[1]} color="success">
+    <${c[4]}>${c[9]}</${c[4]}>
 
     <p>
-      Aww yeah, you successfully read this important alert message. This example text is going to
-      run a bit longer so that you can see how spacing within an alert works with this kind of
-      content.
+      ${c[10]}
     </p>
     <hr />
     <p class="mb-0">
-      Whenever you need to, be sure to use margin utilities to keep things nice and tidy.
+      ${c[11]}
     </p>
-  </CAlert>
-</template>
-
-<script setup>
-import { CAlert, CAlertHeading } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CAlert(color="success")
-    CAlertHeading Well done!
-    p Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.
+  </${c[1]}>`,
+    `  ${c[1]}(color="success")
+    ${c[4]} ${c[9]}
+    p ${c[10]}
     hr
-    p.mb-0 Whenever you need to, be sure to use margin utilities to keep things nice and tidy.
-</template>
-
-<script setup>
-import { CAlert, CAlertHeading } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CAlert color="primary" class="d-flex align-items-center">
-    <svg class="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 512 512">
-      <rect
-        width="32"
-        height="176"
-        x="240"
-        y="176"
-        fill="var(--ci-primary-color, currentColor)"
-        class="ci-primary"
-      ></rect>
-      <rect
-        width="32"
-        height="32"
-        x="240"
-        y="384"
-        fill="var(--ci-primary-color, currentColor)"
-        class="ci-primary"
-      ></rect>
+    p.mb-0 ${c[11]}`,
+    3
+  ],
+  [
+    `  <${c[1]} color="primary" class="d-flex align-items-center">
+    <svg class="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 512 512">${s[6]}
       <path
-        fill="var(--ci-primary-color, currentColor)"
-        d="M274.014,16H237.986L16,445.174V496H496V445.174ZM464,464H48V452.959L256,50.826,464,452.959Z"
+        fill="${c[12]}"
+        d="${c[13]}"
         class="ci-primary"
       ></path>
     </svg>
 
-    <div>An example alert with an icon</div>
-  </CAlert>
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CAlert.d-flex.align-items-center(color="primary")
-    svg.flex-shrink-0.me-2(width="24" height="24" viewBox="0 0 512 512")
-      rect.ci-primary(width="32" height="176" x="240" y="176" fill="var(--ci-primary-color, currentColor)")
-      rect.ci-primary(width="32" height="32" x="240" y="384" fill="var(--ci-primary-color, currentColor)")
-      path.ci-primary(fill="var(--ci-primary-color, currentColor)" d="M274.014,16H237.986L16,445.174V496H496V445.174ZM464,464H48V452.959L256,50.826,464,452.959Z")
-    div An example alert with an icon
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CAlert color="primary" class="d-flex align-items-center">
-    <CIcon :icon="cilInfo" class="flex-shrink-0 me-2" width="24" height="24" />
-
-    <div>An example alert with an icon</div>
-  </CAlert>
-  <CAlert color="success" class="d-flex align-items-center">
-    <CIcon :icon="cilCheckCircle" class="flex-shrink-0 me-2" width="24" height="24" />
-    <div>An example success alert with an icon</div>
-  </CAlert>
-  <CAlert color="warning" class="d-flex align-items-center">
-    <CIcon :icon="cilWarning" class="flex-shrink-0 me-2" width="24" height="24" />
-    <div>An example warning alert with an icon</div>
-  </CAlert>
-  <CAlert color="danger" class="d-flex align-items-center">
-    <CIcon :icon="cilBurn" class="flex-shrink-0 me-2" width="24" height="24" />
-    <div>An example danger alert with an icon</div>
-  </CAlert>
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-import { CIcon } from '@coreui/icons-vue'
-import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  CAlert.d-flex.align-items-center(color="primary")
-    CIcon.flex-shrink-0.me-2(:icon="cilInfo" width="24" height="24")
-    div An example alert with an icon
-  CAlert.d-flex.align-items-center(color="success")
-    CIcon.flex-shrink-0.me-2(:icon="cilCheckCircle" width="24" height="24")
-    div An example success alert with an icon
-  CAlert.d-flex.align-items-center(color="warning")
-    CIcon.flex-shrink-0.me-2(:icon="cilWarning" width="24" height="24")
-    div An example warning alert with an icon
-  CAlert.d-flex.align-items-center(color="danger")
-    CIcon.flex-shrink-0.me-2(:icon="cilBurn" width="24" height="24")
-    div An example danger alert with an icon
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-import { CIcon } from '@coreui/icons-vue'
-import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
-<\/script>`
-
-const example7Code = `<template>
-  <CAlert color="primary" variant="solid">A simple solid primary alert—check it out!</CAlert>
-  <CAlert color="secondary" variant="solid">A simple solid secondary alert—check it out!</CAlert>
-  <CAlert color="success" variant="solid">A simple solid success alert—check it out!</CAlert>
-  <CAlert color="danger" variant="solid">A simple solid danger alert—check it out!</CAlert>
-  <CAlert color="warning" variant="solid">A simple solid warning alert—check it out!</CAlert>
-  <CAlert color="info" variant="solid">A simple solid info alert—check it out!</CAlert>
-  <CAlert color="light" variant="solid" class="text-high-emphasis"
-    >A simple solid light alert—check it out!</CAlert
-  >
-  <CAlert color="dark" variant="solid">A simple solid dark alert—check it out!</CAlert>
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
-  CAlert(color="primary" variant="solid") A simple solid primary alert—check it out!
-  CAlert(color="secondary" variant="solid") A simple solid secondary alert—check it out!
-  CAlert(color="success" variant="solid") A simple solid success alert—check it out!
-  CAlert(color="danger" variant="solid") A simple solid danger alert—check it out!
-  CAlert(color="warning" variant="solid") A simple solid warning alert—check it out!
-  CAlert(color="info" variant="solid") A simple solid info alert—check it out!
-  CAlert.text-high-emphasis(color="light" variant="solid") A simple solid light alert—check it out!
-  CAlert(color="dark" variant="solid") A simple solid dark alert—check it out!
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-<\/script>`
-
-const example8Code = `<template>
-  <CAlert color="warning" dismissible @close="message">
-    <strong>Go right ahead</strong> and click that dismiss over there on the right.
-  </CAlert>
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-const message = () => {
-  alert('👋 Well, hi there! Thanks for dismissing me.')
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CAlert(color="warning" dismissible @close="message")
-    strong Go right ahead
-    |  and click that dismiss over there on the right.
-</template>
-
-<script setup>
-import { CAlert } from '@coreui/vue'
-const message = () => {
-  alert('👋 Well, hi there! Thanks for dismissing me.')
-}
-<\/script>`
+    <div>${c[18]('')}</div>
+  </${c[1]}>`,
+    `  ${c[1]}.d-flex.align-items-center(color="primary")
+    svg.flex-shrink-0.me-2(width="24" height="24" viewBox="0 0 512 512")${s[7]}
+      path.ci-primary(fill="${c[12]}" d="${c[13]}")
+    div ${c[18]('')}`,
+    0
+  ],
+  [s[8].slice(1), s[9].slice(1), 4],
+  [s[4].slice(1), s[5].slice(1), 0],
+  [
+    `  <${c[1]} color="warning" dismissible @close="message">
+    <strong>${c[14][0]}</strong> ${c[14][1]}
+  </${c[1]}>`,
+    `  ${c[1]}(color="warning" dismissible @close="message")
+    strong ${c[14][0]}
+    |  ${c[14][1]}`,
+    5
+  ]
+].map(([h, p, i]) => [c[20](h, sc[i]), c[21](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CAlert',
+    name: c[1],
     note: '設定 inheritAttrs: false：class、id 等屬性不會落在根節點（Transition），而是合併到實際渲染的 <div role="alert"> 上（class 與內建樣式合併，其餘屬性可覆寫 role）。',
     props: [
       { name: 'ariaCloseLabel', type: 'string', default: "'Close'", desc: '關閉按鈕（dismissible 時顯示）的 aria-label。' },
@@ -541,11 +314,10 @@ const apiItems = [
     ]
   },
   {
-    name: 'CAlertHeading',
+    name: c[4],
     props: [
       { name: 'as', type: 'string', default: "'h4'", desc: '渲染的 HTML 標籤，會加上 alert-heading 樣式。' }
     ]
   }
 ]
-
 </script>

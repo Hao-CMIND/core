@@ -1,114 +1,36 @@
 <template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CAccordion>
-      <CAccordionItem :item-key="1">
-        <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
+      <CAccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
+        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
         <CAccordionBody>
-          <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem :item-key="2">
-        <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-          the collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem :item-key="3">
-        <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
+          <code>{{ c[7] }}</code>{{ c[6] }}
         </CAccordionBody>
       </CAccordionItem>
     </CAccordion>
   </TestDocCard>
   <h3 id="flush">Flush</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <CAccordion flush>
-      <CAccordionItem>
-        <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
+      <CAccordionItem v-for="item in items" :key="item.key">
+        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
         <CAccordionBody>
-          <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem>
-        <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-          the collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem>
-        <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
+          <code>{{ c[7] }}</code>{{ c[6] }}
         </CAccordionBody>
       </CAccordionItem>
     </CAccordion>
   </TestDocCard>
   <h3 id="always-open">Always open</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CAccordion :active-item-key="2" always-open>
-      <CAccordionItem :item-key="1">
-        <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
+      <CAccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
+        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
         <CAccordionBody>
-          <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem :item-key="2">
-        <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-          the collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
-        </CAccordionBody>
-      </CAccordionItem>
-      <CAccordionItem :item-key="3">
-        <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-        <CAccordionBody>
-          <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-          collapse plugin adds the appropriate classes that we use to style each element. These
-          classes control the overall appearance, as well as the showing and hiding via CSS
-          transitions. You can modify any of this with custom CSS or overriding our default variables.
-          It's also worth noting that just about any HTML can go within the
-          <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
+          <code>{{ c[7] }}</code>{{ c[6] }}
         </CAccordionBody>
       </CAccordionItem>
     </CAccordion>
@@ -124,227 +46,63 @@ import CAccordionItem from '@/coreui/components/CAccordionItem.vue'
 import CAccordionHeader from '@/coreui/components/CAccordionHeader.vue'
 import CAccordionBody from '@/coreui/components/CAccordionBody.vue'
 
-// ---- example code: generated verbatim from doc/accordion.md; do not edit by hand ----
-const example1Code = `<template>
-  <CAccordion>
-    <CAccordionItem :item-key="1">
-      <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem :item-key="2">
-      <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-        the collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem :item-key="3">
-      <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-  </CAccordion>
-</template>
+const items = [
+  { key: 1, order: 'first' },
+  { key: 2, order: 'second' },
+  { key: 3, order: 'third' }
+]
 
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
+const c = [
+  'template',
+  'CAccordion',
+  'CAccordionItem',
+  'CAccordionHeader',
+  'CAccordionBody',
+  "It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the",
+  ', though the transition does limit overflow.',
+  '.accordion-body',
+  (key) => ` Accordion Item #${key} `,
+  (order) => `This is the ${order} item's accordion body.`,
+  (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CAccordion
-    CAccordionItem(:item-key="1")
-      CAccordionHeader Accordion Item #1
-      CAccordionBody
-        strong This is the first item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem(:item-key="2")
-      CAccordionHeader Accordion Item #2
-      CAccordionBody
-        strong This is the second item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem(:item-key="3")
-      CAccordionHeader Accordion Item #3
-      CAccordionBody
-        strong This is the third item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-</template>
+const scriptCode = c[10](c.slice(1, 5))
+const s = ['', '', '', '']
 
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
+for (const { key, order } of items) {
+  const innerHtml = `      <${c[3]}>${c[8](key)}</${c[3]}>
+      <${c[4]}>
+        <strong>${c[9](order)}</strong> ${c[5]}
+        <code>${c[7]}</code>${c[6]}
+      </${c[4]}>`
+  const innerPug = `      ${c[3]}${c[8](key).trimEnd()}
+      ${c[4]}
+        strong ${c[9](order)}
+        |  ${c[5]} 
+        code ${c[7]}
+        | ${c[6]}`
 
-const example2Code = `<template>
-  <CAccordion flush>
-    <CAccordionItem>
-      <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem>
-      <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-        the collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem>
-      <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-  </CAccordion>
-</template>
+  s[0] += `\n    <${c[2]} :item-key="${key}">\n${innerHtml}\n    </${c[2]}>`
+  s[1] += `\n    <${c[2]}>\n${innerHtml}\n    </${c[2]}>`
+  s[2] += `\n    ${c[2]}(:item-key="${key}")\n${innerPug}`
+  s[3] += `\n    ${c[2]}\n${innerPug}`
+}
 
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CAccordion(flush)
-    CAccordionItem
-      CAccordionHeader Accordion Item #1
-      CAccordionBody
-        strong This is the first item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem
-      CAccordionHeader Accordion Item #2
-      CAccordionBody
-        strong This is the second item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem
-      CAccordionHeader Accordion Item #3
-      CAccordionBody
-        strong This is the third item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-</template>
-
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CAccordion :active-item-key="2" always-open>
-    <CAccordionItem :item-key="1">
-      <CAccordionHeader> Accordion Item #1 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the first item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem :item-key="2">
-      <CAccordionHeader> Accordion Item #2 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the second item's accordion body.</strong> It is hidden by default, until
-        the collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-    <CAccordionItem :item-key="3">
-      <CAccordionHeader> Accordion Item #3 </CAccordionHeader>
-      <CAccordionBody>
-        <strong>This is the third item's accordion body.</strong> It is hidden by default, until the
-        collapse plugin adds the appropriate classes that we use to style each element. These
-        classes control the overall appearance, as well as the showing and hiding via CSS
-        transitions. You can modify any of this with custom CSS or overriding our default variables.
-        It's also worth noting that just about any HTML can go within the
-        <code>.accordion-body</code>, though the transition does limit overflow.
-      </CAccordionBody>
-    </CAccordionItem>
-  </CAccordion>
-</template>
-
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CAccordion(:active-item-key="2" always-open)
-    CAccordionItem(:item-key="1")
-      CAccordionHeader Accordion Item #1
-      CAccordionBody
-        strong This is the first item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem(:item-key="2")
-      CAccordionHeader Accordion Item #2
-      CAccordionBody
-        strong This is the second item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-    CAccordionItem(:item-key="3")
-      CAccordionHeader Accordion Item #3
-      CAccordionBody
-        strong This is the third item's accordion body.
-        |  It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the 
-        code .accordion-body
-        | , though the transition does limit overflow.
-</template>
-
-<script setup>
-import { CAccordion, CAccordionItem, CAccordionHeader, CAccordionBody } from '@coreui/vue'
-<\/script>`
+const ex = [
+  ['', '', 0],
+  [' flush', '(flush)', 1],
+  [' :active-item-key="2" always-open', '(:active-item-key="2" always-open)', 0]
+].map(([hAttr, pAttr, idx]) => [
+  c[11](`  <${c[1]}${hAttr}>${s[idx]}\n  </${c[1]}>`, scriptCode),
+  c[12](`  ${c[1]}${pAttr}${s[idx + 2]}`, scriptCode)
+])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CAccordion',
+    name: c[1],
     props: [
       {
         name: 'activeItemKey',
@@ -366,7 +124,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'CAccordionItem',
+    name: c[2],
     props: [
       {
         name: 'id',
@@ -381,5 +139,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>
