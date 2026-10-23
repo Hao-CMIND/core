@@ -1,62 +1,56 @@
 <template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CMultiSelect
-      label="Framework"
-      :options="options1"
-      text="Please select your framework."
-      search="global"
+      :label="c[7]"
+      :options="options"
+      :text="c[8]"
+      :search="c[9]"
       :value="[2, 3, 5]"
     />
   </TestDocCard>
   <h2 id="search">Search</h2>
   <h3 id="disable-search">Disable search</h3>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CMultiSelect :options="options22" />
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CMultiSelect :options="options2" />
   </TestDocCard>
   <h3 id="global-search">Global search</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CMultiSelect :options="options3" search="global" />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <CMultiSelect :options="options" :search="c[9]" />
   </TestDocCard>
   <h2 id="modes">Modes</h2>
   <h3 id="allow-create-options">Allow create options</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
-    <CMultiSelect allow-create-options :options="options4" />
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+    <CMultiSelect allow-create-options :options="options" />
   </TestDocCard>
   <h3 id="clear-search-on-select">Clear search on select</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CMultiSelect clear-search-on-select :options="options5" />
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CMultiSelect clear-search-on-select :options="options" />
   </TestDocCard>
   <h2 id="selection-types">Selection types</h2>
-  <h3 id="counter">Counter</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CMultiSelect :options="options26" selection-type="counter" />
-  </TestDocCard>
-  <h3 id="tags">Tags</h3>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
-    <CMultiSelect :options="options27" selection-type="tags" />
-  </TestDocCard>
-  <h3 id="text">Text</h3>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <CMultiSelect :options="options28" selection-type="text" />
-  </TestDocCard>
+  <template v-for="item in selectionTypes" :key="item.id">
+    <h3 :id="item.id">{{ item.title }}</h3>
+    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+      <CMultiSelect :options="options2" :selection-type="item.id" />
+    </TestDocCard>
+  </template>
   <h2 id="select-all">Select all</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <CMultiSelect :options="options9" search />
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+    <CMultiSelect :options="options" search />
   </TestDocCard>
   <h3 id="acting-on-filtered-options">Acting on filtered options</h3>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
-    <CMultiSelect :options="options10" search select-all-mode="filtered" />
+  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+    <CMultiSelect :options="options" search select-all-mode="filtered" />
   </TestDocCard>
   <h3 id="hiding-select-all-when-search-has-no-results">Hiding select all when search has no results</h3>
-  <TestDocCard :code="example11Code" :pug-code="example11PugCode">
-    <CMultiSelect :options="options11" search />
+  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
+    <CMultiSelect :options="options" search />
   </TestDocCard>
-  <TestDocCard :code="example12Code" :pug-code="example12PugCode">
-    <CMultiSelect :options="options12" search :hide-select-all-on-search-no-results="false" />
+  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+    <CMultiSelect :options="options" search :hide-select-all-on-search-no-results="false" />
   </TestDocCard>
   <h2 id="selection-limit">Selection limit</h2>
-  <TestDocCard :code="example13Code" :pug-code="example13PugCode">
+  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
     <CAlert
       v-if="limitReached"
       color="warning"
@@ -67,10 +61,10 @@
         }
       "
     >
-      You can select up to 3 options.
+      {{ c[10] }}
     </CAlert>
     <CMultiSelect
-      :options="options13"
+      :options="options"
       search
       :selection-limit="3"
       @selection-limit="
@@ -81,73 +75,50 @@
     />
   </TestDocCard>
   <h2 id="selectable-groups">Selectable groups</h2>
-  <TestDocCard :code="example14Code" :pug-code="example14PugCode">
+  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
     <CMultiSelect :options="options14" search options-groups-selectable />
   </TestDocCard>
   <h2 id="custom-dropdown-header">Custom dropdown header</h2>
-  <TestDocCard :code="example15Code" :pug-code="example15PugCode">
-    <CMultiSelect :options="options15" placeholder="Select frameworks" search>
+  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
+    <CMultiSelect :options="options15" :placeholder="c[11]" search>
       <template #header="{ state, actions }">
         <div class="d-flex flex-wrap gap-2">
           <CButton
+            v-for="(btn, idx) in headerBtns"
+            :key="idx"
             size="sm"
-            color="primary"
-            :disabled="state.selected >= state.total"
-            @click="actions.selectAll()"
+            :color="btn.color"
+            :variant="btn.variant"
+            :disabled="btn.disabled(state)"
+            @click="btn.action(actions)"
           >
-            Select all ({{ state.total }})
-          </CButton>
-          <CButton
-            size="sm"
-            color="secondary"
-            :disabled="state.filtered === state.filteredSelected"
-            @click="actions.selectFiltered()"
-          >
-            Select filtered ({{ state.filtered }})
-          </CButton>
-          <CButton
-            size="sm"
-            color="secondary"
-            variant="outline"
-            :disabled="state.filteredSelected === 0"
-            @click="actions.deselectFiltered()"
-          >
-            Deselect filtered ({{ state.filteredSelected }})
-          </CButton>
-          <CButton
-            size="sm"
-            color="danger"
-            variant="outline"
-            :disabled="state.selected === 0"
-            @click="actions.deselectAll()"
-          >
-            Deselect all ({{ state.selected }})
+            {{ btn.label(state) }}
           </CButton>
         </div>
       </template>
     </CMultiSelect>
   </TestDocCard>
   <h2 id="single-selection">Single Selection</h2>
-  <TestDocCard :code="example16Code" :pug-code="example16PugCode">
-    <CMultiSelect :multiple="false" :options="options16" />
+  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+    <CMultiSelect :multiple="false" :options="options" />
   </TestDocCard>
   <h2 id="custom-options-and-options-group-labels">Custom options and options group labels</h2>
-  <TestDocCard :code="example17Code" :pug-code="example17PugCode">
+  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
     <CRow>
       <CCol :md="6">
-        <CMultiSelect label="Select country" :options="countries" options-style="text">
+        <CMultiSelect :label="c[12]" :options="countries" options-style="text">
           <template #options="{ option }">
             <div class="d-flex">
-              <CIcon class="me-3" :icon="flags17[option.value]" size="xl" /> {{ option.label }}
+              <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
             </div>
           </template>
         </CMultiSelect>
       </CCol>
       <CCol :md="6">
-        <CMultiSelect label="Select city" :options="cities">
+        <CMultiSelect :label="c[13]" :options="cities">
           <template #options-groups="{ option }">
             <div class="d-flex align-items-center">
-              <CIcon class="me-3" :icon="flags17[option.code]" size="xl" /> {{ option.label }}
+              <CIcon class="me-3" :icon="flags[option.code]" size="xl" /> {{ option.label }}
             </div>
           </template>
         </CMultiSelect>
@@ -155,11 +126,11 @@
     </CRow>
   </TestDocCard>
   <h2 id="coordinated-selection">Coordinated selection</h2>
-  <TestDocCard :code="example18Code" :pug-code="example18PugCode">
+  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
     <CRow>
       <CCol :md="6">
         <CMultiSelect
-          label="Select country"
+          :label="c[12]"
           :multiple="false"
           :options="countries2"
           options-style="text"
@@ -167,14 +138,14 @@
         >
           <template #options="{ option }">
             <div class="d-flex">
-              <CIcon class="me-3" :icon="flags18[option.value]" size="xl" /> {{ option.label }}
+              <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
             </div>
           </template>
         </CMultiSelect>
       </CCol>
       <CCol :md="6">
         <CMultiSelect
-          label="Select city"
+          :label="c[13]"
           :multiple="false"
           :options="availableCities"
           options-style="text"
@@ -184,41 +155,37 @@
     </CRow>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example19Code" :pug-code="example19PugCode">
-    <CMultiSelect :options="options219" disabled />
+  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
+    <CMultiSelect :options="options2" disabled />
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example20Code" :pug-code="example20PugCode">
+  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
     <CRow>
-      <CCol :md="6" class="mb-3">
-        <CMultiSelect :options="options20" selection-type="counter" size="lg" />
-      </CCol>
-      <CCol :md="6" class="mb-3">
-        <CMultiSelect :options="options20" size="lg" />
-      </CCol>
-      <CCol :md="6">
-        <CMultiSelect :options="options20" selection-type="counter" size="sm" />
-      </CCol>
-      <CCol :md="6">
-        <CMultiSelect :options="options20" size="sm" />
+      <CCol
+        v-for="(item, idx) in sizingCols"
+        :key="idx"
+        :md="6"
+        :class="{ 'mb-3': item.mb }"
+      >
+        <CMultiSelect :options="options" :selection-type="item.type" :size="item.size" />
       </CCol>
     </CRow>
   </TestDocCard>
   <h2 id="virtual-scroller-1000-records">Virtual Scroller (1000 records)</h2>
-  <TestDocCard :code="example21Code" :pug-code="example21PugCode">
-    <CMultiSelect :options="options21" :search="false" />
+  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
+    <CMultiSelect :options="options" :search="false" />
   </TestDocCard>
   <h2 id="external-data">External Data</h2>
-  <TestDocCard :code="example22Code" :pug-code="example22PugCode">
+  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
     <CMultiSelect
-      label="Users"
+      :label="c[14]"
       :loading="loading"
       :options="users"
       :search="{
         external: true,
         global: true,
       }"
-      text="Please select your user."
+      :text="c[15]"
       virtual-scroller
       @show="() => getUsers()"
       @filter-change="(value) => getUsers(value)"
@@ -239,702 +206,85 @@ import CRow from '@/coreui/components/CRow.vue'
 import CCol from '@/coreui/components/CCol.vue'
 import CIcon from '@/coreui/components/CIcon.vue'
 
-// example 1 (renamed: options->options1)
-const options1 = [
+const c = [
+  'template',
+  'CMultiSelect',
+  'CAlert',
+  'CButton',
+  'CRow',
+  'CCol',
+  'CIcon',
+  'Framework',
+  'Please select your framework.',
+  'global',
+  'You can select up to 3 options.',
+  'Select frameworks',
+  'Select country',
+  'Select city',
+  'Users',
+  'Please select your user.',
+  (code) => `<script setup>\n${code}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const labels = ['Angular', 'Bootstrap', 'React.js', 'Vue.js', 'Django', 'Laravel', 'Node.js']
+
+const options = [
+  ...labels.slice(0, 4).map((label, value) => ({ value, label })),
   {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
+    label: 'backend',
+    options: labels.slice(4).map((label, idx) => ({ value: idx + 4, label }))
+  }
+]
+
+const options2 = [
+  { value: 0, label: labels[0], selected: true },
+  { value: 1, label: labels[1], selected: true, disabled: true },
+  { value: 2, label: labels[2] },
+  { value: 3, label: labels[3] },
   {
     label: 'backend',
     options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
+      { value: 4, label: labels[4] },
+      { value: 5, label: labels[5], selected: true },
+      { value: 6, label: labels[6] }
+    ]
+  }
 ]
 
-// example 2 (renamed: options2->options22)
-const options22 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 3 (renamed: options->options3)
-const options3 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 4 (renamed: options->options4)
-const options4 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 5 (renamed: options->options5)
-const options5 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 6 (renamed: options2->options26)
-const options26 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 7 (renamed: options2->options27)
-const options27 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 8 (renamed: options2->options28)
-const options28 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 9 (renamed: options->options9)
-const options9 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 10 (renamed: options->options10)
-const options10 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 11 (renamed: options->options11)
-const options11 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 12 (renamed: options->options12)
-const options12 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 13 (renamed: options->options13)
-const limitReached = ref(false)
-
-const options13 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 14 (renamed: options->options14)
 const options14 = [
-  {
-    label: 'Frontend',
-    options: [
-      {
-        value: 0,
-        label: 'Angular',
-      },
-      {
-        value: 1,
-        label: 'Bootstrap',
-      },
-      {
-        value: 2,
-        label: 'React.js',
-      },
-      {
-        value: 3,
-        label: 'Vue.js',
-      },
-    ],
-  },
-  {
-    label: 'Backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
+  { label: 'Frontend', options: options.slice(0, 4) },
+  { label: 'Backend', options: options[4].options }
 ]
 
-// example 15 (renamed: options->options15)
 const options15 = [
-  {
-    value: 'angular',
-    label: 'Angular',
-  },
-  {
-    value: 'bootstrap',
-    label: 'Bootstrap',
-  },
-  {
-    value: 'react',
-    label: 'React.js',
-  },
-  {
-    value: 'vue',
-    label: 'Vue.js',
-  },
-  {
-    value: 'django',
-    label: 'Django',
-  },
-  {
-    value: 'laravel',
-    label: 'Laravel',
-  },
-  {
-    value: 'node',
-    label: 'Node.js',
-  },
-]
+  'angular', 'bootstrap', 'react', 'vue', 'django', 'laravel', 'node'
+].map((value, i) => ({ value, label: labels[i] }))
 
-// example 16 (renamed: options->options16)
-const options16 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-
-// example 17 (renamed: flags->flags17)
 const cities = [
   {
     label: 'United States',
     code: 'us',
     options: [
-      {
-        value: 'au',
-        label: 'Austin',
-      },
-      {
-        value: 'ch',
-        label: 'Chicago',
-      },
-      {
-        value: 'la',
-        label: 'Los Angeles',
-      },
-      {
-        value: 'ny',
-        label: 'New York',
-      },
-      {
-        value: 'sa',
-        label: 'San Jose',
-      },
-    ],
+      { value: 'au', label: 'Austin' },
+      { value: 'ch', label: 'Chicago' },
+      { value: 'la', label: 'Los Angeles' },
+      { value: 'ny', label: 'New York' },
+      { value: 'sa', label: 'San Jose' }
+    ]
   },
   {
     label: 'United Kingdom',
     code: 'gb',
     options: [
-      {
-        value: 'li',
-        label: 'Liverpool',
-      },
-      {
-        value: 'lo',
-        label: 'London',
-      },
-      {
-        value: 'ma',
-        label: 'Manchester',
-      },
-    ],
-  },
+      { value: 'li', label: 'Liverpool' },
+      { value: 'lo', label: 'London' },
+      { value: 'ma', label: 'Manchester' }
+    ]
+  }
 ]
-const countries = [
-  {
-    value: 'pl',
-    label: 'Poland',
-  },
-  {
-    value: 'de',
-    label: 'Germany',
-  },
-  {
-    value: 'us',
-    label: 'United States',
-  },
-  {
-    value: 'es',
-    label: 'Spain',
-  },
-  {
-    value: 'gb',
-    label: 'United Kingdom',
-  },
-]
-const flags17 = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
 
-// example 18 (renamed: flags->flags18)
-const availableCities = ref([])
-const flags18 = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
 const countries2 = [
   {
     value: 'pl',
@@ -944,8 +294,8 @@ const countries2 = [
       { value: 'krakow', label: 'Kraków' },
       { value: 'lodz', label: 'Łódź' },
       { value: 'wroclaw', label: 'Wrocław' },
-      { value: 'poznan', label: 'Poznań' },
-    ],
+      { value: 'poznan', label: 'Poznań' }
+    ]
   },
   {
     value: 'de',
@@ -955,8 +305,8 @@ const countries2 = [
       { value: 'hamburg', label: 'Hamburg' },
       { value: 'munich', label: 'Munich' },
       { value: 'cologne', label: 'Cologne' },
-      { value: 'frankfurt', label: 'Frankfurt' },
-    ],
+      { value: 'frankfurt', label: 'Frankfurt' }
+    ]
   },
   {
     value: 'us',
@@ -966,8 +316,8 @@ const countries2 = [
       { value: 'los_angeles', label: 'Los Angeles' },
       { value: 'chicago', label: 'Chicago' },
       { value: 'houston', label: 'Houston' },
-      { value: 'phoenix', label: 'Phoenix' },
-    ],
+      { value: 'phoenix', label: 'Phoenix' }
+    ]
   },
   {
     value: 'es',
@@ -977,8 +327,8 @@ const countries2 = [
       { value: 'barcelona', label: 'Barcelona' },
       { value: 'valencia', label: 'Valencia' },
       { value: 'seville', label: 'Seville' },
-      { value: 'zaragoza', label: 'Zaragoza' },
-    ],
+      { value: 'zaragoza', label: 'Zaragoza' }
+    ]
   },
   {
     value: 'gb',
@@ -988,130 +338,70 @@ const countries2 = [
       { value: 'birmingham', label: 'Birmingham' },
       { value: 'manchester', label: 'Manchester' },
       { value: 'glasgow', label: 'Glasgow' },
-      { value: 'liverpool', label: 'Liverpool' },
-    ],
-  },
+      { value: 'liverpool', label: 'Liverpool' }
+    ]
+  }
 ]
+
+const countries = countries2.map(({ value, label }) => ({ value, label }))
+
+const flags = {
+  de: cifDe,
+  es: cifEs,
+  gb: cifGb,
+  pl: cifPl,
+  us: cifUs
+}
+
+const availableCities = ref([])
 const setCities = (cities) => {
   availableCities.value = cities
 }
 
-// example 19 (renamed: options2->options219)
-const options219 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
+const limitReached = ref(false)
+
+const selectionTypes = [
+  { id: 'counter', title: 'Counter', ex: 5 },
+  { id: 'tags', title: 'Tags', ex: 6 },
+  { id: 'text', title: 'Text', ex: 7 }
 ]
 
-// example 20 (renamed: options->options20)
-const options20 = [
+const headerBtns = [
   {
-    value: 0,
-    label: 'Angular',
+    color: 'primary',
+    disabled: (state) => state.selected >= state.total,
+    action: (actions) => actions.selectAll(),
+    label: (state) => `Select all (${state.total})`
   },
   {
-    value: 1,
-    label: 'Bootstrap',
+    color: 'secondary',
+    disabled: (state) => state.filtered === state.filteredSelected,
+    action: (actions) => actions.selectFiltered(),
+    label: (state) => `Select filtered (${state.filtered})`
   },
   {
-    value: 2,
-    label: 'React.js',
+    color: 'secondary',
+    variant: 'outline',
+    disabled: (state) => state.filteredSelected === 0,
+    action: (actions) => actions.deselectFiltered(),
+    label: (state) => `Deselect filtered (${state.filteredSelected})`
   },
   {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
+    color: 'danger',
+    variant: 'outline',
+    disabled: (state) => state.selected === 0,
+    action: (actions) => actions.deselectAll(),
+    label: (state) => `Deselect all (${state.selected})`
+  }
 ]
 
-// example 21 (renamed: options->options21)
-const options21 = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
+const sizingCols = [
+  { size: 'lg', type: 'counter', mb: true },
+  { size: 'lg', mb: true },
+  { size: 'sm', type: 'counter' },
+  { size: 'sm' }
 ]
 
-// example 22
 const loading = ref(false)
 const users = ref([])
 const getUsers = async (name = '') => {
@@ -1122,7 +412,7 @@ const getUsers = async (name = '') => {
       loading.value = false
       users.value = result.records.map((record) => ({
         value: record.id,
-        label: record.first_name,
+        label: record.first_name
       }))
     })
     // not in the md: the external API may be unreachable - stop the spinner instead of leaving an unhandled rejection
@@ -1131,1091 +421,131 @@ const getUsers = async (name = '') => {
     })
 }
 
-// ---- example code: generated verbatim from doc/multi-select.md; do not edit by hand ----
-const example1Code = `<template>
-  <CMultiSelect
-    label="Framework"
+const s = Array(4).fill('')
+
+for (let i = 0; i < 4; i++) {
+  s[0] += `  {\n    value: ${i},\n    label: '${labels[i]}',\n  },\n`
+}
+for (let i = 0; i < 4; i++) {
+  const extra = i === 0 ? '    selected: true,\n' : i === 1 ? '    selected: true,\n    disabled: true,\n' : ''
+  s[1] += `  {\n    value: ${i},\n    label: '${labels[i]}',\n${extra}  },\n`
+}
+let b0 = '', b1 = ''
+for (let i = 0; i < 3; i++) {
+  b0 += `      {\n        value: ${i + 4},\n        label: '${labels[i + 4]}',\n      },\n`
+  const extra = i === 1 ? '        selected: true,\n' : ''
+  b1 += `      {\n        value: ${i + 4},\n        label: '${labels[i + 4]}',\n${extra}      },\n`
+}
+s[0] = `const options = [\n${s[0]}  {\n    label: 'backend',\n    options: [\n${b0}    ],\n  },\n]`
+s[1] = `const options2 = [\n${s[1]}  {\n    label: 'backend',\n    options: [\n${b1}    ],\n  },\n]`
+
+for (const item of sizingCols) {
+  const mbAttr = item.mb ? ' class="mb-3"' : ''
+  const mbClass = item.mb ? '.mb-3' : ''
+  const typeAttr = item.type ? ` selection-type="${item.type}"` : ''
+  s[2] += `\n    <${c[5]} :md="6"${mbAttr}>\n      <${c[1]} :options="options"${typeAttr} size="${item.size}" />\n    </${c[5]}>`
+  s[3] += `\n    ${c[5]}${mbClass}(:md="6")\n      ${c[1]}(:options="options"${typeAttr} size="${item.size}")`
+}
+
+const options14Code =
+  `const options = [\n` +
+  options14
+    .map(
+      (g) =>
+        `  {\n    label: '${g.label}',\n    options: [\n` +
+        g.options
+          .map((o) => `      {\n        value: ${o.value},\n        label: '${o.label}',\n      },`)
+          .join('\n') +
+        `\n    ],\n  },`
+    )
+    .join('\n') +
+  `\n]`
+
+const options15Code =
+  `const options = [\n` +
+  options15
+    .map((o) => `  {\n    value: '${o.value}',\n    label: '${o.label}',\n  },`)
+    .join('\n') +
+  `\n]`
+
+const citiesCode =
+  `const cities = [\n` +
+  cities
+    .map(
+      (g) =>
+        `  {\n    label: '${g.label}',\n    code: '${g.code}',\n    options: [\n` +
+        g.options
+          .map((o) => `      {\n        value: '${o.value}',\n        label: '${o.label}',\n      },`)
+          .join('\n') +
+        `\n    ],\n  },`
+    )
+    .join('\n') +
+  `\n]`
+
+const countriesCode =
+  `const countries = [\n` +
+  countries
+    .map((c) => `  {\n    value: '${c.value}',\n    label: '${c.label}',\n  },`)
+    .join('\n') +
+  `\n]`
+
+const flagsCode = `const flags = {\n  de: cifDe,\n  es: cifEs,\n  gb: cifGb,\n  pl: cifPl,\n  us: cifUs,\n}`
+
+const countries2Code =
+  `const countries2 = [\n` +
+  countries2
+    .map(
+      (c) =>
+        `  {\n    value: '${c.value}',\n    label: '${c.label}',\n    cities: [\n` +
+        c.cities.map((ct) => `      { value: '${ct.value}', label: '${ct.label}' },`).join('\n') +
+        `\n    ],\n  },`
+    )
+    .join('\n') +
+  `\n]`
+
+const sc = [
+  c[16](`import { ${c[1]} } from '@coreui/vue-pro'\n${s[0]}`),
+  c[16](`import { ${c[1]} } from '@coreui/vue-pro'\n${s[1]}`),
+  c[16](`import { ref } from 'vue'\nimport { ${c[2]} } from '@coreui/vue'\nimport { ${c[1]} } from '@coreui/vue-pro'\n\nconst limitReached = ref(false)\n\n${s[0]}`),
+  c[16](`import { ${c[1]} } from '@coreui/vue-pro'\n\n${options14Code}`),
+  c[16](`import { ${c[3]} } from '@coreui/vue'\nimport { ${c[1]} } from '@coreui/vue-pro'\n\n${options15Code}`),
+  c[16](`import { ${c[4]}, ${c[5]} } from '@coreui/vue'\nimport { ${c[1]} } from '@coreui/vue-pro'\nimport { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'\nimport ${c[6]} from '@coreui/icons-vue'\n${citiesCode}\n${countriesCode}\n${flagsCode}`),
+  c[16](`import { ${c[4]}, ${c[5]} } from '@coreui/vue'\nimport { ${c[1]} } from '@coreui/vue-pro'\nimport { ref } from 'vue'\nimport { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'\nimport ${c[6]} from '@coreui/icons-vue'\nconst availableCities = ref([])\n${flagsCode}\n${countries2Code}\nconst setCities = (cities) => {\n  availableCities.value = cities\n}`),
+  c[16](`import { ${c[4]}, ${c[5]} } from '@coreui/vue'\nimport { ${c[1]} } from '@coreui/vue-pro'\n${s[0]}`),
+  c[16](`import { ${c[1]} } from '@coreui/vue-pro'\nimport { ref } from 'vue'\nconst loading = ref(false)\nconst users = ref([])\nconst getUsers = async (name = '') => {\n  loading.value = true\n  fetch(\`https://apitest.coreui.io/demos/users?first_name=\${name}\`)\n    .then((response) => response.json())\n    .then((result) => {\n      loading.value = false\n      users.value = result.records.map((record) => ({\n        value: record.id,\n        label: record.first_name,\n      }))\n    })\n}`)
+]
+
+const singleTag = (attrs, scIdx = 0, pugAttrs = attrs) => [
+  `  <${c[1]} ${attrs} />`,
+  `  ${c[1]}(${pugAttrs})`,
+  scIdx
+]
+
+const ex = [
+  [
+    `  <${c[1]}
+    label="${c[7]}"
     :options="options"
-    text="Please select your framework."
-    search="global"
+    text="${c[8]}"
+    search="${c[9]}"
     :value="[2, 3, 5]"
-  />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CMultiSelect(label="Framework" :options="options" text="Please select your framework." search="global" :value="[2, 3, 5]")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example2Code = `<template>
-  <CMultiSelect :options="options2" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CMultiSelect(:options="options2")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example3Code = `<template>
-  <CMultiSelect :options="options" search="global" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search="global")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example4Code = `<template>
-  <CMultiSelect allow-create-options :options="options" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CMultiSelect(allow-create-options :options="options")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example5Code = `<template>
-  <CMultiSelect clear-search-on-select :options="options" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  CMultiSelect(clear-search-on-select :options="options")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example6Code = `<template>
-  <CMultiSelect :options="options2" selection-type="counter" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  CMultiSelect(:options="options2" selection-type="counter")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example7Code = `<template>
-  <CMultiSelect :options="options2" selection-type="tags" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
-  CMultiSelect(:options="options2" selection-type="tags")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example8Code = `<template>
-  <CMultiSelect :options="options2" selection-type="text" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  CMultiSelect(:options="options2" selection-type="text")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example9Code = `<template>
-  <CMultiSelect :options="options" search />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example9PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search)
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example10Code = `<template>
-  <CMultiSelect :options="options" search select-all-mode="filtered" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example10PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search select-all-mode="filtered")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example11Code = `<template>
-  <CMultiSelect :options="options" search />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example11PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search)
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example12Code = `<template>
-  <CMultiSelect :options="options" search :hide-select-all-on-search-no-results="false" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example12PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search :hide-select-all-on-search-no-results="false")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example13Code = `<template>
-  <CAlert
+  />`,
+    `  ${c[1]}(label="${c[7]}" :options="options" text="${c[8]}" search="${c[9]}" :value="[2, 3, 5]")`,
+    0
+  ],
+  singleTag(':options="options2"', 1),
+  singleTag(`:options="options" search="${c[9]}"`, 0),
+  singleTag('allow-create-options :options="options"', 0),
+  singleTag('clear-search-on-select :options="options"', 0),
+  singleTag(':options="options2" selection-type="counter"', 1),
+  singleTag(':options="options2" selection-type="tags"', 1),
+  singleTag(':options="options2" selection-type="text"', 1),
+  singleTag(':options="options" search', 0),
+  singleTag(':options="options" search select-all-mode="filtered"', 0),
+  singleTag(':options="options" search', 0),
+  singleTag(':options="options" search :hide-select-all-on-search-no-results="false"', 0),
+  [
+    `  <${c[2]}
     v-if="limitReached"
     color="warning"
     dismissible
@@ -2225,9 +555,9 @@ const example13Code = `<template>
       }
     "
   >
-    You can select up to 3 options.
-  </CAlert>
-  <CMultiSelect
+    ${c[10]}
+  </${c[2]}>
+  <${c[1]}
     :options="options"
     search
     :selection-limit="3"
@@ -2236,56 +566,8 @@ const example13Code = `<template>
         limitReached = true
       }
     "
-  />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CAlert } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const limitReached = ref(false)
-
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example13PugCode = `<template lang="pug">
-  CAlert(
+  />`,
+    `  ${c[2]}(
     v-if="limitReached"
     color="warning"
     dismissible
@@ -2294,8 +576,8 @@ const example13PugCode = `<template lang="pug">
         limitReached = false
       }
     \`
-  ) You can select up to 3 options.
-  CMultiSelect(
+  ) ${c[10]}
+  ${c[1]}(
     :options="options"
     search
     :selection-limit="3"
@@ -2304,173 +586,31 @@ const example13PugCode = `<template lang="pug">
         limitReached = true
       }
     \`
-  )
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CAlert } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const limitReached = ref(false)
-
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example14Code = `<template>
-  <CMultiSelect :options="options" search options-groups-selectable />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const options = [
-  {
-    label: 'Frontend',
-    options: [
-      {
-        value: 0,
-        label: 'Angular',
-      },
-      {
-        value: 1,
-        label: 'Bootstrap',
-      },
-      {
-        value: 2,
-        label: 'React.js',
-      },
-      {
-        value: 3,
-        label: 'Vue.js',
-      },
-    ],
-  },
-  {
-    label: 'Backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example14PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" search options-groups-selectable)
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const options = [
-  {
-    label: 'Frontend',
-    options: [
-      {
-        value: 0,
-        label: 'Angular',
-      },
-      {
-        value: 1,
-        label: 'Bootstrap',
-      },
-      {
-        value: 2,
-        label: 'React.js',
-      },
-      {
-        value: 3,
-        label: 'Vue.js',
-      },
-    ],
-  },
-  {
-    label: 'Backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example15Code = `<template>
-  <CMultiSelect :options="options" placeholder="Select frameworks" search>
-    <template #header="{ state, actions }">
+  )`,
+    2
+  ],
+  singleTag(':options="options" search options-groups-selectable', 3),
+  [
+    `  <${c[1]} :options="options" placeholder="${c[11]}" search>
+    <${c[0]} #header="{ state, actions }">
       <div class="d-flex flex-wrap gap-2">
-        <CButton
+        <${c[3]}
           size="sm"
           color="primary"
           :disabled="state.selected >= state.total"
           @click="actions.selectAll()"
         >
           Select all ({{ state.total }})
-        </CButton>
-        <CButton
+        </${c[3]}>
+        <${c[3]}
           size="sm"
           color="secondary"
           :disabled="state.filtered === state.filteredSelected"
           @click="actions.selectFiltered()"
         >
           Select filtered ({{ state.filtered }})
-        </CButton>
-        <CButton
+        </${c[3]}>
+        <${c[3]}
           size="sm"
           color="secondary"
           variant="outline"
@@ -2478,8 +618,8 @@ const example15Code = `<template>
           @click="actions.deselectFiltered()"
         >
           Deselect filtered ({{ state.filteredSelected }})
-        </CButton>
-        <CButton
+        </${c[3]}>
+        <${c[3]}
           size="sm"
           color="danger"
           variant="outline"
@@ -2487,947 +627,136 @@ const example15Code = `<template>
           @click="actions.deselectAll()"
         >
           Deselect all ({{ state.selected }})
-        </CButton>
+        </${c[3]}>
       </div>
-    </template>
-  </CMultiSelect>
-</template>
-
-<script setup>
-import { CButton } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const options = [
-  {
-    value: 'angular',
-    label: 'Angular',
-  },
-  {
-    value: 'bootstrap',
-    label: 'Bootstrap',
-  },
-  {
-    value: 'react',
-    label: 'React.js',
-  },
-  {
-    value: 'vue',
-    label: 'Vue.js',
-  },
-  {
-    value: 'django',
-    label: 'Django',
-  },
-  {
-    value: 'laravel',
-    label: 'Laravel',
-  },
-  {
-    value: 'node',
-    label: 'Node.js',
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example15PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" placeholder="Select frameworks" search)
-    template(#header="{ state, actions }")
+    </${c[0]}>
+  </${c[1]}>`,
+    `  ${c[1]}(:options="options" placeholder="${c[11]}" search)
+    ${c[0]}(#header="{ state, actions }")
       div.d-flex.flex-wrap.gap-2
-        CButton(size="sm" color="primary" :disabled="state.selected >= state.total" @click="actions.selectAll()") Select all ({{ state.total }})
-        CButton(size="sm" color="secondary" :disabled="state.filtered === state.filteredSelected" @click="actions.selectFiltered()") Select filtered ({{ state.filtered }})
-        CButton(size="sm" color="secondary" variant="outline" :disabled="state.filteredSelected === 0" @click="actions.deselectFiltered()") Deselect filtered ({{ state.filteredSelected }})
-        CButton(size="sm" color="danger" variant="outline" :disabled="state.selected === 0" @click="actions.deselectAll()") Deselect all ({{ state.selected }})
-</template>
-
-<script setup>
-import { CButton } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-
-const options = [
-  {
-    value: 'angular',
-    label: 'Angular',
-  },
-  {
-    value: 'bootstrap',
-    label: 'Bootstrap',
-  },
-  {
-    value: 'react',
-    label: 'React.js',
-  },
-  {
-    value: 'vue',
-    label: 'Vue.js',
-  },
-  {
-    value: 'django',
-    label: 'Django',
-  },
-  {
-    value: 'laravel',
-    label: 'Laravel',
-  },
-  {
-    value: 'node',
-    label: 'Node.js',
-  },
-]
-<\/script>`
-
-const example16Code = `<template>
-  <CMultiSelect :multiple="false" :options="options" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example16PugCode = `<template lang="pug">
-  CMultiSelect(:multiple="false" :options="options")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example17Code = `<template>
-  <CRow>
-    <CCol :md="6">
-      <CMultiSelect label="Select country" :options="countries" options-style="text">
-        <template #options="{ option }">
+        ${c[3]}(size="sm" color="primary" :disabled="state.selected >= state.total" @click="actions.selectAll()") Select all ({{ state.total }})
+        ${c[3]}(size="sm" color="secondary" :disabled="state.filtered === state.filteredSelected" @click="actions.selectFiltered()") Select filtered ({{ state.filtered }})
+        ${c[3]}(size="sm" color="secondary" variant="outline" :disabled="state.filteredSelected === 0" @click="actions.deselectFiltered()") Deselect filtered ({{ state.filteredSelected }})
+        ${c[3]}(size="sm" color="danger" variant="outline" :disabled="state.selected === 0" @click="actions.deselectAll()") Deselect all ({{ state.selected }})`,
+    4
+  ],
+  singleTag(':multiple="false" :options="options"', 0),
+  [
+    `  <${c[4]}>
+    <${c[5]} :md="6">
+      <${c[1]} label="${c[12]}" :options="countries" options-style="text">
+        <${c[0]} #options="{ option }">
           <div class="d-flex">
-            <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
+            <${c[6]} class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
           </div>
-        </template>
-      </CMultiSelect>
-    </CCol>
-    <CCol :md="6">
-      <CMultiSelect label="Select city" :options="cities">
-        <template #options-groups="{ option }">
+        </${c[0]}>
+      </${c[1]}>
+    </${c[5]}>
+    <${c[5]} :md="6">
+      <${c[1]} label="${c[13]}" :options="cities">
+        <${c[0]} #options-groups="{ option }">
           <div class="d-flex align-items-center">
-            <CIcon class="me-3" :icon="flags[option.code]" size="xl" /> {{ option.label }}
+            <${c[6]} class="me-3" :icon="flags[option.code]" size="xl" /> {{ option.label }}
           </div>
-        </template>
-      </CMultiSelect>
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CIcon from '@coreui/icons-vue'
-const cities = [
-  {
-    label: 'United States',
-    code: 'us',
-    options: [
-      {
-        value: 'au',
-        label: 'Austin',
-      },
-      {
-        value: 'ch',
-        label: 'Chicago',
-      },
-      {
-        value: 'la',
-        label: 'Los Angeles',
-      },
-      {
-        value: 'ny',
-        label: 'New York',
-      },
-      {
-        value: 'sa',
-        label: 'San Jose',
-      },
-    ],
-  },
-  {
-    label: 'United Kingdom',
-    code: 'gb',
-    options: [
-      {
-        value: 'li',
-        label: 'Liverpool',
-      },
-      {
-        value: 'lo',
-        label: 'London',
-      },
-      {
-        value: 'ma',
-        label: 'Manchester',
-      },
-    ],
-  },
-]
-const countries = [
-  {
-    value: 'pl',
-    label: 'Poland',
-  },
-  {
-    value: 'de',
-    label: 'Germany',
-  },
-  {
-    value: 'us',
-    label: 'United States',
-  },
-  {
-    value: 'es',
-    label: 'Spain',
-  },
-  {
-    value: 'gb',
-    label: 'United Kingdom',
-  },
-]
-const flags = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example17PugCode = `<template lang="pug">
-  CRow
-    CCol(:md="6")
-      CMultiSelect(label="Select country" :options="countries" options-style="text")
-        template(#options="{ option }")
+        </${c[0]}>
+      </${c[1]}>
+    </${c[5]}>
+  </${c[4]}>`,
+    `  ${c[4]}
+    ${c[5]}(:md="6")
+      ${c[1]}(label="${c[12]}" :options="countries" options-style="text")
+        ${c[0]}(#options="{ option }")
           div.d-flex
-            CIcon.me-3(:icon="flags[option.value]" size="xl")
+            ${c[6]}.me-3(:icon="flags[option.value]" size="xl")
             |  {{ option.label }}
-    CCol(:md="6")
-      CMultiSelect(label="Select city" :options="cities")
-        template(#options-groups="{ option }")
+    ${c[5]}(:md="6")
+      ${c[1]}(label="${c[13]}" :options="cities")
+        ${c[0]}(#options-groups="{ option }")
           div.d-flex.align-items-center
-            CIcon.me-3(:icon="flags[option.code]" size="xl")
-            |  {{ option.label }}
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CIcon from '@coreui/icons-vue'
-const cities = [
-  {
-    label: 'United States',
-    code: 'us',
-    options: [
-      {
-        value: 'au',
-        label: 'Austin',
-      },
-      {
-        value: 'ch',
-        label: 'Chicago',
-      },
-      {
-        value: 'la',
-        label: 'Los Angeles',
-      },
-      {
-        value: 'ny',
-        label: 'New York',
-      },
-      {
-        value: 'sa',
-        label: 'San Jose',
-      },
-    ],
-  },
-  {
-    label: 'United Kingdom',
-    code: 'gb',
-    options: [
-      {
-        value: 'li',
-        label: 'Liverpool',
-      },
-      {
-        value: 'lo',
-        label: 'London',
-      },
-      {
-        value: 'ma',
-        label: 'Manchester',
-      },
-    ],
-  },
-]
-const countries = [
-  {
-    value: 'pl',
-    label: 'Poland',
-  },
-  {
-    value: 'de',
-    label: 'Germany',
-  },
-  {
-    value: 'us',
-    label: 'United States',
-  },
-  {
-    value: 'es',
-    label: 'Spain',
-  },
-  {
-    value: 'gb',
-    label: 'United Kingdom',
-  },
-]
-const flags = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
-<\/script>`
-
-const example18Code = `<template>
-  <CRow>
-    <CCol :md="6">
-      <CMultiSelect
-        label="Select country"
+            ${c[6]}.me-3(:icon="flags[option.code]" size="xl")
+            |  {{ option.label }}`,
+    5
+  ],
+  [
+    `  <${c[4]}>
+    <${c[5]} :md="6">
+      <${c[1]}
+        label="${c[12]}"
         :multiple="false"
         :options="countries2"
         options-style="text"
         @change="(country) => setCities(country.length ? country[0].cities : [])"
       >
-        <template #options="{ option }">
+        <${c[0]} #options="{ option }">
           <div class="d-flex">
-            <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
+            <${c[6]} class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
           </div>
-        </template>
-      </CMultiSelect>
-    </CCol>
-    <CCol :md="6">
-      <CMultiSelect
-        label="Select city"
+        </${c[0]}>
+      </${c[1]}>
+    </${c[5]}>
+    <${c[5]} :md="6">
+      <${c[1]}
+        label="${c[13]}"
         :multiple="false"
         :options="availableCities"
         options-style="text"
         reset-selection-on-options-change
       />
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-import { ref } from 'vue'
-import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CIcon from '@coreui/icons-vue'
-const availableCities = ref([])
-const flags = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
-const countries2 = [
-  {
-    value: 'pl',
-    label: 'Poland',
-    cities: [
-      { value: 'warszawa', label: 'Warszawa' },
-      { value: 'krakow', label: 'Kraków' },
-      { value: 'lodz', label: 'Łódź' },
-      { value: 'wroclaw', label: 'Wrocław' },
-      { value: 'poznan', label: 'Poznań' },
-    ],
-  },
-  {
-    value: 'de',
-    label: 'Germany',
-    cities: [
-      { value: 'berlin', label: 'Berlin' },
-      { value: 'hamburg', label: 'Hamburg' },
-      { value: 'munich', label: 'Munich' },
-      { value: 'cologne', label: 'Cologne' },
-      { value: 'frankfurt', label: 'Frankfurt' },
-    ],
-  },
-  {
-    value: 'us',
-    label: 'United States',
-    cities: [
-      { value: 'new_york', label: 'New York' },
-      { value: 'los_angeles', label: 'Los Angeles' },
-      { value: 'chicago', label: 'Chicago' },
-      { value: 'houston', label: 'Houston' },
-      { value: 'phoenix', label: 'Phoenix' },
-    ],
-  },
-  {
-    value: 'es',
-    label: 'Spain',
-    cities: [
-      { value: 'madrid', label: 'Madrid' },
-      { value: 'barcelona', label: 'Barcelona' },
-      { value: 'valencia', label: 'Valencia' },
-      { value: 'seville', label: 'Seville' },
-      { value: 'zaragoza', label: 'Zaragoza' },
-    ],
-  },
-  {
-    value: 'gb',
-    label: 'United Kingdom',
-    cities: [
-      { value: 'london', label: 'London' },
-      { value: 'birmingham', label: 'Birmingham' },
-      { value: 'manchester', label: 'Manchester' },
-      { value: 'glasgow', label: 'Glasgow' },
-      { value: 'liverpool', label: 'Liverpool' },
-    ],
-  },
-]
-const setCities = (cities) => {
-  availableCities.value = cities
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example18PugCode = `<template lang="pug">
-  CRow
-    CCol(:md="6")
-      CMultiSelect(label="Select country" :multiple="false" :options="countries2" options-style="text" @change="(country) => setCities(country.length ? country[0].cities : [])")
-        template(#options="{ option }")
+    </${c[5]}>
+  </${c[4]}>`,
+    `  ${c[4]}
+    ${c[5]}(:md="6")
+      ${c[1]}(label="${c[12]}" :multiple="false" :options="countries2" options-style="text" @change="(country) => setCities(country.length ? country[0].cities : [])")
+        ${c[0]}(#options="{ option }")
           div.d-flex
-            CIcon.me-3(:icon="flags[option.value]" size="xl")
+            ${c[6]}.me-3(:icon="flags[option.value]" size="xl")
             |  {{ option.label }}
-    CCol(:md="6")
-      CMultiSelect(label="Select city" :multiple="false" :options="availableCities" options-style="text" reset-selection-on-options-change)
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-import { ref } from 'vue'
-import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CIcon from '@coreui/icons-vue'
-const availableCities = ref([])
-const flags = {
-  de: cifDe,
-  es: cifEs,
-  gb: cifGb,
-  pl: cifPl,
-  us: cifUs,
-}
-const countries2 = [
-  {
-    value: 'pl',
-    label: 'Poland',
-    cities: [
-      { value: 'warszawa', label: 'Warszawa' },
-      { value: 'krakow', label: 'Kraków' },
-      { value: 'lodz', label: 'Łódź' },
-      { value: 'wroclaw', label: 'Wrocław' },
-      { value: 'poznan', label: 'Poznań' },
-    ],
-  },
-  {
-    value: 'de',
-    label: 'Germany',
-    cities: [
-      { value: 'berlin', label: 'Berlin' },
-      { value: 'hamburg', label: 'Hamburg' },
-      { value: 'munich', label: 'Munich' },
-      { value: 'cologne', label: 'Cologne' },
-      { value: 'frankfurt', label: 'Frankfurt' },
-    ],
-  },
-  {
-    value: 'us',
-    label: 'United States',
-    cities: [
-      { value: 'new_york', label: 'New York' },
-      { value: 'los_angeles', label: 'Los Angeles' },
-      { value: 'chicago', label: 'Chicago' },
-      { value: 'houston', label: 'Houston' },
-      { value: 'phoenix', label: 'Phoenix' },
-    ],
-  },
-  {
-    value: 'es',
-    label: 'Spain',
-    cities: [
-      { value: 'madrid', label: 'Madrid' },
-      { value: 'barcelona', label: 'Barcelona' },
-      { value: 'valencia', label: 'Valencia' },
-      { value: 'seville', label: 'Seville' },
-      { value: 'zaragoza', label: 'Zaragoza' },
-    ],
-  },
-  {
-    value: 'gb',
-    label: 'United Kingdom',
-    cities: [
-      { value: 'london', label: 'London' },
-      { value: 'birmingham', label: 'Birmingham' },
-      { value: 'manchester', label: 'Manchester' },
-      { value: 'glasgow', label: 'Glasgow' },
-      { value: 'liverpool', label: 'Liverpool' },
-    ],
-  },
-]
-const setCities = (cities) => {
-  availableCities.value = cities
-}
-<\/script>`
-
-const example19Code = `<template>
-  <CMultiSelect :options="options2" disabled />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example19PugCode = `<template lang="pug">
-  CMultiSelect(:options="options2" disabled)
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options2 = [
-  {
-    value: 0,
-    label: 'Angular',
-    selected: true,
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-    selected: true,
-    disabled: true,
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-        selected: true,
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example20Code = `<template>
-  <CRow>
-    <CCol :md="6" class="mb-3">
-      <CMultiSelect :options="options" selection-type="counter" size="lg" />
-    </CCol>
-    <CCol :md="6" class="mb-3">
-      <CMultiSelect :options="options" size="lg" />
-    </CCol>
-    <CCol :md="6">
-      <CMultiSelect :options="options" selection-type="counter" size="sm" />
-    </CCol>
-    <CCol :md="6">
-      <CMultiSelect :options="options" size="sm" />
-    </CCol>
-  </CRow>
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example20PugCode = `<template lang="pug">
-  CRow
-    CCol.mb-3(:md="6")
-      CMultiSelect(:options="options" selection-type="counter" size="lg")
-    CCol.mb-3(:md="6")
-      CMultiSelect(:options="options" size="lg")
-    CCol(:md="6")
-      CMultiSelect(:options="options" selection-type="counter" size="sm")
-    CCol(:md="6")
-      CMultiSelect(:options="options" size="sm")
-</template>
-
-<script setup>
-import { CRow, CCol } from '@coreui/vue'
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example21Code = `<template>
-  <CMultiSelect :options="options" :search="false" />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example21PugCode = `<template lang="pug">
-  CMultiSelect(:options="options" :search="false")
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-const options = [
-  {
-    value: 0,
-    label: 'Angular',
-  },
-  {
-    value: 1,
-    label: 'Bootstrap',
-  },
-  {
-    value: 2,
-    label: 'React.js',
-  },
-  {
-    value: 3,
-    label: 'Vue.js',
-  },
-  {
-    label: 'backend',
-    options: [
-      {
-        value: 4,
-        label: 'Django',
-      },
-      {
-        value: 5,
-        label: 'Laravel',
-      },
-      {
-        value: 6,
-        label: 'Node.js',
-      },
-    ],
-  },
-]
-<\/script>`
-
-const example22Code = `<template>
-  <CMultiSelect
-    label="Users"
+    ${c[5]}(:md="6")
+      ${c[1]}(label="${c[13]}" :multiple="false" :options="availableCities" options-style="text" reset-selection-on-options-change)`,
+    6
+  ],
+  singleTag(':options="options2" disabled', 1),
+  [
+    `  <${c[4]}>${s[2]}\n  </${c[4]}>`,
+    `  ${c[4]}${s[3]}`,
+    7
+  ],
+  singleTag(':options="options" :search="false"', 0),
+  [
+    `  <${c[1]}
+    label="${c[14]}"
     :loading="loading"
     :options="users"
     :search="{
       external: true,
       global: true,
     }"
-    text="Please select your user."
+    text="${c[15]}"
     virtual-scroller
     @show="() => getUsers()"
     @filter-change="(value) => getUsers(value)"
-  />
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const loading = ref(false)
-const users = ref([])
-const getUsers = async (name = '') => {
-  loading.value = true
-  fetch(\`https://apitest.coreui.io/demos/users?first_name=\${name}\`)
-    .then((response) => response.json())
-    .then((result) => {
-      loading.value = false
-      users.value = result.records.map((record) => ({
-        value: record.id,
-        label: record.first_name,
-      }))
-    })
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example22PugCode = `<template lang="pug">
-  CMultiSelect(
-    label="Users"
+  />`,
+    `  ${c[1]}(
+    label="${c[14]}"
     :loading="loading"
     :options="users"
     :search=\`{
       external: true,
       global: true,
     }\`
-    text="Please select your user."
+    text="${c[15]}"
     virtual-scroller
     @show="() => getUsers()"
     @filter-change="(value) => getUsers(value)"
-  )
-</template>
-
-<script setup>
-import { CMultiSelect } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const loading = ref(false)
-const users = ref([])
-const getUsers = async (name = '') => {
-  loading.value = true
-  fetch(\`https://apitest.coreui.io/demos/users?first_name=\${name}\`)
-    .then((response) => response.json())
-    .then((result) => {
-      loading.value = false
-      users.value = result.records.map((record) => ({
-        value: record.id,
-        label: record.first_name,
-      }))
-    })
-}
-<\/script>`
+  )`,
+    8
+  ]
+].map(([h, p, i]) => [c[17](h, sc[i]), c[18](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CMultiSelect',
+    name: c[1],
     note: '最外層是 CFormControlWrapper（inheritAttrs: false）且未綁定 $attrs，因此 class、style 等額外屬性不會套用到任何元素；元件只讀取 aria-label、aria-labelledby（套用在 role="combobox" 的容器）與 aria-describedby（轉傳給 CFormControlWrapper）。元件內含一個隱藏的原生 <select>（id、name、required 套用於此），選取結果會同步到其中。沒有 modelValue／v-model，選取結果透過 change 事件取得。',
     props: [
       {
@@ -3584,7 +913,7 @@ const apiItems = [
         name: 'placeholder',
         type: 'string',
         default: "'Select...'",
-        desc: '尚未選取任何項目時顯示的提示文字（有搜尋框時為搜尋框 placeholder，無搜尋時為 span 文字）。'
+        desc: '尚未選取任何項目時顯示的提示文字（有搜尋框時為搜尋框 placeholder，無搜尋時為 span文字）。'
       },
       {
         name: 'required',
@@ -3751,5 +1080,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>
