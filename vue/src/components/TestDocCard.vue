@@ -24,7 +24,9 @@
           ❌ 捕捉到組件運行時錯誤 (Runtime Error)
         </h6>
         <p class="mb-1 fw-bold">{{ runtimeError.message }}</p>
-        <p v-if="errorSource" class="mb-1 small text-muted">{{ errorSource }}</p>
+        <p v-if="errorSource" class="mb-1 small text-muted">
+          {{ errorSource }}
+        </p>
         <pre
           class="bg-dark text-white p-2 rounded small mt-2 mb-0"
           style="max-height: 200px; overflow: auto"
@@ -42,7 +44,10 @@
       </div>
 
       <!-- 範例代碼 (Shiki 高亮) -->
-      <div v-if="code || pugCode" class="pt-3 overflow-hidden position-relative">
+      <div
+        v-if="code || pugCode"
+        class="pt-3 overflow-hidden position-relative"
+      >
         <button
           type="button"
           class="btn btn-sm btn-outline-light code-copy-btn"
@@ -143,7 +148,8 @@ const copyCode = async () => {
 onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 onErrorCaptured((err, instance, info) => {
-  const name = instance?.$options?.name || instance?.$options?.__name || 'anonymous'
+  const name =
+    instance?.$options?.name || instance?.$options?.__name || 'anonymous'
   errorSource.value = `<${name}> · ${info}`
   console.error(`[TestDocCard Error Captured] <${name}> (${info}):`, err)
   runtimeError.value = err
@@ -177,5 +183,8 @@ onErrorCaptured((err, instance, info) => {
   font-family:
     SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
+}
+.test-preview-area > * {
+  margin: 0.25rem;
 }
 </style>

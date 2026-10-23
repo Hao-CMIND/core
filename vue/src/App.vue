@@ -411,9 +411,4 @@ const navigateOffset = offset => {
 .sidebar-nav .nav-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
-
-.sidebar-nav .nav-link.active {
-  background-color: #0d6efd !important;
-  color: #fff !important;
-}
 </style>
