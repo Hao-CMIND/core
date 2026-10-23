@@ -340,8 +340,7 @@ import { CInputGroup, CInputGroupText, CFormInput, CFormLabel, CFormTextarea } f
 
 const example1PugCode = `<template lang="pug">
   CInputGroup.mb-3
-    CInputGroupText#basic-addon1
-      | @
+    CInputGroupText#basic-addon1 @
     CFormInput(placeholder="Username" aria-label="Username" aria-describedby="basic-addon1")
   CInputGroup.mb-3
     CFormInput(
@@ -349,8 +348,7 @@ const example1PugCode = `<template lang="pug">
       aria-label="Recipient's username"
       aria-describedby="basic-addon2"
     )
-    CInputGroupText#basic-addon2
-      | @example.com
+    CInputGroupText#basic-addon2 @example.com
   CFormLabel(for="basic-url") Your vanity URL
   CInputGroup.mb-3
     CInputGroupText#basic-addon3 https://example.com/users/
@@ -358,12 +356,10 @@ const example1PugCode = `<template lang="pug">
   CInputGroup.mb-3
     CInputGroupText $
     CFormInput(aria-label="Amount (to the nearest dollar)")
-    CInputGroupText
-      | .00
+    CInputGroupText .00
   CInputGroup.mb-3
     CFormInput(placeholder="Username" aria-label="Username")
-    CInputGroupText
-      | @
+    CInputGroupText @
     CFormInput(placeholder="Server" aria-label="Server")
   CInputGroup
     CInputGroupText With textarea
@@ -387,8 +383,7 @@ import { CInputGroup, CInputGroupText, CFormInput } from '@coreui/vue'
 
 const example2PugCode = `<template lang="pug">
   CInputGroup.flex-nowrap
-    CInputGroupText#addon-wrapping
-      | @
+    CInputGroupText#addon-wrapping @
     CFormInput(placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping")
 </template>
 

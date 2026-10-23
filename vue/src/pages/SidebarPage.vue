@@ -1574,8 +1574,7 @@ const example8PugCode = `<template lang="pug">
         CIcon(custom-class-name="nav-icon" :icon="cilCloudDownload")
         |  Download CoreUI
     CSidebarFooter.border-top
-      CButton(color="primary" size="sm" @click="locked = !locked")
-        | {{ locked ? 'Unlock collapsing' : 'Lock the active section open' }}
+      CButton(color="primary" size="sm" @click="locked = !locked") {{ locked ? 'Unlock collapsing' : 'Lock the active section open' }}
 </template>
 
 <script setup>

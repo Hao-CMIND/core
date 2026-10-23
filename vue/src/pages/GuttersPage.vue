@@ -345,10 +345,8 @@ import { CRow, CCol } from '@coreui/vue'
 const example6PugCode = `<template lang="pug">
   div.docs-example-row
     CRow(:xs="{ gutter: 0 }")
-      CCol(sm="6" md="8")
-        | .col-sm-6 .col-md-8
-      CCol(xs="6" md="4")
-        | .col-6 .col-md-4
+      CCol(sm="6" md="8") .col-sm-6 .col-md-8
+      CCol(xs="6" md="4") .col-6 .col-md-4
 </template>
 
 <script setup>

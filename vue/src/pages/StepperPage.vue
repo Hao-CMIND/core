@@ -679,8 +679,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="4")
             CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
             CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`")
-                | @
+              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
               CFormInput(
                 :id="\`validationCustomUsername-\${uid}-01\`"
                 type="text"
@@ -693,8 +692,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="3")
             CFormSelect(label="State")
               option(disabled) Choose...
-              option
-                | ...
+              option ...
           CCol(:md="3")
             CFormInput(type="text" label="Zip")
       template(#step-3="{ formRef }")
@@ -712,14 +710,12 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         v-if="!finish && currentStep < steps.length"
         color="primary"
         @click="stepperRef?.next()"
-      )
-        | Next
+      ) Next
       CButton(
         v-if="!finish && currentStep === steps.length"
         color="primary"
         @click="stepperRef?.finish()"
-      )
-        | Finish
+      ) Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
 
@@ -892,8 +888,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="4")
             CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
             CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`")
-                | @
+              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
               CFormInput(
                 :id="\`validationCustomUsername-\${uid}-01\`"
                 type="text"
@@ -906,8 +901,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="3")
             CFormSelect(label="State")
               option(disabled) Choose...
-              option
-                | ...
+              option ...
           CCol(:md="3")
             CFormInput(type="text" label="Zip")
       template(#step-3="{ formRef }")
@@ -925,14 +919,12 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         v-if="!finish && currentStep < steps.length"
         color="primary"
         @click="stepperRef?.next()"
-      )
-        | Next
+      ) Next
       CButton(
         v-if="!finish && currentStep === steps.length"
         color="primary"
         @click="stepperRef?.finish()"
-      )
-        | Finish
+      ) Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
 
@@ -1120,8 +1112,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="4")
             CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
             CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`")
-                | @
+              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
               CFormInput(
                 :id="\`validationCustomUsername-\${uid}-01\`"
                 type="text"
@@ -1135,8 +1126,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="3")
             CFormSelect(label="State")
               option(disabled) Choose...
-              option
-                | ...
+              option ...
           CCol(:md="3")
             CFormInput(type="text" label="Zip")
       template(#step-3="{ formRef }")
@@ -1154,14 +1144,12 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         v-if="!finish && currentStep < steps.length"
         color="primary"
         @click="stepperRef?.next()"
-      )
-        | Next
+      ) Next
       CButton(
         v-if="!finish && currentStep === steps.length"
         color="primary"
         @click="stepperRef?.finish()"
-      )
-        | Finish
+      ) Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
 
@@ -1340,8 +1328,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="4")
             CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
             CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`")
-                | @
+              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
               CFormInput(
                 :id="\`validationCustomUsername-\${uid}-01\`"
                 type="text"
@@ -1359,8 +1346,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="3")
             CFormSelect(label="State")
               option(disabled) Choose...
-              option
-                | ...
+              option ...
           CCol(:md="3")
             CFormInput(type="text" label="Zip")
       template(#step-3="{ formRef }")
@@ -1382,14 +1368,12 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         v-if="!finish && currentStep < steps.length"
         color="primary"
         @click="stepperRef?.next()"
-      )
-        | Next
+      ) Next
       CButton(
         v-if="!finish && currentStep === steps.length"
         color="primary"
         @click="stepperRef?.finish()"
-      )
-        | Finish
+      ) Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
 
@@ -1547,8 +1531,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="4")
             CFormLabel(:for="\`validationCustomUsername-\${uid}-01\`") Username
             CInputGroup
-              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`")
-                | @
+              CInputGroupText(:id="\`inputGroupPrependFeedback-\${uid}\`") @
               CFormInput(
                 :id="\`validationCustomUsername-\${uid}-01\`"
                 type="text"
@@ -1562,8 +1545,7 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
           CCol(:md="3")
             CFormSelect(label="State")
               option(disabled) Choose...
-              option
-                | ...
+              option ...
           CCol(:md="3")
             CFormInput(type="text" label="Zip")
       template(#step-3="{ formRef }")
@@ -1581,14 +1563,12 @@ const steps = ['Step 1', 'Step 2', 'Step 3']
         v-if="!finish && currentStep < steps.length"
         color="primary"
         @click="stepperRef?.next()"
-      )
-        | Next
+      ) Next
       CButton(
         v-if="!finish && currentStep === steps.length"
         color="primary"
         @click="stepperRef?.finish()"
-      )
-        | Finish
+      ) Finish
       CButton(v-if="finish" color="danger" @click="stepperRef?.reset()") Reset
 </template>`
 

@@ -551,8 +551,7 @@ const example10PugCode = `<template lang="pug">
         :selected="chip.selected"
         color="primary"
         @selected-change="(selected) => (chip.selected = selected)"
-      )
-        | {{ chip.label }}
+      ) {{ chip.label }}
     p.text-muted.small Selected: {{ selectedChips.join(', ') || 'None' }}
 </template>
 
@@ -616,8 +615,7 @@ const example11PugCode = `<template lang="pug">
         removable
         color="primary"
         @remove="removeTag(index)"
-      )
-        | {{ tag }}
+      ) {{ tag }}
     CButton.mt-3(v-if="tags.length === 0" size="sm" color="secondary" @click="resetTags") Reset Tags
 </template>
 

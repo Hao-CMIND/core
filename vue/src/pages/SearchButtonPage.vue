@@ -197,14 +197,11 @@ const example1PugCode = `<template lang="pug">
     CModalBody
       p.text-body-secondary.small.mb-2 Recent searches
       CListGroup(flush)
-        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button")
-          | CoreUI components overview 
+        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button") CoreUI components overview 
           CBadge(color="secondary" shape="rounded-pill") Open
-        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button")
-          | Modal dialog examples 
+        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button") Modal dialog examples 
           CBadge(color="secondary" shape="rounded-pill") Open
-        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button")
-          | Sidebar navigation customization 
+        CListGroupItem.d-flex.justify-content-between.align-items-center(as="button" type="button") Sidebar navigation customization 
           CBadge(color="secondary" shape="rounded-pill") Open
 </template>
 

@@ -363,14 +363,11 @@ const example4PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(xs="9")
-          | .col-9
-        CCol(xs="4")
-          | .col-4
+        CCol(xs="9") .col-9
+        CCol(xs="4") .col-4
           br
           | Since 9 + 4 = 13 &gt; 12, this 4-column-wide div gets wrapped onto a new line as one contiguous unit.
-        CCol(xs="6")
-          | .col-6
+        CCol(xs="6") .col-6
           br
           | Subsequent columns continue along the new line.
 </template>
@@ -401,15 +398,11 @@ const example5PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(xs="6" sm="3")
-          | .col-6 .col-sm-3
-        CCol(xs="6" sm="3")
-          | .col-6 .col-sm-3
+        CCol(xs="6" sm="3") .col-6 .col-sm-3
+        CCol(xs="6" sm="3") .col-6 .col-sm-3
         div.w-100
-        CCol(xs="6" sm="3")
-          | .col-6 .col-sm-3
-        CCol(xs="6" sm="3")
-          | .col-6 .col-sm-3
+        CCol(xs="6" sm="3") .col-6 .col-sm-3
+        CCol(xs="6" sm="3") .col-6 .col-sm-3
 </template>
 
 <script setup>
@@ -438,15 +431,11 @@ const example6PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(xs="6" sm="4")
-          | .col-6 .col-sm-4
-        CCol(xs="6" sm="4")
-          | .col-6 .col-sm-4
+        CCol(xs="6" sm="4") .col-6 .col-sm-4
+        CCol(xs="6" sm="4") .col-6 .col-sm-4
         div.w-100.d-none.d-md-block
-        CCol(xs="6" sm="4")
-          | .col-6 .col-sm-4
-        CCol(xs="6" sm="4")
-          | .col-6 .col-sm-4
+        CCol(xs="6" sm="4") .col-6 .col-sm-4
+        CCol(xs="6" sm="4") .col-6 .col-sm-4
 </template>
 
 <script setup>
@@ -537,18 +526,13 @@ const example9PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(md="4")
-          | .col-md-4
-        CCol(md="{ span: 4, offset: 4 }")
-          | .col-md-4 .offset-md-4
+        CCol(md="4") .col-md-4
+        CCol(md="{ span: 4, offset: 4 }") .col-md-4 .offset-md-4
       CRow
-        CCol(md="{ span: 3, offset: 3 }")
-          | .col-md-3 .offset-md-3
-        CCol(md="{ span: 3, offset: 3 }")
-          | .col-md-3 .offset-md-3
+        CCol(md="{ span: 3, offset: 3 }") .col-md-3 .offset-md-3
+        CCol(md="{ span: 3, offset: 3 }") .col-md-3 .offset-md-3
       CRow
-        CCol(md="{ span: 6, offset: 3 }")
-          | .col-md-6 .offset-md-3
+        CCol(md="{ span: 6, offset: 3 }") .col-md-6 .offset-md-3
 </template>
 
 <script setup>
@@ -582,15 +566,11 @@ const example10PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(sm="5" md="6")
-          | .col-sm-5 .col-md-6
-        CCol(sm="{ span: 5, offset: 2 }" md="{ span: 6, offset: 0 }")
-          | .col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0
+        CCol(sm="5" md="6") .col-sm-5 .col-md-6
+        CCol(sm="{ span: 5, offset: 2 }" md="{ span: 6, offset: 0 }") .col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0
       CRow
-        CCol(sm="6" md="5" lg="6")
-          | .col-sm-6 .col-md-5 .col-lg-6
-        CCol(sm="6" md="{ span: 5, offset: 2 }" lg="{ span: 6, offset: 0 }")
-          | .col-sm-6 .col-md-5 .offset-md-2 .col-lg-6 .offset-lg-0
+        CCol(sm="6" md="5" lg="6") .col-sm-6 .col-md-5 .col-lg-6
+        CCol(sm="6" md="{ span: 5, offset: 2 }" lg="{ span: 6, offset: 0 }") .col-sm-6 .col-md-5 .offset-md-2 .col-lg-6 .offset-lg-0
 </template>
 
 <script setup>
@@ -624,20 +604,14 @@ const example11PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(md="4")
-          | .col-md-4
-        CCol.ms-auto(md="4")
-          | .col-md-4 .ms-auto
+        CCol(md="4") .col-md-4
+        CCol.ms-auto(md="4") .col-md-4 .ms-auto
       CRow
-        CCol.ms-md-auto(md="3")
-          | .col-md-3 .ms-md-auto
-        CCol.ms-md-auto(md="3")
-          | .col-md-3 .ms-md-auto
+        CCol.ms-md-auto(md="3") .col-md-3 .ms-md-auto
+        CCol.ms-md-auto(md="3") .col-md-3 .ms-md-auto
       CRow
-        CCol.me-auto(xs="auto")
-          | .col-auto .me-auto
-        CCol(xs="auto")
-          | .col-auto
+        CCol.me-auto(xs="auto") .col-auto .me-auto
+        CCol(xs="auto") .col-auto
 </template>
 
 <script setup>
@@ -654,10 +628,8 @@ import { CCol } from '@coreui/vue'
 <\/script>`
 
 const example12PugCode = `<template lang="pug">
-  CCol.bg-light.p-3.border(xs="3")
-    | .col-3: width of 25%
-  CCol.bg-light.p-3.border(sm="9")
-    | .col-sm-9: width of 75% above sm breakpoint
+  CCol.bg-light.p-3.border(xs="3") .col-3: width of 25%
+  CCol.bg-light.p-3.border(sm="9") .col-sm-9: width of 75% above sm breakpoint
 </template>
 
 <script setup>

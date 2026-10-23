@@ -400,8 +400,7 @@ const example1PugCode = `<template lang="pug">
       COffcanvasHeader
         COffcanvasTitle Offcanvas
         CCloseButton.text-reset
-      COffcanvasBody
-        | Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
+      COffcanvasBody Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
 </template>
 
 <script setup>
@@ -929,8 +928,7 @@ const example7PugCode = `<template lang="pug">
         \`
       )
     COffcanvasBody
-      p
-        | This is content within an 
+      p This is content within an 
         code .offcanvas-lg
       |  .
 </template>

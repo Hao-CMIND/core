@@ -1167,8 +1167,7 @@ const example10PugCode = `<template lang="pug">
   CNavbar.bg-light(color-scheme="light")
     CForm.container-fluid
       CInputGroup
-        CInputGroupText#basic-addon1
-          | @
+        CInputGroupText#basic-addon1 @
         CFormInput(placeholder="Username" aria-label="Username" aria-describedby="basic-addon1")
 </template>
 

@@ -234,8 +234,7 @@ const customStatsCardsPugCode = `<template lang="pug">
           div
             div.fs-4.fw-semibold 26,140
             div.text-white-50.small 活躍會員
-          span.badge.bg-white.text-primary
-            | +12.5%
+          span.badge.bg-white.text-primary +12.5%
 </template>
 
 <script setup>
@@ -296,8 +295,7 @@ const widgetStatsFPugCode = `<template lang="pug">
             href="https://coreui.io/"
             rel="noopener norefferer"
             target="_blank"
-          )
-            | View more 
+          ) View more 
             CIcon.ms-auto(:icon="cilArrowRight" width="16")
 </template>
 

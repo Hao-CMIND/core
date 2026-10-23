@@ -414,8 +414,7 @@ import { CToast, CToastBody, CButton, CToastClose } from '@coreui/vue'
 
 const example6PugCode = `<template lang="pug">
   CToast.align-items-center(:autohide="false" visible)
-    CToastBody
-      | Hello, world! This is a toast message. 
+    CToastBody Hello, world! This is a toast message. 
       div.mt-2.pt-2.border-top
         CButton(type="button" color="primary" size="sm") Take action
         CToastClose.ms-1(as="CButton" color="secondary" size="sm") Close

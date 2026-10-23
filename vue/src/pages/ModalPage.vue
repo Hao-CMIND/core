@@ -877,8 +877,7 @@ const example2PugCode = `<template lang="pug">
             visibleLiveDemo = true
           }
         \`
-  )
-    | Launch demo modal
+  ) Launch demo modal
   CModal(
     :visible="visibleLiveDemo"
     aria-labelledby="LiveDemoExampleLabel"
@@ -899,8 +898,7 @@ const example2PugCode = `<template lang="pug">
                 visibleLiveDemo = false
               }
             \`
-      )
-        | Close
+      ) Close
       CButton(color="primary") Save changes
 </template>
 
@@ -964,8 +962,7 @@ const example3PugCode = `<template lang="pug">
             visibleStaticBackdropDemo = true
           }
         \`
-  )
-    | Launch static backdrop modal
+  ) Launch static backdrop modal
   CModal(
     backdrop="static"
     :visible="visibleStaticBackdropDemo"
@@ -987,8 +984,7 @@ const example3PugCode = `<template lang="pug">
                 visibleStaticBackdropDemo = false
               }
             \`
-      )
-        | Close
+      ) Close
       CButton(color="primary") Save changes
 </template>
 
@@ -1375,8 +1371,7 @@ const example6PugCode = `<template lang="pug">
             visibleVerticallyCenteredDemo = true
           }
         \`
-  )
-    | Vertically centered modal
+  ) Vertically centered modal
   CModal(
     alignment="center"
     :visible="visibleVerticallyCenteredDemo"
@@ -1389,8 +1384,7 @@ const example6PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#VerticallyCenteredExample Modal title
-    CModalBody
-      | Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+    CModalBody Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
     CModalFooter
       CButton(
         color="secondary"
@@ -1399,8 +1393,7 @@ const example6PugCode = `<template lang="pug">
                 visibleVerticallyCenteredDemo = false
               }
             \`
-      )
-        | Close
+      ) Close
       CButton(color="primary") Save changes
 </template>
 
@@ -1468,8 +1461,7 @@ const example7PugCode = `<template lang="pug">
             visibleVerticallyCenteredScrollableDemo = true
           }
         \`
-  )
-    | Vertically centered scrollable modal
+  ) Vertically centered scrollable modal
   CModal(
     alignment="center"
     scrollable
@@ -1483,8 +1475,7 @@ const example7PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#VerticallyCenteredExample2 Modal title
-    CModalBody
-      | Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+    CModalBody Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
     CModalFooter
       CButton(
         color="secondary"
@@ -1493,8 +1484,7 @@ const example7PugCode = `<template lang="pug">
                 visibleVerticallyCenteredScrollableDemo = false
               }
             \`
-      )
-        | Close
+      ) Close
       CButton(color="primary") Save changes
 </template>
 
@@ -1586,8 +1576,7 @@ const example8PugCode = `<template lang="pug">
             visibleTooltipsAndPopoversDemo = true
           }
         \`
-  )
-    | Launch demo modal
+  ) Launch demo modal
   CModal(
     :visible="visibleTooltipsAndPopoversDemo"
     aria-labelledby="TooltipsAndPopoverExample"
@@ -1601,16 +1590,14 @@ const example8PugCode = `<template lang="pug">
       CModalTitle#TooltipsAndPopoverExample Modal title
     CModalBody
       h5 Popover in a modal
-      p
-        | This 
+      p This 
         CButton(
           v-c-popover=\`{
                 header: 'Popover title',
                 content: 'Popover body content is set in this property.',
               }\`
           color="secondary"
-        )
-          | button
+        ) button
       hr
       h5 Tooltips in a modal
       p
@@ -1626,8 +1613,7 @@ const example8PugCode = `<template lang="pug">
                 visibleTooltipsAndPopoversDemo = false
               }
             \`
-      )
-        | Close
+      ) Close
       CButton(color="primary") Save changes
 </template>
 
@@ -1731,8 +1717,7 @@ const example9PugCode = `<template lang="pug">
             visibleToggleBetweenModalsDemo1 = true
           }
         \`
-  )
-    | Open first modal
+  ) Open first modal
   CModal(
     :visible="visibleToggleBetweenModalsDemo1"
     aria-labelledby="ToggleBetweenModalsExample1"
@@ -1755,8 +1740,7 @@ const example9PugCode = `<template lang="pug">
                 visibleToggleBetweenModalsDemo2 = true
               }
             \`
-      )
-        | Open second modal
+      ) Open second modal
   CModal(
     :visible="visibleToggleBetweenModalsDemo2"
     aria-labelledby="ToggleBetweenModalsExample2"
@@ -1780,8 +1764,7 @@ const example9PugCode = `<template lang="pug">
                 visibleToggleBetweenModalsDemo2 = false
               }
             \`
-      )
-        | Back to first
+      ) Back to first
 </template>
 
 <script setup>
@@ -1882,8 +1865,7 @@ const example10PugCode = `<template lang="pug">
             xlDemo = true
           }
         \`
-  )
-    | Extra large modal
+  ) Extra large modal
   CButton(
     color="primary"
     @click=\`
@@ -1891,8 +1873,7 @@ const example10PugCode = `<template lang="pug">
             lgDemo = true
           }
         \`
-  )
-    | Large modal
+  ) Large modal
   CButton(
     color="primary"
     @click=\`
@@ -1900,8 +1881,7 @@ const example10PugCode = `<template lang="pug">
             smDemo = true
           }
         \`
-  )
-    | Small modal
+  ) Small modal
   CModal(
     size="xl"
     :visible="xlDemo"
@@ -1914,8 +1894,7 @@ const example10PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#OptionalSizesExample1 Extra large modal
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     size="lg"
     :visible="lgDemo"
@@ -1928,8 +1907,7 @@ const example10PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#OptionalSizesExample2 Large modal
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     size="sm"
     :visible="smDemo"
@@ -1942,8 +1920,7 @@ const example10PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#OptionalSizesExample3 Small modal
-    CModalBody
-      | ...
+    CModalBody ...
 </template>
 
 <script setup>
@@ -2120,8 +2097,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenDemo = true
           }
         \`
-  )
-    | Full screen
+  ) Full screen
   CButton(
     color="primary"
     @click=\`
@@ -2129,8 +2105,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenSmDemo = true
           }
         \`
-  )
-    | Full screen below sm
+  ) Full screen below sm
   CButton(
     color="primary"
     @click=\`
@@ -2138,8 +2113,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenMdDemo = true
           }
         \`
-  )
-    | Full screen below md
+  ) Full screen below md
   CButton(
     color="primary"
     @click=\`
@@ -2147,8 +2121,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenLgDemo = true
           }
         \`
-  )
-    | Full screen below lg
+  ) Full screen below lg
   CButton(
     color="primary"
     @click=\`
@@ -2156,8 +2129,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenXlDemo = true
           }
         \`
-  )
-    | Full screen below xl
+  ) Full screen below xl
   CButton(
     color="primary"
     @click=\`
@@ -2165,8 +2137,7 @@ const example11PugCode = `<template lang="pug">
             fullscreenXxlDemo = true
           }
         \`
-  )
-    | Full screen below xxl
+  ) Full screen below xxl
   CModal(
     fullscreen
     :visible="fullscreenDemo"
@@ -2179,8 +2150,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample1 Full screen
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     fullscreen="sm"
     :visible="fullscreenSmDemo"
@@ -2193,8 +2163,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample2 Full screen below sm
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     fullscreen="md"
     :visible="fullscreenMdDemo"
@@ -2207,8 +2176,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample3 Full screen below md
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     fullscreen="lg"
     :visible="fullscreenLgDemo"
@@ -2221,8 +2189,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample4 Full screen below lg
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     fullscreen="xl"
     :visible="fullscreenXlDemo"
@@ -2235,8 +2202,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample5 Full screen below xl
-    CModalBody
-      | ...
+    CModalBody ...
   CModal(
     fullscreen="xxl"
     :visible="fullscreenXxlDemo"
@@ -2249,8 +2215,7 @@ const example11PugCode = `<template lang="pug">
   )
     CModalHeader
       CModalTitle#FullscreenExample6 Full screen below xxl
-    CModalBody
-      | ...
+    CModalBody ...
 </template>
 
 <script setup>

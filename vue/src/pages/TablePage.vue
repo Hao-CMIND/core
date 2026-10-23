@@ -1664,8 +1664,7 @@ const example3PugCode = `<template lang="pug">
   CTable(striped)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -1674,19 +1673,16 @@ const example3PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -1747,8 +1743,7 @@ const example4PugCode = `<template lang="pug">
   CTable(striped-columns)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -1757,19 +1752,16 @@ const example4PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(col-span="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -1830,8 +1822,7 @@ const example5PugCode = `<template lang="pug">
   CTable(color="dark" striped)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -1840,19 +1831,16 @@ const example5PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -1913,8 +1901,7 @@ const example6PugCode = `<template lang="pug">
   CTable(color="dark" striped-columns)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -1923,19 +1910,16 @@ const example6PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -1996,8 +1980,7 @@ const example7PugCode = `<template lang="pug">
   CTable(color="success" striped)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -2006,19 +1989,16 @@ const example7PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -2079,8 +2059,7 @@ const example8PugCode = `<template lang="pug">
   CTable(color="success" striped-columns)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -2089,19 +2068,16 @@ const example8PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -2162,8 +2138,7 @@ const example9PugCode = `<template lang="pug">
   CTable(hover)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -2172,19 +2147,16 @@ const example9PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -2245,8 +2217,7 @@ const example10PugCode = `<template lang="pug">
   CTable(color="dark" hover)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -2255,19 +2226,16 @@ const example10PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -2328,8 +2296,7 @@ const example11PugCode = `<template lang="pug">
   CTable(striped hover)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -2338,19 +2305,16 @@ const example11PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3167,47 +3131,36 @@ const example19PugCode = `<template lang="pug">
         CTableHeaderCell.w-25(scope="col") Heading 4
     CTableBody
       CTableRow
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: middle;
           |  from the table
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: middle;
           |  from the table
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: middle;
           |  from the table
-        CTableDataCell
-          | This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
+        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
       CTableRow(align="bottom")
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: bottom;
           |  from the table row
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: bottom;
           |  from the table row
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: bottom;
           |  from the table row
-        CTableDataCell
-          | This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
+        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
       CTableRow
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: middle;
           |  from the table
-        CTableDataCell
-          | This cell inherits 
+        CTableDataCell This cell inherits 
           code vertical-align: middle;
           |  from the table
         CTableDataCell(align="top") This cell is aligned to the top.
-        CTableDataCell
-          | This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
+        CTableDataCell This here is some placeholder text, intended to take up quite a bit of vertical space, to demonsCTableRowate how the vertical alignment works in the preceding cells.
 </template>
 
 <script setup>
@@ -3292,8 +3245,7 @@ const example20PugCode = `<template lang="pug">
   CTable(striped)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3302,8 +3254,7 @@ const example20PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(colspan="4")
           CTable
@@ -3328,8 +3279,7 @@ const example20PugCode = `<template lang="pug">
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3391,8 +3341,7 @@ const example21PugCode = `<template lang="pug">
   CTable
     CTableHead(color="light")
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3401,20 +3350,17 @@ const example21PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell Larry
         CTableDataCell the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3475,8 +3421,7 @@ const example22PugCode = `<template lang="pug">
   CTable
     CTableHead(color="dark")
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3485,19 +3430,16 @@ const example22PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3558,8 +3500,7 @@ const example23PugCode = `<template lang="pug">
   CTable
     CTableHead(color="light")
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3568,19 +3509,16 @@ const example23PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell(colspan="2") Larry the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3645,8 +3583,7 @@ const example24PugCode = `<template lang="pug">
     CTableCaption List of users
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3655,20 +3592,17 @@ const example24PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell Larry
         CTableDataCell the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3734,8 +3668,7 @@ const example25PugCode = `<template lang="pug">
     CTableCaption List of users
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Class
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3744,20 +3677,17 @@ const example25PugCode = `<template lang="pug">
         CTableHeaderCell(scope="row") 1
         CTableDataCell Mark
         CTableDataCell Otto
-        CTableDataCell
-          | @mdo
+        CTableDataCell @mdo
       CTableRow
         CTableHeaderCell(scope="row") 2
         CTableDataCell Jacob
         CTableDataCell Thornton
-        CTableDataCell
-          | @fat
+        CTableDataCell @fat
       CTableRow
         CTableHeaderCell(scope="row") 3
         CTableDataCell Larry
         CTableDataCell the Bird
-        CTableDataCell
-          | @twitter
+        CTableDataCell @twitter
 </template>
 
 <script setup>
@@ -3840,8 +3770,7 @@ const example26PugCode = `<template lang="pug">
   CTable(responsive)
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -3962,8 +3891,7 @@ const example27PugCode = `<template lang="pug">
   CTable(responsive="sm")
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -4084,8 +4012,7 @@ const example28PugCode = `<template lang="pug">
   CTable(responsive="md")
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -4206,8 +4133,7 @@ const example29PugCode = `<template lang="pug">
   CTable(responsive="lg")
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -4328,8 +4254,7 @@ const example30PugCode = `<template lang="pug">
   CTable(responsive="xl")
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
@@ -4450,8 +4375,7 @@ const example31PugCode = `<template lang="pug">
   CTable(responsive="xxl")
     CTableHead
       CTableRow
-        CTableHeaderCell(scope="col")
-          | #
+        CTableHeaderCell(scope="col") #
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading
         CTableHeaderCell(scope="col") Heading

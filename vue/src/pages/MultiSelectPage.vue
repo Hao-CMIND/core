@@ -2534,14 +2534,10 @@ const example15PugCode = `<template lang="pug">
   CMultiSelect(:options="options" placeholder="Select frameworks" search)
     template(#header="{ state, actions }")
       div.d-flex.flex-wrap.gap-2
-        CButton(size="sm" color="primary" :disabled="state.selected >= state.total" @click="actions.selectAll()")
-          | Select all ({{ state.total }})
-        CButton(size="sm" color="secondary" :disabled="state.filtered === state.filteredSelected" @click="actions.selectFiltered()")
-          | Select filtered ({{ state.filtered }})
-        CButton(size="sm" color="secondary" variant="outline" :disabled="state.filteredSelected === 0" @click="actions.deselectFiltered()")
-          | Deselect filtered ({{ state.filteredSelected }})
-        CButton(size="sm" color="danger" variant="outline" :disabled="state.selected === 0" @click="actions.deselectAll()")
-          | Deselect all ({{ state.selected }})
+        CButton(size="sm" color="primary" :disabled="state.selected >= state.total" @click="actions.selectAll()") Select all ({{ state.total }})
+        CButton(size="sm" color="secondary" :disabled="state.filtered === state.filteredSelected" @click="actions.selectFiltered()") Select filtered ({{ state.filtered }})
+        CButton(size="sm" color="secondary" variant="outline" :disabled="state.filteredSelected === 0" @click="actions.deselectFiltered()") Deselect filtered ({{ state.filteredSelected }})
+        CButton(size="sm" color="danger" variant="outline" :disabled="state.selected === 0" @click="actions.deselectAll()") Deselect all ({{ state.selected }})
 </template>
 
 <script setup>

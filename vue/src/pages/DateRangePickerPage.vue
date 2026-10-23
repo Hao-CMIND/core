@@ -535,8 +535,7 @@ const example2PugCode = `<template lang="pug">
         label="Date range"
         locale="en-US"
       )
-  div
-    | {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}
+  div {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}
 </template>
 
 <script setup>

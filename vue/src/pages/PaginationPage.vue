@@ -133,14 +133,12 @@ import { CPagination, CPaginationItem } from '@coreui/vue'
 const example2PugCode = `<template lang="pug">
   CPagination(aria-label="Page navigation example")
     CPaginationItem(aria-label="Previous" href="#")
-      span(aria-hidden="true")
-        | &laquo;
+      span(aria-hidden="true") &laquo;
     CPaginationItem(href="#") 1
     CPaginationItem(href="#") 2
     CPaginationItem(href="#") 3
     CPaginationItem(aria-label="Next" href="#")
-      span(aria-hidden="true")
-        | &raquo;
+      span(aria-hidden="true") &raquo;
 </template>
 
 <script setup>
@@ -168,14 +166,12 @@ import { CPagination, CPaginationItem } from '@coreui/vue'
 const example3PugCode = `<template lang="pug">
   CPagination(aria-label="Page navigation example")
     CPaginationItem(aria-label="Previous" href="#" disabled)
-      span(aria-hidden="true")
-        | &laquo;
+      span(aria-hidden="true") &laquo;
     CPaginationItem(href="#" active) 1
     CPaginationItem(href="#") 2
     CPaginationItem(href="#") 3
     CPaginationItem(aria-label="Next" href="#")
-      span(aria-hidden="true")
-        | &raquo;
+      span(aria-hidden="true") &raquo;
 </template>
 
 <script setup>

@@ -857,8 +857,7 @@ const example2PugCode = `<template lang="pug">
       CModalHeader
         CModalTitle#modal-title Modal with Built-in Focus Trap
       CModalBody
-        p#modal-description
-          | This modal includes built-in focus trapping. Try using Tab to navigate - focus will stay within this modal dialog.
+        p#modal-description This modal includes built-in focus trapping. Try using Tab to navigate - focus will stay within this modal dialog.
         div.mb-3
           CFormLabel(for="modal-input-1") First Field
           CFormInput#modal-input-1(placeholder="Enter text here")
@@ -1942,8 +1941,7 @@ const example8PugCode = `<template lang="pug">
             strong Focus Trap Status
           div.card-body
             div.mb-2
-              CBadge(:color="mainPanelTrapActive ? 'success' : 'secondary'")
-                | Main Panel: {{ mainPanelTrapActive ? 'Active' : 'Inactive' }}
+              CBadge(:color="mainPanelTrapActive ? 'success' : 'secondary'") Main Panel: {{ mainPanelTrapActive ? 'Active' : 'Inactive' }}
             div.mb-2
               CBadge(:color="sidebarTrapActive ? 'success' : 'secondary'") Sidebar: {{ sidebarTrapActive ? 'Active' : 'Inactive' }}
             div.mb-2

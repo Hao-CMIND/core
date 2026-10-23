@@ -1817,8 +1817,7 @@ const toggleDetails = (item) => {
           hover: true,
         }\`
   )
-    template(#statusHeader="{ label }")
-      | {{ label }} 
+    template(#statusHeader="{ label }") {{ label }} 
       CTooltip(content="Example Tooltip" placement="top")
         template(#toggler="{ id, on }")
           CIcon.ms-2.text-body-tertiary(:id="id" :icon="cilInfo" v-on="on")
@@ -1838,8 +1837,7 @@ const toggleDetails = (item) => {
           square
           size="sm"
           @click="toggleDetails(item, index)"
-        )
-          | {{ details.includes(item.id) ? 'Hide' : 'Show' }}
+        ) {{ details.includes(item.id) ? 'Hide' : 'Show' }}
     template(#details="{ item }")
       CCollapse(:visible="details.includes(item.id)")
         div.p-3

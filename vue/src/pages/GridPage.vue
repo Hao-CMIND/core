@@ -443,22 +443,15 @@ const example7PugCode = `<template lang="pug">
   div.docs-example-row
     CContainer
       CRow
-        CCol(md="8")
-          | .col-md-8
-        CCol(xs="6" md="4")
-          | .col-6 .col-md-4
+        CCol(md="8") .col-md-8
+        CCol(xs="6" md="4") .col-6 .col-md-4
       CRow
-        CCol(xs="6" md="4")
-          | .col-6 .col-md-4
-        CCol(xs="6" md="4")
-          | .col-6 .col-md-4
-        CCol(xs="6" md="4")
-          | .col-6 .col-md-4
+        CCol(xs="6" md="4") .col-6 .col-md-4
+        CCol(xs="6" md="4") .col-6 .col-md-4
+        CCol(xs="6" md="4") .col-6 .col-md-4
       CRow
-        CCol(xs="6")
-          | .col-6
-        CCol(xs="6")
-          | .col-6
+        CCol(xs="6") .col-6
+        CCol(xs="6") .col-6
 </template>
 
 <script setup>

@@ -298,32 +298,28 @@ const example4PugCode = `<template lang="pug">
           placement: 'top',
         }\`
     color="secondary"
-  )
-    | Popover on top
+  ) Popover on top
   CButton(
     v-c-popover=\`{
           content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
           placement: 'right',
         }\`
     color="secondary"
-  )
-    | Popover on right
+  ) Popover on right
   CButton(
     v-c-popover=\`{
           content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
           placement: 'bottom',
         }\`
     color="secondary"
-  )
-    | Popover on bottom
+  ) Popover on bottom
   CButton(
     v-c-popover=\`{
           content: 'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
           placement: 'left',
         }\`
     color="secondary"
-  )
-    | Popover on left
+  ) Popover on left
 </template>
 
 <script setup>

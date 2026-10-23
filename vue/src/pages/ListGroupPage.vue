@@ -427,8 +427,7 @@ const example8PugCode = `<template lang="pug">
           ]\`
       :key="item"
       :color="item"
-    )
-      | A simple {{ item }} list group item
+    ) A simple {{ item }} list group item
 </template>
 
 <script setup>
@@ -480,8 +479,7 @@ const example9PugCode = `<template lang="pug">
       as="a"
       href="#"
       :color="item"
-    )
-      | A simple {{ item }} list group item
+    ) A simple {{ item }} list group item
 </template>
 
 <script setup>
@@ -510,14 +508,11 @@ import { CListGroup, CListGroupItem, CBadge } from '@coreui/vue'
 
 const example10PugCode = `<template lang="pug">
   CListGroup
-    CListGroupItem.d-flex.justify-content-between.align-items-center
-      | Cras justo odio
+    CListGroupItem.d-flex.justify-content-between.align-items-center Cras justo odio
       CBadge(color="primary" shape="rounded-pill") 14
-    CListGroupItem.d-flex.justify-content-between.align-items-center
-      | Dapibus ac facilisis in
+    CListGroupItem.d-flex.justify-content-between.align-items-center Dapibus ac facilisis in
       CBadge(color="primary" shape="rounded-pill") 2
-    CListGroupItem.d-flex.justify-content-between.align-items-center
-      | Morbi leo risus
+    CListGroupItem.d-flex.justify-content-between.align-items-center Morbi leo risus
       CBadge(color="primary" shape="rounded-pill") 1
 </template>
 

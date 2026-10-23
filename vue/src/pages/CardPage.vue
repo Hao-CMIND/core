@@ -1120,8 +1120,7 @@ const example11PugCode = `<template lang="pug">
     CCardBody
       blockquote.blockquote.mb-0
         p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.
-        footer.blockquote-footer
-          | Someone famous in 
+        footer.blockquote-footer Someone famous in 
           cite(title="Source Title") Source Title
 </template>
 
@@ -1508,15 +1507,13 @@ const example19PugCode = `<template lang="pug">
     CCardImage(orientation="top" src="/assets/img/vue.jpg")
     CCardBody
       CCardTitle Card title
-      CCardText
-        | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
       CCardText
         small.text-body-secondary Last updated 3 mins ago
   CCard.mb-3
     CCardBody
       CCardTitle Card title
-      CCardText
-        | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
       CCardText
         small.text-body-secondary Last updated 3 mins ago
     CCardImage(orientation="bottom" src="/assets/img/vue.jpg")
@@ -1549,8 +1546,7 @@ const example20PugCode = `<template lang="pug">
     CCardImage(src="/assets/img/vue.jpg")
     CCardImageOverlay
       CCardTitle Card title
-      CCardText
-        | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+      CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
       CCardText Last updated 3 mins ago
 </template>
 
@@ -1590,8 +1586,7 @@ const example21PugCode = `<template lang="pug">
       CCol(:md="8")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
           CCardText
             small.text-body-secondary Last updated 3 mins ago
 </template>
@@ -1891,8 +1886,7 @@ const example26PugCode = `<template lang="pug">
       CCardImage(orientation="top" src="/assets/img/vue.jpg")
       CCardBody
         CCardTitle Card title
-        CCardText
-          | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardText
           small.text-body-secondary Last updated 3 mins ago
     CCard
@@ -1906,8 +1900,7 @@ const example26PugCode = `<template lang="pug">
       CCardImage(orientation="top" src="/assets/img/vue.jpg")
       CCardBody
         CCardTitle Card title
-        CCardText
-          | This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
+        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
         CCardText
           small.text-body-secondary Last updated 3 mins ago
 </template>
@@ -1973,8 +1966,7 @@ const example27PugCode = `<template lang="pug">
       CCardImage(orientation="top" src="/assets/img/vue.jpg")
       CCardBody
         CCardTitle Card title
-        CCardText
-          | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
       CCardFooter
         small.text-body-secondary Last updated 3 mins ago
     CCard
@@ -1988,8 +1980,7 @@ const example27PugCode = `<template lang="pug">
       CCardImage(orientation="top" src="/assets/img/vue.jpg")
       CCardBody
         CCardTitle Card title
-        CCardText
-          | This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
+        CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
       CCardFooter
         small.text-body-secondary Last updated 3 mins ago
 </template>
@@ -2091,8 +2082,7 @@ const example28PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2100,8 +2090,7 @@ const example28PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2109,8 +2098,7 @@ const example28PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2118,8 +2106,7 @@ const example28PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
 </template>
@@ -2222,8 +2209,7 @@ const example29PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2231,8 +2217,7 @@ const example29PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2240,8 +2225,7 @@ const example29PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2249,8 +2233,7 @@ const example29PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
 </template>
@@ -2333,8 +2316,7 @@ const example30PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
     CCol(xs)
       CCard.h-100
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
@@ -2346,15 +2328,13 @@ const example30PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
     CCol(xs)
       CCard.h-100
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
 </template>
 
 <script setup>
@@ -2432,8 +2412,7 @@ const example31PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
     CCol(xs)
@@ -2449,8 +2428,7 @@ const example31PugCode = `<template lang="pug">
         CCardImage(orientation="top" src="/assets/img/vue.jpg")
         CCardBody
           CCardTitle Card title
-          CCardText
-            | This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
+          CCardText This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
         CCardFooter
           small.text-body-secondary Last updated 3 mins ago
 </template>
