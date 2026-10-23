@@ -397,3 +397,10 @@ const apiItems = [
   }
 ]
 </script>
+<style>
+.docs-example-offcanvas {
+  position: relative;
+  height: 20rem;
+  transform: translate(0);
+}
+</style>

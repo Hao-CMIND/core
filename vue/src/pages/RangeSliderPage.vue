@@ -291,3 +291,10 @@ const apiItems = [
   }
 ]
 </script>
+<style>
+.range-slider {
+  --cui-range-slider-thumb-width: var(--range-slider-thumb-width);
+  --cui-range-slider-thumb-height: var(--range-slider-thumb-height);
+  --cui-range-slider-track-in-range-bg: var(--range-slider-track-in-range-bg);
+}
+</style>
