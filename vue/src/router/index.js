@@ -6,7 +6,7 @@ export const docRoutes = [
     name: 'AccordionPage',
     component: () => import('@/pages/AccordionPage.vue'),
     meta: {
-      title: 'accordion',
+      title: 'Accordion',
       doc: 'accordion.md'
     }
   },
@@ -15,7 +15,7 @@ export const docRoutes = [
     name: 'AlertPage',
     component: () => import('@/pages/AlertPage.vue'),
     meta: {
-      title: 'alert',
+      title: 'Alert',
       doc: 'alert.md'
     }
   },
@@ -24,7 +24,7 @@ export const docRoutes = [
     name: 'AutocompletePage',
     component: () => import('@/pages/AutocompletePage.vue'),
     meta: {
-      title: 'autocomplete',
+      title: 'Autocomplete',
       doc: 'autocomplete.md'
     }
   },
@@ -33,7 +33,7 @@ export const docRoutes = [
     name: 'AvatarPage',
     component: () => import('@/pages/AvatarPage.vue'),
     meta: {
-      title: 'avatar',
+      title: 'Avatar',
       doc: 'avatar.md'
     }
   },
@@ -42,7 +42,7 @@ export const docRoutes = [
     name: 'BadgePage',
     component: () => import('@/pages/BadgePage.vue'),
     meta: {
-      title: 'badge',
+      title: 'Badge',
       doc: 'badge.md'
     }
   },
@@ -51,7 +51,7 @@ export const docRoutes = [
     name: 'BreadcrumbPage',
     component: () => import('@/pages/BreadcrumbPage.vue'),
     meta: {
-      title: 'breadcrumb',
+      title: 'Breadcrumb',
       doc: 'breadcrumb.md'
     }
   },
@@ -60,7 +60,7 @@ export const docRoutes = [
     name: 'ButtonGroupPage',
     component: () => import('@/pages/ButtonGroupPage.vue'),
     meta: {
-      title: 'button-group',
+      title: 'Button Group',
       doc: 'button-group.md'
     }
   },
@@ -69,7 +69,7 @@ export const docRoutes = [
     name: 'ButtonPage',
     component: () => import('@/pages/ButtonPage.vue'),
     meta: {
-      title: 'button',
+      title: 'Button',
       doc: 'button.md'
     }
   },
@@ -78,7 +78,7 @@ export const docRoutes = [
     name: 'CalendarPage',
     component: () => import('@/pages/CalendarPage.vue'),
     meta: {
-      title: 'calendar',
+      title: 'Calendar',
       doc: 'calendar.md'
     }
   },
@@ -87,7 +87,7 @@ export const docRoutes = [
     name: 'CalloutPage',
     component: () => import('@/pages/CalloutPage.vue'),
     meta: {
-      title: 'callout',
+      title: 'Callout',
       doc: 'callout.md'
     }
   },
@@ -96,7 +96,7 @@ export const docRoutes = [
     name: 'CardPage',
     component: () => import('@/pages/CardPage.vue'),
     meta: {
-      title: 'card',
+      title: 'Card',
       doc: 'card.md'
     }
   },
@@ -105,7 +105,7 @@ export const docRoutes = [
     name: 'CarouselPage',
     component: () => import('@/pages/CarouselPage.vue'),
     meta: {
-      title: 'carousel',
+      title: 'Carousel',
       doc: 'carousel.md'
     }
   },
@@ -114,7 +114,7 @@ export const docRoutes = [
     name: 'CheckboxPage',
     component: () => import('@/pages/CheckboxPage.vue'),
     meta: {
-      title: 'checkbox',
+      title: 'Checkbox',
       doc: 'checkbox.md'
     }
   },
@@ -123,7 +123,7 @@ export const docRoutes = [
     name: 'ChipInputPage',
     component: () => import('@/pages/ChipInputPage.vue'),
     meta: {
-      title: 'chip-input',
+      title: 'Chip Input',
       doc: 'chip-input.md'
     }
   },
@@ -132,7 +132,7 @@ export const docRoutes = [
     name: 'ChipSetPage',
     component: () => import('@/pages/ChipSetPage.vue'),
     meta: {
-      title: 'chip-set',
+      title: 'Chip Set',
       doc: 'chip-set.md'
     }
   },
@@ -141,7 +141,7 @@ export const docRoutes = [
     name: 'ChipPage',
     component: () => import('@/pages/ChipPage.vue'),
     meta: {
-      title: 'chip',
+      title: 'Chip',
       doc: 'chip.md'
     }
   },
@@ -150,7 +150,7 @@ export const docRoutes = [
     name: 'CloseButtonPage',
     component: () => import('@/pages/CloseButtonPage.vue'),
     meta: {
-      title: 'close-button',
+      title: 'Close Button',
       doc: 'close-button.md'
     }
   },
@@ -159,7 +159,7 @@ export const docRoutes = [
     name: 'CollapsePage',
     component: () => import('@/pages/CollapsePage.vue'),
     meta: {
-      title: 'collapse',
+      title: 'Collapse',
       doc: 'collapse.md'
     }
   },
@@ -168,7 +168,7 @@ export const docRoutes = [
     name: 'ColumnsPage',
     component: () => import('@/pages/ColumnsPage.vue'),
     meta: {
-      title: 'columns',
+      title: 'Columns',
       doc: 'columns.md'
     }
   },
@@ -177,7 +177,7 @@ export const docRoutes = [
     name: 'DatePickerPage',
     component: () => import('@/pages/DatePickerPage.vue'),
     meta: {
-      title: 'date-picker',
+      title: 'Date Picker',
       doc: 'date-picker.md'
     }
   },
@@ -186,7 +186,7 @@ export const docRoutes = [
     name: 'DateRangePickerPage',
     component: () => import('@/pages/DateRangePickerPage.vue'),
     meta: {
-      title: 'date-range-picker',
+      title: 'Date Range Picker',
       doc: 'date-range-picker.md'
     }
   },
@@ -195,7 +195,7 @@ export const docRoutes = [
     name: 'DropdownPage',
     component: () => import('@/pages/DropdownPage.vue'),
     meta: {
-      title: 'dropdown',
+      title: 'Dropdown',
       doc: 'dropdown.md'
     }
   },
@@ -204,7 +204,7 @@ export const docRoutes = [
     name: 'FloatingLabelsPage',
     component: () => import('@/pages/FloatingLabelsPage.vue'),
     meta: {
-      title: 'floating-labels',
+      title: 'Floating Labels',
       doc: 'floating-labels.md'
     }
   },
@@ -213,7 +213,7 @@ export const docRoutes = [
     name: 'FocusTrapPage',
     component: () => import('@/pages/FocusTrapPage.vue'),
     meta: {
-      title: 'focus-trap',
+      title: 'Focus Trap',
       doc: 'focus-trap.md'
     }
   },
@@ -222,7 +222,7 @@ export const docRoutes = [
     name: 'FooterPage',
     component: () => import('@/pages/FooterPage.vue'),
     meta: {
-      title: 'footer',
+      title: 'Footer',
       doc: 'footer.md'
     }
   },
@@ -231,7 +231,7 @@ export const docRoutes = [
     name: 'GridPage',
     component: () => import('@/pages/GridPage.vue'),
     meta: {
-      title: 'grid',
+      title: 'Grid',
       doc: 'grid.md'
     }
   },
@@ -240,7 +240,7 @@ export const docRoutes = [
     name: 'GuttersPage',
     component: () => import('@/pages/GuttersPage.vue'),
     meta: {
-      title: 'gutters',
+      title: 'Gutters',
       doc: 'gutters.md'
     }
   },
@@ -249,7 +249,7 @@ export const docRoutes = [
     name: 'HeaderPage',
     component: () => import('@/pages/HeaderPage.vue'),
     meta: {
-      title: 'header',
+      title: 'Header',
       doc: 'header.md'
     }
   },
@@ -258,7 +258,7 @@ export const docRoutes = [
     name: 'IconPage',
     component: () => import('@/pages/IconPage.vue'),
     meta: {
-      title: 'icon',
+      title: 'Icon',
       doc: 'icon.md'
     }
   },
@@ -267,7 +267,7 @@ export const docRoutes = [
     name: 'ImagePage',
     component: () => import('@/pages/ImagePage.vue'),
     meta: {
-      title: 'image',
+      title: 'Image',
       doc: 'image.md'
     }
   },
@@ -276,7 +276,7 @@ export const docRoutes = [
     name: 'InputGroupPage',
     component: () => import('@/pages/InputGroupPage.vue'),
     meta: {
-      title: 'input-group',
+      title: 'Input Group',
       doc: 'input-group.md'
     }
   },
@@ -285,7 +285,7 @@ export const docRoutes = [
     name: 'InputPage',
     component: () => import('@/pages/InputPage.vue'),
     meta: {
-      title: 'input',
+      title: 'Input',
       doc: 'input.md'
     }
   },
@@ -294,7 +294,7 @@ export const docRoutes = [
     name: 'LayoutPage',
     component: () => import('@/pages/LayoutPage.vue'),
     meta: {
-      title: 'layout',
+      title: 'Layout',
       doc: 'layout.md'
     }
   },
@@ -303,7 +303,7 @@ export const docRoutes = [
     name: 'ListGroupPage',
     component: () => import('@/pages/ListGroupPage.vue'),
     meta: {
-      title: 'list-group',
+      title: 'List Group',
       doc: 'list-group.md'
     }
   },
@@ -312,7 +312,7 @@ export const docRoutes = [
     name: 'LoadingButtonPage',
     component: () => import('@/pages/LoadingButtonPage.vue'),
     meta: {
-      title: 'loading-button',
+      title: 'Loading Button',
       doc: 'loading-button.md'
     }
   },
@@ -321,7 +321,7 @@ export const docRoutes = [
     name: 'ModalPage',
     component: () => import('@/pages/ModalPage.vue'),
     meta: {
-      title: 'modal',
+      title: 'Modal',
       doc: 'modal.md'
     }
   },
@@ -330,7 +330,7 @@ export const docRoutes = [
     name: 'MultiSelectPage',
     component: () => import('@/pages/MultiSelectPage.vue'),
     meta: {
-      title: 'multi-select',
+      title: 'Multi Select',
       doc: 'multi-select.md'
     }
   },
@@ -339,7 +339,7 @@ export const docRoutes = [
     name: 'NavbarPage',
     component: () => import('@/pages/NavbarPage.vue'),
     meta: {
-      title: 'navbar',
+      title: 'Navbar',
       doc: 'navbar.md'
     }
   },
@@ -348,7 +348,7 @@ export const docRoutes = [
     name: 'NavsTabsPage',
     component: () => import('@/pages/NavsTabsPage.vue'),
     meta: {
-      title: 'navs-tabs',
+      title: 'Navs & Tabs',
       doc: 'navs-tabs.md'
     }
   },
@@ -357,7 +357,7 @@ export const docRoutes = [
     name: 'OffcanvasPage',
     component: () => import('@/pages/OffcanvasPage.vue'),
     meta: {
-      title: 'offcanvas',
+      title: 'Offcanvas',
       doc: 'offcanvas.md'
     }
   },
@@ -366,7 +366,7 @@ export const docRoutes = [
     name: 'OneTimePasswordInputPage',
     component: () => import('@/pages/OneTimePasswordInputPage.vue'),
     meta: {
-      title: 'one-time-password-input',
+      title: 'One-Time Password Input',
       doc: 'one-time-password-input.md'
     }
   },
@@ -375,7 +375,7 @@ export const docRoutes = [
     name: 'PaginationPage',
     component: () => import('@/pages/PaginationPage.vue'),
     meta: {
-      title: 'pagination',
+      title: 'Pagination',
       doc: 'pagination.md'
     }
   },
@@ -384,7 +384,7 @@ export const docRoutes = [
     name: 'PasswordInputPage',
     component: () => import('@/pages/PasswordInputPage.vue'),
     meta: {
-      title: 'password-input',
+      title: 'Password Input',
       doc: 'password-input.md'
     }
   },
@@ -393,7 +393,7 @@ export const docRoutes = [
     name: 'PlaceholderPage',
     component: () => import('@/pages/PlaceholderPage.vue'),
     meta: {
-      title: 'placeholder',
+      title: 'Placeholder',
       doc: 'placeholder.md'
     }
   },
@@ -402,7 +402,7 @@ export const docRoutes = [
     name: 'PopoverPage',
     component: () => import('@/pages/PopoverPage.vue'),
     meta: {
-      title: 'popover',
+      title: 'Popover',
       doc: 'popover.md'
     }
   },
@@ -411,7 +411,7 @@ export const docRoutes = [
     name: 'ProgressPage',
     component: () => import('@/pages/ProgressPage.vue'),
     meta: {
-      title: 'progress',
+      title: 'Progress',
       doc: 'progress.md'
     }
   },
@@ -420,7 +420,7 @@ export const docRoutes = [
     name: 'RadioPage',
     component: () => import('@/pages/RadioPage.vue'),
     meta: {
-      title: 'radio',
+      title: 'Radio',
       doc: 'radio.md'
     }
   },
@@ -429,7 +429,7 @@ export const docRoutes = [
     name: 'RangeSliderPage',
     component: () => import('@/pages/RangeSliderPage.vue'),
     meta: {
-      title: 'range-slider',
+      title: 'Range Slider',
       doc: 'range-slider.md'
     }
   },
@@ -438,7 +438,7 @@ export const docRoutes = [
     name: 'RangePage',
     component: () => import('@/pages/RangePage.vue'),
     meta: {
-      title: 'range',
+      title: 'Range',
       doc: 'range.md'
     }
   },
@@ -447,7 +447,7 @@ export const docRoutes = [
     name: 'RatingPage',
     component: () => import('@/pages/RatingPage.vue'),
     meta: {
-      title: 'rating',
+      title: 'Rating',
       doc: 'rating.md'
     }
   },
@@ -456,7 +456,7 @@ export const docRoutes = [
     name: 'SearchButtonPage',
     component: () => import('@/pages/SearchButtonPage.vue'),
     meta: {
-      title: 'search-button',
+      title: 'Search Button',
       doc: 'search-button.md'
     }
   },
@@ -465,7 +465,7 @@ export const docRoutes = [
     name: 'SelectPage',
     component: () => import('@/pages/SelectPage.vue'),
     meta: {
-      title: 'select',
+      title: 'Select',
       doc: 'select.md'
     }
   },
@@ -474,7 +474,7 @@ export const docRoutes = [
     name: 'SidebarPage',
     component: () => import('@/pages/SidebarPage.vue'),
     meta: {
-      title: 'sidebar',
+      title: 'Sidebar',
       doc: 'sidebar.md'
     }
   },
@@ -483,7 +483,7 @@ export const docRoutes = [
     name: 'SmartPaginationPage',
     component: () => import('@/pages/SmartPaginationPage.vue'),
     meta: {
-      title: 'smart-pagination',
+      title: 'Smart Pagination',
       doc: 'smart-pagination.md'
     }
   },
@@ -492,7 +492,7 @@ export const docRoutes = [
     name: 'SmartTablePage',
     component: () => import('@/pages/SmartTablePage.vue'),
     meta: {
-      title: 'smart-table',
+      title: 'Smart Table',
       doc: 'smart-table.md'
     }
   },
@@ -501,7 +501,7 @@ export const docRoutes = [
     name: 'SpinnerPage',
     component: () => import('@/pages/SpinnerPage.vue'),
     meta: {
-      title: 'spinner',
+      title: 'Spinner',
       doc: 'spinner.md'
     }
   },
@@ -510,7 +510,7 @@ export const docRoutes = [
     name: 'StepperPage',
     component: () => import('@/pages/StepperPage.vue'),
     meta: {
-      title: 'stepper',
+      title: 'Stepper',
       doc: 'stepper.md'
     }
   },
@@ -519,7 +519,7 @@ export const docRoutes = [
     name: 'SwitchPage',
     component: () => import('@/pages/SwitchPage.vue'),
     meta: {
-      title: 'switch',
+      title: 'Switch',
       doc: 'switch.md'
     }
   },
@@ -528,7 +528,7 @@ export const docRoutes = [
     name: 'TablePage',
     component: () => import('@/pages/TablePage.vue'),
     meta: {
-      title: 'table',
+      title: 'Table',
       doc: 'table.md'
     }
   },
@@ -537,7 +537,7 @@ export const docRoutes = [
     name: 'TabsPage',
     component: () => import('@/pages/TabsPage.vue'),
     meta: {
-      title: 'tabs',
+      title: 'Tabs',
       doc: 'tabs.md'
     }
   },
@@ -546,7 +546,7 @@ export const docRoutes = [
     name: 'TextareaPage',
     component: () => import('@/pages/TextareaPage.vue'),
     meta: {
-      title: 'textarea',
+      title: 'Textarea',
       doc: 'textarea.md'
     }
   },
@@ -555,7 +555,7 @@ export const docRoutes = [
     name: 'TimePickerPage',
     component: () => import('@/pages/TimePickerPage.vue'),
     meta: {
-      title: 'time-picker',
+      title: 'Time Picker',
       doc: 'time-picker.md'
     }
   },
@@ -564,7 +564,7 @@ export const docRoutes = [
     name: 'ToastPage',
     component: () => import('@/pages/ToastPage.vue'),
     meta: {
-      title: 'toast',
+      title: 'Toast',
       doc: 'toast.md'
     }
   },
@@ -573,7 +573,7 @@ export const docRoutes = [
     name: 'TooltipPage',
     component: () => import('@/pages/TooltipPage.vue'),
     meta: {
-      title: 'tooltip',
+      title: 'Tooltip',
       doc: 'tooltip.md'
     }
   },
@@ -582,7 +582,7 @@ export const docRoutes = [
     name: 'ValidationPage',
     component: () => import('@/pages/ValidationPage.vue'),
     meta: {
-      title: 'validation',
+      title: 'Validation',
       doc: 'validation.md'
     }
   },
@@ -591,7 +591,7 @@ export const docRoutes = [
     name: 'VirtualScrollerPage',
     component: () => import('@/pages/VirtualScrollerPage.vue'),
     meta: {
-      title: 'virtual-scroller',
+      title: 'Virtual Scroller',
       doc: 'virtual-scroller.md'
     }
   }
