@@ -1,41 +1,34 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div class="d-flex justify-content-around">
-      <CCard style="width: 18rem">
+      <CCard :style="c[9]">
         <CCardImage orientation="top" :src="vueImg" />
         <CCardBody>
-          <CCardTitle>Card title</CCardTitle>
-          <CCardText>
-            Some quick example text to build on the card title and make up the bulk of the card's
-            content.
-          </CCardText>
-          <CButton color="primary" href="#">Go somewhere</CButton>
+          <CCardTitle>{{ c[10] }}</CCardTitle>
+          <CCardText>{{ c[11] }}</CCardText>
+          <CButton color="primary" href="#">{{ c[12] }}</CButton>
         </CCardBody>
       </CCard>
-      <CCard style="width: 18rem">
+      <CCard :style="c[9]">
         <CCardImage
           as="svg"
           orientation="top"
           width="100%"
           height="162"
           role="img"
-          aria-label="Placeholder"
+          :aria-label="c[13]"
           preserveAspectRatio="xMidYMid slice"
           focusable="false"
         >
-          <title>Placeholder</title><rect width="100%" height="100%" fill="#868e96"></rect>
+          <title>{{ c[13] }}</title><rect width="100%" height="100%" fill="#868e96"></rect>
         </CCardImage>
         <CCardBody>
           <CCardTitle v-c-placeholder="{ animation: 'glow', xs: 7 }">
             <CPlaceholder :xs="6" />
           </CCardTitle>
           <CCardText v-c-placeholder="{ animation: 'glow' }">
-            <CPlaceholder :xs="7" />
-            <CPlaceholder :xs="4" />
-            <CPlaceholder :xs="4" />
-            <CPlaceholder :xs="6" />
-            <CPlaceholder :xs="8" />
+            <CPlaceholder v-for="(x, i) in cardXs" :key="i" :xs="x" />
           </CCardText>
           <CButton
             v-c-placeholder="{ xs: 6 }"
@@ -50,7 +43,7 @@
     </div>
   </TestDocCard>
   <h2 id="how-it-works">How it works</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
     <p aria-hidden="true">
       <CPlaceholder :xs="6" />
     </p>
@@ -64,37 +57,24 @@
     ></CButton>
   </TestDocCard>
   <h3 id="width">Width</h3>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CPlaceholder :xs="6" />
     <CPlaceholder class="w-75" />
     <CPlaceholder style="width: 30%" />
   </TestDocCard>
   <h3 id="color">Color</h3>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CPlaceholder :xs="12" />
 
-    <CPlaceholder color="primary" :xs="12" />
-    <CPlaceholder color="secondary" :xs="12" />
-    <CPlaceholder color="success" :xs="12" />
-    <CPlaceholder color="danger" :xs="12" />
-    <CPlaceholder color="warning" :xs="12" />
-    <CPlaceholder color="info" :xs="12" />
-    <CPlaceholder color="light" :xs="12" />
-    <CPlaceholder color="dark" :xs="12" />
+    <CPlaceholder v-for="color in colors" :key="color" :color="color" :xs="12" />
   </TestDocCard>
   <h3 id="sizing">Sizing</h3>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <CPlaceholder :xs="12" size="lg" />
-    <CPlaceholder :xs="12" />
-    <CPlaceholder :xs="12" size="sm" />
-    <CPlaceholder :xs="12" size="xs" />
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <CPlaceholder v-for="(sz, i) in sizes" :key="i" :xs="12" :size="sz" />
   </TestDocCard>
   <h3 id="animation">Animation</h3>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
-    <CPlaceholder as="p" animation="glow">
-      <CPlaceholder :xs="12" />
-    </CPlaceholder>
-    <CPlaceholder as="p" animation="wave">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+    <CPlaceholder v-for="anim in anims" :key="anim" as="p" :animation="anim">
       <CPlaceholder :xs="12" />
     </CPlaceholder>
   </TestDocCard>
@@ -114,239 +94,145 @@ import CButton from '@/coreui/components/CButton.vue'
 import CPlaceholder from '@/coreui/components/CPlaceholder.vue'
 import { vCPlaceholder } from '@/coreui/directives/vcPlaceholder.js'
 
-// ---- example code: generated verbatim from doc/placeholder.md; do not edit by hand ----
-const example1Code = `<template>
-  <div class="d-flex justify-content-around">
-    <CCard style="width: 18rem">
-      <CCardImage orientation="top" src="/assets/img/vue.jpg" />
-      <CCardBody>
-        <CCardTitle>Card title</CCardTitle>
-        <CCardText>
+const cardXs = [7, 4, 4, 6, 8]
+const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
+const sizes = ['lg', undefined, 'sm', 'xs']
+const anims = ['glow', 'wave']
+
+const c = [
+  'template',
+  'CCard',
+  'CCardImage',
+  'CCardBody',
+  'CCardTitle',
+  'CCardText',
+  'CButton',
+  'CPlaceholder',
+  'v-c-placeholder',
+  'width: 18rem',
+  'Card title',
+  "Some quick example text to build on the card title and make up the bulk of the card's content.",
+  'Go somewhere',
+  'Placeholder',
+  (xs, pad) => {
+    const p = ' '.repeat(pad)
+    return `${p}<${c[6]}\n${p}  ${c[8]}="{ xs: ${xs} }"\n${p}  color="primary"\n${p}  aria-hidden="true"\n${p}  disabled\n${p}  href="#"\n${p}  tabindex="-1"\n${p}></${c[6]}>`
+  },
+  (xs, pad) =>
+    `${' '.repeat(pad)}${c[6]}(${c[8]}="{ xs: ${xs} }" color="primary" aria-hidden="true" disabled href="#" tabindex="-1")`,
+  (list, multiline = false) =>
+    `<script setup>\nimport {${multiline ? `\n  ${list.join(',\n  ')},\n` : ` ${list.join(', ')} `}} from '@coreui/vue'\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+const sc = [c[16](c.slice(1, 8), true), c[16]([c[7], c[6]]), c[16]([c[7]])]
+const s = Array(8).fill('')
+
+for (const x of cardXs) {
+  s[0] += `\n          <${c[7]} :xs="${x}" />`
+  s[1] += `\n          ${c[7]}(:xs="${x}")`
+}
+
+for (const color of colors) {
+  s[2] += `\n  <${c[7]} color="${color}" :xs="12" />`
+  s[3] += `\n  ${c[7]}(color="${color}" :xs="12")`
+}
+
+for (const sz of sizes) {
+  const attr = sz ? ` size="${sz}"` : ''
+  s[4] += `\n  <${c[7]} :xs="12"${attr} />`
+  s[5] += `\n  ${c[7]}(:xs="12"${attr})`
+}
+
+for (const anim of anims) {
+  s[6] += `\n  <${c[7]} as="p" animation="${anim}">\n    <${c[7]} :xs="12" />\n  </${c[7]}>`
+  s[7] += `\n  ${c[7]}(as="p" animation="${anim}")\n    ${c[7]}(:xs="12")`
+}
+
+const ex = [
+  [
+    `  <div class="d-flex justify-content-around">
+    <${c[1]} style="${c[9]}">
+      <${c[2]} orientation="top" src="/assets/img/vue.jpg" />
+      <${c[3]}>
+        <${c[4]}>${c[10]}</${c[4]}>
+        <${c[5]}>
           Some quick example text to build on the card title and make up the bulk of the card's
           content.
-        </CCardText>
-        <CButton color="primary" href="#">Go somewhere</CButton>
-      </CCardBody>
-    </CCard>
-    <CCard style="width: 18rem">
-      <CCardImage
+        </${c[5]}>
+        <${c[6]} color="primary" href="#">${c[12]}</${c[6]}>
+      </${c[3]}>
+    </${c[1]}>
+    <${c[1]} style="${c[9]}">
+      <${c[2]}
         as="svg"
         orientation="top"
         width="100%"
         height="162"
         role="img"
-        aria-label="Placeholder"
+        aria-label="${c[13]}"
         preserveAspectRatio="xMidYMid slice"
         focusable="false"
       >
-        <title>Placeholder</title><rect width="100%" height="100%" fill="#868e96"></rect>
-      </CCardImage>
-      <CCardBody>
-        <CCardTitle v-c-placeholder="{ animation: 'glow', xs: 7 }">
-          <CPlaceholder :xs="6" />
-        </CCardTitle>
-        <CCardText v-c-placeholder="{ animation: 'glow' }">
-          <CPlaceholder :xs="7" />
-          <CPlaceholder :xs="4" />
-          <CPlaceholder :xs="4" />
-          <CPlaceholder :xs="6" />
-          <CPlaceholder :xs="8" />
-        </CCardText>
-        <CButton
-          v-c-placeholder="{ xs: 6 }"
-          color="primary"
-          aria-hidden="true"
-          disabled
-          href="#"
-          tabindex="-1"
-        ></CButton>
-      </CCardBody>
-    </CCard>
-  </div>
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-  CPlaceholder,
-} from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  div.d-flex.justify-content-around
-    CCard(style="width: 18rem")
-      CCardImage(orientation="top" src="/assets/img/vue.jpg")
-      CCardBody
-        CCardTitle Card title
-        CCardText Some quick example text to build on the card title and make up the bulk of the card's content.
-        CButton(color="primary" href="#") Go somewhere
-    CCard(style="width: 18rem")
-      CCardImage(as="svg" orientation="top" width="100%" height="162" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false")
-        title Placeholder
+        <title>${c[13]}</title><rect width="100%" height="100%" fill="#868e96"></rect>
+      </${c[2]}>
+      <${c[3]}>
+        <${c[4]} ${c[8]}="{ animation: 'glow', xs: 7 }">
+          <${c[7]} :xs="6" />
+        </${c[4]}>
+        <${c[5]} ${c[8]}="{ animation: 'glow' }">${s[0]}
+        </${c[5]}>
+${c[14](6, 8)}
+      </${c[3]}>
+    </${c[1]}>
+  </div>`,
+    `  div.d-flex.justify-content-around
+    ${c[1]}(style="${c[9]}")
+      ${c[2]}(orientation="top" src="/assets/img/vue.jpg")
+      ${c[3]}
+        ${c[4]} ${c[10]}
+        ${c[5]} ${c[11]}
+        ${c[6]}(color="primary" href="#") ${c[12]}
+    ${c[1]}(style="${c[9]}")
+      ${c[2]}(as="svg" orientation="top" width="100%" height="162" role="img" aria-label="${c[13]}" preserveAspectRatio="xMidYMid slice" focusable="false")
+        title ${c[13]}
         rect(width="100%" height="100%" fill="#868e96")
-      CCardBody
-        CCardTitle(v-c-placeholder="{ animation: 'glow', xs: 7 }")
-          CPlaceholder(:xs="6")
-        CCardText(v-c-placeholder="{ animation: 'glow' }")
-          CPlaceholder(:xs="7")
-          CPlaceholder(:xs="4")
-          CPlaceholder(:xs="4")
-          CPlaceholder(:xs="6")
-          CPlaceholder(:xs="8")
-        CButton(v-c-placeholder="{ xs: 6 }" color="primary" aria-hidden="true" disabled href="#" tabindex="-1")
-</template>
-
-<script setup>
-import {
-  CCard,
-  CCardImage,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CButton,
-  CPlaceholder,
-} from '@coreui/vue'
-<\/script>`
-
-const example2Code = `<template>
-  <p aria-hidden="true">
-    <CPlaceholder :xs="6" />
+      ${c[3]}
+        ${c[4]}(${c[8]}="{ animation: 'glow', xs: 7 }")
+          ${c[7]}(:xs="6")
+        ${c[5]}(${c[8]}="{ animation: 'glow' }")${s[1]}
+${c[15](6, 8)}`,
+    0
+  ],
+  [
+    `  <p aria-hidden="true">
+    <${c[7]} :xs="6" />
   </p>
-  <CButton
-    v-c-placeholder="{ xs: 4 }"
-    color="primary"
-    aria-hidden="true"
-    disabled
-    href="#"
-    tabindex="-1"
-  ></CButton>
-</template>
-
-<script setup>
-import { CPlaceholder, CButton } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  p(aria-hidden="true")
-    CPlaceholder(:xs="6")
-  CButton(v-c-placeholder="{ xs: 4 }" color="primary" aria-hidden="true" disabled href="#" tabindex="-1")
-</template>
-
-<script setup>
-import { CPlaceholder, CButton } from '@coreui/vue'
-<\/script>`
-
-const example3Code = `<template>
-  <CPlaceholder :xs="6" />
-  <CPlaceholder class="w-75" />
-  <CPlaceholder style="width: 30%" />
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  CPlaceholder(:xs="6")
-  CPlaceholder.w-75
-  CPlaceholder(style="width: 30%")
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example4Code = `<template>
-  <CPlaceholder :xs="12" />
-
-  <CPlaceholder color="primary" :xs="12" />
-  <CPlaceholder color="secondary" :xs="12" />
-  <CPlaceholder color="success" :xs="12" />
-  <CPlaceholder color="danger" :xs="12" />
-  <CPlaceholder color="warning" :xs="12" />
-  <CPlaceholder color="info" :xs="12" />
-  <CPlaceholder color="light" :xs="12" />
-  <CPlaceholder color="dark" :xs="12" />
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CPlaceholder(:xs="12")
-  CPlaceholder(color="primary" :xs="12")
-  CPlaceholder(color="secondary" :xs="12")
-  CPlaceholder(color="success" :xs="12")
-  CPlaceholder(color="danger" :xs="12")
-  CPlaceholder(color="warning" :xs="12")
-  CPlaceholder(color="info" :xs="12")
-  CPlaceholder(color="light" :xs="12")
-  CPlaceholder(color="dark" :xs="12")
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example5Code = `<template>
-  <CPlaceholder :xs="12" size="lg" />
-  <CPlaceholder :xs="12" />
-  <CPlaceholder :xs="12" size="sm" />
-  <CPlaceholder :xs="12" size="xs" />
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example5PugCode = `<template lang="pug">
-  CPlaceholder(:xs="12" size="lg")
-  CPlaceholder(:xs="12")
-  CPlaceholder(:xs="12" size="sm")
-  CPlaceholder(:xs="12" size="xs")
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example6Code = `<template>
-  <CPlaceholder as="p" animation="glow">
-    <CPlaceholder :xs="12" />
-  </CPlaceholder>
-  <CPlaceholder as="p" animation="wave">
-    <CPlaceholder :xs="12" />
-  </CPlaceholder>
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
-
-const example6PugCode = `<template lang="pug">
-  CPlaceholder(as="p" animation="glow")
-    CPlaceholder(:xs="12")
-  CPlaceholder(as="p" animation="wave")
-    CPlaceholder(:xs="12")
-</template>
-
-<script setup>
-import { CPlaceholder } from '@coreui/vue'
-<\/script>`
+${c[14](4, 2)}`,
+    `  p(aria-hidden="true")
+    ${c[7]}(:xs="6")
+${c[15](4, 2)}`,
+    1
+  ],
+  [
+    `  <${c[7]} :xs="6" />
+  <${c[7]} class="w-75" />
+  <${c[7]} style="width: 30%" />`,
+    `  ${c[7]}(:xs="6")
+  ${c[7]}.w-75
+  ${c[7]}(style="width: 30%")`,
+    2
+  ],
+  [`  <${c[7]} :xs="12" />\n${s[2]}`, `  ${c[7]}(:xs="12")${s[3]}`, 2],
+  [s[4].slice(1), s[5].slice(1), 2],
+  [s[6].slice(1), s[7].slice(1), 2]
+].map(([h, p, i]) => [c[17](h, sc[i]), c[18](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CPlaceholder',
+    name: c[7],
     note: '斷點屬性（xs ~ xxl）只在元件建立時讀取一次，之後變更不會更新 class。',
     props: [
       { name: 'animation', type: "'glow' | 'wave'", desc: '載入動畫：glow 為淡入淡出、wave 為波浪掃過；設定後以 .placeholder-{animation} 取代 .placeholder。' },
@@ -366,7 +252,7 @@ const apiItems = [
     ]
   },
   {
-    name: 'v-c-placeholder',
+    name: c[8],
     note: '加在任何元素上，把元素變成載入佔位樣式（只會加減 class，不改內容）；未使用 arg 與修飾符。指令值變更時會更新 class，元素卸載時會移除它加上的 class。',
     props: [
       {
@@ -377,5 +263,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

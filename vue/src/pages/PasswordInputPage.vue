@@ -1,48 +1,45 @@
 <template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
       <div class="mb-3">
-        <CPasswordInput label="Password" placeholder="Enter your password" />
+        <CPasswordInput :label="c[3][0]" :placeholder="c[4]" />
       </div>
       <div class="mb-3">
-        <CPasswordInput
-          label="Password with value"
-          placeholder="Enter your password"
-          value="Top secret"
-        />
+        <CPasswordInput :label="c[3][1]" :placeholder="c[4]" :value="c[5]" />
       </div>
       <div>
-        <CPasswordInput
-          v-model="password"
-          label="Password with v-model value"
-          placeholder="Enter your password"
-        />
+        <CPasswordInput v-model="password" :label="c[3][2]" :placeholder="c[4]" />
       </div>
     </CForm>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <CPasswordInput size="lg" placeholder="Large password input" aria-label="Large input" />
-    <CPasswordInput placeholder="Default password input" aria-label="Default input" />
-    <CPasswordInput size="sm" placeholder="Small password input" aria-label="Small input" />
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <CPasswordInput
+      v-for="item in sizeItems"
+      :key="item[0]"
+      :size="item[1]"
+      :placeholder="c[8](item[0])"
+      :aria-label="c[9](item[0])"
+    />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <CPasswordInput placeholder="Disabled input" aria-label="Disabled input example" disabled />
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
     <CPasswordInput
-      placeholder="Disabled readonly input"
-      aria-label="Disabled readonly input example"
+      v-for="item in disabledItems"
+      :key="item[0]"
+      :placeholder="c[9](item[0])"
+      :aria-label="c[10](item[0])"
       disabled
-      read-only
+      :read-only="item[1]"
     />
   </TestDocCard>
   <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CPasswordInput
-      placeholder="Readonly input"
-      aria-label="Readonly input example"
-      value="You can copy this"
+      :placeholder="c[9](c[6])"
+      :aria-label="c[10](c[6])"
+      :value="c[7]"
       read-only
     />
   </TestDocCard>
@@ -56,132 +53,104 @@ import { ref } from 'vue'
 import CForm from '@/coreui/components/CForm.vue'
 import CPasswordInput from '@/coreui/components/CPasswordInput.vue'
 
-// example 1
-const password = ref('Top secret')
+const sizeItems = [
+  ['Large', 'lg'],
+  ['Default', undefined],
+  ['Small', 'sm']
+]
 
-// ---- example code: generated verbatim from doc/password-input.md; do not edit by hand ----
-const example1Code = `<template>
-  <CForm>
+const disabledItems = [
+  ['Disabled', false],
+  ['Disabled readonly', true]
+]
+
+const c = [
+  'template',
+  'CForm',
+  'CPasswordInput',
+  ['Password', 'Password with value', 'Password with v-model value'],
+  'Enter your password',
+  'Top secret',
+  'Readonly',
+  'You can copy this',
+  (s) => `${s} password input`,
+  (s) => `${s} input`,
+  (s) => `${s} input example`,
+  (hasForm) =>
+    `<script setup>${hasForm ? `\nimport { ${c[1]} } from '@coreui/vue'` : ''}\nimport { ${c[2]} } from '@coreui/vue-pro'${hasForm ? `\nimport { ref } from 'vue'\nconst password = ref('${c[5]}')` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
+
+// example 1
+const password = ref(c[5])
+
+const sc = [c[11](true), c[11](false)]
+const s = Array(2).fill('')
+
+for (const [label, sz] of sizeItems) {
+  const szAttr = sz ? `size="${sz}" ` : ''
+  const attrs = `${szAttr}placeholder="${c[8](label)}" aria-label="${c[9](label)}"`
+  s[0] += `\n  <${c[2]} ${attrs} />`
+  s[1] += `\n  ${c[2]}(${attrs})`
+}
+
+const roAttrs = `    placeholder="${c[9](c[6])}"\n    aria-label="${c[10](c[6])}"\n    value="${c[7]}"\n    read-only`
+
+const ex = [
+  [
+    `  <${c[1]}>
     <div class="mb-3">
-      <CPasswordInput label="Password" placeholder="Enter your password" />
+      <${c[2]} label="${c[3][0]}" placeholder="${c[4]}" />
     </div>
     <div class="mb-3">
-      <CPasswordInput
-        label="Password with value"
-        placeholder="Enter your password"
-        value="Top secret"
+      <${c[2]}
+        label="${c[3][1]}"
+        placeholder="${c[4]}"
+        value="${c[5]}"
       />
     </div>
     <div>
-      <CPasswordInput
+      <${c[2]}
         v-model="password"
-        label="Password with v-model value"
-        placeholder="Enter your password"
+        label="${c[3][2]}"
+        placeholder="${c[4]}"
       />
     </div>
-  </CForm>
-</template>
-
-<script setup>
-import { CForm } from '@coreui/vue'
-import { CPasswordInput } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const password = ref('Top secret')
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example1PugCode = `<template lang="pug">
-  CForm
+  </${c[1]}>`,
+    `  ${c[1]}
     div.mb-3
-      CPasswordInput(label="Password" placeholder="Enter your password")
+      ${c[2]}(label="${c[3][0]}" placeholder="${c[4]}")
     div.mb-3
-      CPasswordInput(label="Password with value" placeholder="Enter your password" value="Top secret")
+      ${c[2]}(label="${c[3][1]}" placeholder="${c[4]}" value="${c[5]}")
     div
-      CPasswordInput(v-model="password" label="Password with v-model value" placeholder="Enter your password")
-</template>
-
-<script setup>
-import { CForm } from '@coreui/vue'
-import { CPasswordInput } from '@coreui/vue-pro'
-import { ref } from 'vue'
-const password = ref('Top secret')
-<\/script>`
-
-const example2Code = `<template>
-  <CPasswordInput size="lg" placeholder="Large password input" aria-label="Large input" />
-  <CPasswordInput placeholder="Default password input" aria-label="Default input" />
-  <CPasswordInput size="sm" placeholder="Small password input" aria-label="Small input" />
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example2PugCode = `<template lang="pug">
-  CPasswordInput(size="lg" placeholder="Large password input" aria-label="Large input")
-  CPasswordInput(placeholder="Default password input" aria-label="Default input")
-  CPasswordInput(size="sm" placeholder="Small password input" aria-label="Small input")
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example3Code = `<template>
-  <CPasswordInput placeholder="Disabled input" aria-label="Disabled input example" disabled />
-  <CPasswordInput
-    placeholder="Disabled readonly input"
-    aria-label="Disabled readonly input example"
+      ${c[2]}(v-model="password" label="${c[3][2]}" placeholder="${c[4]}")`,
+    0
+  ],
+  [s[0].slice(1), s[1].slice(1), 1],
+  [
+    `  <${c[2]} placeholder="${c[9](disabledItems[0][0])}" aria-label="${c[10](disabledItems[0][0])}" disabled />
+  <${c[2]}
+    placeholder="${c[9](disabledItems[1][0])}"
+    aria-label="${c[10](disabledItems[1][0])}"
     disabled
     read-only
-  />
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example3PugCode = `<template lang="pug">
-  CPasswordInput(placeholder="Disabled input" aria-label="Disabled input example" disabled)
-  CPasswordInput(placeholder="Disabled readonly input" aria-label="Disabled readonly input example" disabled read-only)
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <CPasswordInput
-    placeholder="Readonly input"
-    aria-label="Readonly input example"
-    value="You can copy this"
-    read-only
-  />
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example4PugCode = `<template lang="pug">
-  CPasswordInput(
-    placeholder="Readonly input"
-    aria-label="Readonly input example"
-    value="You can copy this"
-    read-only
-  )
-</template>
-
-<script setup>
-import { CPasswordInput } from '@coreui/vue-pro'
-<\/script>`
+  />`,
+    `  ${c[2]}(placeholder="${c[9](disabledItems[0][0])}" aria-label="${c[10](disabledItems[0][0])}" disabled)
+  ${c[2]}(placeholder="${c[9](disabledItems[1][0])}" aria-label="${c[10](disabledItems[1][0])}" disabled read-only)`,
+    1
+  ],
+  [
+    `  <${c[2]}\n${roAttrs}\n  />`,
+    `  ${c[2]}(\n${roAttrs}\n  )`,
+    1
+  ]
+].map(([h, p, i]) => [c[12](h, sc[i]), c[13](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'CPasswordInput',
+    name: c[2],
     note: '此元件設定 inheritAttrs: false，其餘屬性（如 placeholder、name、aria-describedby）與 class 套用在 <input>；aria-describedby 為字串時會作為 text 與無效回饋的 id。',
     props: [
       {
@@ -264,5 +233,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>

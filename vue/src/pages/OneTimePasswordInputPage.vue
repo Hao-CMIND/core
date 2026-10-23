@@ -1,9 +1,9 @@
 <template>
   <h2 id="basic-example">Basic Example</h2>
-  <TestDocCard :code="example1Code" :pug-code="example1PugCode">
+  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
       <div class="mb-3">
-        <COneTimePassword id="basicOTP" v-model="value1" label="Enter OTP Code" name="otp">
+        <COneTimePassword id="basicOTP" v-model="value1" :label="c[4]" name="otp">
           <COneTimePasswordInput />
           <COneTimePasswordInput />
           <COneTimePasswordInput />
@@ -12,33 +12,13 @@
           <COneTimePasswordInput />
         </COneTimePassword>
       </div>
-      <div v-if="value1" class="text-body-secondary small">Current value: {{ value1 }}</div>
+      <div v-if="value1" class="text-body-secondary small">{{ c[5] }}{{ value1 }}</div>
     </CForm>
   </TestDocCard>
   <h2 id="one-time-password-types">One-time password types</h2>
-  <TestDocCard :code="example2Code" :pug-code="example2PugCode">
-    <div class="mb-3">
-      <COneTimePassword label="Numeric OTP (default)" type="number">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div class="mb-3">
-      <COneTimePassword label="Text OTP" type="text">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div>
-      <COneTimePassword label="Masked OTP (hidden characters)" masked>
+  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+    <div v-for="(item, i) in typeItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
+      <COneTimePassword :label="item[0]" :type="item[1]" :masked="item[2]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
@@ -49,29 +29,9 @@
     </div>
   </TestDocCard>
   <h2 id="placeholders">Placeholders</h2>
-  <TestDocCard :code="example3Code" :pug-code="example3PugCode">
-    <div class="mb-3">
-      <COneTimePassword label="Single character placeholder" placeholder="0">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div class="mb-3">
-      <COneTimePassword label="Different placeholders per field" placeholder="123456">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div>
-      <COneTimePassword label="Letter placeholders" type="text" placeholder="ABCDEF">
+  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+    <div v-for="(item, i) in placeholderItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
+      <COneTimePassword :label="item[0]" :placeholder="item[1]" :type="item[2]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
@@ -82,15 +42,10 @@
     </div>
   </TestDocCard>
   <h2 id="pre-filled-values">Pre-filled values</h2>
-  <TestDocCard :code="example4Code" :pug-code="example4PugCode">
+  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
     <CForm>
       <div class="mb-3">
-        <COneTimePassword
-          id="prefilledOTPModel"
-          v-model="value4"
-          label="OTP with pre-filled value (v-model)"
-          name="otp1"
-        >
+        <COneTimePassword id="prefilledOTPModel" v-model="value4" :label="c[6]" name="otp1">
           <COneTimePasswordInput />
           <COneTimePasswordInput />
           <COneTimePasswordInput />
@@ -102,7 +57,7 @@
       <div class="mb-3">
         <COneTimePassword
           id="prefilledOTPValue"
-          label="OTP with pre-filled value (value prop)"
+          :label="c[7]"
           name="otp2"
           :value="valueWithProp"
           @change="handleChange"
@@ -118,19 +73,9 @@
     </CForm>
   </TestDocCard>
   <h2 id="input-modes">Input modes</h2>
-  <TestDocCard :code="example5Code" :pug-code="example5PugCode">
-    <div class="mb-3">
-      <COneTimePassword label="Linear mode (sequential input)" :linear="true">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div>
-      <COneTimePassword label="Non-linear mode (free navigation)" :linear="false">
+  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+    <div v-for="(item, i) in modeItems" :key="i" :class="i === 0 ? 'mb-3' : undefined">
+      <COneTimePassword :label="item[0]" :linear="item[1]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
@@ -141,11 +86,11 @@
     </div>
   </TestDocCard>
   <h2 id="auto-submit">Auto-submit</h2>
-  <TestDocCard :code="example6Code" :pug-code="example6PugCode">
+  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
     <form @submit.prevent="handleSubmit">
       <COneTimePassword
         v-model="otpValue"
-        label="Auto-submit OTP (fill all 6 digits)"
+        :label="c[8]"
         :auto-submit="true"
         @complete="onComplete"
       >
@@ -157,41 +102,41 @@
         <COneTimePasswordInput />
       </COneTimePassword>
       <div class="mt-2">
-        <small v-if="submitted" class="text-success">Form submitted with code: {{ otpValue }}</small>
-        <small v-else class="text-muted">Fill all fields to auto-submit</small>
+        <small v-if="submitted" class="text-success">{{ c[9] }}{{ otpValue }}</small>
+        <small v-else class="text-muted">{{ c[10] }}</small>
       </div>
     </form>
   </TestDocCard>
   <h2 id="custom-layouts">Custom layouts</h2>
-  <TestDocCard :code="example7Code" :pug-code="example7PugCode">
+  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
     <div class="mb-3">
-      <COneTimePassword label="6-digit OTP with separators">
+      <COneTimePassword :label="c[11][0]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
-        <div class="px-2 text-body-tertiary fw-bold">-</div>
+        <div :class="c[12]">-</div>
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
       </COneTimePassword>
     </div>
     <div class="mb-3">
-      <COneTimePassword label="9-digit OTP with separators">
+      <COneTimePassword :label="c[11][1]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
-        <div class="px-2 text-body-tertiary fw-bold">•</div>
+        <div :class="c[12]">•</div>
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
-        <div class="px-2 text-body-tertiary fw-bold">•</div>
+        <div :class="c[12]">•</div>
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
       </COneTimePassword>
     </div>
     <div>
-      <COneTimePassword label="4-digit PIN" masked>
+      <COneTimePassword :label="c[11][2]" masked>
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
@@ -200,29 +145,9 @@
     </div>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="example8Code" :pug-code="example8PugCode">
-    <div class="mb-3">
-      <COneTimePassword label="Large OTP input" size="lg">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div class="mb-3">
-      <COneTimePassword label="Default OTP input">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
-    </div>
-    <div>
-      <COneTimePassword label="Small OTP input" size="sm">
+  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+    <div v-for="(item, i) in sizeItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
+      <COneTimePassword :label="item[0]" :size="item[1]">
         <COneTimePasswordInput />
         <COneTimePasswordInput />
         <COneTimePasswordInput />
@@ -233,8 +158,8 @@
     </div>
   </TestDocCard>
   <h2 id="disabled-state">Disabled state</h2>
-  <TestDocCard :code="example9Code" :pug-code="example9PugCode">
-    <COneTimePassword label="Disabled OTP" value="123456" disabled>
+  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+    <COneTimePassword :label="c[13]" value="123456" disabled>
       <COneTimePasswordInput />
       <COneTimePasswordInput />
       <COneTimePasswordInput />
@@ -244,7 +169,7 @@
     </COneTimePassword>
   </TestDocCard>
   <h2 id="read-only-state">Read-only state</h2>
-  <TestDocCard :code="example10Code" :pug-code="example10PugCode">
+  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
     <COneTimePassword v-model="value10" readonly>
       <COneTimePasswordInput />
       <COneTimePasswordInput />
@@ -262,6 +187,52 @@ import { ref } from 'vue'
 import CForm from '@/coreui/components/CForm.vue'
 import COneTimePassword from '@/coreui/components/COneTimePassword.vue'
 import COneTimePasswordInput from '@/coreui/components/COneTimePasswordInput.vue'
+
+const typeItems = [
+  ['Numeric OTP (default)', 'number', false, ' type="number"'],
+  ['Text OTP', 'text', false, ' type="text"'],
+  ['Masked OTP (hidden characters)', undefined, true, ' masked']
+]
+
+const placeholderItems = [
+  ['Single character placeholder', '0', undefined, ' placeholder="0"'],
+  ['Different placeholders per field', '123456', undefined, ' placeholder="123456"'],
+  ['Letter placeholders', 'ABCDEF', 'text', ' type="text" placeholder="ABCDEF"']
+]
+
+const modeItems = [
+  ['Linear mode (sequential input)', true, ' :linear="true"'],
+  ['Non-linear mode (free navigation)', false, ' :linear="false"']
+]
+
+const sizeItems = [
+  ['Large OTP input', 'lg', ' size="lg"'],
+  ['Default OTP input', undefined, ''],
+  ['Small OTP input', 'sm', ' size="sm"']
+]
+
+const c = [
+  'template',
+  'CForm',
+  'COneTimePassword',
+  'COneTimePasswordInput',
+  'Enter OTP Code',
+  'Current value: ',
+  'OTP with pre-filled value (v-model)',
+  'OTP with pre-filled value (value prop)',
+  'Auto-submit OTP (fill all 6 digits)',
+  'Form submitted with code: ',
+  'Fill all fields to auto-submit',
+  ['6-digit OTP with separators', '9-digit OTP with separators', '4-digit PIN'],
+  'px-2 text-body-tertiary fw-bold',
+  'Disabled OTP',
+  (n, pad) => Array(n).fill(`${' '.repeat(pad)}<${c[3]} />`).join('\n'),
+  (n, pad) => Array(n).fill(`${' '.repeat(pad)}${c[3]}`).join('\n'),
+  (hasRef, hasForm, extra = '') =>
+    `<script setup>${hasRef ? "\nimport { ref } from 'vue'" : ''}${hasForm ? `\nimport { ${c[1]} } from '@coreui/vue'` : ''}\nimport { ${c[2]}, ${c[3]} } from '@coreui/vue-pro'${extra ? `\n\n${extra}` : ''}\n<\/script>`,
+  (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
+  (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
+]
 
 // example 1 (renamed: value->value1)
 const value1 = ref('')
@@ -293,613 +264,167 @@ const handleSubmit = (event) => {
 // example 10 (renamed: value->value10)
 const value10 = ref('1234')
 
-// ---- example code: generated verbatim from doc/one-time-password-input.md; do not edit by hand ----
-const example1Code = `<template>
-  <CForm>
+const sc = [
+  c[16](true, true, "const value = ref('')"),
+  c[16](false, false),
+  c[16](
+    true,
+    true,
+    "const value = ref('123456')\nconst valueWithProp = ref('654321')\n\nconst handleChange = (newValue) => {\n  valueWithProp.value = newValue\n}"
+  ),
+  c[16](
+    true,
+    false,
+    "const otpValue = ref('')\nconst submitted = ref(false)\n\nconst onComplete = (value) => {\n  console.log('OTP completed:', value)\n}\n\nconst handleSubmit = (event) => {\n  event.preventDefault()\n  submitted.value = true\n  setTimeout(() => {\n    submitted.value = false\n  }, 3000)\n}"
+  ),
+  c[16](true, false, "const value = ref('1234')")
+]
+
+const s = Array(8).fill('')
+const groups = [typeItems, placeholderItems, modeItems, sizeItems]
+
+for (let g = 0; g < groups.length; g++) {
+  const list = groups[g]
+  for (let i = 0; i < list.length; i++) {
+    const label = list[i][0]
+    const attr = list[i][list[i].length - 1]
+    const mb = i < list.length - 1
+    s[g * 2] += `\n  <div${mb ? ' class="mb-3"' : ''}>\n    <${c[2]} label="${label}"${attr}>\n${c[14](6, 6)}\n    </${c[2]}>\n  </div>`
+    s[g * 2 + 1] += `\n  div${mb ? '.mb-3' : ''}\n    ${c[2]}(label="${label}"${attr})\n${c[15](6, 6)}`
+  }
+}
+
+const sepHtml = (ch) => `${c[14](3, 6)}\n      <div class="${c[12]}">${ch}</div>\n`
+const sepPug = (ch) => `${c[15](3, 6)}\n      div.${c[12].replaceAll(' ', '.')} ${ch}\n`
+
+const ex = [
+  [
+    `  <${c[1]}>
     <div class="mb-3">
-      <COneTimePassword id="basicOTP" v-model="value" label="Enter OTP Code" name="otp">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <${c[2]} id="basicOTP" v-model="value" label="${c[4]}" name="otp">
+${c[14](6, 8)}
+      </${c[2]}>
     </div>
-    <div v-if="value" class="text-body-secondary small">Current value: {{ value }}</div>
-  </CForm>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CForm } from '@coreui/vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('')
-<\/script>`
-
-const example1PugCode = `<template lang="pug">
-  CForm
+    <div v-if="value" class="text-body-secondary small">${c[5]}{{ value }}</div>
+  </${c[1]}>`,
+    `  ${c[1]}
     div.mb-3
-      COneTimePassword#basicOTP(v-model="value" label="Enter OTP Code" name="otp")
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-    div.text-body-secondary.small(v-if="value") Current value: {{ value }}
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CForm } from '@coreui/vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('')
-<\/script>`
-
-const example2Code = `<template>
-  <div class="mb-3">
-    <COneTimePassword label="Numeric OTP (default)" type="number">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div class="mb-3">
-    <COneTimePassword label="Text OTP" type="text">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div>
-    <COneTimePassword label="Masked OTP (hidden characters)" masked>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example2PugCode = `<template lang="pug">
-  div.mb-3
-    COneTimePassword(label="Numeric OTP (default)" type="number")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div.mb-3
-    COneTimePassword(label="Text OTP" type="text")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div
-    COneTimePassword(label="Masked OTP (hidden characters)" masked)
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example3Code = `<template>
-  <div class="mb-3">
-    <COneTimePassword label="Single character placeholder" placeholder="0">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div class="mb-3">
-    <COneTimePassword label="Different placeholders per field" placeholder="123456">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div>
-    <COneTimePassword label="Letter placeholders" type="text" placeholder="ABCDEF">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example3PugCode = `<template lang="pug">
-  div.mb-3
-    COneTimePassword(label="Single character placeholder" placeholder="0")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div.mb-3
-    COneTimePassword(label="Different placeholders per field" placeholder="123456")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div
-    COneTimePassword(label="Letter placeholders" type="text" placeholder="ABCDEF")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example4Code = `<template>
-  <CForm>
+      ${c[2]}#basicOTP(v-model="value" label="${c[4]}" name="otp")
+${c[15](6, 8)}
+    div.text-body-secondary.small(v-if="value") ${c[5]}{{ value }}`,
+    0
+  ],
+  [s[0].slice(1), s[1].slice(1), 1],
+  [s[2].slice(1), s[3].slice(1), 1],
+  [
+    `  <${c[1]}>
     <div class="mb-3">
-      <COneTimePassword
+      <${c[2]}
         id="prefilledOTPModel"
         v-model="value"
-        label="OTP with pre-filled value (v-model)"
+        label="${c[6]}"
         name="otp1"
       >
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+${c[14](6, 8)}
+      </${c[2]}>
     </div>
     <div class="mb-3">
-      <COneTimePassword
+      <${c[2]}
         id="prefilledOTPValue"
-        label="OTP with pre-filled value (value prop)"
+        label="${c[7]}"
         name="otp2"
         :value="valueWithProp"
         @change="handleChange"
       >
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+${c[14](6, 8)}
+      </${c[2]}>
     </div>
-  </CForm>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CForm } from '@coreui/vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('123456')
-const valueWithProp = ref('654321')
-
-const handleChange = (newValue) => {
-  valueWithProp.value = newValue
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example4PugCode = `<template lang="pug">
-  CForm
+  </${c[1]}>`,
+    `  ${c[1]}
     div.mb-3
-      COneTimePassword#prefilledOTPModel(v-model="value" label="OTP with pre-filled value (v-model)" name="otp1")
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
+      ${c[2]}#prefilledOTPModel(v-model="value" label="${c[6]}" name="otp1")
+${c[15](6, 8)}
     div.mb-3
-      COneTimePassword#prefilledOTPValue(label="OTP with pre-filled value (value prop)" name="otp2" :value="valueWithProp" @change="handleChange")
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-        COneTimePasswordInput
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { CForm } from '@coreui/vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('123456')
-const valueWithProp = ref('654321')
-
-const handleChange = (newValue) => {
-  valueWithProp.value = newValue
-}
-<\/script>`
-
-const example5Code = `<template>
-  <div class="mb-3">
-    <COneTimePassword label="Linear mode (sequential input)" :linear="true">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div>
-    <COneTimePassword label="Non-linear mode (free navigation)" :linear="false">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example5PugCode = `<template lang="pug">
-  div.mb-3
-    COneTimePassword(label="Linear mode (sequential input)" :linear="true")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div
-    COneTimePassword(label="Non-linear mode (free navigation)" :linear="false")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example6Code = `<template>
-  <form @submit.prevent="handleSubmit">
-    <COneTimePassword
+      ${c[2]}#prefilledOTPValue(label="${c[7]}" name="otp2" :value="valueWithProp" @change="handleChange")
+${c[15](6, 8)}`,
+    2
+  ],
+  [s[4].slice(1), s[5].slice(1), 1],
+  [
+    `  <form @submit.prevent="handleSubmit">
+    <${c[2]}
       v-model="otpValue"
-      label="Auto-submit OTP (fill all 6 digits)"
+      label="${c[8]}"
       :auto-submit="true"
       @complete="onComplete"
     >
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
+${c[14](6, 6)}
+    </${c[2]}>
     <div class="mt-2">
-      <small v-if="submitted" class="text-success">Form submitted with code: {{ otpValue }}</small>
-      <small v-else class="text-muted">Fill all fields to auto-submit</small>
+      <small v-if="submitted" class="text-success">${c[9]}{{ otpValue }}</small>
+      <small v-else class="text-muted">${c[10]}</small>
     </div>
-  </form>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const otpValue = ref('')
-const submitted = ref(false)
-
-const onComplete = (value) => {
-  console.log('OTP completed:', value)
-}
-
-const handleSubmit = (event) => {
-  event.preventDefault()
-  submitted.value = true
-  setTimeout(() => {
-    submitted.value = false
-  }, 3000)
-}
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example6PugCode = `<template lang="pug">
-  form(@submit.prevent="handleSubmit")
-    COneTimePassword(v-model="otpValue" label="Auto-submit OTP (fill all 6 digits)" :auto-submit="true" @complete="onComplete")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
+  </form>`,
+    `  form(@submit.prevent="handleSubmit")
+    ${c[2]}(v-model="otpValue" label="${c[8]}" :auto-submit="true" @complete="onComplete")
+${c[15](6, 6)}
     div.mt-2
       small.text-success(v-if="submitted")
-        | Form submitted with code: 
+        | ${c[9]}
         | {{ otpValue }}
-      small.text-muted(v-else) Fill all fields to auto-submit
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const otpValue = ref('')
-const submitted = ref(false)
-
-const onComplete = (value) => {
-  console.log('OTP completed:', value)
-}
-
-const handleSubmit = (event) => {
-  event.preventDefault()
-  submitted.value = true
-  setTimeout(() => {
-    submitted.value = false
-  }, 3000)
-}
-<\/script>`
-
-const example7Code = `<template>
-  <div class="mb-3">
-    <COneTimePassword label="6-digit OTP with separators">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <div class="px-2 text-body-tertiary fw-bold">-</div>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
+      small.text-muted(v-else) ${c[10]}`,
+    3
+  ],
+  [
+    `  <div class="mb-3">
+    <${c[2]} label="${c[11][0]}">
+${sepHtml('-')}${c[14](3, 6)}
+    </${c[2]}>
   </div>
   <div class="mb-3">
-    <COneTimePassword label="9-digit OTP with separators">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <div class="px-2 text-body-tertiary fw-bold">•</div>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <div class="px-2 text-body-tertiary fw-bold">•</div>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
+    <${c[2]} label="${c[11][1]}">
+${sepHtml('•')}${sepHtml('•')}${c[14](3, 6)}
+    </${c[2]}>
   </div>
   <div>
-    <COneTimePassword label="4-digit PIN" masked>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example7PugCode = `<template lang="pug">
+    <${c[2]} label="${c[11][2]}" masked>
+${c[14](4, 6)}
+    </${c[2]}>
+  </div>`,
+    `  div.mb-3
+    ${c[2]}(label="${c[11][0]}")
+${sepPug('-')}${c[15](3, 6)}
   div.mb-3
-    COneTimePassword(label="6-digit OTP with separators")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      div.px-2.text-body-tertiary.fw-bold -
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div.mb-3
-    COneTimePassword(label="9-digit OTP with separators")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      div.px-2.text-body-tertiary.fw-bold •
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      div.px-2.text-body-tertiary.fw-bold •
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
+    ${c[2]}(label="${c[11][1]}")
+${sepPug('•')}${sepPug('•')}${c[15](3, 6)}
   div
-    COneTimePassword(label="4-digit PIN" masked)
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example8Code = `<template>
-  <div class="mb-3">
-    <COneTimePassword label="Large OTP input" size="lg">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div class="mb-3">
-    <COneTimePassword label="Default OTP input">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-  <div>
-    <COneTimePassword label="Small OTP input" size="sm">
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
-  </div>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example8PugCode = `<template lang="pug">
-  div.mb-3
-    COneTimePassword(label="Large OTP input" size="lg")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div.mb-3
-    COneTimePassword(label="Default OTP input")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-  div
-    COneTimePassword(label="Small OTP input" size="sm")
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-      COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example9Code = `<template>
-  <COneTimePassword label="Disabled OTP" value="123456" disabled>
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-  </COneTimePassword>
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example9PugCode = `<template lang="pug">
-  COneTimePassword(label="Disabled OTP" value="123456" disabled)
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-</template>
-
-<script setup>
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-<\/script>`
-
-const example10Code = `<template>
-  <COneTimePassword v-model="value" readonly>
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-    <COneTimePasswordInput />
-  </COneTimePassword>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('1234')
-<\/script>`
-
-// pug: generated by html2pug (no previous hand-written pug matched this md example) - review it
-const example10PugCode = `<template lang="pug">
-  COneTimePassword(v-model="value" readonly)
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-    COneTimePasswordInput
-</template>
-
-<script setup>
-import { ref } from 'vue'
-import { COneTimePassword, COneTimePasswordInput } from '@coreui/vue-pro'
-
-const value = ref('1234')
-<\/script>`
+    ${c[2]}(label="${c[11][2]}" masked)
+${c[15](4, 6)}`,
+    1
+  ],
+  [s[6].slice(1), s[7].slice(1), 1],
+  [
+    `  <${c[2]} label="${c[13]}" value="123456" disabled>
+${c[14](6, 4)}
+  </${c[2]}>`,
+    `  ${c[2]}(label="${c[13]}" value="123456" disabled)
+${c[15](6, 4)}`,
+    1
+  ],
+  [
+    `  <${c[2]} v-model="value" readonly>
+${c[14](4, 4)}
+  </${c[2]}>`,
+    `  ${c[2]}(v-model="value" readonly)
+${c[15](4, 4)}`,
+    4
+  ]
+].map(([h, p, i]) => [c[17](h, sc[i]), c[18](p, sc[i])])
 
 // ---- API ----
 const apiItems = [
   {
-    name: 'COneTimePassword',
+    name: c[2],
     note: 'inheritAttrs: false：額外的屬性（含 class、style、aria-describedby 等）會套用到內部的 div.form-otp 容器，而非單一 input。需在 default slot 內放置多個 COneTimePasswordInput（本身沒有自訂 props，屬性直接落在 input 上），每個對應一個字元輸入框；COneTimePassword 會統一設定這些輸入框的 id、name、placeholder、disabled、readonly、required、aria-label 等（子元件自行設定的值優先或與之合併）。label、text、feedback 相關 props 由內部的 CFormControlWrapper 處理。',
     props: [
       {
@@ -947,5 +472,4 @@ const apiItems = [
     ]
   }
 ]
-
 </script>
