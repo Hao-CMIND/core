@@ -48,7 +48,7 @@
           v-model="searchQuery"
           type="text"
           class="form-control form-control-sm bg-secondary text-white border-secondary"
-          placeholder="搜尋組件 (如 alert, table)..."
+          placeholder="搜尋組件 (如 alert, forms)..."
         />
         <button
           v-if="searchQuery"
@@ -64,14 +64,71 @@
     <!-- 頁面清單 -->
     <nav class="sidebar-nav flex-grow-1 p-2 overflow-auto">
       <ul class="nav nav-pills flex-column gap-1">
-        <li v-for="item in filteredRoutes" :key="item.path" class="nav-item">
-          <router-link
-            :to="item.path"
-            class="nav-link py-2 px-3 text-light rounded"
-            :class="{ 'active fw-bold': currentPath === item.path }"
+        <li
+          v-for="item in filteredRoutes"
+          :key="item.path"
+          class="nav-item"
+          :data-kw="item.meta.kw"
+        >
+          <div class="d-flex align-items-center gap-1">
+            <router-link
+              :to="item.path"
+              class="nav-link flex-grow-1 py-2 px-3 text-light rounded"
+              :class="{ 'active fw-bold': currentPath === item.path }"
+            >
+              {{ item.meta.title }}
+            </router-link>
+            <button
+              v-if="currentPath === item.path && currentTocItems.length"
+              class="btn btn-sm text-light toc-toggle"
+              type="button"
+              :aria-expanded="tocOpen"
+              aria-label="切換頁面目錄"
+              @click="tocOpen = !tocOpen"
+            >
+              {{ tocOpen ? '▾' : '▸' }}
+            </button>
+          </div>
+
+          <!-- Scrollspy：只在目前頁面的 nav-item 內顯示，可折疊 -->
+          <nav
+            v-if="currentPath === item.path && currentTocItems.length && tocOpen"
+            class="toc-nav mt-1"
           >
-            {{ item.meta.title }}
-          </router-link>
+            <ul class="list-unstyled m-0">
+              <li v-for="h2 in currentTocItems" :key="h2.id" class="mb-1">
+                <!-- 一級選單 (Level 2) -->
+                <a
+                  href="javascript:void(0)"
+                  class="toc-link d-block text-decoration-none fw-semibold rounded"
+                  :class="{
+                    active: activeId === h2.id,
+                    'is-parent': isParentOf(h2.id)
+                  }"
+                  @click="scrollToItem(h2)"
+                >
+                  {{ h2.title }}
+                </a>
+
+                <!-- 二級選單 (Level 3) -->
+                <ul
+                  v-if="h2.children && h2.children.length"
+                  class="list-unstyled ps-1 mt-1 border-start border-secondary ms-1"
+                >
+                  <li v-for="h3 in h2.children" :key="h3.id" class="mb-1">
+                    <a
+                      href="javascript:void(0)"
+                      class="toc-link toc-link-sub d-block text-decoration-none rounded"
+                      :class="{ active: activeId === h3.id }"
+                      @click="scrollToItem(h3)"
+                    >
+                      {{ h3.title }}
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
         </li>
         <li
           v-if="filteredRoutes.length === 0"
@@ -108,82 +165,21 @@
       </div>
     </header>
 
-    <!-- 內容區與右側目錄區域 -->
-    <div class="flex-grow-1 d-flex overflow-hidden">
-      <!-- 頁面主體渲染區 -->
-      <div
-        ref="scrollContainer"
-        class="content-body flex-grow-1 p-4 overflow-auto"
-      >
-        <div v-if="pageError" class="alert alert-danger">
-          <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
-          <p class="mb-1 fw-bold">{{ pageError.message }}</p>
-          <p class="mb-0 small text-muted">{{ pageError.source }}</p>
-        </div>
-        <router-view v-slot="{ Component, route: viewRoute }">
-          <div :key="viewRoute.path" class="doc-page">
-            <component :is="Component" />
-          </div>
-        </router-view>
+    <!-- 頁面主體渲染區 -->
+    <div
+      ref="scrollContainer"
+      class="content-body flex-grow-1 p-4 overflow-auto"
+    >
+      <div v-if="pageError" class="alert alert-danger">
+        <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
+        <p class="mb-1 fw-bold">{{ pageError.message }}</p>
+        <p class="mb-0 small text-muted">{{ pageError.source }}</p>
       </div>
-
-      <!-- 右側目錄次導航 (Right Aside Nav / On this page) -->
-      <aside
-        v-if="currentTocItems && currentTocItems.length"
-        class="right-aside-nav d-none d-xl-flex flex-column flex-shrink-0 border-start bg-white"
-      >
-        <div
-          class="d-flex px-3 py-2 border-bottom"
-        >
-          <span class="fw-bold text-uppercase text-secondary toc-heading">
-            On this page
-          </span>
+      <router-view v-slot="{ Component, route: viewRoute }">
+        <div :key="viewRoute.path" class="doc-page">
+          <component :is="Component" />
         </div>
-
-        <nav class="toc-nav flex-grow-1 p-2 overflow-auto">
-          <ul class="list-unstyled m-0">
-            <li
-              v-for="h2 in currentTocItems"
-              :key="h2.id"
-              class="mb-1"
-            >
-              <!-- 一級選單 (Level 2) -->
-              <a
-                href="javascript:void(0)"
-                class="toc-link d-block text-decoration-none fw-semibold rounded text-dark"
-                :class="{
-                  active: activeId === h2.id,
-                  'is-parent': isParentOf(h2.id)
-                }"
-                @click="scrollToItem(h2)"
-              >
-                {{ h2.title }}
-              </a>
-
-              <!-- 二級選單 (Level 3) -->
-              <ul
-                v-if="h2.children && h2.children.length"
-                class="list-unstyled ps-1 mt-1 border-start ms-1"
-              >
-                <li
-                  v-for="h3 in h2.children"
-                  :key="h3.id"
-                  class="mb-1"
-                >
-                  <a
-                    href="javascript:void(0)"
-                    class="toc-link toc-link-sub d-block text-decoration-none rounded text-secondary"
-                    :class="{ active: activeId === h3.id }"
-                    @click="scrollToItem(h3)"
-                  >
-                    {{ h3.title }}
-                  </a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-      </aside>
+      </router-view>
     </div>
   </main>
 </template>
@@ -204,11 +200,16 @@ const { syntaxMode, toggleMode, setMode } = useSyntaxMode()
 const allRoutes = docRoutes
 const searchQuery = ref('')
 const scrollContainer = ref(null)
+const tocOpen = ref(true)
 
 const filteredRoutes = computed(() => {
   if (!searchQuery.value.trim()) return allRoutes
   const q = searchQuery.value.trim().toLowerCase()
-  return allRoutes.filter(r => r.meta.title.toLowerCase().includes(q))
+  return allRoutes.filter(
+    r =>
+      r.meta.title.toLowerCase().includes(q) ||
+      (r.meta.kw || '').toLowerCase().includes(q)
+  )
 })
 
 const currentPath = computed(() => route.path)
@@ -226,7 +227,7 @@ const currentIndex = computed(() => {
   return allRoutes.findIndex(r => r.path === route.path)
 })
 
-// 右側 TOC 資料
+// 側邊欄 TOC 資料
 const currentToc = computed(() => {
   return tocData[route.path] || null
 })
@@ -237,7 +238,7 @@ const currentTocItems = computed(() => {
   return apiTocItem.value ? [...items, apiTocItem.value] : items
 })
 
-// 右側目錄 Scrollspy：以 id 精確比對卡片，永遠只有一個 active
+// 側邊欄目錄 Scrollspy：以 id 精確比對卡片，永遠只有一個 active
 const { activeId, isParentOf, scrollToItem } = useScrollSpy(
   scrollContainer,
   currentTocItems,
@@ -258,6 +259,7 @@ watch(
   () => route.path,
   () => {
     pageError.value = null
+    tocOpen.value = true
     if (scrollContainer.value) {
       scrollContainer.value.scrollTop = 0
     }
@@ -294,26 +296,9 @@ const navigateOffset = offset => {
   background-color: #f8f9fa;
 }
 
-.right-aside-nav {
-  width: 200px;
-}
-
-.toc-heading {
-  font-size: 0.72rem;
-  letter-spacing: 0.5px;
-}
-
-.toc-nav {
-  scrollbar-width: thin;
-  scrollbar-color: #dee2e6 transparent;
-}
-
-.toc-nav::-webkit-scrollbar {
-  width: 4px;
-}
-.toc-nav::-webkit-scrollbar-thumb {
-  background-color: #dee2e6;
-  border-radius: 2px;
+.toc-toggle {
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
 }
 
 .toc-link {
@@ -321,7 +306,7 @@ const navigateOffset = offset => {
   font-size: 0.78rem;
   padding: 0.25rem 0.5rem;
   line-height: 1.35;
-  color: #495057;
+  color: #adb5bd;
 }
 
 .toc-link-sub {
@@ -330,12 +315,12 @@ const navigateOffset = offset => {
 }
 
 .toc-link:hover {
-  background-color: rgba(13, 110, 253, 0.08);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .toc-link.active {
-  color: #0d6efd !important;
-  background-color: rgba(13, 110, 253, 0.1);
+  color: #6ea8fe !important;
+  background-color: rgba(13, 110, 253, 0.2);
 }
 
 .toc-link-sub.active {
@@ -343,8 +328,8 @@ const navigateOffset = offset => {
 }
 
 .toc-link.is-parent:not(.active) {
-  color: #212529 !important;
-  box-shadow: inset 2px 0 0 rgba(13, 110, 253, 0.45);
+  color: #fff !important;
+  box-shadow: inset 2px 0 0 rgba(13, 110, 253, 0.7);
 }
 
 .sidebar-nav .nav-link {
