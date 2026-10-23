@@ -2439,7 +2439,7 @@ export const tocData = {
   "/pages/one-time-password-input": {
     "title": "one-time-password-input",
     "doc": "one-time-password-input.md",
-    "heading": "Vue component - One-Time Password (OTP) Input",
+    "heading": "Vue component - OTP Input",
     "items": [
       {
         "title": "Basic Example",
