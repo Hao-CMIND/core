@@ -81,7 +81,7 @@ vanilla/react_src/
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
-- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已提交；Subagent 2: Nav Suite 已提交；Subagent 3: Navbar Suite 驗證通過待提交)
+- **Phase 3：按鈕體系與導航佈局元件** — `Committed` (Subagent 1~4 全數完成)
 - **Phase 4：表單控制項與表單驗證體系** — `Pending`
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
@@ -155,11 +155,17 @@ vanilla/react_src/
 | `components/CNavLink.jsx` | `components/CNavLink.Cch1nq_8.js` | Component | `CNavLink, CNavContext` | Approved | Committed (SHA: `4863feb`) |
 | `components/CNavTitle.jsx` | `components/CNavTitle.C4FjUTO2.js` | Component | `CNavTitle` | Approved | Committed (SHA: `4863feb`) |
 | `components/CNavGroup.jsx` | `components/CNavGroup.Bff28tiK.js` | Component | `CNavGroup` | Approved | Committed (SHA: `4863feb`) |
-| `components/CNavbar.jsx` | `components/CNavbar.3D1InORj.js` | Component | `CNavbar` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavbarBrand.jsx` | `components/CNavbarBrand.B8rFtILx.js` | Component | `CNavbarBrand` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavbarNav.jsx` | `components/CNavbarNav.V9Rbvzuj.js` | Component | `CNavbarNav` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavbarToggler.jsx` | `components/CNavbarToggler.B75P1iEU.js` | Component | `CNavbarToggler` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavbarText.jsx` | `components/NavbarText.C8Chvz15.js` | Component | `CNavbarText` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavbar.jsx` | `components/CNavbar.3D1InORj.js` | Component | `CNavbar` | Approved | Committed (SHA: `ac93689`) |
+| `components/CNavbarBrand.jsx` | `components/CNavbarBrand.B8rFtILx.js` | Component | `CNavbarBrand` | Approved | Committed (SHA: `ac93689`) |
+| `components/CNavbarNav.jsx` | `components/CNavbarNav.V9Rbvzuj.js` | Component | `CNavbarNav` | Approved | Committed (SHA: `ac93689`) |
+| `components/CNavbarToggler.jsx` | `components/CNavbarToggler.B75P1iEU.js` | Component | `CNavbarToggler` | Approved | Committed (SHA: `ac93689`) |
+| `components/CNavbarText.jsx` | `components/NavbarText.C8Chvz15.js` | Component | `CNavbarText` | Approved | Committed (SHA: `ac93689`) |
+| `components/CListGroup.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroup` | Approved | Committed (SHA: `6f92782`) |
+| `components/CListGroupItem.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroupItem` | Approved | Committed (SHA: `6f92782`) |
+| `components/CPagination.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPagination` | Approved | Committed (SHA: `6f92782`) |
+| `components/CPaginationItem.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPaginationItem` | Approved | Committed (SHA: `6f92782`) |
+| `components/CSmartPagination.jsx` | `components/CSmartPagination.DTKpCsrV.js` | Component | `CSmartPagination` | Approved | Committed (SHA: `6f92782`) |
+| `components/CFooter.jsx` | `example/FooterExample.DlCvN_ES.js` | Component | `CFooter` | Approved | Committed (SHA: `6f92782`) |
 
 ---
 
@@ -190,3 +196,7 @@ vanilla/react_src/
 | `CNavbar.3D1InORj.js` | `i, a, o` | Props | 主題配置與容器/展開屬性 | `colorScheme, container, expand` | 高 (`data-coreui-theme`, `container-${a}`, `navbar-expand-${o}`) |
 | `CNavbarBrand.B8rFtILx.js` | `a` | Variable | 多型標籤判斷 | `Component = as ?? (rest.href ? 'a' : 'span')` | 高 |
 | `NavbarText.C8Chvz15.js` | `d` | Component | 導航文字元件實體 | `CNavbarText` | 高 (`navbar-text`) |
+| `CListGroupItem.Jl9ITqrU.js` | `d, f` | Component | 清單與清單項目元件 | `CListGroup, CListGroupItem` | 高 (`list-group`, `list-group-item`) |
+| `CPaginationItem.jPbBOX1Q.js` | `u, d` | Component | 分頁與分頁項目元件 | `CPagination, CPaginationItem` | 高 (`pagination`, `page-item`, `page-link`) |
+| `CSmartPagination.DTKpCsrV.js` | `x, S, C, w, T` | Variable | 分頁縮略點 (dots) 與頁數邊界運算 | `hasDots, leftOffset, rightOffset, showStartDots, showEndDots` | 高 (`limit > 4`, `activePage > S + 1`) |
+| `FooterExample.DlCvN_ES.js` | `u` | Component | 頁尾元件實體 | `CFooter` | 高 (`footer`, `footer-${position}`) |

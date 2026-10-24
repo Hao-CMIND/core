@@ -75,3 +75,11 @@ export { CNavbarBrand } from './components/CNavbarBrand.jsx'
 export { CNavbarNav } from './components/CNavbarNav.jsx'
 export { CNavbarToggler } from './components/CNavbarToggler.jsx'
 export { CNavbarText } from './components/CNavbarText.jsx'
+
+// Phase 3: ListGroup, Pagination & Footer Suite
+export { CListGroup } from './components/CListGroup.jsx'
+export { CListGroupItem } from './components/CListGroupItem.jsx'
+export { CPagination } from './components/CPagination.jsx'
+export { CPaginationItem } from './components/CPaginationItem.jsx'
+export { CSmartPagination } from './components/CSmartPagination.jsx'
+export { CFooter } from './components/CFooter.jsx'
