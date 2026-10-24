@@ -54,3 +54,10 @@ export { CCardImageOverlay } from './components/CCardImageOverlay.jsx'
 export { CBreadcrumb } from './components/CBreadcrumb.jsx'
 export { CBreadcrumbItem } from './components/CBreadcrumbItem.jsx'
 export { CCallout } from './components/CCallout.jsx'
+
+// Phase 3: Button Suite
+export { CButton } from './components/CButton.jsx'
+export { CButtonGroup } from './components/CButtonGroup.jsx'
+export { CButtonToolbar } from './components/CButtonToolbar.jsx'
+export { CLoadingButton } from './components/CLoadingButton.jsx'
+export { CSearchButton } from './components/CSearchButton.jsx'

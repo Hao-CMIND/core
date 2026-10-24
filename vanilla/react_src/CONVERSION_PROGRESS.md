@@ -69,7 +69,7 @@ vanilla/react_src/
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
-- **Phase 3：按鈕體系與導航佈局元件** — `Pending`
+- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已驗證提交)
 - **Phase 4：表單控制項與表單驗證體系** — `Pending`
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
@@ -129,7 +129,19 @@ vanilla/react_src/
 
 ---
 
-## 七、壓縮符號映射表（Minified Symbol Mapping Table）
+## 七、Phase 3 完成清單（Button, Nav, Navbar, ListGroup & Pagination Suite）
+
+| 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `components/CButton.jsx` | `components/CButton.BbzVGTnk.js` | Component | `CButton` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CButtonGroup.jsx` | `components/CButtonGroup.B3h49_8d.js` | Component | `CButtonGroup` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CButtonToolbar.jsx` | `components/CButtonToolbar.OmJmFQvj.js` | Component | `CButtonToolbar` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CLoadingButton.jsx` | `components/CLoadingButton.Bzw-WPXZ.js` | Component | `CLoadingButton` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CSearchButton.jsx` | `components/CSearchButton.Id_G70MX.js` | Component | `CSearchButton` | Approved | Validated (React 19 ref, no legacy API) |
+
+---
+
+## 八、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -144,3 +156,8 @@ vanilla/react_src/
 | `CCardImage.DDAS2hrH.js` | `r` | Prop | 圖片方位屬性 | `orientation` | 高 (`card-img-${orientation}`) |
 | `CBreadcrumbItem.VaBw6jDC.js` | `u`, `d` | Component | 麵包屑導航與項目元件 | `CBreadcrumb`, `CBreadcrumbItem` | 高 (`breadcrumb`, `breadcrumb-item`, `aria-current="page"`) |
 | `CalloutExample.DFZjIqIW.js` | `u` | Component | 提示區塊元件 | `CCallout` | 高 (`callout`, `callout-${color}`) |
+| `CButton.BbzVGTnk.js` | `y, b` | State | Active 狀態管理 | `activeState, setActiveState` | 高 (`useState(active)`) |
+| `CLoadingButton.Bzw-WPXZ.js` | `m, h` | State | Loading 狀態管理 | `isLoading, setIsLoading` | 高 (`useState(loading)`) |
+| `CSearchButton.Id_G70MX.js` | `l, u, d` | Constant | 快捷鍵修飾鍵與對應表 | `MODIFIER_KEYS, KEY_ALIASES, MODIFIER_DISPLAY_NAMES` | 高 (`Set(['alt','ctrl'...])`) |
+| `CSearchButton.Id_G70MX.js` | `f` | Constant | 可編輯元素選擇器字串 | `EDITABLE_SELECTOR` | 高 (`input, textarea, select...`) |
+| `CSearchButton.Id_G70MX.js` | `x` | Function | 判斷目標是否為編輯元素 | `isEditableElement` | 高 (`element.matches(EDITABLE_SELECTOR)`) |
