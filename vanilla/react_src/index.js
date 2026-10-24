@@ -213,6 +213,14 @@ export {
 } from './components/CTable.jsx'
 export { CRangeSlider } from './components/CRangeSlider.jsx'
 
+// Phase 7: Autocomplete & MultiSelect Suite
+export { CAutocomplete } from './components/CAutocomplete.jsx'
+export { CAutocompleteOptions } from './components/CAutocompleteOptions.jsx'
+export { CMultiSelect } from './components/CMultiSelect.jsx'
+export { CMultiSelectOptions } from './components/CMultiSelectOptions.jsx'
+export { CMultiSelectSelection } from './components/CMultiSelectSelection.jsx'
+
+
 
 
 
