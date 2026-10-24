@@ -154,3 +154,13 @@ export {
 export { CDropdownItem } from './components/CDropdownItem.jsx'
 export { CDropdownHeader } from './components/CDropdownHeader.jsx'
 export { CDropdownDivider } from './components/CDropdownDivider.jsx'
+
+// Phase 6: Accordion & Carousel Suite
+export { CAccordion, CAccordionContext } from './components/CAccordion.jsx'
+export { CAccordionItem, CAccordionItemContext } from './components/CAccordionItem.jsx'
+export { CAccordionHeader } from './components/CAccordionHeader.jsx'
+export { CAccordionButton } from './components/CAccordionButton.jsx'
+export { CAccordionBody } from './components/CAccordionBody.jsx'
+export { CCarousel, CCarouselContext } from './components/CCarousel.jsx'
+export { CCarouselItem } from './components/CCarouselItem.jsx'
+export { CCarouselCaption } from './components/CCarouselCaption.jsx'

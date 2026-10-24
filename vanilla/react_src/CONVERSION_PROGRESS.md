@@ -83,8 +83,8 @@ vanilla/react_src/
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
 - **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
 - **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
-- **Phase 5：浮層、轉場與彈出對話框** — `Committed` (Subagent 1~5 全數完成)
-- **Phase 6：複合互動控制項** — `Pending`
+- **Phase 5：浮層、轉場與彈出對話框** — `Committed` (SHA: `2579166f27f8a7e0cbbceec1f311394f4b9d031c`)
+- **Phase 6：複合互動控制項** — `In Progress` (Subagent 1 驗證通過待提交)
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
 
@@ -230,7 +230,22 @@ vanilla/react_src/
 
 ---
 
-## 十二、壓縮符號映射表（Minified Symbol Mapping Table）
+## 十三、Phase 6 完成清單（Complex Interactive Controls Suite）
+
+| 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `components/CAccordion.jsx` | `components/CAccordionItem.CgzF7bcc.js` | Component | `CAccordion, CAccordionContext` | Approved | Committed (SHA: `c31e302`) |
+| `components/CAccordionItem.jsx` | `components/CAccordionItem.CgzF7bcc.js` | Component | `CAccordionItem, CAccordionItemContext` | Approved | Committed (SHA: `c31e302`) |
+| `components/CAccordionHeader.jsx` | `components/CAccordionItem.CgzF7bcc.js` | Component | `CAccordionHeader` | Approved | Committed (SHA: `c31e302`) |
+| `components/CAccordionButton.jsx` | `components/CAccordionItem.CgzF7bcc.js` | Component | `CAccordionButton` | Approved | Committed (SHA: `c31e302`) |
+| `components/CAccordionBody.jsx` | `components/CAccordionItem.CgzF7bcc.js` | Component | `CAccordionBody` | Approved | Committed (SHA: `c31e302`) |
+| `components/CCarousel.jsx` | `components/CCarouselItem.DlQ5Fttm.js` | Component | `CCarousel, CCarouselContext` | Approved | Committed (SHA: `c31e302`) |
+| `components/CCarouselItem.jsx` | `components/CCarouselItem.DlQ5Fttm.js` | Component | `CCarouselItem` | Approved | Committed (SHA: `c31e302`) |
+| `components/CCarouselCaption.jsx` | `components/CCarouselCaption.BGPh7twQ.js` | Component | `CCarouselCaption` | Approved | Committed (SHA: `c31e302`) |
+
+---
+
+## 十四、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -291,3 +306,6 @@ vanilla/react_src/
 | `CDropdownItem.CpPoL3a-.js` | `u` | Component | 下拉選單項目元件 | `CDropdownItem` | 高 (`dropdown-item`, `CLink`) |
 | `DropdownMenuContentHeadersExample.Bb12RhgR.js` | `d` | Component | 下拉選單標頭元件 | `CDropdownHeader` | 高 (`dropdown-header`, `as: 'h6'`) |
 | `CDropdownDivider.B7ajowBN.js` | `l` | Component | 下拉選單分隔線元件 | `CDropdownDivider` | 高 (`dropdown-divider`, `<hr>`) |
+| `CAccordionItem.CgzF7bcc.js` | `d, g, h, m, p, l, f` | Component & Context | 手風琴容器、項目、標頭、按鈕、主體與狀態 Context | `CAccordion, CAccordionItem, CAccordionHeader, CAccordionButton, CAccordionBody, CAccordionContext, CAccordionItemContext` | 高 (`accordion`, `accordion-item`, `accordion-button`, `accordion-body`, `accordion-collapse`) |
+| `CCarouselItem.DlQ5Fttm.js` | `v, y, g, f` | Component & Helper | 輪播容器、輪播項目、Context 與觸控滑動處理器 | `CCarousel, CCarouselItem, CCarouselContext, Swipe` | 高 (`carousel slide`, `carousel-item`, `carousel-indicators`, `pointer-event`) |
+| `CCarouselCaption.BGPh7twQ.js` | `l` | Component | 輪播標題說明元件 | `CCarouselCaption` | 高 (`carousel-caption`) |
