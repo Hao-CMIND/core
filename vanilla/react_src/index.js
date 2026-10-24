@@ -109,3 +109,10 @@ export { CInputGroupText } from './components/CInputGroupText.jsx'
 // Phase 4: One Time Password Controls
 export { COneTimePassword, COneTimePasswordContext } from './components/COneTimePassword.jsx'
 export { COneTimePasswordInput } from './components/COneTimePasswordInput.jsx'
+
+// Phase 5: Transition, Alert & Collapse
+export { CAlert } from './components/CAlert.jsx'
+export { CAlertHeading } from './components/CAlertHeading.jsx'
+export { CAlertLink } from './components/CAlertLink.jsx'
+export { CBackdrop } from './components/CBackdrop.jsx'
+export { CCollapse } from './components/CCollapse.jsx'

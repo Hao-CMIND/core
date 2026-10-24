@@ -82,8 +82,8 @@ vanilla/react_src/
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
 - **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
-- **Phase 4：表單控制項與表單驗證體系** — `In Progress` (Subagent 1 已提交；Subagent 2: Core Form Text & Select 驗證通過待提交)
-- **Phase 5：浮層、轉場與彈出對話框** — `Pending`
+- **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
+- **Phase 5：浮層、轉場與彈出對話框** — `In Progress` (Subagent 1 驗證通過待提交)
 - **Phase 6：複合互動控制項** — `Pending`
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
@@ -190,11 +190,23 @@ vanilla/react_src/
 | `components/CInputGroup.jsx` | `components/CInputGroup.D9q3Uq-O.js` | Component | `CInputGroup` | Approved | Committed (SHA: `5d8cae2`) |
 | `components/CInputGroupText.jsx` | `components/CInputGroupText.BYZlH1O8.js` | Component | `CInputGroupText` | Approved | Committed (SHA: `5d8cae2`) |
 | `components/COneTimePassword.jsx` | `example/COneTimePasswordInput.C667faOn.js` | Component | `COneTimePassword, COneTimePasswordContext` | Approved | Committed (SHA: `fb8071b`) |
-| `components/COneTimePasswordInput.jsx` | `example/COneTimePasswordInput.C667faOn.js` | Component | `COneTimePasswordInput` | Approved | Committed (SHA: `fb8071b`) |
+| `components/COneTimePasswordInput.jsx` | `example/COneTimePasswordInput.C667faOn.js` | Component | `COneTimePasswordInput` | Approved | Committed (SHA: `3c8ae53`) |
 
 ---
 
-## 十、壓縮符號映射表（Minified Symbol Mapping Table）
+## 十一、Phase 5 完成清單（Overlays, Transitions & Dialogs Suite）
+
+| 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `components/CAlert.jsx` | `components/CAlert.DY4dg4hg.js` | Component | `CAlert` | Approved | Committed (SHA: `de04f7d`) |
+| `components/CAlertHeading.jsx` | `example/AlertAdditionalContentExample.rHsacSi-.js` | Component | `CAlertHeading` | Approved | Committed (SHA: `de04f7d`) |
+| `components/CAlertLink.jsx` | `example/AlertLinkColorExample.BeKOqJH-.js` | Component | `CAlertLink` | Approved | Committed (SHA: `de04f7d`) |
+| `components/CBackdrop.jsx` | `components/CBackdrop.B77_rPA0.js` | Component | `CBackdrop` | Approved | Committed (SHA: `de04f7d`) |
+| `components/CCollapse.jsx` | `components/CCollapse.mhvEPJkl.js` | Component | `CCollapse` | Approved | Committed (SHA: `de04f7d`) |
+
+---
+
+## 十二、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -237,3 +249,8 @@ vanilla/react_src/
 | `COneTimePasswordInput.C667faOn.js` | `d, f` | Utility | 驗證單字元有效性與清洗字串 | `isValidInput, sanitizeValue` | 高 (`/^\d$/.test`, `replaceAll(/\D/g, '')`) |
 | `COneTimePasswordInput.C667faOn.js` | `m, h` | Component | OTP 容器與輸入格元件 | `COneTimePassword, COneTimePasswordInput` | 高 (`form-otp`, `form-otp-control`, `autoSubmit`, `linear`) |
 | `COneTimePasswordInput.C667faOn.js` | `W, G, K, q, J` | Handler | 貼上分發、輸入、焦點、鍵盤、剪貼簿事件處理 | `fillMultiple, handleInput, handleFocus, handleKeyDown, handlePaste` | 高 (`getNextActiveElement`, `isRTL`, `select`) |
+| `CAlert.DY4dg4hg.js` | `p` | Component | 警告提示元件 | `CAlert` | 高 (`alert`, `alert-dismissible`, `solid`) |
+| `AlertAdditionalContentExample.rHsacSi-.js` | `u` | Component | 警告標題元件 | `CAlertHeading` | 高 (`alert-heading`, `as: 'h4'`) |
+| `AlertLinkColorExample.BeKOqJH-.js` | `d` | Component | 警告連結元件 | `CAlertLink` | 高 (`alert-link`, `CLink`) |
+| `CBackdrop.B77_rPA0.js` | `d` | Component | 背景遮罩元件 | `CBackdrop` | 高 (`modal-backdrop`, `fade show`) |
+| `CCollapse.mhvEPJkl.js` | `S` | Component | 摺疊展開容器 | `CCollapse` | 高 (`collapsing`, `collapse show`, `scrollHeight`) |
