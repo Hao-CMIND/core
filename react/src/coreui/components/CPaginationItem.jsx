@@ -1,11 +1,10 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './CLink.jsx'
 
 /**
  * CPaginationItem component.
- * Source: vanilla/react_dist/components/CPaginationItem.jPbBOX1Q.js
+ * 遵循純 React 19 規範（Ref-as-a-prop，移除 PropTypes）
  */
 export const CPaginationItem = ({
   active,
@@ -41,14 +40,6 @@ export const CPaginationItem = ({
       )}
     </li>
   )
-}
-
-CPaginationItem.propTypes = {
-  active: PropTypes.bool,
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
 }
 
 CPaginationItem.displayName = 'CPaginationItem'

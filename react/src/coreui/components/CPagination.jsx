@@ -1,10 +1,9 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CPagination component.
- * Source: vanilla/react_dist/components/CPaginationItem.jPbBOX1Q.js
+ * 遵循純 React 19 規範（Ref-as-a-prop，移除 PropTypes）
  */
 export const CPagination = ({
   align,
@@ -30,13 +29,6 @@ export const CPagination = ({
       </ul>
     </nav>
   )
-}
-
-CPagination.propTypes = {
-  align: PropTypes.oneOf(['start', 'center', 'end']),
-  children: PropTypes.node,
-  className: PropTypes.string,
-  size: PropTypes.oneOf(['sm', 'lg']),
 }
 
 CPagination.displayName = 'CPagination'

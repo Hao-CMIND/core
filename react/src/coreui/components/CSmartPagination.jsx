@@ -1,12 +1,11 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CPagination } from './CPagination.jsx'
 import { CPaginationItem } from './CPaginationItem.jsx'
 
 /**
  * CSmartPagination component.
- * Source: vanilla/react_dist/components/CSmartPagination.DTKpCsrV.js
+ * 遵循純 React 19 規範（Ref-as-a-prop，移除 PropTypes）
  */
 export const CSmartPagination = ({
   activePage = 1,
@@ -117,23 +116,6 @@ export const CSmartPagination = ({
       )}
     </CPagination>
   )
-}
-
-CSmartPagination.propTypes = {
-  activePage: PropTypes.number,
-  align: PropTypes.oneOf(['start', 'center', 'end']),
-  arrows: PropTypes.bool,
-  className: PropTypes.oneOfType([PropTypes.string]),
-  dots: PropTypes.bool,
-  doubleArrows: PropTypes.bool,
-  firstButton: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
-  lastButton: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
-  limit: PropTypes.number,
-  nextButton: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
-  onActivePageChange: PropTypes.func,
-  pages: PropTypes.number.isRequired,
-  previousButton: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
-  size: PropTypes.oneOf(['sm', 'lg']),
 }
 
 CSmartPagination.displayName = 'CSmartPagination'
