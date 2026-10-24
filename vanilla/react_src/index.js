@@ -1,18 +1,13 @@
 /**
  * CoreUI React Public Exports
- * Phase 1: Foundation Infrastructure, Core Hooks & Primitive Components
  */
 
-// Components
+// Phase 1: Foundation Infrastructure, Core Hooks & Primitive Components
 export { CConditionalPortal } from './components/CConditionalPortal.jsx'
 export { CFocusTrap } from './components/CFocusTrap.jsx'
-
-// Hooks
 export { useForkedRef } from './hooks/useForkedRef.js'
 export { useDebouncedCallback } from './hooks/useDebouncedCallback.js'
 export { usePopper } from './hooks/usePopper.js'
-
-// Utilities
 export { isRTL } from './utils/isRTL.js'
 export { isInViewport } from './utils/isInViewport.js'
 export { getNextActiveElement } from './utils/getNextActiveElement.js'
@@ -33,3 +28,29 @@ export {
   textColorPropType,
   triggerPropType,
 } from './utils/props.js'
+
+// Phase 2: Layout, Display Leaf & Card Suite
+export { CContainer } from './components/CContainer.jsx'
+export { CRow } from './components/CRow.jsx'
+export { CCol } from './components/CCol.jsx'
+export { CLink } from './components/CLink.jsx'
+export { CImage } from './components/CImage.jsx'
+export { CAvatar } from './components/CAvatar.jsx'
+export { CBadge } from './components/CBadge.jsx'
+export { CSpinner } from './components/CSpinner.jsx'
+export { CCloseButton } from './components/CCloseButton.jsx'
+export { CPlaceholder } from './components/CPlaceholder.jsx'
+export { CCard } from './components/CCard.jsx'
+export { CCardBody } from './components/CCardBody.jsx'
+export { CCardHeader } from './components/CCardHeader.jsx'
+export { CCardFooter } from './components/CCardFooter.jsx'
+export { CCardTitle } from './components/CCardTitle.jsx'
+export { CCardSubtitle } from './components/CCardSubtitle.jsx'
+export { CCardText } from './components/CCardText.jsx'
+export { CCardImage } from './components/CCardImage.jsx'
+export { CCardLink } from './components/CCardLink.jsx'
+export { CCardGroup } from './components/CCardGroup.jsx'
+export { CCardImageOverlay } from './components/CCardImageOverlay.jsx'
+export { CBreadcrumb } from './components/CBreadcrumb.jsx'
+export { CBreadcrumbItem } from './components/CBreadcrumbItem.jsx'
+export { CCallout } from './components/CCallout.jsx'
