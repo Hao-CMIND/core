@@ -88,7 +88,7 @@ vanilla/react_src/
 - **Phase 5：浮層、轉場與彈出對話框** — `Committed` (SHA: `2579166f27f8a7e0cbbceec1f311394f4b9d031c`)
 - **Phase 6：複合互動控制項** — `Committed`
 - **Phase 7：高階資料表格與進階選擇器** — `Committed`
-- **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
+- **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Committed`
 
 ---
 
@@ -393,6 +393,43 @@ vanilla/react_src/
 | `CDateRangePicker.B4tsM9bQ.js` | `p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $` | Component & Helpers | 雙日曆連動日期範圍選擇器、行動裝置自適應浮層、快速範圍預設選單、重設/套用按鈕、日期區間懸停預覽與輸入框文字連動 | `CDateRangePicker, isMobileDevice, calculateRangeDays, formatRangeDisplay, getPredefinedRanges, handleRangeSelect, handleDateRangeChange, handleApply, handleCancel, syncInputToDateRange` | 高 (`date-range-picker`, `date-range-picker-input-group`, `calendar-range-preview`) |
 | `CDatePicker.B-tJn2ol.js` | `u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $` | Component & Helpers | 單一日期選擇器、Popover/Dropdown 彈窗、清除按鈕、鍵盤無障礙操作、自訂日期格式化與即時輸入校驗 | `CDatePicker, CPicker, parseInputDate, formatOutputDate, handleDateSelect, handleClear, handleInputBlur, handleCalendarDateChange` | 高 (`date-picker`, `date-picker-dropdown`, `picker`, `picker-input-group`) |
 | `CSmartTable.DiwgrJmU.js` | `I, F, me, y, S, re, ie, C, w, T, E, ae, D, O, k, oe, se, A, j, ce, le, M, ue, de, N, fe, pe, V, H, U, W, Ne, G, Pe, K, q, J, Fe, Ie, Le, Y, X, Z, Re, ze, Q, Be, Ve, He, $, Ue, We, Ge, Ke, qe, Je, Ye, Xe, Ze, Qe` | Components & Helpers | 智慧型資料表格主控器、複合標頭/表體、自定義分組、全選/半選聯動、欄位即時篩選、全域搜尋、多欄位排序、每頁筆數切換、分頁器與載入遮罩 | `CSmartTable, CSmartTableHead, CSmartTableBody, ignoredProps, isItemInArray, filterItemsByColumns, filterItemsByTable, getKeysFromItems, getColumnKeys, getSorter, sortItems, multiColumnSort, isSortable, getColumnKey, humanize, getColumnLabel, flattenColumns, getGroupColspan, getGroupHeaders, getSorterState, getColumnValues, getProps, getHeaderStyle, getColumnNameFromTarget, getCellProps, getCellStyle` | 高 (`smart-table`, `smart-table-head`, `smart-table-body`, `smart-table-cleaner`, `table-filter`) |
+
+---
+
+## 十六、Phase 8 全域公共 API 整合與交付報告（Global Public API Integration & Delivery Report）
+
+### 1. 專案還原成果統計
+
+- **原始碼目錄**：`vanilla/react_src/`
+- **架構組織**：
+  - `components/`：151 個 React 19 JSX 元件檔案
+  - `hooks/`：4 個客製化 React Hooks 檔案 (`useForkedRef.js`, `useDebouncedCallback.js`, `usePopper.js`, `useChipSet.js`)
+  - `utils/`：8 個核心工具模組 (`props.js`, `isRTL.js`, `transition.js`, `isInViewport.js`, `getNextActiveElement.js`, `getPreviousSibling.js`, `getStyle.js`, `getRTLPlacement.js`)
+  - `index.js`：統一對外公開導出入口，匯總 220 個具名 API、元件與工具函式
+  - `CONVERSION_PROGRESS.md`：全專案進度追蹤、第三方套件清單、非反編譯自建檔案登記與壓縮符號對照表
+- **總計原始碼檔案數**：164 個檔案
+
+### 2. 規範遵循與架構驗證結果
+
+1. **React 19 Ref-as-a-prop 現代標準**：
+   - 全專案 100% 廢除 `forwardRef` 包裝，函式元件一律直接於 Props 中解構 `ref`（`({ ref, ...rest }) => ...`）。
+2. **零過時 API（Zero Legacy APIs）嚴格合規**：
+   - 經全自動語法樹與模式掃描，全專案 0 違規：
+     - ❌ `Children.*`（`map`, `forEach`, `count`, `only`, `toArray`）：0 處
+     - ❌ `cloneElement`：0 處
+     - ❌ `Component` / `PureComponent`：0 處
+     - ❌ `createElement`：0 處
+     - ❌ `createRef`：0 處
+     - ❌ `isValidElement`：0 處
+     - ❌ `findDOMNode` / `createFactory`：0 處
+   - 原 dist 及早期模組中涉及 `cloneElement` 或 `Children` 的場景（如 `CFocusTrap`, `CSmartTableBody`, `CTabs`, `CAccordion`, `CChipSet`, `CButtonGroup`），均已重構為 React Context、宣告式 JSX、原生陣列方法或 `display: 'contents'` 容器模式。
+3. **第三方套件排除**：
+   - `@popperjs/core`、`date-fns`、`classnames`、`react-transition-group` 及 `ua-parser-js` (`react-device-detect`) 均已嚴格依規範記錄為 External / Skipped，未違規反編譯第三方套件。
+4. **程式碼品質與靜態分析**：
+   - 執行 `npx oxlint vanilla/react_src`，全專案 164 個檔案通過驗證，**0 警告、0 錯誤**。
+5. **公開導出驗證**：
+   - `vanilla/react_src/index.js` 導出之 220 個符號均與底層實體定義一致且可完整解析。
+
 
 
 

@@ -1,4 +1,4 @@
-import React, { Children, cloneElement, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 
 const FOCUSABLE_SELECTOR = [
@@ -59,44 +59,6 @@ const getFocusableElements = (container) => {
   )
 }
 
-/**
- * Gets ref from a React element (supports React 18/19 ref conventions).
- */
-const getElementRef = (element) => {
-  if (Number('19.2.7'.split?.('.')[0] ?? 18) <= 18 && 'ref' in element && element.ref !== undefined) {
-    return element.ref
-  }
-  if (element.props && typeof element.props === 'object' && 'ref' in element.props) {
-    return element.props.ref
-  }
-  return undefined
-}
-
-/**
- * Composes multiple refs.
- */
-const forkRefs = (...refs) => {
-  return (value) => {
-    refs.forEach((ref) => {
-      if (ref) {
-        if (typeof ref === 'function') {
-          ref(value)
-        } else {
-          try {
-            ref.current = value
-          } catch {
-            // Ignore ref assignment errors
-          }
-        }
-      }
-    })
-  }
-}
-
-/**
- * FocusTrap component to trap focus inside a designated container and optional additionalContainer.
- * Source: vanilla/react_dist/components/CFocusTrap.D9_HmD6X.js
- */
 export const CFocusTrap = ({
   active = true,
   additionalContainer,
@@ -105,6 +67,7 @@ export const CFocusTrap = ({
   onActivate,
   onDeactivate,
   restoreFocus = true,
+  ref,
 }) => {
   const containerRef = useRef(null)
   const previousActiveElementRef = useRef(null)
@@ -257,21 +220,31 @@ export const CFocusTrap = ({
     }
   }, [active, additionalContainer, focusFirstElement, onActivate, onDeactivate, restoreFocus])
 
-  const child = Children.only(children)
-  const mergedRef = forkRefs(getElementRef(child), (node) => {
-    containerRef.current = node
-  })
-
-  return cloneElement(child, { ref: mergedRef })
+  return (
+    <div
+      ref={(node) => {
+        containerRef.current = node
+        if (typeof ref === 'function') {
+          ref(node)
+        } else if (ref && typeof ref === 'object') {
+          ref.current = node
+        }
+      }}
+      style={{ display: 'contents' }}
+    >
+      {typeof children === 'function' ? children({ ref: containerRef }) : children}
+    </div>
+  )
 }
 
 CFocusTrap.propTypes = {
   active: PropTypes.bool,
   additionalContainer: PropTypes.shape({ current: PropTypes.any }),
-  children: PropTypes.element.isRequired,
+  children: PropTypes.oneOfType([PropTypes.element, PropTypes.func, PropTypes.node]),
   focusFirstElement: PropTypes.bool,
   onActivate: PropTypes.func,
   onDeactivate: PropTypes.func,
+  ref: PropTypes.any,
   restoreFocus: PropTypes.bool,
 }
 
