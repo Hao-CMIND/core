@@ -1,0 +1,212 @@
+import React, { useMemo } from 'react'
+import PropTypes from 'prop-types'
+import classNames from 'classnames'
+import { colorPropType } from '../utils/props.js'
+import { CTableHead } from './CTableHead.jsx'
+import { CTableHeaderCell } from './CTableHeaderCell.jsx'
+import { CTableBody } from './CTableBody.jsx'
+import { CTableDataCell } from './CTableDataCell.jsx'
+import { CTableRow } from './CTableRow.jsx'
+import { CTableFoot } from './CTableFoot.jsx'
+import { CTableCaption } from './CTableCaption.jsx'
+
+const CTableResponsiveWrapper = ({ children, responsive, ...rest }) =>
+  responsive ? (
+    <div
+      className={
+        typeof responsive === 'boolean'
+          ? 'table-responsive'
+          : `table-responsive-${responsive}`
+      }
+      {...rest}
+    >
+      {children}
+    </div>
+  ) : (
+    <React.Fragment>{children}</React.Fragment>
+  )
+
+CTableResponsiveWrapper.propTypes = {
+  children: PropTypes.node,
+  responsive: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.oneOf(['sm', 'md', 'lg', 'xl', 'xxl']),
+  ]),
+}
+
+CTableResponsiveWrapper.displayName = 'CTableResponsiveWrapper'
+
+const formatHeaderLabel = (text) =>
+  String(text)
+    .replaceAll(/[-_.]/g, ' ')
+    .replaceAll(/ +/g, ' ')
+    .replaceAll(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .split(' ')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+
+const getHeaderLabel = (col) =>
+  typeof col === 'object' ? col.label ?? formatHeaderLabel(col.key) : formatHeaderLabel(col)
+
+const extractKeys = (items) =>
+  Object.keys(items[0] || {}).filter((k) => k.charAt(0) !== '_')
+
+const resolveColumnKeys = (columns, items) =>
+  columns
+    ? columns.map((col) => (typeof col === 'object' ? col.key : col))
+    : items && extractKeys(items)
+
+/**
+ * CTable component.
+ * Source: vanilla/react_dist/components/CTable.UUjUxz3b.js
+ */
+export const CTable = ({
+  align,
+  borderColor,
+  bordered,
+  borderless,
+  caption,
+  captionTop,
+  children,
+  className,
+  color,
+  columns,
+  footer,
+  hover,
+  items,
+  responsive,
+  small,
+  striped,
+  stripedColumns,
+  tableFootProps,
+  tableHeadProps,
+  ref,
+  ...rest
+}) => {
+  const columnKeys = useMemo(
+    () => resolveColumnKeys(columns, items),
+    [columns, items]
+  )
+
+  return (
+    <CTableResponsiveWrapper responsive={responsive}>
+      <table
+        className={classNames(
+          'table',
+          {
+            [`align-${align}`]: align,
+            [`border-${borderColor}`]: borderColor,
+            'caption-top': captionTop || caption === 'top',
+            'table-bordered': bordered,
+            'table-borderless': borderless,
+            [`table-${color}`]: color,
+            'table-hover': hover,
+            'table-sm': small,
+            'table-striped': striped,
+            'table-striped-columns': stripedColumns,
+          },
+          className
+        )}
+        ref={ref}
+        {...rest}
+      >
+        {((caption && caption !== 'top') || captionTop) && (
+          <CTableCaption>{caption || captionTop}</CTableCaption>
+        )}
+        {columns && (
+          <CTableHead {...tableHeadProps}>
+            <CTableRow>
+              {columns.map((col, index) => (
+                <CTableHeaderCell
+                  key={index}
+                  {...(col._props && { ...col._props })}
+                  {...(col._style && { style: { ...col._style } })}
+                >
+                  {getHeaderLabel(col)}
+                </CTableHeaderCell>
+              ))}
+            </CTableRow>
+          </CTableHead>
+        )}
+        {items && (
+          <CTableBody>
+            {items.map((item, itemIndex) => (
+              <CTableRow key={itemIndex} {...(item._props && { ...item._props })}>
+                {columnKeys &&
+                  columnKeys.map((key, keyIndex) =>
+                    item[key] === undefined ? null : (
+                      <CTableDataCell
+                        key={keyIndex}
+                        {...(item._cellProps && {
+                          ...(item._cellProps.all && { ...item._cellProps.all }),
+                          ...(item._cellProps[key] && { ...item._cellProps[key] }),
+                        })}
+                      >
+                        {item[key]}
+                      </CTableDataCell>
+                    )
+                  )}
+              </CTableRow>
+            ))}
+          </CTableBody>
+        )}
+        {children}
+        {footer && (
+          <CTableFoot {...tableFootProps}>
+            <CTableRow>
+              {footer.map((footItem, index) => (
+                <CTableDataCell
+                  key={index}
+                  {...(typeof footItem === 'object' &&
+                    footItem._props && { ...footItem._props })}
+                >
+                  {typeof footItem === 'object' ? footItem.label : footItem}
+                </CTableDataCell>
+              ))}
+            </CTableRow>
+          </CTableFoot>
+        )}
+      </table>
+    </CTableResponsiveWrapper>
+  )
+}
+
+CTable.propTypes = {
+  align: PropTypes.oneOf(['bottom', 'middle', 'top']),
+  borderColor: PropTypes.string,
+  bordered: PropTypes.bool,
+  borderless: PropTypes.bool,
+  caption: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.oneOf(['top']),
+  ]),
+  captionTop: PropTypes.string,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  color: colorPropType,
+  columns: PropTypes.array,
+  footer: PropTypes.array,
+  hover: PropTypes.bool,
+  items: PropTypes.array,
+  responsive: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.oneOf(['sm', 'md', 'lg', 'xl', 'xxl']),
+  ]),
+  small: PropTypes.bool,
+  striped: PropTypes.bool,
+  stripedColumns: PropTypes.bool,
+  tableFootProps: PropTypes.object,
+  tableHeadProps: PropTypes.object,
+}
+
+CTable.displayName = 'CTable'
+
+export {
+  CTableHead,
+  CTableHeaderCell,
+  CTableBody,
+  CTableDataCell,
+  CTableRow,
+  CTableFoot,
+  CTableCaption,
+}

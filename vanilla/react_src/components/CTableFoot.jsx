@@ -1,0 +1,34 @@
+import React from 'react'
+import PropTypes from 'prop-types'
+import classNames from 'classnames'
+import { colorPropType } from '../utils/props.js'
+
+/**
+ * CTableFoot component.
+ * Source: vanilla/react_dist/components/CTable.UUjUxz3b.js
+ */
+export const CTableFoot = ({
+  children,
+  className,
+  color,
+  ref,
+  ...rest
+}) => {
+  return (
+    <tfoot
+      className={classNames({ [`table-${color}`]: color }, className) || undefined}
+      ref={ref}
+      {...rest}
+    >
+      {children}
+    </tfoot>
+  )
+}
+
+CTableFoot.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  color: colorPropType,
+}
+
+CTableFoot.displayName = 'CTableFoot'

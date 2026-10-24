@@ -86,7 +86,7 @@ vanilla/react_src/
 - **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
 - **Phase 5：浮層、轉場與彈出對話框** — `Committed` (SHA: `2579166f27f8a7e0cbbceec1f311394f4b9d031c`)
 - **Phase 6：複合互動控制項** — `Committed`
-- **Phase 7：高階資料表格與進階選擇器** — `Pending`
+- **Phase 7：高階資料表格與進階選擇器** — `In Progress` (Subagent 1 驗證通過)
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
 
 ---
@@ -273,7 +273,23 @@ vanilla/react_src/
 
 ---
 
-## 十四、壓縮符號映射表（Minified Symbol Mapping Table）
+## 十四、Phase 7 完成清單（Advanced Tables, Pickers & Selectors Suite）
+
+| 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `components/CTable.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTable` | Approved | Validated (React 19 ref, 宣告式 JSX 取代 createElement) |
+| `components/CTableHead.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableHead` | Approved | Validated (React 19 ref) |
+| `components/CTableHeaderCell.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableHeaderCell` | Approved | Validated (React 19 ref) |
+| `components/CTableBody.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableBody` | Approved | Validated (React 19 ref) |
+| `components/CTableDataCell.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableDataCell` | Approved | Validated (React 19 ref, scope 判定多型標籤) |
+| `components/CTableRow.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableRow` | Approved | Validated (React 19 ref) |
+| `components/CTableFoot.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableFoot` | Approved | Validated (React 19 ref) |
+| `components/CTableCaption.jsx` | `components/CTable.UUjUxz3b.js` | Component | `CTableCaption` | Approved | Validated (React 19 ref) |
+| `components/CRangeSlider.jsx` | `components/CRangeSlider.CGOt8GM8.js` | Component | `CRangeSlider` | Approved | Validated (React 19 ref, 雙/多滑塊範圍、RTL 與標籤拖曳) |
+
+---
+
+## 十五、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -353,6 +369,9 @@ vanilla/react_src/
 | `CStepper.D_F6CRBF.js` | `d, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U` | Component & Logic | 步驟條元件、步驟驗證、方向鍵巡訪、面板展開與命令式控制柄 | `CStepper, rootRef, stepsListRef, buttonRefs, generatedId, isControlledByNumber, isControlledByIndex, isControlled, getInitialIndex, getControlledIndex, activeIndex, setActiveIndex, isFinished, setIsFinished, currentStep, validateStep, navigateToStep, handleStepClick, handleNext, handlePrev, handleFinish, handleReset, handleKeyDown, isVertical` | 高 (`stepper`, `stepper-vertical`, `stepper-step-button`, `useImperativeHandle`) |
 | `CElementCover.DqRklI-d.js` | `d, f, p, m, h, g, _` | Component & Logic | 元素遮罩容器、邊界位置計算與樣式對齊 | `CElementCover, elementRef, forkedRef, offsets, setOffsets, calculateOffsets, className, style` | 高 (`position: absolute`, `parentElement`, `getBoundingClientRect`) |
 | `CVirtualScroller.xwbJI4AQ.js` | `u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D` | Component & Logic | 虛擬滾動視圖、高度計算與滾動位置計算 | `CVirtualScroller, rootRef, contentRef, forkedRef, overscan, setOverscan, firstVisibleIndex, setFirstVisibleIndex, itemHeight, setItemHeight, itemCount, setItemCount, paddingTop, setPaddingTop, containerHeight, setContainerHeight, totalHeight, setTotalHeight, handleScroll` | 高 (`virtual-scroller`, `virtual-scroller-content`, `virtual-scroller-item-preload`, `scrollTop`) |
+| `CTable.UUjUxz3b.js` | `S, u, d, f, p, m, h, g, _, v, y, b, x, P` | Components & Helpers | 表格頂層容器、標頭/表體/表尾/行列單元格、欄位鍵解析與標籤格式化 | `CTable, CTableHead, CTableHeaderCell, CTableBody, CTableDataCell, CTableRow, CTableFoot, CTableCaption, CTableResponsiveWrapper, formatHeaderLabel, getHeaderLabel, resolveColumnKeys, extractKeys, columnKeys` | 高 (`table`, `table-responsive`, `thead`, `tbody`, `th`, `td`) |
+| `CRangeSlider.CGOt8GM8.js` | `T, ee, u, d, f, p, m, h, g, _, v, y, b, x, S, R, B, H, W, K, J, Y, X, Z, Q, $` | Component & Helpers | 雙/多滑塊範圍滑桿、RTL 支援、拖曳比率運算、標籤點擊、軌道漸層與工具提示 | `CRangeSlider, calculateValueFromMouseClick, calculateValueFromDrag, getDragRatioVertical, getDragRatioHorizontal, getLabelPercentage, getTooltipStyle, getRatioFromNativeOffset, getLabelValue, findClosestIndex, getThumbDimensions, roundToStep, getTrackGradient, updateValues, clampValue, currentValues, isDragging, rtl, activeThumbIndex, thumbDimensions, setTargetValue, handleInputChange, handleTrackMouseDown, handleLabelMouseDown, handlePointerMove, handlePointerUp` | 高 (`range-slider`, `range-slider-input`, `range-slider-track`, `range-slider-tooltip`, `range-slider-label`) |
+
 
 
 

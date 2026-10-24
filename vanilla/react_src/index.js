@@ -200,5 +200,19 @@ export { CStepper } from './components/CStepper.jsx'
 export { CElementCover } from './components/CElementCover.jsx'
 export { CVirtualScroller } from './components/CVirtualScroller.jsx'
 
+// Phase 7: Table Suite & RangeSlider
+export {
+  CTable,
+  CTableHead,
+  CTableHeaderCell,
+  CTableBody,
+  CTableDataCell,
+  CTableRow,
+  CTableFoot,
+  CTableCaption,
+} from './components/CTable.jsx'
+export { CRangeSlider } from './components/CRangeSlider.jsx'
+
+
 
 
