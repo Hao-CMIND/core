@@ -17,12 +17,44 @@ vanilla/react_src/
 └── utils/                        # 核心工具函式 (如 props.js, isRTL.js, transition.js, getNextActiveElement.js 等)
 ```
 
-> [!NOTE]
-> **React 19 架構規範**：全面採用 React 19 `ref` 作為普通 Prop 傳遞語意（Ref-as-a-prop），摒棄已被標記廢棄之 `forwardRef` 封裝，精簡函式元件宣告。
+---
+
+## 二、React 19 架構規範與 Legacy APIs（過時 API）禁用準則
+
+> [!IMPORTANT]
+> **官方指引參照**：[React 過時的 API (Legacy React APIs)](https://zh-hans.react.dev/reference/react/legacy)
+>
+> 本專案以現代 **React 19** 作為標準架構規範。在分析 `vanilla/react_dist/` 編譯產物與後續所有 Phase 還原實作中，**全面禁用**以下列出的 Legacy APIs，即使原 dist chunk 因舊版構建而帶有相應模式，亦須直接以現代標準替代方案重構，避免引入過時 API。
+
+### 1. Legacy React APIs 清單與現代替代方案
+
+| 過時 API (Legacy API) | 官方定位 | 為何避免使用 (Reason to Avoid) | 現代標準替代方案 (Modern Alternative) |
+| :--- | :--- | :--- | :--- |
+| **`forwardRef`** | 過時 (Deprecated in React 19) | React 19 已支援 `ref` 作為一般 prop 傳遞，無需額外 HOC 封裝 | 函式元件直接於 Props 中解構 `ref` (`({ ref, children, ...rest }) => ...`) |
+| **`Children`** (`map`, `forEach`, `count`, `only`, `toArray`) | 過時 (Legacy) | 隱式操作 opaque 資料結構，破壞單向資料流與透明度，容易產生脆弱難調試的「黑魔法」結構 | 父層改傳遞普通陣列資料、使用 Render Props 或以 Context 共享狀態；直接使用原生陣列方法 |
+| **`cloneElement`** | 過時 (Legacy) | 隱式向子節點注入 Props，造成資料流難以追蹤、除錯困難與強耦合 | 使用 React Context、Render Props 或顯式 Props 傳遞進行元件組合 |
+| **`Component` / `PureComponent`** | 過時 (Legacy) | 類別元件語法繁瑣、`this` 綁定易出錯、邏輯難以跨元件重用與組合 | 全面採用 **函式元件 (Function Components)** + **React Hooks**；效能優化使用 `React.memo` |
+| **`createElement`** | 過時 (Legacy) | 命令式建立元素，可讀性差且不符合現代工程習慣 | 一律使用 **JSX** 宣告式語法；動態標籤使用變數命名慣例 (`const Tag = as \|\| 'div'`) |
+| **`createRef`** | 過時 (Legacy) | 原設計用於類別元件建構子，函式元件內重複執行會建立新物件 | 函式元件內一律使用 **`useRef()`** Hook |
+| **`isValidElement`** | 過時 (Legacy) | 常用於搭配 `cloneElement` 檢查，屬於隱式操作子節點模式的一環 | 使用清晰的 Props 型別定義或布林旗標進行條件式渲染 |
+
+### 2. React 19 已徹底移除之特性（絕對禁止）
+
+- ❌ **`createFactory`**：已徹底移除，改用 JSX。
+- ❌ **舊版 Context** (`contextTypes`, `childContextTypes`, `getChildContext`)：已徹底移除，改用 `createContext` 與 `useContext`（或 React 19 `use(Context)`）。
+- ❌ **類別元件舊生命週期** (`UNSAFE_componentWillMount`, `UNSAFE_componentWillReceiveProps`, `UNSAFE_componentWillUpdate`)：已移除，改用 `useEffect` / `useMemo`。
+- ❌ **字串型 Ref (`this.refs.xxx`)**：已徹底移除，改用 `useRef`。
+- ❌ **`findDOMNode`** (`react-dom`)：已在 React 19 徹底移除，直接透過 DOM ref 取得元素。
+- ❌ **舊版 ReactDOM 渲染方法** (`ReactDOM.render`, `ReactDOM.hydrate`, `ReactDOM.unmountComponentAtNode`)：已移除，改用 `createRoot` 與 `hydrateRoot`。
+
+### 3. 本專案後續各 Phase（Phase 3 ~ Phase 8）執行守則
+
+1. **零 Legacy APIs 原則**：所有 Subagents 在分析與還原產物時，若遇到原 dist 程式碼使用了 `forwardRef`、`cloneElement`、`Children.*` 等，必須立即重構為 React 19 標準（Ref-as-a-prop、Context 或明確 Props 傳遞），不得直接照搬過時 API。
+2. **Review Subagent 查核重點**：Code Review 時，若發現新增檔案引用上述 Legacy APIs，視為 High 級別缺陷，必須退回修正。
 
 ---
 
-## 二、非參考 (vanilla\react_dist) 反編譯、自行編碼建立之檔案紀錄表 (Self-Authored Files)
+## 三、非參考 (vanilla\react_dist) 反編譯、自行編碼建立之檔案紀錄表 (Self-Authored Files)
 
 依專案規範第 1 條要求，凡非直接由 `vanilla/react_dist/` 中的 JS Chunk 逐行逆向還原、而是由工程師/架構師自行編寫之模組、封裝出口或輔助檔案，均在此詳實記錄：
 
@@ -33,10 +65,10 @@ vanilla/react_src/
 
 ---
 
-## 三、各階段執行狀態總覽（Phases Overview）
+## 四、各階段執行狀態總覽（Phases Overview）
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
-- **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Implemented & Validated` (24 Components)
+- **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
 - **Phase 3：按鈕體系與導航佈局元件** — `Pending`
 - **Phase 4：表單控制項與表單驗證體系** — `Pending`
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
@@ -46,7 +78,7 @@ vanilla/react_src/
 
 ---
 
-## 四、Phase 1 完成清單（Infrastructure, Hooks & Primitives）
+## 五、Phase 1 完成清單（Infrastructure, Hooks & Primitives）
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出 API / 符號 | 狀態 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -66,7 +98,7 @@ vanilla/react_src/
 
 ---
 
-## 五、Phase 2 完成清單（Layout, Display Leaf & Card Suite - React 19 Ref-as-a-prop）
+## 六、Phase 2 完成清單（Layout, Display Leaf & Card Suite - React 19 Ref-as-a-prop）
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -97,7 +129,7 @@ vanilla/react_src/
 
 ---
 
-## 六、壓縮符號映射表（Minified Symbol Mapping Table）
+## 七、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
