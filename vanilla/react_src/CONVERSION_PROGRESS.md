@@ -87,7 +87,7 @@ vanilla/react_src/
 - **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
 - **Phase 5：浮層、轉場與彈出對話框** — `Committed` (SHA: `2579166f27f8a7e0cbbceec1f311394f4b9d031c`)
 - **Phase 6：複合互動控制項** — `Committed`
-- **Phase 7：高階資料表格與進階選擇器** — `In Progress` (Subagent 1 驗證通過)
+- **Phase 7：高階資料表格與進階選擇器** — `Committed`
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
 
 ---
@@ -298,6 +298,9 @@ vanilla/react_src/
 | `components/CCalendar.jsx` | `components/CCalendar.-g2DB1jy.js` | Component | `CCalendar, CCalendarNavigation, CCalendarPanel` | Approved | Validated (React 19 ref, 支援日/週/月/季/年多檢視切換與鍵盤導航) |
 | `components/CDateRangePicker.jsx` | `components/CDateRangePicker.B4tsM9bQ.js` | Component | `CDateRangePicker` | Approved | Validated (React 19 ref, 日期範圍選擇器、行動端偵測與多月連動) |
 | `components/CDatePicker.jsx` | `components/CDatePicker.B-tJn2ol.js` | Component | `CDatePicker` | Approved | Validated (React 19 ref, 單一日期選擇器與浮層彈窗) |
+| `components/CSmartTableHead.jsx` | `components/CSmartTable.DiwgrJmU.js` | Component | `CSmartTableHead` | Approved | Validated (React 19 ref, 複合分組標頭、多欄位排序/方向鍵巡訪、全選與欄位篩選) |
+| `components/CSmartTableBody.jsx` | `components/CSmartTable.DiwgrJmU.js` | Component | `CSmartTableBody` | Approved | Validated (React 19 ref, 零 cloneElement 作用域欄位客製化、列勾選與折疊詳情) |
+| `components/CSmartTable.jsx` | `components/CSmartTable.DiwgrJmU.js` | Component | `CSmartTable` | Approved | Validated (React 19 ref, 智慧型表格協調器、分頁、排序、多重篩選與載入遮罩) |
 
 ---
 
@@ -389,6 +392,7 @@ vanilla/react_src/
 | `CTimePicker.Cwkzi_zx.js` | `m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $` | Component & Helpers | 時間選擇器浮層彈窗、時/分/秒/AMPM 滾動列、平滑滾動至目標項目、鍵盤上下鍵切換與自訂格式化字串 | `CTimePicker, CTimePickerRollCol, formatTimeUnit, parseTimeString, getDisplayTime, updateTimePart, scrollColumnToValue, handleColumnKeyDown, handleTimeSelect, toggleDropdown, closeDropdown` | 高 (`time-picker`, `time-picker-roll`, `time-picker-col`, `time-picker-item-selected`) |
 | `CDateRangePicker.B4tsM9bQ.js` | `p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $` | Component & Helpers | 雙日曆連動日期範圍選擇器、行動裝置自適應浮層、快速範圍預設選單、重設/套用按鈕、日期區間懸停預覽與輸入框文字連動 | `CDateRangePicker, isMobileDevice, calculateRangeDays, formatRangeDisplay, getPredefinedRanges, handleRangeSelect, handleDateRangeChange, handleApply, handleCancel, syncInputToDateRange` | 高 (`date-range-picker`, `date-range-picker-input-group`, `calendar-range-preview`) |
 | `CDatePicker.B-tJn2ol.js` | `u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U, W, G, K, q, J, Y, X, Z, Q, $` | Component & Helpers | 單一日期選擇器、Popover/Dropdown 彈窗、清除按鈕、鍵盤無障礙操作、自訂日期格式化與即時輸入校驗 | `CDatePicker, CPicker, parseInputDate, formatOutputDate, handleDateSelect, handleClear, handleInputBlur, handleCalendarDateChange` | 高 (`date-picker`, `date-picker-dropdown`, `picker`, `picker-input-group`) |
+| `CSmartTable.DiwgrJmU.js` | `I, F, me, y, S, re, ie, C, w, T, E, ae, D, O, k, oe, se, A, j, ce, le, M, ue, de, N, fe, pe, V, H, U, W, Ne, G, Pe, K, q, J, Fe, Ie, Le, Y, X, Z, Re, ze, Q, Be, Ve, He, $, Ue, We, Ge, Ke, qe, Je, Ye, Xe, Ze, Qe` | Components & Helpers | 智慧型資料表格主控器、複合標頭/表體、自定義分組、全選/半選聯動、欄位即時篩選、全域搜尋、多欄位排序、每頁筆數切換、分頁器與載入遮罩 | `CSmartTable, CSmartTableHead, CSmartTableBody, ignoredProps, isItemInArray, filterItemsByColumns, filterItemsByTable, getKeysFromItems, getColumnKeys, getSorter, sortItems, multiColumnSort, isSortable, getColumnKey, humanize, getColumnLabel, flattenColumns, getGroupColspan, getGroupHeaders, getSorterState, getColumnValues, getProps, getHeaderStyle, getColumnNameFromTarget, getCellProps, getCellStyle` | 高 (`smart-table`, `smart-table-head`, `smart-table-body`, `smart-table-cleaner`, `table-filter`) |
 
 
 

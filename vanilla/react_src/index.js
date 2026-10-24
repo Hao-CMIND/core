@@ -244,6 +244,38 @@ export { CTimePickerRollCol } from './components/CTimePickerRollCol.jsx'
 export { CDateRangePicker } from './components/CDateRangePicker.jsx'
 export { CDatePicker } from './components/CDatePicker.jsx'
 
+// Phase 7: Smart Table Suite
+export {
+  CSmartTable,
+  filterItemsByColumns,
+  filterItemsByTable,
+  getKeysFromItems,
+  getColumnKeys,
+  getSorter,
+  sortItems,
+  multiColumnSort,
+  isSortable,
+} from './components/CSmartTable.jsx'
+export {
+  CSmartTableHead,
+  getColumnKey,
+  humanize,
+  getColumnLabel,
+  flattenColumns,
+  getGroupColspan,
+  getGroupHeaders,
+  getSorterState,
+  getColumnValues,
+  getHeaderStyle,
+} from './components/CSmartTableHead.jsx'
+export {
+  CSmartTableBody,
+  isItemInArray,
+  getColumnNameFromTarget,
+  getCellProps,
+  getCellStyle,
+} from './components/CSmartTableBody.jsx'
+
 
 
 
