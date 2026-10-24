@@ -54,7 +54,19 @@ vanilla/react_src/
 
 ---
 
-## 三、非參考 (vanilla\react_dist) 反編譯、自行編碼建立之檔案紀錄表 (Self-Authored Files)
+## 三、第三方套件識別與排除清單 (Third-Party Packages Registry)
+
+依任務規範第三條，確認為第三方套件之程式碼僅作登錄排除，不進行反編譯：
+
+| Source Chunk | Package Name | Version | 辨識依據 | 使用此套件之元件 | 是否已安裝 | 處理狀態 (Status) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `popper.C7RqE5b0.js` | `@popperjs/core` | `^2.11.6` | `createPopper` 定位運算核心邏輯 | `usePopper`, `CDropdown`, `CTooltip` 等 | 是 | External / Skipped |
+| `classnames.CN-jvkrd.js` | `classnames` | `^2.5.1` | 多型 className 條件式拼接工具函式 | 全元件 | 是 (專案環境可用) | External / Skipped |
+| `Transition.DCffyArw.js` | `react-transition-group` | `^4.4.5` | `Transition` 狀態生命週期控制元件 | `CNavGroup`, `CCollapse` | 否 (專案相依由外部管理) | External / Skipped |
+
+---
+
+## 四、非參考 (vanilla\react_dist) 反編譯、自行編碼建立之檔案紀錄表 (Self-Authored Files)
 
 依專案規範第 1 條要求，凡非直接由 `vanilla/react_dist/` 中的 JS Chunk 逐行逆向還原、而是由工程師/架構師自行編寫之模組、封裝出口或輔助檔案，均在此詳實記錄：
 
@@ -65,11 +77,11 @@ vanilla/react_src/
 
 ---
 
-## 四、各階段執行狀態總覽（Phases Overview）
+## 五、各階段執行狀態總覽（Phases Overview）
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
-- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已驗證提交)
+- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已提交；Subagent 2: Nav Suite 驗證通過待提交)
 - **Phase 4：表單控制項與表單驗證體系** — `Pending`
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
@@ -78,7 +90,7 @@ vanilla/react_src/
 
 ---
 
-## 五、Phase 1 完成清單（Infrastructure, Hooks & Primitives）
+## 六、Phase 1 完成清單（Infrastructure, Hooks & Primitives）
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出 API / 符號 | 狀態 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -98,7 +110,7 @@ vanilla/react_src/
 
 ---
 
-## 六、Phase 2 完成清單（Layout, Display Leaf & Card Suite - React 19 Ref-as-a-prop）
+## 七、Phase 2 完成清單（Layout, Display Leaf & Card Suite - React 19 Ref-as-a-prop）
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -129,19 +141,24 @@ vanilla/react_src/
 
 ---
 
-## 七、Phase 3 完成清單（Button, Nav, Navbar, ListGroup & Pagination Suite）
+## 八、Phase 3 完成清單（Button, Nav, Navbar, ListGroup & Pagination Suite）
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `components/CButton.jsx` | `components/CButton.BbzVGTnk.js` | Component | `CButton` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CButtonGroup.jsx` | `components/CButtonGroup.B3h49_8d.js` | Component | `CButtonGroup` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CButtonToolbar.jsx` | `components/CButtonToolbar.OmJmFQvj.js` | Component | `CButtonToolbar` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CLoadingButton.jsx` | `components/CLoadingButton.Bzw-WPXZ.js` | Component | `CLoadingButton` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CSearchButton.jsx` | `components/CSearchButton.Id_G70MX.js` | Component | `CSearchButton` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CButton.jsx` | `components/CButton.BbzVGTnk.js` | Component | `CButton` | Approved | Committed (SHA: `cab4ed5`) |
+| `components/CButtonGroup.jsx` | `components/CButtonGroup.B3h49_8d.js` | Component | `CButtonGroup` | Approved | Committed (SHA: `cab4ed5`) |
+| `components/CButtonToolbar.jsx` | `components/CButtonToolbar.OmJmFQvj.js` | Component | `CButtonToolbar` | Approved | Committed (SHA: `cab4ed5`) |
+| `components/CLoadingButton.jsx` | `components/CLoadingButton.Bzw-WPXZ.js` | Component | `CLoadingButton` | Approved | Committed (SHA: `cab4ed5`) |
+| `components/CSearchButton.jsx` | `components/CSearchButton.Id_G70MX.js` | Component | `CSearchButton` | Approved | Committed (SHA: `cab4ed5`) |
+| `components/CNav.jsx` | `components/CNav.CPhn2C_U.js` | Component | `CNav` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavItem.jsx` | `components/CNavItem.CKW98Jbl.js` | Component | `CNavItem` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavLink.jsx` | `components/CNavLink.Cch1nq_8.js` | Component | `CNavLink, CNavContext` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavTitle.jsx` | `components/CNavTitle.C4FjUTO2.js` | Component | `CNavTitle` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavGroup.jsx` | `components/CNavGroup.Bff28tiK.js` | Component | `CNavGroup` | Approved | Validated (React 19 ref, no legacy API) |
 
 ---
 
-## 八、壓縮符號映射表（Minified Symbol Mapping Table）
+## 九、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -161,3 +178,7 @@ vanilla/react_src/
 | `CSearchButton.Id_G70MX.js` | `l, u, d` | Constant | 快捷鍵修飾鍵與對應表 | `MODIFIER_KEYS, KEY_ALIASES, MODIFIER_DISPLAY_NAMES` | 高 (`Set(['alt','ctrl'...])`) |
 | `CSearchButton.Id_G70MX.js` | `f` | Constant | 可編輯元素選擇器字串 | `EDITABLE_SELECTOR` | 高 (`input, textarea, select...`) |
 | `CSearchButton.Id_G70MX.js` | `x` | Function | 判斷目標是否為編輯元素 | `isEditableElement` | 高 (`element.matches(EDITABLE_SELECTOR)`) |
+| `CNavLink.Cch1nq_8.js` | `u` | Context | 導航群組狀態傳遞 Context | `CNavContext` | 高 (`createContext(null)`) |
+| `CNavGroup.Bff28tiK.js` | `m` | Hook | 群組唯一識別碼 | `id = useId()` | 高 (`activeId === id`) |
+| `CNavGroup.Bff28tiK.js` | `_` | State | 展開動畫高度 (px) | `height, setHeight` | 高 (`scrollHeight`, `auto`, `0`) |
+| `CNavGroup.Bff28tiK.js` | `F` | Map | 轉場狀態樣式表 | `transitionStyles` | 高 (`entering`, `entered`, `exiting`, `exited`) |

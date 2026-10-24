@@ -61,3 +61,10 @@ export { CButtonGroup } from './components/CButtonGroup.jsx'
 export { CButtonToolbar } from './components/CButtonToolbar.jsx'
 export { CLoadingButton } from './components/CLoadingButton.jsx'
 export { CSearchButton } from './components/CSearchButton.jsx'
+
+// Phase 3: Navigation Suite
+export { CNav } from './components/CNav.jsx'
+export { CNavItem } from './components/CNavItem.jsx'
+export { CNavLink, CNavContext } from './components/CNavLink.jsx'
+export { CNavTitle } from './components/CNavTitle.jsx'
+export { CNavGroup } from './components/CNavGroup.jsx'
