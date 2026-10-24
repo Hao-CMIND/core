@@ -214,6 +214,11 @@ vanilla/react_src/
 | `components/COffcanvasHeader.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasHeader` | Approved | Committed (SHA: `b8e6b74`) |
 | `components/COffcanvasTitle.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasTitle` | Approved | Committed (SHA: `b8e6b74`) |
 | `components/COffcanvasBody.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasBody` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CToast.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToast, CToastContext, CToasterItemContext` | Approved | Committed (SHA: `28ec576`) |
+| `components/CToastHeader.jsx` | `components/CToastHeader.BOpYW5sT.js` | Component | `CToastHeader` | Approved | Committed (SHA: `28ec576`) |
+| `components/CToastBody.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastBody` | Approved | Committed (SHA: `28ec576`) |
+| `components/CToastClose.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastClose` | Approved | Committed (SHA: `28ec576`) |
+| `components/CToaster.jsx` | `components/CToaster.BWIgLDMk.js` | Component | `CToaster` | Approved | Committed (SHA: `28ec576`) |
 
 ---
 
@@ -268,3 +273,6 @@ vanilla/react_src/
 | `CModalTitle.xKFy34vr.js` | `v, b, y, x, _, h, g` | Component & Context | 對話框主體、標頭、標題、內容、對話容器與狀態傳遞 | `CModal, CModalHeader, CModalBody, CModalTitle, CModalDialog, CModalContent, CModalContext` | 高 (`modal`, `modal-dialog`, `modal-content`, `modal-open`, `Escape`) |
 | `CModalFooter.CdoKtxCb.js` | `l` | Component | 對話框頁尾元件 | `CModalFooter` | 高 (`modal-footer`) |
 | `COffcanvasTitle.C3AEmuRl.js` | `m, g, h, _` | Component | 側邊抽屜容器、標頭、內容、標題元件 | `COffcanvas, COffcanvasHeader, COffcanvasBody, COffcanvasTitle` | 高 (`offcanvas`, `offcanvas-${placement}`, `showing`, `show hiding`) |
+| `CToastClose.CIDA6BBd.js` | `m, h, g, f` | Component & Context | 快顯通知容器、主體、關閉按鈕與狀態傳遞 | `CToast, CToastBody, CToastClose, CToastContext` | 高 (`toast`, `toast-body`, `autohide`, `delay`) |
+| `CToastHeader.BOpYW5sT.js` | `u` | Component | 快顯通知標頭元件 | `CToastHeader` | 高 (`toast-header`, `closeButton`) |
+| `CToaster.BWIgLDMk.js` | `u` | Component | 快顯通知浮層容器 | `CToaster` | 高 (`toaster toast-container`, `placement`, `portal`) |

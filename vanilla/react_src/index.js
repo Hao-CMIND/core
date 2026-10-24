@@ -129,3 +129,10 @@ export { COffcanvas } from './components/COffcanvas.jsx'
 export { COffcanvasBody } from './components/COffcanvasBody.jsx'
 export { COffcanvasHeader } from './components/COffcanvasHeader.jsx'
 export { COffcanvasTitle } from './components/COffcanvasTitle.jsx'
+
+// Phase 5: Toast Suite
+export { CToast, CToastContext, CToasterItemContext } from './components/CToast.jsx'
+export { CToastBody } from './components/CToastBody.jsx'
+export { CToastClose } from './components/CToastClose.jsx'
+export { CToastHeader } from './components/CToastHeader.jsx'
+export { CToaster } from './components/CToaster.jsx'
