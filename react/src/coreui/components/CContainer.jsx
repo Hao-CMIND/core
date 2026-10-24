@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 const BREAKPOINTS = ['xxl', 'xl', 'lg', 'md', 'sm', 'fluid']
 
@@ -38,17 +37,6 @@ export const CContainer = ({
       {children}
     </div>
   )
-}
-
-CContainer.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  fluid: PropTypes.bool,
-  lg: PropTypes.bool,
-  md: PropTypes.bool,
-  sm: PropTypes.bool,
-  xl: PropTypes.bool,
-  xxl: PropTypes.bool,
 }
 
 CContainer.displayName = 'CContainer'

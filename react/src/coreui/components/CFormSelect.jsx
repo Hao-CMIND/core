@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './CFormControlWrapper.jsx'
 
 /**
@@ -82,15 +81,6 @@ export const CFormSelect = ({
       </select>
     </CFormControlWrapper>
   )
-}
-
-CFormSelect.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  htmlSize: PropTypes.number,
-  options: PropTypes.array,
-  size: PropTypes.oneOf(['sm', 'lg']),
-  ...CFormControlWrapper.propTypes,
 }
 
 CFormSelect.displayName = 'CFormSelect'

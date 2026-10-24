@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 const BREAKPOINTS = ['xxl', 'xl', 'lg', 'md', 'sm', 'xs']
 
@@ -51,33 +50,6 @@ export const CCol = ({
       {children}
     </div>
   )
-}
-
-const columnPropType = PropTypes.oneOfType([
-  PropTypes.bool,
-  PropTypes.number,
-  PropTypes.string,
-  PropTypes.oneOf(['auto']),
-])
-
-const bpPropType = PropTypes.oneOfType([
-  columnPropType,
-  PropTypes.shape({
-    offset: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-    order: PropTypes.oneOfType([PropTypes.oneOf(['first', 'last']), PropTypes.number, PropTypes.string]),
-    span: columnPropType,
-  }),
-])
-
-CCol.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  lg: bpPropType,
-  md: bpPropType,
-  sm: bpPropType,
-  xl: bpPropType,
-  xs: bpPropType,
-  xxl: bpPropType,
 }
 
 CCol.displayName = 'CCol'

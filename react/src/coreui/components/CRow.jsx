@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 const BREAKPOINTS = ['xxl', 'xl', 'lg', 'md', 'sm', 'xs']
 
@@ -48,24 +47,6 @@ export const CRow = ({
       {children}
     </div>
   )
-}
-
-const bpPropType = PropTypes.shape({
-  cols: PropTypes.oneOfType([PropTypes.oneOf(['auto']), PropTypes.number, PropTypes.string]),
-  gutter: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  gutterX: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  gutterY: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-})
-
-CRow.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  lg: bpPropType,
-  md: bpPropType,
-  sm: bpPropType,
-  xl: bpPropType,
-  xs: bpPropType,
-  xxl: bpPropType,
 }
 
 CRow.displayName = 'CRow'

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './CFormControlWrapper.jsx'
 
 /**
@@ -83,17 +82,6 @@ export const CFormInput = ({
       </input>
     </CFormControlWrapper>
   )
-}
-
-CFormInput.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  delay: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
-  id: PropTypes.string,
-  plainText: PropTypes.bool,
-  size: PropTypes.oneOf(['sm', 'lg']),
-  type: PropTypes.oneOfType([PropTypes.oneOf(['color', 'file', 'text']), PropTypes.string]),
-  ...CFormControlWrapper.propTypes,
 }
 
 CFormInput.displayName = 'CFormInput'

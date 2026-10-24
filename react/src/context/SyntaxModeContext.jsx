@@ -1,22 +1,22 @@
 /**
  * 語法模式切換 Context 與 Hook
- * 支援 'html', 'pug', 'jsx' 三種代碼展示語法模式，並將偏好設定同步至 localStorage
+ * 僅支援 'jsx' 與 'pug' 兩種模式，預設為 'jsx'，並將偏好設定同步至 localStorage
  */
 import React, { createContext, useContext, useState, useCallback, useMemo } from 'react'
 
 const STORAGE_KEY = 'coreuiTemplate'
 
-// 自 localStorage 讀取初始語法模式，預設為 'html'
+// 自 localStorage 讀取初始語法模式，僅支援 'jsx' 與 'pug'，預設為 'jsx'
 const getInitialMode = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === 'pug' || saved === 'html' || saved === 'jsx') {
+    if (saved === 'pug' || saved === 'jsx') {
       return saved
     }
   } catch (e) {
     console.warn('[useSyntaxMode] Failed to read localStorage:', e)
   }
-  return 'html'
+  return 'jsx'
 }
 
 const SyntaxModeContext = createContext(null)
@@ -30,7 +30,7 @@ export function SyntaxModeProvider({ children }) {
   const [syntaxMode, setSyntaxModeState] = useState(getInitialMode)
 
   const setSyntaxMode = useCallback((mode) => {
-    const target = ['pug', 'html', 'jsx'].includes(mode) ? mode : 'html'
+    const target = mode === 'pug' ? 'pug' : 'jsx'
     setSyntaxModeState(target)
     try {
       localStorage.setItem(STORAGE_KEY, target)
@@ -39,7 +39,22 @@ export function SyntaxModeProvider({ children }) {
     }
   }, [])
 
-  const value = useMemo(() => ({ syntaxMode, setSyntaxMode }), [syntaxMode, setSyntaxMode])
+  const toggleMode = useCallback(() => {
+    setSyntaxModeState((prev) => {
+      const next = prev === 'pug' ? 'jsx' : 'pug'
+      try {
+        localStorage.setItem(STORAGE_KEY, next)
+      } catch (e) {
+        console.warn('[useSyntaxMode] Failed to save localStorage:', e)
+      }
+      return next
+    })
+  }, [])
+
+  const value = useMemo(
+    () => ({ syntaxMode, setSyntaxMode, toggleMode }),
+    [syntaxMode, setSyntaxMode, toggleMode]
+  )
 
   return (
     <SyntaxModeContext.Provider value={value}>
@@ -50,15 +65,15 @@ export function SyntaxModeProvider({ children }) {
 
 /**
  * 取得當前語法模式與設定函式的 Hook
- * @returns {{ syntaxMode: 'html' | 'pug' | 'jsx', setSyntaxMode: (mode: string) => void }}
+ * @returns {{ syntaxMode: 'jsx' | 'pug', setSyntaxMode: (mode: 'jsx' | 'pug') => void, toggleMode: () => void }}
  */
 export function useSyntaxMode() {
   const context = useContext(SyntaxModeContext)
   if (!context) {
-    // 若未在 Provider 包覆下使用，提供安全的預設回退值
     return {
-      syntaxMode: 'html',
-      setSyntaxMode: () => {}
+      syntaxMode: 'jsx',
+      setSyntaxMode: () => {},
+      toggleMode: () => {}
     }
   }
   return context

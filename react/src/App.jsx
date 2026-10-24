@@ -92,21 +92,9 @@ export function App() {
           <h5 className="m-0 text-white">CoreUI React</h5>
         </div>
 
-        {/* 語法切換按鈕組 (HTML / JSX / PUG) */}
+        {/* 語法切換按鈕組 (JSX / PUG) */}
         <div className="syntax-switch">
           <CNav variant="enclosed-pills">
-            <CNavItem>
-              <CNavLink
-                href="#"
-                active={syntaxMode === 'html'}
-                onClick={(e) => {
-                  e.preventDefault()
-                  setSyntaxMode('html')
-                }}
-              >
-                HTML
-              </CNavLink>
-            </CNavItem>
             <CNavItem>
               <CNavLink
                 href="#"

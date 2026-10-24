@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
-import { colorPropType } from '../utils/props.js'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CButton component.
@@ -68,22 +66,6 @@ export const CButton = ({
       {children}
     </Tag>
   )
-}
-
-CButton.propTypes = {
-  active: PropTypes.bool,
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  color: colorPropType,
-  disabled: PropTypes.bool,
-  href: PropTypes.string,
-  onClick: PropTypes.func,
-  shape: PropTypes.string,
-  size: PropTypes.oneOf(['sm', 'lg']),
-  toggle: PropTypes.bool,
-  type: PropTypes.oneOf(['button', 'submit', 'reset']),
-  variant: PropTypes.oneOf(['outline', 'ghost']),
 }
 
 CButton.displayName = 'CButton'

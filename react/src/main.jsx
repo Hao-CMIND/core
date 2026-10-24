@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
 import { router } from './router/index.jsx'
 import { SyntaxModeProvider } from './context/SyntaxModeContext.jsx'
-import './assets/coreui.css'
+import '../../vanilla/coreui/css/coreui.css'
 import './App.css'
 
 createRoot(document.getElementById('root')).render(

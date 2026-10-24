@@ -35,21 +35,15 @@ export function TestDocCard({
     return [missing]
   }, [missing])
 
-  // 依當前 syntaxMode 決定展示代碼與語系
+  // 依當前 syntaxMode 決定展示代碼與語系 (僅 JSX 與 PUG 模式)
   const { displayCode, displayLang } = useMemo(() => {
-    if (syntaxMode === 'jsx') {
-      if (jsxCode) return { displayCode: jsxCode, displayLang: 'jsx' }
-      if (code) return { displayCode: code, displayLang: 'html' }
-      return { displayCode: pugCode || '', displayLang: 'pug' }
-    }
     if (syntaxMode === 'pug') {
       if (pugCode) return { displayCode: pugCode, displayLang: 'pug' }
-      if (code) return { displayCode: code, displayLang: 'html' }
-      return { displayCode: jsxCode || '', displayLang: 'jsx' }
+      return { displayCode: jsxCode || code || '', displayLang: 'jsx' }
     }
-    // 預設 'html'
-    if (code) return { displayCode: code, displayLang: 'html' }
+    // 預設 'jsx'
     if (jsxCode) return { displayCode: jsxCode, displayLang: 'jsx' }
+    if (code) return { displayCode: code, displayLang: 'jsx' }
     return { displayCode: pugCode || '', displayLang: 'pug' }
   }, [syntaxMode, code, pugCode, jsxCode])
 

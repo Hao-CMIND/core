@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { CFormControlValidation } from './CFormControlValidation.jsx'
 import { CFormLabel } from './CFormLabel.jsx'
@@ -132,19 +131,6 @@ export const CFormCheck = ({
   }
 
   return renderInput()
-}
-
-CFormCheck.propTypes = {
-  button: PropTypes.object,
-  className: PropTypes.string,
-  hitArea: PropTypes.oneOf(['full']),
-  id: PropTypes.string,
-  indeterminate: PropTypes.bool,
-  inline: PropTypes.bool,
-  label: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
-  reverse: PropTypes.bool,
-  type: PropTypes.oneOf(['checkbox', 'radio']),
-  ...CFormControlValidation.propTypes,
 }
 
 CFormCheck.displayName = 'CFormCheck'
