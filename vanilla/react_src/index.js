@@ -98,3 +98,10 @@ export { CFormInput } from './components/CFormInput.jsx'
 export { CFormTextarea } from './components/CFormTextarea.jsx'
 export { CFormSelect } from './components/CFormSelect.jsx'
 export { CPasswordInput } from './components/CPasswordInput.jsx'
+
+// Phase 4: Check, Switch, Range & InputGroup
+export { CFormCheck } from './components/CFormCheck.jsx'
+export { CFormSwitch } from './components/CFormSwitch.jsx'
+export { CFormRange } from './components/CFormRange.jsx'
+export { CInputGroup } from './components/CInputGroup.jsx'
+export { CInputGroupText } from './components/CInputGroupText.jsx'

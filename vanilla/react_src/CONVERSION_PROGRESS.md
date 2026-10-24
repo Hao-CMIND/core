@@ -180,10 +180,15 @@ vanilla/react_src/
 | `components/CFormFloating.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormFloating` | Approved | Committed (SHA: `f13ae5e`) |
 | `components/CFormText.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormText` | Approved | Committed (SHA: `f13ae5e`) |
 | `components/CFormControlWrapper.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormControlWrapper` | Approved | Committed (SHA: `f13ae5e`) |
-| `components/CFormInput.jsx` | `components/CFormInput.Bblz_U61.js` | Component | `CFormInput` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormTextarea.jsx` | `components/CFormTextarea.Cl-lReS4.js` | Component | `CFormTextarea` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormSelect.jsx` | `components/CFormSelect.DJkqIal0.js` | Component | `CFormSelect` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CPasswordInput.jsx` | `components/CPasswordInput.BQ9L-0uV.js` | Component | `CPasswordInput` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormInput.jsx` | `components/CFormInput.Bblz_U61.js` | Component | `CFormInput` | Approved | Committed (SHA: `9355021`) |
+| `components/CFormTextarea.jsx` | `components/CFormTextarea.Cl-lReS4.js` | Component | `CFormTextarea` | Approved | Committed (SHA: `9355021`) |
+| `components/CFormSelect.jsx` | `components/CFormSelect.DJkqIal0.js` | Component | `CFormSelect` | Approved | Committed (SHA: `9355021`) |
+| `components/CPasswordInput.jsx` | `components/CPasswordInput.BQ9L-0uV.js` | Component | `CPasswordInput` | Approved | Committed (SHA: `9355021`) |
+| `components/CFormCheck.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormCheck` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormSwitch.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormSwitch` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormRange.jsx` | `components/CFormRange.CKi1c99M.js` | Component | `CFormRange` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CInputGroup.jsx` | `components/CInputGroup.D9q3Uq-O.js` | Component | `CInputGroup` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CInputGroupText.jsx` | `components/CInputGroupText.BYZlH1O8.js` | Component | `CInputGroupText` | Approved | Validated (React 19 ref, no legacy API) |
 
 ---
 
@@ -222,3 +227,8 @@ vanilla/react_src/
 | `CFormControlWrapper.pQqvUaIe.js` | `d, f, p` | Component | 浮動標籤、輔助文字與控制項包裝器 | `CFormFloating, CFormText, CFormControlWrapper` | 高 (`form-floating`, `form-text`) |
 | `CFormInput.Bblz_U61.js` | `w, T` | State | 延遲變更事件緩存 | `changeEvent, setChangeEvent` | 高 (`useState()`, `setTimeout`) |
 | `CPasswordInput.BQ9L-0uV.js` | `E, D` | State | 密碼明文顯示切換狀態 | `isVisible, setIsVisible` | 高 (`type: isVisible ? 'text' : 'password'`) |
+| `CFormCheck.CQf6G0sM.js` | `f, p` | Component | 勾選按鈕與開關元件 | `CFormCheck, CFormSwitch` | 高 (`form-check`, `btn-check`, `form-switch`) |
+| `CFormCheck.CQf6G0sM.js` | `w` | Ref Hook | 半選狀態同步 Hook | `inputRef.current.indeterminate` | 高 (`useEffect(..., [indeterminate])`) |
+| `CFormRange.CKi1c99M.js` | `l` | Component | 滑桿範圍元件 | `CFormRange` | 高 (`form-range`) |
+| `CInputGroup.D9q3Uq-O.js` | `l` | Component | 輸入框群組容器 | `CInputGroup` | 高 (`input-group`, `input-group-${sizing}`) |
+| `CInputGroupText.BYZlH1O8.js` | `p` | Component | 輸入框群組文字標籤 | `CInputGroupText` | 高 (`input-group-text`) |
