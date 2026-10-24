@@ -38,6 +38,9 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 
-
+.agents
 .ai-handoff
 filetree.md
+react_dist
+vue_dist
+fetch
