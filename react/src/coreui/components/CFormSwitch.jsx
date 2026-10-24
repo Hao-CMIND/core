@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormLabel } from './CFormLabel.jsx'
 
 /**
@@ -49,17 +48,6 @@ export const CFormSwitch = ({
       )}
     </div>
   )
-}
-
-CFormSwitch.propTypes = {
-  className: PropTypes.string,
-  id: PropTypes.string,
-  invalid: PropTypes.bool,
-  label: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
-  reverse: PropTypes.bool,
-  size: PropTypes.oneOf(['lg', 'xl']),
-  type: PropTypes.oneOf(['checkbox', 'radio']),
-  valid: PropTypes.bool,
 }
 
 CFormSwitch.displayName = 'CFormSwitch'

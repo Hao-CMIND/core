@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
@@ -439,21 +438,5 @@ export const CRangeSlider = ({
   )
 }
 
-CRangeSlider.propTypes = {
-  ariaLabels: PropTypes.arrayOf(PropTypes.string.isRequired),
-  clickableLabels: PropTypes.bool,
-  disabled: PropTypes.bool,
-  distance: PropTypes.number,
-  labels: PropTypes.any,
-  max: PropTypes.number,
-  min: PropTypes.number,
-  name: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
-  step: PropTypes.number,
-  tooltips: PropTypes.bool,
-  tooltipsFormat: PropTypes.func,
-  track: PropTypes.oneOfType([PropTypes.bool, PropTypes.oneOf(['fill'])]),
-  value: PropTypes.oneOfType([PropTypes.array, PropTypes.number]),
-  vertical: PropTypes.bool,
-}
 
 CRangeSlider.displayName = 'CRangeSlider'

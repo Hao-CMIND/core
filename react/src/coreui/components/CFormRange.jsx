@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormLabel } from './CFormLabel.jsx'
 
 /**
@@ -24,11 +23,6 @@ export const CFormRange = ({
       />
     </>
   )
-}
-
-CFormRange.propTypes = {
-  className: PropTypes.string,
-  label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
 }
 
 CFormRange.displayName = 'CFormRange'
