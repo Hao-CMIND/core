@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CButtonToolbar component.
@@ -23,12 +22,6 @@ export const CButtonToolbar = ({
       {children}
     </div>
   )
-}
-
-CButtonToolbar.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  role: PropTypes.string,
 }
 
 CButtonToolbar.displayName = 'CButtonToolbar'

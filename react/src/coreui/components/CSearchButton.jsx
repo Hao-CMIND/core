@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 const MODIFIER_KEYS = new Set(['alt', 'ctrl', 'meta', 'shift'])
@@ -230,19 +229,6 @@ export const CSearchButton = ({
       </span>
     </button>
   )
-}
-
-CSearchButton.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
-  icon: PropTypes.node,
-  onClick: PropTypes.func,
-  onTrigger: PropTypes.func,
-  placeholder: PropTypes.node,
-  preventDefault: PropTypes.bool,
-  shortcut: PropTypes.string,
-  type: PropTypes.string,
 }
 
 CSearchButton.displayName = 'CSearchButton'
