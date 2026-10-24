@@ -40,9 +40,9 @@
 
 ## 基本原則
 
-- Git 分支：`react-dev`。
-- 只允許自動提交 `vanilla/react_src/` 內的異動。
-- 不得自動加入或提交 `vue/`、`react/`、`vanilla/react_dist/`。
+- Git 分支：`react-pages`。
+- 只允許自動提交 `react` 內的異動。
+- 不得自動加入或提交 `vue/`、`vanilla/`、`react/md/`。
 - 不得自動提交 `.ai-handoff/` 中的 Claude 工作紀錄。
 - 根據本次實際修改內容產生 Commit Summary 與 Commit Description。
 - Commit Summary 使用 Conventional Commits 格式。
