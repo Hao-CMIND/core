@@ -1,4 +1,4 @@
-import { createBrowserRouter, redirect } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import App from '@/App.jsx'
 import PagePlaceholder from '@/components/PagePlaceholder.jsx'
 
@@ -683,19 +683,25 @@ export const routes = [
   {
     path: '/',
     Component: App,
+    HydrateFallback: () => <div className="p-4 text-secondary">載入中...</div>,
+    hydrateFallbackElement: <div className="p-4 text-secondary">載入中...</div>,
     children: [
       {
         index: true,
-        loader: () => redirect('/react/accordion')
+        element: <Navigate to="/react/accordion" replace />
       },
       {
         path: 'react',
-        loader: () => redirect('/react/accordion')
+        element: <Navigate to="/react/accordion" replace />
+      },
+      {
+        path: 'react/',
+        element: <Navigate to="/react/accordion" replace />
       },
       ...docRoutes,
       {
         path: '*',
-        loader: () => redirect('/react/accordion')
+        element: <Navigate to="/react/accordion" replace />
       }
     ]
   }

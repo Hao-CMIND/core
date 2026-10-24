@@ -432,7 +432,7 @@ export function NavbarPage() {
                   </CNavLink>
                 </CNavItem>
               </CNavbarNav>
-              <CForm className="d-flex">
+              <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
                 <CFormInput type="search" className="me-2" placeholder={c[32]} />
                 <CButton type="submit" color="success" variant="outline">
                   {c[32]}
@@ -565,7 +565,7 @@ export function NavbarPage() {
           <CNavbar colorScheme="light" className="bg-light">
             <CContainer fluid>
               {f === 8 && <CNavbarBrand href="#">{c[24]}</CNavbarBrand>}
-              <CForm className="d-flex">
+              <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
                 <CFormInput type="search" className="me-2" placeholder={c[32]} />
                 <CButton type="submit" color="success" variant="outline">
                   {c[32]}
@@ -578,7 +578,7 @@ export function NavbarPage() {
 
       <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
         <CNavbar colorScheme="light" className="bg-light">
-          <CForm className="container-fluid">
+          <CForm className="container-fluid" onSubmit={(e) => e.preventDefault()}>
             <CInputGroup>
               <CInputGroupText id="basic-addon1">@</CInputGroupText>
               <CFormInput placeholder={c[38]} aria-label={c[38]} aria-describedby="basic-addon1" />
@@ -589,7 +589,7 @@ export function NavbarPage() {
 
       <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
         <CNavbar colorScheme="light" className="bg-light">
-          <CForm className="container-fluid justify-content-start">
+          <CForm className="container-fluid justify-content-start" onSubmit={(e) => e.preventDefault()}>
             <CButton type="button" color="success" variant="outline" className="me-2">
               {c[39]}
             </CButton>
@@ -652,7 +652,7 @@ export function NavbarPage() {
                       </CNavLink>
                     </CNavItem>
                   </CNavbarNav>
-                  <CForm className="d-flex">
+                  <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
                     <CFormInput type="search" className="me-2" placeholder={c[32]} />
                     <CButton type="submit" color={cs.btn} variant="outline">
                       {c[32]}
@@ -742,7 +742,7 @@ export function NavbarPage() {
                     </CNavItem>
                   ))}
                 </CNavbarNav>
-                <CForm className="d-flex">
+                <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
                   <CFormInput type="search" className="me-2" placeholder={c[32]} />
                   <CButton type="submit" color="success" variant="outline">
                     {c[32]}
@@ -829,7 +829,7 @@ export function NavbarPage() {
                       </CNavLink>
                     </CNavItem>
                   </CNavbarNav>
-                  <CForm className="d-flex">
+                  <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
                     <CFormInput type="search" className="me-2" placeholder={c[32]} />
                     <CButton type="submit" color="success" variant="outline">
                       {' '}
