@@ -175,3 +175,16 @@ export { CTab } from './components/CTab.jsx'
 export { CTabPanel } from './components/CTabPanel.jsx'
 export { CTabContent } from './components/CTabContent.jsx'
 export { CTabPane } from './components/CTabPane.jsx'
+
+// Phase 6: Sidebar & Header Suite
+export { CSidebar } from './components/CSidebar.jsx'
+export { CSidebarNav } from './components/CSidebarNav.jsx'
+export { CSidebarBrand } from './components/CSidebarBrand.jsx'
+export { CSidebarHeader } from './components/CSidebarHeader.jsx'
+export { CSidebarFooter } from './components/CSidebarFooter.jsx'
+export { CSidebarToggler } from './components/CSidebarToggler.jsx'
+export { CHeader } from './components/CHeader.jsx'
+export { CHeaderBrand } from './components/CHeaderBrand.jsx'
+export { CHeaderNav } from './components/CHeaderNav.jsx'
+export { CHeaderToggler } from './components/CHeaderToggler.jsx'
+

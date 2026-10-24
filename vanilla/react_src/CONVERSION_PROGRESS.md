@@ -74,6 +74,7 @@ vanilla/react_src/
 | :--- | :--- | :--- | :--- | :--- |
 | `vanilla/react_src/index.js` | Entry Point | 統一匯出入口。聚合各 Phase 還原之元件、Hooks 與 Utilities，提供外部統一引用標準 API。 | 全部還原檔案 | 自行架構設計編寫，非單一 dist chunk 還原 |
 | `vanilla/react_src/CONVERSION_PROGRESS.md` | Documentation | 專案進度追蹤、符號映射、自建檔案登錄與跨 Subagent 上下文交接文件。 | 全專案 | 自行維護之工作日誌 |
+| `vanilla/react_src/components/CSidebarToggler.jsx` | Component | 側邊欄折疊切換按鈕。因 dist 未獨立分塊，參照 `vue/src/coreui/components/CSidebarToggler.vue` 規範建立。 | `CSidebar` | 依 Vue 原始碼規範自行建立之 React 19 JSX 元件 |
 
 ---
 
@@ -251,6 +252,16 @@ vanilla/react_src/
 | `components/CTabPanel.jsx` | `components/CTabs.Bo_m8KSL.js` | Component | `CTabPanel` | Approved | Committed (SHA: `1c21d35`) |
 | `components/CTabContent.jsx` | `components/CTabContent.DJopzIvh.js` | Component | `CTabContent` | Approved | Committed (SHA: `1c21d35`) |
 | `components/CTabPane.jsx` | `components/CTabPane.BPVT_0Tb.js` | Component | `CTabPane` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CSidebar.jsx` | `components/CSidebarNav.4oF3okMU.js` | Component | `CSidebar` | Approved | Validated (React 19 ref, Mobile backdrop portal) |
+| `components/CSidebarNav.jsx` | `components/CSidebarNav.4oF3okMU.js` | Component | `CSidebarNav` | Approved | Validated (React 19 ref, CNavContext) |
+| `components/CSidebarBrand.jsx` | `components/CSidebarHeader.Dk5LvUNO.js` | Component | `CSidebarBrand` | Approved | Validated (React 19 ref) |
+| `components/CSidebarHeader.jsx` | `components/CSidebarHeader.Dk5LvUNO.js` | Component | `CSidebarHeader` | Approved | Validated (React 19 ref) |
+| `components/CSidebarFooter.jsx` | `components/CSidebarFooter.BP7uK1IN.js` | Component | `CSidebarFooter` | Approved | Validated (React 19 ref) |
+| `components/CSidebarToggler.jsx` | `vue/src/coreui/components/CSidebarToggler.vue` | Component | `CSidebarToggler` | Approved | Validated (React 19 ref, Self-Authored) |
+| `components/CHeader.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeader` | Approved | Validated (React 19 ref, Container wrapper) |
+| `components/CHeaderBrand.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderBrand` | Approved | Validated (React 19 ref) |
+| `components/CHeaderNav.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderNav` | Approved | Validated (React 19 ref) |
+| `components/CHeaderToggler.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderToggler` | Approved | Validated (React 19 ref, Default icon) |
 
 ---
 
@@ -322,3 +333,8 @@ vanilla/react_src/
 | `CTabs.Bo_m8KSL.js` | `_, g, m, h, f` | Component & Context | 頁籤頂層容器、清單、單個頁籤按鈕、面版與狀態 Context | `CTabs, CTabList, CTab, CTabPanel, CTabsContext` | 高 (`tabs`, `nav`, `nav-link`, `tab-pane`, `ArrowDown`, `Home`, `End`) |
 | `CTabContent.DJopzIvh.js` | `l` | Component | 頁籤內容外層包裝器 | `CTabContent` | 高 (`tab-content`) |
 | `CTabPane.BPVT_0Tb.js` | `d` | Component | 獨立頁籤內容面板 | `CTabPane` | 高 (`tab-pane`, `Transition`) |
+| `CSidebarNav.4oF3okMU.js` | `g, _, h, P, F, I, L, R, z` | Component & Helpers | 側邊欄頂層容器、導航清單、行動裝置偵測與點擊/尺寸監聽 | `CSidebar, CSidebarNav, isMobile, setVisibility, hideSidebar, handleResize, handleKeyUp, handleMouseUp, handleElementMouseUp` | 高 (`sidebar`, `sidebar-backdrop`, `--cui-is-mobile`, `createPortal`) |
+| `CSidebarHeader.Dk5LvUNO.js` | `l, u` | Component | 側邊欄品牌與標頭容器 | `CSidebarBrand, CSidebarHeader` | 高 (`sidebar-brand`, `sidebar-header`) |
+| `CSidebarFooter.BP7uK1IN.js` | `l` | Component | 側邊欄頁尾容器 | `CSidebarFooter` | 高 (`sidebar-footer`) |
+| `BasicUsageExample.Bsmt8Xg8.js` | `x, S, C, w` | Component | 頁首標頭、品牌、導航與切換按鈕 | `CHeader, CHeaderBrand, CHeaderNav, CHeaderToggler` | 高 (`header`, `header-brand`, `header-nav`, `header-toggler`, `container`) |
+
