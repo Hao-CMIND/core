@@ -1,6 +1,5 @@
 import React, { useContext, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { COneTimePasswordContext } from './COneTimePassword.jsx'
 
 /**

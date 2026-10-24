@@ -5,8 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { usePopper } from '../hooks/usePopper.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
