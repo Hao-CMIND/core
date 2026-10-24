@@ -198,11 +198,22 @@ vanilla/react_src/
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `components/CAlert.jsx` | `components/CAlert.DY4dg4hg.js` | Component | `CAlert` | Approved | Committed (SHA: `de04f7d`) |
-| `components/CAlertHeading.jsx` | `example/AlertAdditionalContentExample.rHsacSi-.js` | Component | `CAlertHeading` | Approved | Committed (SHA: `de04f7d`) |
-| `components/CAlertLink.jsx` | `example/AlertLinkColorExample.BeKOqJH-.js` | Component | `CAlertLink` | Approved | Committed (SHA: `de04f7d`) |
-| `components/CBackdrop.jsx` | `components/CBackdrop.B77_rPA0.js` | Component | `CBackdrop` | Approved | Committed (SHA: `de04f7d`) |
-| `components/CCollapse.jsx` | `components/CCollapse.mhvEPJkl.js` | Component | `CCollapse` | Approved | Committed (SHA: `de04f7d`) |
+| `components/CAlert.jsx` | `components/CAlert.DY4dg4hg.js` | Component | `CAlert` | Approved | Committed (SHA: `ffdc5a2`) |
+| `components/CAlertHeading.jsx` | `example/AlertAdditionalContentExample.rHsacSi-.js` | Component | `CAlertHeading` | Approved | Committed (SHA: `ffdc5a2`) |
+| `components/CAlertLink.jsx` | `example/AlertLinkColorExample.BeKOqJH-.js` | Component | `CAlertLink` | Approved | Committed (SHA: `ffdc5a2`) |
+| `components/CBackdrop.jsx` | `components/CBackdrop.B77_rPA0.js` | Component | `CBackdrop` | Approved | Committed (SHA: `ffdc5a2`) |
+| `components/CCollapse.jsx` | `components/CCollapse.mhvEPJkl.js` | Component | `CCollapse` | Approved | Committed (SHA: `ffdc5a2`) |
+| `components/CModal.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModal, CModalContext` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalHeader.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModalHeader` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalTitle.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModalTitle` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalBody.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModalBody` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalFooter.jsx` | `components/CModalFooter.CdoKtxCb.js` | Component | `CModalFooter` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalDialog.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModalDialog` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/CModalContent.jsx` | `components/CModalTitle.xKFy34vr.js` | Component | `CModalContent` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/COffcanvas.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvas` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/COffcanvasHeader.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasHeader` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/COffcanvasTitle.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasTitle` | Approved | Committed (SHA: `b8e6b74`) |
+| `components/COffcanvasBody.jsx` | `components/COffcanvasTitle.C3AEmuRl.js` | Component | `COffcanvasBody` | Approved | Committed (SHA: `b8e6b74`) |
 
 ---
 
@@ -254,3 +265,6 @@ vanilla/react_src/
 | `AlertLinkColorExample.BeKOqJH-.js` | `d` | Component | 警告連結元件 | `CAlertLink` | 高 (`alert-link`, `CLink`) |
 | `CBackdrop.B77_rPA0.js` | `d` | Component | 背景遮罩元件 | `CBackdrop` | 高 (`modal-backdrop`, `fade show`) |
 | `CCollapse.mhvEPJkl.js` | `S` | Component | 摺疊展開容器 | `CCollapse` | 高 (`collapsing`, `collapse show`, `scrollHeight`) |
+| `CModalTitle.xKFy34vr.js` | `v, b, y, x, _, h, g` | Component & Context | 對話框主體、標頭、標題、內容、對話容器與狀態傳遞 | `CModal, CModalHeader, CModalBody, CModalTitle, CModalDialog, CModalContent, CModalContext` | 高 (`modal`, `modal-dialog`, `modal-content`, `modal-open`, `Escape`) |
+| `CModalFooter.CdoKtxCb.js` | `l` | Component | 對話框頁尾元件 | `CModalFooter` | 高 (`modal-footer`) |
+| `COffcanvasTitle.C3AEmuRl.js` | `m, g, h, _` | Component | 側邊抽屜容器、標頭、內容、標題元件 | `COffcanvas, COffcanvasHeader, COffcanvasBody, COffcanvasTitle` | 高 (`offcanvas`, `offcanvas-${placement}`, `showing`, `show hiding`) |
