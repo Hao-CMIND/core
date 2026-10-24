@@ -81,7 +81,7 @@ vanilla/react_src/
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
-- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已提交；Subagent 2: Nav Suite 驗證通過待提交)
+- **Phase 3：按鈕體系與導航佈局元件** — `In Progress` (Subagent 1: Button Suite 已提交；Subagent 2: Nav Suite 已提交；Subagent 3: Navbar Suite 驗證通過待提交)
 - **Phase 4：表單控制項與表單驗證體系** — `Pending`
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
@@ -150,11 +150,16 @@ vanilla/react_src/
 | `components/CButtonToolbar.jsx` | `components/CButtonToolbar.OmJmFQvj.js` | Component | `CButtonToolbar` | Approved | Committed (SHA: `cab4ed5`) |
 | `components/CLoadingButton.jsx` | `components/CLoadingButton.Bzw-WPXZ.js` | Component | `CLoadingButton` | Approved | Committed (SHA: `cab4ed5`) |
 | `components/CSearchButton.jsx` | `components/CSearchButton.Id_G70MX.js` | Component | `CSearchButton` | Approved | Committed (SHA: `cab4ed5`) |
-| `components/CNav.jsx` | `components/CNav.CPhn2C_U.js` | Component | `CNav` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavItem.jsx` | `components/CNavItem.CKW98Jbl.js` | Component | `CNavItem` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavLink.jsx` | `components/CNavLink.Cch1nq_8.js` | Component | `CNavLink, CNavContext` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavTitle.jsx` | `components/CNavTitle.C4FjUTO2.js` | Component | `CNavTitle` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CNavGroup.jsx` | `components/CNavGroup.Bff28tiK.js` | Component | `CNavGroup` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNav.jsx` | `components/CNav.CPhn2C_U.js` | Component | `CNav` | Approved | Committed (SHA: `4863feb`) |
+| `components/CNavItem.jsx` | `components/CNavItem.CKW98Jbl.js` | Component | `CNavItem` | Approved | Committed (SHA: `4863feb`) |
+| `components/CNavLink.jsx` | `components/CNavLink.Cch1nq_8.js` | Component | `CNavLink, CNavContext` | Approved | Committed (SHA: `4863feb`) |
+| `components/CNavTitle.jsx` | `components/CNavTitle.C4FjUTO2.js` | Component | `CNavTitle` | Approved | Committed (SHA: `4863feb`) |
+| `components/CNavGroup.jsx` | `components/CNavGroup.Bff28tiK.js` | Component | `CNavGroup` | Approved | Committed (SHA: `4863feb`) |
+| `components/CNavbar.jsx` | `components/CNavbar.3D1InORj.js` | Component | `CNavbar` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavbarBrand.jsx` | `components/CNavbarBrand.B8rFtILx.js` | Component | `CNavbarBrand` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavbarNav.jsx` | `components/CNavbarNav.V9Rbvzuj.js` | Component | `CNavbarNav` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavbarToggler.jsx` | `components/CNavbarToggler.B75P1iEU.js` | Component | `CNavbarToggler` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CNavbarText.jsx` | `components/NavbarText.C8Chvz15.js` | Component | `CNavbarText` | Approved | Validated (React 19 ref, no legacy API) |
 
 ---
 
@@ -182,3 +187,6 @@ vanilla/react_src/
 | `CNavGroup.Bff28tiK.js` | `m` | Hook | 群組唯一識別碼 | `id = useId()` | 高 (`activeId === id`) |
 | `CNavGroup.Bff28tiK.js` | `_` | State | 展開動畫高度 (px) | `height, setHeight` | 高 (`scrollHeight`, `auto`, `0`) |
 | `CNavGroup.Bff28tiK.js` | `F` | Map | 轉場狀態樣式表 | `transitionStyles` | 高 (`entering`, `entered`, `exiting`, `exited`) |
+| `CNavbar.3D1InORj.js` | `i, a, o` | Props | 主題配置與容器/展開屬性 | `colorScheme, container, expand` | 高 (`data-coreui-theme`, `container-${a}`, `navbar-expand-${o}`) |
+| `CNavbarBrand.B8rFtILx.js` | `a` | Variable | 多型標籤判斷 | `Component = as ?? (rest.href ? 'a' : 'span')` | 高 |
+| `NavbarText.C8Chvz15.js` | `d` | Component | 導航文字元件實體 | `CNavbarText` | 高 (`navbar-text`) |

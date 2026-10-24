@@ -68,3 +68,10 @@ export { CNavItem } from './components/CNavItem.jsx'
 export { CNavLink, CNavContext } from './components/CNavLink.jsx'
 export { CNavTitle } from './components/CNavTitle.jsx'
 export { CNavGroup } from './components/CNavGroup.jsx'
+
+// Phase 3: Navbar Suite
+export { CNavbar } from './components/CNavbar.jsx'
+export { CNavbarBrand } from './components/CNavbarBrand.jsx'
+export { CNavbarNav } from './components/CNavbarNav.jsx'
+export { CNavbarToggler } from './components/CNavbarToggler.jsx'
+export { CNavbarText } from './components/CNavbarText.jsx'
