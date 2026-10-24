@@ -242,6 +242,15 @@ vanilla/react_src/
 | `components/CCarousel.jsx` | `components/CCarouselItem.DlQ5Fttm.js` | Component | `CCarousel, CCarouselContext` | Approved | Committed (SHA: `c31e302`) |
 | `components/CCarouselItem.jsx` | `components/CCarouselItem.DlQ5Fttm.js` | Component | `CCarouselItem` | Approved | Committed (SHA: `c31e302`) |
 | `components/CCarouselCaption.jsx` | `components/CCarouselCaption.BGPh7twQ.js` | Component | `CCarouselCaption` | Approved | Committed (SHA: `c31e302`) |
+| `components/CProgress.jsx` | `components/CProgress.amGenii2.js` | Component | `CProgress, CProgressContext` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CProgressBar.jsx` | `components/CProgress.amGenii2.js` | Component | `CProgressBar` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CProgressStacked.jsx` | `components/CProgress.amGenii2.js` | Component | `CProgressStacked` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTabs.jsx` | `components/CTabs.Bo_m8KSL.js` | Component | `CTabs, CTabsContext` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTabList.jsx` | `components/CTabs.Bo_m8KSL.js` | Component | `CTabList` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTab.jsx` | `components/CTabs.Bo_m8KSL.js` | Component | `CTab` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTabPanel.jsx` | `components/CTabs.Bo_m8KSL.js` | Component | `CTabPanel` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTabContent.jsx` | `components/CTabContent.DJopzIvh.js` | Component | `CTabContent` | Approved | Committed (SHA: `1c21d35`) |
+| `components/CTabPane.jsx` | `components/CTabPane.BPVT_0Tb.js` | Component | `CTabPane` | Approved | Committed (SHA: `1c21d35`) |
 
 ---
 
@@ -309,3 +318,7 @@ vanilla/react_src/
 | `CAccordionItem.CgzF7bcc.js` | `d, g, h, m, p, l, f` | Component & Context | 手風琴容器、項目、標頭、按鈕、主體與狀態 Context | `CAccordion, CAccordionItem, CAccordionHeader, CAccordionButton, CAccordionBody, CAccordionContext, CAccordionItemContext` | 高 (`accordion`, `accordion-item`, `accordion-button`, `accordion-body`, `accordion-collapse`) |
 | `CCarouselItem.DlQ5Fttm.js` | `v, y, g, f` | Component & Helper | 輪播容器、輪播項目、Context 與觸控滑動處理器 | `CCarousel, CCarouselItem, CCarouselContext, Swipe` | 高 (`carousel slide`, `carousel-item`, `carousel-indicators`, `pointer-event`) |
 | `CCarouselCaption.BGPh7twQ.js` | `l` | Component | 輪播標題說明元件 | `CCarouselCaption` | 高 (`carousel-caption`) |
+| `CProgress.amGenii2.js` | `p, f, u` | Component & Context | 進度條外層、內部進度條與堆疊狀態 Context | `CProgress, CProgressBar, CProgressContext` | 高 (`progress`, `progress-bar`, `progress-stacked`, `progress-thin`) |
+| `CTabs.Bo_m8KSL.js` | `_, g, m, h, f` | Component & Context | 頁籤頂層容器、清單、單個頁籤按鈕、面版與狀態 Context | `CTabs, CTabList, CTab, CTabPanel, CTabsContext` | 高 (`tabs`, `nav`, `nav-link`, `tab-pane`, `ArrowDown`, `Home`, `End`) |
+| `CTabContent.DJopzIvh.js` | `l` | Component | 頁籤內容外層包裝器 | `CTabContent` | 高 (`tab-content`) |
+| `CTabPane.BPVT_0Tb.js` | `d` | Component | 獨立頁籤內容面板 | `CTabPane` | 高 (`tab-pane`, `Transition`) |
