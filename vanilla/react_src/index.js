@@ -194,4 +194,11 @@ export { CChip } from './components/CChip.jsx'
 export { CChipSet } from './components/CChipSet.jsx'
 export { CChipInput } from './components/CChipInput.jsx'
 
+// Phase 6: Interactive Leaf Controls
+export { CRating } from './components/CRating.jsx'
+export { CStepper } from './components/CStepper.jsx'
+export { CElementCover } from './components/CElementCover.jsx'
+export { CVirtualScroller } from './components/CVirtualScroller.jsx'
+
+
 

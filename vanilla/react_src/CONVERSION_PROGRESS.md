@@ -85,7 +85,7 @@ vanilla/react_src/
 - **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
 - **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
 - **Phase 5：浮層、轉場與彈出對話框** — `Committed` (SHA: `2579166f27f8a7e0cbbceec1f311394f4b9d031c`)
-- **Phase 6：複合互動控制項** — `In Progress` (Subagent 1 驗證通過待提交)
+- **Phase 6：複合互動控制項** — `Committed`
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
 
@@ -266,6 +266,10 @@ vanilla/react_src/
 | `components/CChip.jsx` | `components/CChip.BddoQ1NV.js` | Component | `CChip` | Approved | Validated (React 19 ref, 支援 Context 與獨立選取/刪除) |
 | `components/CChipSet.jsx` | `components/CChipSet.CdGH35lM.js` | Component | `CChipSet` | Approved | Validated (React 19 ref, 鍵盤導航與晶片渲染) |
 | `components/CChipInput.jsx` | `components/CChipInput.BCH_8GiD.js` | Component | `CChipInput` | Approved | Validated (React 19 ref, 標籤輸入、分隔符解析、貼上與焦點管理) |
+| `components/CRating.jsx` | `components/CRating.DvLre4yu.js` | Component | `CRating` | Approved | Validated (React 19 ref, 評分控制項、懸停高亮、精確小數步進與清除支援) |
+| `components/CStepper.jsx` | `components/CStepper.D_F6CRBF.js` | Component | `CStepper` | Approved | Validated (React 19 ref, 步驟條、表單驗證聯動、折疊切換與命令式控制柄) |
+| `components/CElementCover.jsx` | `components/CElementCover.DqRklI-d.js` | Component | `CElementCover` | Approved | Validated (React 19 ref, 元素覆蓋遮罩、載入指示器與動態邊界運算) |
+| `components/CVirtualScroller.jsx` | `components/CVirtualScroller.xwbJI4AQ.js` | Component | `CVirtualScroller` | Approved | Validated (React 19 ref, 零 cloneElement 虛擬滾動視圖與動態高度測量) |
 
 ---
 
@@ -345,5 +349,10 @@ vanilla/react_src/
 | `CChip.BddoQ1NV.js` | `d, A, j, M, N, P, I, L, R, z, B, V, H, U` | Component & Handlers | 晶片標籤本體、可選取/可過濾/可移除切換與鍵盤事件 | `CChip, isSelectableOrFilter, chipRef, forkedRef, isControlled, internalSelected, effectiveSelected, isFocusable, triggerSelectedChange, toggleSelect, handleRemove, handleRemoveClick, handleClick, handleKeyDown` | 高 (`chip`, `chip-check`, `chip-remove`, `chip-clickable`, `aria-selected`) |
 | `CChipSet.CdGH35lM.js` | `f, d, E, D, O` | Component | 晶片集合外層容器、非受控狀態同步 | `CChipSet, getChipValue, isUncontrolledChips, internalChips, setInternalChips` | 高 (`chip-set`, `renderChipsFromData`, `selectionMode`) |
 | `CChipInput.BCH_8GiD.js` | `h, f, p, m, F, I, L, R, z, B, V, J, Y, X, Z, Q, $, ee, te, ne, re, ie, ae` | Component & Logic | 晶片標籤輸入框、貼上/按鍵/失焦/分隔符建立與焦點返回 | `CChipInput, resolveChipClassName, normalizeValues, extractValuesFromChildren, isControlled, internalChips, setInternalChips, inputValue, setInputValue, inputRef, chipList, triggerChange, canAddMore, addChip, removeChip, commitInput, focusLastChip, handleInputKeyDown, handleInputChange, handlePaste, handleBlur, handleRootKeyDown, handleRootClick` | 高 (`chip-input`, `chip-input-field`, `chip-input-label`, `separator`) |
+| `CRating.DvLre4yu.js` | `d, u, S, C, w, T, E, D, O, k, A, j, M, N, P, F` | Component & Logic | 評分元件、工具提示包裝器、清除/懸停/值變更狀態 | `CRating, TooltipWrapper, cleared, setCleared, currentValue, setCurrentValue, hoverValue, setHoverValue, lastHoverValue, setLastHoverValue, generatedId, inputName, handleHover, handleMouseLeave, handleChange, handleClick` | 高 (`rating`, `rating-item`, `rating-item-label`, `radiogroup`) |
+| `CStepper.D_F6CRBF.js` | `d, x, S, C, w, T, E, D, O, k, A, j, M, N, P, F, I, L, R, z, B, V, H, U` | Component & Logic | 步驟條元件、步驟驗證、方向鍵巡訪、面板展開與命令式控制柄 | `CStepper, rootRef, stepsListRef, buttonRefs, generatedId, isControlledByNumber, isControlledByIndex, isControlled, getInitialIndex, getControlledIndex, activeIndex, setActiveIndex, isFinished, setIsFinished, currentStep, validateStep, navigateToStep, handleStepClick, handleNext, handlePrev, handleFinish, handleReset, handleKeyDown, isVertical` | 高 (`stepper`, `stepper-vertical`, `stepper-step-button`, `useImperativeHandle`) |
+| `CElementCover.DqRklI-d.js` | `d, f, p, m, h, g, _` | Component & Logic | 元素遮罩容器、邊界位置計算與樣式對齊 | `CElementCover, elementRef, forkedRef, offsets, setOffsets, calculateOffsets, className, style` | 高 (`position: absolute`, `parentElement`, `getBoundingClientRect`) |
+| `CVirtualScroller.xwbJI4AQ.js` | `u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D` | Component & Logic | 虛擬滾動視圖、高度計算與滾動位置計算 | `CVirtualScroller, rootRef, contentRef, forkedRef, overscan, setOverscan, firstVisibleIndex, setFirstVisibleIndex, itemHeight, setItemHeight, itemCount, setItemCount, paddingTop, setPaddingTop, containerHeight, setContainerHeight, totalHeight, setTotalHeight, handleScroll` | 高 (`virtual-scroller`, `virtual-scroller-content`, `virtual-scroller-item-preload`, `scrollTop`) |
+
 
 
