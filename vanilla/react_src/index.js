@@ -136,3 +136,7 @@ export { CToastBody } from './components/CToastBody.jsx'
 export { CToastClose } from './components/CToastClose.jsx'
 export { CToastHeader } from './components/CToastHeader.jsx'
 export { CToaster } from './components/CToaster.jsx'
+
+// Phase 5: Tooltip & Popover Suite
+export { CTooltip } from './components/CTooltip.jsx'
+export { CPopover } from './components/CPopover.jsx'

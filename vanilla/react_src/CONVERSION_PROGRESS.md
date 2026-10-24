@@ -219,6 +219,8 @@ vanilla/react_src/
 | `components/CToastBody.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastBody` | Approved | Committed (SHA: `28ec576`) |
 | `components/CToastClose.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastClose` | Approved | Committed (SHA: `28ec576`) |
 | `components/CToaster.jsx` | `components/CToaster.BWIgLDMk.js` | Component | `CToaster` | Approved | Committed (SHA: `28ec576`) |
+| `components/CTooltip.jsx` | `components/CTooltip.D0LgLVrE.js` | Component | `CTooltip` | Approved | Committed (SHA: `9bf54ee`) |
+| `components/CPopover.jsx` | `components/CPopover.SNz1F5vb.js` | Component | `CPopover` | Approved | Committed (SHA: `9bf54ee`) |
 
 ---
 
@@ -276,3 +278,5 @@ vanilla/react_src/
 | `CToastClose.CIDA6BBd.js` | `m, h, g, f` | Component & Context | 快顯通知容器、主體、關閉按鈕與狀態傳遞 | `CToast, CToastBody, CToastClose, CToastContext` | 高 (`toast`, `toast-body`, `autohide`, `delay`) |
 | `CToastHeader.BOpYW5sT.js` | `u` | Component | 快顯通知標頭元件 | `CToastHeader` | 高 (`toast-header`, `closeButton`) |
 | `CToaster.BWIgLDMk.js` | `u` | Component | 快顯通知浮層容器 | `CToaster` | 高 (`toaster toast-container`, `placement`, `portal`) |
+| `CTooltip.D0LgLVrE.js` | `g` | Component | 工具提示元件 | `CTooltip` | 高 (`bs-tooltip-auto`, `tooltip-arrow`, `tooltip-inner`, `usePopper`) |
+| `CPopover.SNz1F5vb.js` | `g` | Component | 氣泡框元件 | `CPopover` | 高 (`bs-popover-auto`, `popover-arrow`, `popover-header`, `popover-body`, `usePopper`) |
