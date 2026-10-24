@@ -83,3 +83,12 @@ export { CPagination } from './components/CPagination.jsx'
 export { CPaginationItem } from './components/CPaginationItem.jsx'
 export { CSmartPagination } from './components/CSmartPagination.jsx'
 export { CFooter } from './components/CFooter.jsx'
+
+// Phase 4: Form Base & Validation Primitives
+export { CForm } from './components/CForm.jsx'
+export { CFormLabel } from './components/CFormLabel.jsx'
+export { CFormFeedback } from './components/CFormFeedback.jsx'
+export { CFormControlValidation } from './components/CFormControlValidation.jsx'
+export { CFormFloating } from './components/CFormFloating.jsx'
+export { CFormText } from './components/CFormText.jsx'
+export { CFormControlWrapper } from './components/CFormControlWrapper.jsx'

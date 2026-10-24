@@ -81,8 +81,8 @@ vanilla/react_src/
 
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
-- **Phase 3：按鈕體系與導航佈局元件** — `Committed` (Subagent 1~4 全數完成)
-- **Phase 4：表單控制項與表單驗證體系** — `Pending`
+- **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
+- **Phase 4：表單控制項與表單驗證體系** — `In Progress` (Subagent 1: Form Base & Validation Primitives 驗證通過待提交)
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
@@ -123,7 +123,7 @@ vanilla/react_src/
 | `components/CBadge.jsx` | `components/CBadge.ZXIumMHH.js` | Component | `CBadge` | Approved | Validated (React 19 ref) |
 | `components/CSpinner.jsx` | `components/CSpinner.DwUkKZ_P.js` | Component | `CSpinner` | Approved | Validated (React 19 ref) |
 | `components/CCloseButton.jsx` | `components/CCloseButton.ctPUBqUn.js` | Component | `CCloseButton` | Approved | Validated (React 19 ref) |
-| `components/CPlaceholder.jsx` | `components/CPlaceholder.CIkz8rHP.js` | Component | `CPlaceholder` | Approved | Validated (React 19 ref) |
+| `components/CPlaceholder.jsx` | `components/CIkz8rHP.js` | Component | `CPlaceholder` | Approved | Validated (React 19 ref) |
 | `components/CCard.jsx` | `components/CCard.DC0y5A4p.js` | Component | `CCard` | Approved | Validated (React 19 ref) |
 | `components/CCardBody.jsx` | `components/CCardBody.CB2IpoHT.js` | Component | `CCardBody` | Approved | Validated (React 19 ref) |
 | `components/CCardHeader.jsx` | `components/CCardHeader.9e04e9Hu.js` | Component | `CCardHeader` | Approved | Validated (React 19 ref) |
@@ -160,16 +160,30 @@ vanilla/react_src/
 | `components/CNavbarNav.jsx` | `components/CNavbarNav.V9Rbvzuj.js` | Component | `CNavbarNav` | Approved | Committed (SHA: `ac93689`) |
 | `components/CNavbarToggler.jsx` | `components/CNavbarToggler.B75P1iEU.js` | Component | `CNavbarToggler` | Approved | Committed (SHA: `ac93689`) |
 | `components/CNavbarText.jsx` | `components/NavbarText.C8Chvz15.js` | Component | `CNavbarText` | Approved | Committed (SHA: `ac93689`) |
-| `components/CListGroup.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroup` | Approved | Committed (SHA: `6f92782`) |
-| `components/CListGroupItem.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroupItem` | Approved | Committed (SHA: `6f92782`) |
-| `components/CPagination.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPagination` | Approved | Committed (SHA: `6f92782`) |
-| `components/CPaginationItem.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPaginationItem` | Approved | Committed (SHA: `6f92782`) |
-| `components/CSmartPagination.jsx` | `components/CSmartPagination.DTKpCsrV.js` | Component | `CSmartPagination` | Approved | Committed (SHA: `6f92782`) |
-| `components/CFooter.jsx` | `example/FooterExample.DlCvN_ES.js` | Component | `CFooter` | Approved | Committed (SHA: `6f92782`) |
+| `components/CListGroup.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroup` | Approved | Committed (SHA: `5703b11`) |
+| `components/CListGroupItem.jsx` | `components/CListGroupItem.Jl9ITqrU.js` | Component | `CListGroupItem` | Approved | Committed (SHA: `5703b11`) |
+| `components/CPagination.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPagination` | Approved | Committed (SHA: `5703b11`) |
+| `components/CPaginationItem.jsx` | `components/CPaginationItem.jPbBOX1Q.js` | Component | `CPaginationItem` | Approved | Committed (SHA: `5703b11`) |
+| `components/CSmartPagination.jsx` | `components/CSmartPagination.DTKpCsrV.js` | Component | `CSmartPagination` | Approved | Committed (SHA: `5703b11`) |
+| `components/CFooter.jsx` | `example/FooterExample.DlCvN_ES.js` | Component | `CFooter` | Approved | Committed (SHA: `5703b11`) |
 
 ---
 
-## 九、壓縮符號映射表（Minified Symbol Mapping Table）
+## 九、Phase 4 完成清單（Form Controls & Validation Suite）
+
+| 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `components/CForm.jsx` | `components/CForm.Cv1urPqK.js` | Component | `CForm` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormLabel.jsx` | `components/CFormLabel.CaqS_b_Q.js` | Component | `CFormLabel` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormFeedback.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormFeedback` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormControlValidation.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormControlValidation` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormFloating.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormFloating` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormText.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormText` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormControlWrapper.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormControlWrapper` | Approved | Validated (React 19 ref, no legacy API) |
+
+---
+
+## 十、壓縮符號映射表（Minified Symbol Mapping Table）
 
 | Source Chunk | 原始符號 | 作用域 (Scope) | 實際語意 (Meaning) | 還原後命名 (Renamed) | 證據與信心度 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -200,3 +214,5 @@ vanilla/react_src/
 | `CPaginationItem.jPbBOX1Q.js` | `u, d` | Component | 分頁與分頁項目元件 | `CPagination, CPaginationItem` | 高 (`pagination`, `page-item`, `page-link`) |
 | `CSmartPagination.DTKpCsrV.js` | `x, S, C, w, T` | Variable | 分頁縮略點 (dots) 與頁數邊界運算 | `hasDots, leftOffset, rightOffset, showStartDots, showEndDots` | 高 (`limit > 4`, `activePage > S + 1`) |
 | `FooterExample.DlCvN_ES.js` | `u` | Component | 頁尾元件實體 | `CFooter` | 高 (`footer`, `footer-${position}`) |
+| `CFormControlValidation.DUz18StW.js` | `l, u` | Component | 表單驗證提示與回饋邏輯 | `CFormFeedback, CFormControlValidation` | 高 (`invalid-feedback`, `valid-feedback`) |
+| `CFormControlWrapper.pQqvUaIe.js` | `d, f, p` | Component | 浮動標籤、輔助文字與控制項包裝器 | `CFormFloating, CFormText, CFormControlWrapper` | 高 (`form-floating`, `form-text`) |
