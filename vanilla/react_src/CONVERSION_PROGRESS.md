@@ -83,7 +83,7 @@ vanilla/react_src/
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
 - **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
 - **Phase 4：表單控制項與表單驗證體系** — `Committed` (SHA: `3c8ae53f63c84e0ab3c4bcc2526828f6193c0898`)
-- **Phase 5：浮層、轉場與彈出對話框** — `In Progress` (Subagent 1 驗證通過待提交)
+- **Phase 5：浮層、轉場與彈出對話框** — `Committed` (Subagent 1~5 全數完成)
 - **Phase 6：複合互動控制項** — `Pending`
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
 - **Phase 8：全域公共 API 整合、相容性驗證與交付報告** — `Pending`
@@ -219,8 +219,14 @@ vanilla/react_src/
 | `components/CToastBody.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastBody` | Approved | Committed (SHA: `28ec576`) |
 | `components/CToastClose.jsx` | `components/CToastClose.CIDA6BBd.js` | Component | `CToastClose` | Approved | Committed (SHA: `28ec576`) |
 | `components/CToaster.jsx` | `components/CToaster.BWIgLDMk.js` | Component | `CToaster` | Approved | Committed (SHA: `28ec576`) |
-| `components/CTooltip.jsx` | `components/CTooltip.D0LgLVrE.js` | Component | `CTooltip` | Approved | Committed (SHA: `9bf54ee`) |
-| `components/CPopover.jsx` | `components/CPopover.SNz1F5vb.js` | Component | `CPopover` | Approved | Committed (SHA: `9bf54ee`) |
+| `components/CTooltip.jsx` | `components/CTooltip.D0LgLVrE.js` | Component | `CTooltip` | Approved | Committed (SHA: `8af0897`) |
+| `components/CPopover.jsx` | `components/CPopover.SNz1F5vb.js` | Component | `CPopover` | Approved | Committed (SHA: `8af0897`) |
+| `components/CDropdown.jsx` | `components/CDropdownToggle.CxCqp8yW.js` | Component | `CDropdown` | Approved | Committed (SHA: `c84975e`) |
+| `components/CDropdownToggle.jsx` | `components/CDropdownToggle.CxCqp8yW.js` | Component | `CDropdownToggle` | Approved | Committed (SHA: `c84975e`) |
+| `components/CDropdownMenu.jsx` | `example/CDropdownMenu.BIl8MOag.js` | Component | `CDropdownMenu, CDropdownContext` | Approved | Committed (SHA: `c84975e`) |
+| `components/CDropdownItem.jsx` | `components/CDropdownItem.CpPoL3a-.js` | Component | `CDropdownItem` | Approved | Committed (SHA: `c84975e`) |
+| `components/CDropdownHeader.jsx` | `example/DropdownMenuContentHeadersExample.Bb12RhgR.js` | Component | `CDropdownHeader` | Approved | Committed (SHA: `c84975e`) |
+| `components/CDropdownDivider.jsx` | `components/CDropdownDivider.B7ajowBN.js` | Component | `CDropdownDivider` | Approved | Committed (SHA: `c84975e`) |
 
 ---
 
@@ -280,3 +286,8 @@ vanilla/react_src/
 | `CToaster.BWIgLDMk.js` | `u` | Component | 快顯通知浮層容器 | `CToaster` | 高 (`toaster toast-container`, `placement`, `portal`) |
 | `CTooltip.D0LgLVrE.js` | `g` | Component | 工具提示元件 | `CTooltip` | 高 (`bs-tooltip-auto`, `tooltip-arrow`, `tooltip-inner`, `usePopper`) |
 | `CPopover.SNz1F5vb.js` | `g` | Component | 氣泡框元件 | `CPopover` | 高 (`bs-popover-auto`, `popover-arrow`, `popover-header`, `popover-body`, `usePopper`) |
+| `CDropdownToggle.CxCqp8yW.js` | `b, S` | Component | 下拉選單容器與切換按鈕 | `CDropdown, CDropdownToggle` | 高 (`dropdown`, `dropdown-toggle`, `dropdown-center`, `usePopper`) |
+| `CDropdownMenu.BIl8MOag.js` | `h, u, d, f, p` | Component, Context & Utils | 下拉選單內容、狀態 Context 與定位/對齊運算函式 | `CDropdownMenu, CDropdownContext, getAlignmentClassNames, getDropdownPlacement, getDropdownReference` | 高 (`dropdown-menu`, `data-coreui-popper`, `dropup`, `dropend`) |
+| `CDropdownItem.CpPoL3a-.js` | `u` | Component | 下拉選單項目元件 | `CDropdownItem` | 高 (`dropdown-item`, `CLink`) |
+| `DropdownMenuContentHeadersExample.Bb12RhgR.js` | `d` | Component | 下拉選單標頭元件 | `CDropdownHeader` | 高 (`dropdown-header`, `as: 'h6'`) |
+| `CDropdownDivider.B7ajowBN.js` | `l` | Component | 下拉選單分隔線元件 | `CDropdownDivider` | 高 (`dropdown-divider`, `<hr>`) |

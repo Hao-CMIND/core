@@ -140,3 +140,17 @@ export { CToaster } from './components/CToaster.jsx'
 // Phase 5: Tooltip & Popover Suite
 export { CTooltip } from './components/CTooltip.jsx'
 export { CPopover } from './components/CPopover.jsx'
+
+// Phase 5: Dropdown Suite
+export { CDropdown } from './components/CDropdown.jsx'
+export { CDropdownToggle } from './components/CDropdownToggle.jsx'
+export {
+  CDropdownMenu,
+  CDropdownContext,
+  getAlignmentClassNames,
+  getDropdownPlacement,
+  getDropdownReference,
+} from './components/CDropdownMenu.jsx'
+export { CDropdownItem } from './components/CDropdownItem.jsx'
+export { CDropdownHeader } from './components/CDropdownHeader.jsx'
+export { CDropdownDivider } from './components/CDropdownDivider.jsx'
