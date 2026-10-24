@@ -262,6 +262,10 @@ vanilla/react_src/
 | `components/CHeaderBrand.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderBrand` | Approved | Validated (React 19 ref) |
 | `components/CHeaderNav.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderNav` | Approved | Validated (React 19 ref) |
 | `components/CHeaderToggler.jsx` | `example/BasicUsageExample.Bsmt8Xg8.js` | Component | `CHeaderToggler` | Approved | Validated (React 19 ref, Default icon) |
+| `hooks/useChipSet.js` | `example/useChipSet.BqidqPvk.js` | Hook & Context | `useChipSet, CChipSetContext` | Approved | Validated (React 19, Context 共享狀態取代 cloneElement) |
+| `components/CChip.jsx` | `components/CChip.BddoQ1NV.js` | Component | `CChip` | Approved | Validated (React 19 ref, 支援 Context 與獨立選取/刪除) |
+| `components/CChipSet.jsx` | `components/CChipSet.CdGH35lM.js` | Component | `CChipSet` | Approved | Validated (React 19 ref, 鍵盤導航與晶片渲染) |
+| `components/CChipInput.jsx` | `components/CChipInput.BCH_8GiD.js` | Component | `CChipInput` | Approved | Validated (React 19 ref, 標籤輸入、分隔符解析、貼上與焦點管理) |
 
 ---
 
@@ -337,4 +341,9 @@ vanilla/react_src/
 | `CSidebarHeader.Dk5LvUNO.js` | `l, u` | Component | 側邊欄品牌與標頭容器 | `CSidebarBrand, CSidebarHeader` | 高 (`sidebar-brand`, `sidebar-header`) |
 | `CSidebarFooter.BP7uK1IN.js` | `l` | Component | 側邊欄頁尾容器 | `CSidebarFooter` | 高 (`sidebar-footer`) |
 | `BasicUsageExample.Bsmt8Xg8.js` | `x, S, C, w` | Component | 頁首標頭、品牌、導航與切換按鈕 | `CHeader, CHeaderBrand, CHeaderNav, CHeaderToggler` | 高 (`header`, `header-brand`, `header-nav`, `header-toggler`, `container`) |
+| `useChipSet.BqidqPvk.js` | `c, y, b, w, T, E, D, O, k, A, j` | Hook, State & Nav | 晶片集合狀態管理 Hook、鍵盤方向鍵/首尾焦點切換與 Context 傳遞 | `useChipSet, rootRef, nextFocusValueRef, selectedValues, getFocusableChips, updateSelection, handleChipSelectionChange, clearSelection, removeChip, handleKeyDown, renderChips` | 高 (`chip-set`, `data-coreui-chip-focusable`, `restoreFocusOnRemove`) |
+| `CChip.BddoQ1NV.js` | `d, A, j, M, N, P, I, L, R, z, B, V, H, U` | Component & Handlers | 晶片標籤本體、可選取/可過濾/可移除切換與鍵盤事件 | `CChip, isSelectableOrFilter, chipRef, forkedRef, isControlled, internalSelected, effectiveSelected, isFocusable, triggerSelectedChange, toggleSelect, handleRemove, handleRemoveClick, handleClick, handleKeyDown` | 高 (`chip`, `chip-check`, `chip-remove`, `chip-clickable`, `aria-selected`) |
+| `CChipSet.CdGH35lM.js` | `f, d, E, D, O` | Component | 晶片集合外層容器、非受控狀態同步 | `CChipSet, getChipValue, isUncontrolledChips, internalChips, setInternalChips` | 高 (`chip-set`, `renderChipsFromData`, `selectionMode`) |
+| `CChipInput.BCH_8GiD.js` | `h, f, p, m, F, I, L, R, z, B, V, J, Y, X, Z, Q, $, ee, te, ne, re, ie, ae` | Component & Logic | 晶片標籤輸入框、貼上/按鍵/失焦/分隔符建立與焦點返回 | `CChipInput, resolveChipClassName, normalizeValues, extractValuesFromChildren, isControlled, internalChips, setInternalChips, inputValue, setInputValue, inputRef, chipList, triggerChange, canAddMore, addChip, removeChip, commitInput, focusLastChip, handleInputKeyDown, handleInputChange, handlePaste, handleBlur, handleRootKeyDown, handleRootClick` | 高 (`chip-input`, `chip-input-field`, `chip-input-label`, `separator`) |
+
 

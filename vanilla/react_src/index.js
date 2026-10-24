@@ -188,3 +188,10 @@ export { CHeaderBrand } from './components/CHeaderBrand.jsx'
 export { CHeaderNav } from './components/CHeaderNav.jsx'
 export { CHeaderToggler } from './components/CHeaderToggler.jsx'
 
+// Phase 6: Chip Suite
+export { useChipSet, CChipSetContext } from './hooks/useChipSet.js'
+export { CChip } from './components/CChip.jsx'
+export { CChipSet } from './components/CChipSet.jsx'
+export { CChipInput } from './components/CChipInput.jsx'
+
+
