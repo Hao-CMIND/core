@@ -1,6 +1,5 @@
 import React, { useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { colorPropType, roundedPropType } from '../utils/props.js'
 import { CProgressContext } from './CProgress.jsx'
 
