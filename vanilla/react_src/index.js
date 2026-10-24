@@ -92,3 +92,9 @@ export { CFormControlValidation } from './components/CFormControlValidation.jsx'
 export { CFormFloating } from './components/CFormFloating.jsx'
 export { CFormText } from './components/CFormText.jsx'
 export { CFormControlWrapper } from './components/CFormControlWrapper.jsx'
+
+// Phase 4: Core Form Text & Select Controls
+export { CFormInput } from './components/CFormInput.jsx'
+export { CFormTextarea } from './components/CFormTextarea.jsx'
+export { CFormSelect } from './components/CFormSelect.jsx'
+export { CPasswordInput } from './components/CPasswordInput.jsx'

@@ -82,7 +82,7 @@ vanilla/react_src/
 - **Phase 1：基礎設施、核心 Hooks 與底層 Primitive 元件** — `Committed` (SHA: `3a0aadf3dd824d24f5fc94581d218b2aa71d9392`)
 - **Phase 2：排版系統、展示型葉節點與 Card 元件家族 (React 19 Ref-as-a-prop)** — `Committed` (SHA: `5435eaf81f7cd8b5401d55a3666affaf914a7e39`)
 - **Phase 3：按鈕體系與導航佈局元件** — `Committed` (SHA: `5703b11f5affc2f2099fcf80b5f606e8fc9fe1b5`)
-- **Phase 4：表單控制項與表單驗證體系** — `In Progress` (Subagent 1: Form Base & Validation Primitives 驗證通過待提交)
+- **Phase 4：表單控制項與表單驗證體系** — `In Progress` (Subagent 1 已提交；Subagent 2: Core Form Text & Select 驗證通過待提交)
 - **Phase 5：浮層、轉場與彈出對話框** — `Pending`
 - **Phase 6：複合互動控制項** — `Pending`
 - **Phase 7：高階資料表格與進階選擇器** — `Pending`
@@ -173,13 +173,17 @@ vanilla/react_src/
 
 | 目標檔案路徑 | 原始來源 Chunk | 模組類型 | 導出元件 / 符號 | 審查狀態 | 驗證結果 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `components/CForm.jsx` | `components/CForm.Cv1urPqK.js` | Component | `CForm` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormLabel.jsx` | `components/CFormLabel.CaqS_b_Q.js` | Component | `CFormLabel` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormFeedback.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormFeedback` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormControlValidation.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormControlValidation` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormFloating.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormFloating` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormText.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormText` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormControlWrapper.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormControlWrapper` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CForm.jsx` | `components/CForm.Cv1urPqK.js` | Component | `CForm` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormLabel.jsx` | `components/CFormLabel.CaqS_b_Q.js` | Component | `CFormLabel` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormFeedback.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormFeedback` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormControlValidation.jsx` | `components/CFormControlValidation.DUz18StW.js` | Component | `CFormControlValidation` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormFloating.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormFloating` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormText.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormText` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormControlWrapper.jsx` | `components/CFormControlWrapper.pQqvUaIe.js` | Component | `CFormControlWrapper` | Approved | Committed (SHA: `f13ae5e`) |
+| `components/CFormInput.jsx` | `components/CFormInput.Bblz_U61.js` | Component | `CFormInput` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormTextarea.jsx` | `components/CFormTextarea.Cl-lReS4.js` | Component | `CFormTextarea` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormSelect.jsx` | `components/CFormSelect.DJkqIal0.js` | Component | `CFormSelect` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CPasswordInput.jsx` | `components/CPasswordInput.BQ9L-0uV.js` | Component | `CPasswordInput` | Approved | Validated (React 19 ref, no legacy API) |
 
 ---
 
@@ -216,3 +220,5 @@ vanilla/react_src/
 | `FooterExample.DlCvN_ES.js` | `u` | Component | 頁尾元件實體 | `CFooter` | 高 (`footer`, `footer-${position}`) |
 | `CFormControlValidation.DUz18StW.js` | `l, u` | Component | 表單驗證提示與回饋邏輯 | `CFormFeedback, CFormControlValidation` | 高 (`invalid-feedback`, `valid-feedback`) |
 | `CFormControlWrapper.pQqvUaIe.js` | `d, f, p` | Component | 浮動標籤、輔助文字與控制項包裝器 | `CFormFloating, CFormText, CFormControlWrapper` | 高 (`form-floating`, `form-text`) |
+| `CFormInput.Bblz_U61.js` | `w, T` | State | 延遲變更事件緩存 | `changeEvent, setChangeEvent` | 高 (`useState()`, `setTimeout`) |
+| `CPasswordInput.BQ9L-0uV.js` | `E, D` | State | 密碼明文顯示切換狀態 | `isVisible, setIsVisible` | 高 (`type: isVisible ? 'text' : 'password'`) |
