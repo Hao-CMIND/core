@@ -1,9 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from '@/App.jsx'
+import { RouterProvider } from 'react-router'
+import { router } from './router/index.jsx'
+import { SyntaxModeProvider } from './context/SyntaxModeContext.jsx'
+import './assets/coreui.css'
+import './App.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <SyntaxModeProvider>
+      <RouterProvider router={router} />
+    </SyntaxModeProvider>
+  </StrictMode>
 )

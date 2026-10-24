@@ -1,12 +1,10 @@
 import React, { createContext, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 
 export const CAccordionContext = createContext({})
 
 /**
  * CAccordion component.
- * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
 export const CAccordion = ({
   activeItemKey,
@@ -42,14 +40,6 @@ export const CAccordion = ({
       </CAccordionContext.Provider>
     </div>
   )
-}
-
-CAccordion.propTypes = {
-  activeItemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  alwaysOpen: PropTypes.bool,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  flush: PropTypes.bool,
 }
 
 CAccordion.displayName = 'CAccordion'

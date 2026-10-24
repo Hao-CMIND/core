@@ -4,7 +4,7 @@
  */
 import { useState, useRef, useMemo, useCallback, useEffect } from 'react'
 
-const OFFSET = 24
+const OFFSET = 65
 
 /**
  * @param {React.RefObject<HTMLElement>} scrollContainerRef 滾動容器的 Ref
@@ -20,6 +20,30 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
   const pinReachedRef = useRef(false)
   const pinTimerRef = useRef(null)
   const throttleIdRef = useRef(null)
+
+  // 取得實際具備捲軸的滾動容器（優先檢查 ref，若無溢出則尋找可滾動祖先/自身）
+  const getContainer = useCallback(() => {
+    const el = scrollContainerRef?.current
+    if (!el) return null
+
+    // 檢查元素本身是否具備滾動能力
+    if (el.scrollHeight > el.clientHeight) {
+      const overflowY = window.getComputedStyle(el).overflowY
+      if (overflowY === 'auto' || overflowY === 'scroll') return el
+    }
+
+    // 往上尋找最近的可滾動容器
+    let parent = el.parentElement
+    while (parent && parent !== document.body) {
+      const style = window.getComputedStyle(parent)
+      if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
+        return parent
+      }
+      parent = parent.parentElement
+    }
+
+    return el
+  }, [scrollContainerRef])
 
   // 扁平化目錄清單，建立父子層級關係映射
   const flat = useMemo(() => {
@@ -46,12 +70,12 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
   // 尋找目標 DOM 元素（若父項目無獨立元素，嘗試降級匹配第一個子元素）
   const resolveElement = useCallback(
     (entry) => {
-      const container = scrollContainerRef?.current
+      const container = getContainer()
       if (!container) return null
 
       const find = (id) => {
         const el = document.getElementById(id)
-        return el && container.contains(el) ? el : null
+        return el && (container.contains(el) || document.body.contains(el)) ? el : null
       }
 
       let el = find(entry.item.id)
@@ -63,13 +87,13 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
       }
       return el
     },
-    [scrollContainerRef]
+    [getContainer]
   )
 
   // 計算元素相對於滾動容器頂部的實際位移
   const topOf = useCallback(
     (el) => {
-      const container = scrollContainerRef?.current
+      const container = getContainer()
       if (!container) return 0
       return (
         el.getBoundingClientRect().top -
@@ -77,7 +101,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
         container.scrollTop
       )
     },
-    [scrollContainerRef]
+    [getContainer]
   )
 
   // 解除點擊項目的釘選狀態
@@ -92,18 +116,18 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
 
   // 依當前滾動位置更新 activeId
   const update = useCallback(() => {
-    const container = scrollContainerRef?.current
+    const container = getContainer()
     if (!container) return
 
     if (pinnedIdRef.current) {
       const delta = Math.abs(container.scrollTop - pinnedTopRef.current)
       if (!pinReachedRef.current) {
-        if (delta <= 2) {
+        if (delta <= 4) {
           pinReachedRef.current = true
         } else {
           return // 仍朝點擊項目平滑滾動中
         }
-      } else if (delta > 2) {
+      } else if (delta > 4) {
         releasePin() // 使用者自行滾離了釘選位置
       } else {
         return
@@ -124,7 +148,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
 
     const maxScroll = container.scrollHeight - container.clientHeight
     entries.sort((a, b) => a.top - b.top)
-    const atBottom = container.scrollTop >= maxScroll - 2 && maxScroll > 0
+    const atBottom = Math.ceil(container.scrollTop) >= maxScroll - 4 && maxScroll > 0
     let current = entries[0]
     if (atBottom) {
       current = entries[entries.length - 1]
@@ -136,7 +160,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
       }
     }
     setActiveId(current.id)
-  }, [scrollContainerRef, flat, resolveElement, topOf, releasePin])
+  }, [getContainer, flat, resolveElement, topOf, releasePin])
 
   // 節流調度
   const schedule = useCallback(() => {
@@ -150,7 +174,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
   // 滾動至指定項目
   const scrollToItem = useCallback(
     (item) => {
-      const container = scrollContainerRef?.current
+      const container = getContainer()
       if (!container || !item) return
 
       const entry = flat.find((e) => e.item.id === item.id)
@@ -167,7 +191,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
 
       pinnedIdRef.current = item.id
       pinnedTopRef.current = target
-      pinReachedRef.current = Math.abs(container.scrollTop - target) <= 2
+      pinReachedRef.current = Math.abs(container.scrollTop - target) <= 4
       setActiveId(item.id)
 
       if (pinTimerRef.current) clearTimeout(pinTimerRef.current)
@@ -177,7 +201,7 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
 
       container.scrollTo({ top: target, behavior: 'smooth' })
     },
-    [scrollContainerRef, flat, resolveElement, topOf]
+    [getContainer, flat, resolveElement, topOf]
   )
 
   // 路由切換時重設狀態並排程計算
@@ -194,19 +218,21 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
 
   // 滾動容器與視窗尺寸監聽
   useEffect(() => {
-    const container = scrollContainerRef?.current
+    const container = getContainer()
     container?.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
-    const initialTimer = setTimeout(schedule, 450)
+    const initialTimer1 = setTimeout(schedule, 120)
+    const initialTimer2 = setTimeout(schedule, 450)
 
     return () => {
       container?.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
-      clearTimeout(initialTimer)
+      clearTimeout(initialTimer1)
+      clearTimeout(initialTimer2)
       if (pinTimerRef.current) clearTimeout(pinTimerRef.current)
       if (throttleIdRef.current) clearTimeout(throttleIdRef.current)
     }
-  }, [scrollContainerRef, schedule])
+  }, [getContainer, schedule, currentTocItems])
 
   return { activeId, isParentOf, scrollToItem }
 }

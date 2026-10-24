@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 
 /**
  * CoreUI React Link Component (React 19 ref-as-prop).
- * Source: vanilla/react_dist/components/CLink.DJUg0-ei.js
  */
 export const CLink = ({
   children,
@@ -34,14 +32,6 @@ export const CLink = ({
       {children}
     </Component>
   )
-}
-
-CLink.propTypes = {
-  active: PropTypes.bool,
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
 }
 
 CLink.displayName = 'CLink'

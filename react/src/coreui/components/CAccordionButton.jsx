@@ -1,11 +1,9 @@
 import React, { useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 import { CAccordionItemContext } from './CAccordionItem.jsx'
 
 /**
  * CAccordionButton component.
- * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
 export const CAccordionButton = ({
   children,
@@ -34,11 +32,6 @@ export const CAccordionButton = ({
       {children}
     </button>
   )
-}
-
-CAccordionButton.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CAccordionButton.displayName = 'CAccordionButton'

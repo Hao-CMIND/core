@@ -1,11 +1,9 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 import { CNavLink } from './CNavLink.jsx'
 
 /**
  * CNavItem component.
- * Source: vanilla/react_dist/components/CNavItem.CKW98Jbl.js
  */
 export const CNavItem = ({
   as: Component = 'li',
@@ -25,12 +23,6 @@ export const CNavItem = ({
       )}
     </Component>
   )
-}
-
-CNavItem.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CNavItem.displayName = 'CNavItem'

@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
+import App from '@/App.jsx'
 import PagePlaceholder from '@/components/PagePlaceholder.jsx'
 
 /**
@@ -129,20 +130,27 @@ export const docRoutes = [
 
 /**
  * 完整路由表配置
+ * 以 App 為根佈局 (Root Layout Route)，其子路由透過 <Outlet /> 在 App 內渲染
  */
 export const routes = [
   {
     path: '/',
-    element: <Navigate to="/react/accordion" replace />
-  },
-  {
-    path: '/react',
-    element: <Navigate to="/react/accordion" replace />
-  },
-  ...docRoutes,
-  {
-    path: '*',
-    element: <Navigate to="/react/accordion" replace />
+    element: <App />,
+    children: [
+      {
+        index: true,
+        element: <Navigate to="/react/accordion" replace />
+      },
+      {
+        path: 'react',
+        element: <Navigate to="/react/accordion" replace />
+      },
+      ...docRoutes,
+      {
+        path: '*',
+        element: <Navigate to="/react/accordion" replace />
+      }
+    ]
   }
 ]
 

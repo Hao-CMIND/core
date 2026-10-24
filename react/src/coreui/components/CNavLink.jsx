@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 import { CLink } from './CLink.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
@@ -8,7 +7,6 @@ export const CNavContext = createContext(null)
 
 /**
  * CNavLink component.
- * Source: vanilla/react_dist/components/CNavLink.Cch1nq_8.js
  */
 export const CNavLink = ({
   active,
@@ -56,14 +54,6 @@ export const CNavLink = ({
       {children}
     </CLink>
   )
-}
-
-CNavLink.propTypes = {
-  active: PropTypes.bool,
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
 }
 
 CNavLink.displayName = 'CNavLink'

@@ -6,15 +6,13 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 import { CAccordionContext } from './CAccordion.jsx'
 
 export const CAccordionItemContext = createContext({})
 
 /**
  * CAccordionItem component.
- * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
 export const CAccordionItem = ({
   children,
@@ -63,13 +61,6 @@ export const CAccordionItem = ({
       </CAccordionItemContext.Provider>
     </div>
   )
-}
-
-CAccordionItem.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  id: PropTypes.string,
-  itemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 }
 
 CAccordionItem.displayName = 'CAccordionItem'

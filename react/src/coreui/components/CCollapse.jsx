@@ -1,12 +1,10 @@
-import React, { useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
-import { Transition } from 'react-transition-group'
+import React, { useRef, useState, useEffect } from 'react'
+import classNames from '../utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
  * CCollapse component.
- * Source: vanilla/react_dist/components/CCollapse.mhvEPJkl.js
+ * 原生 React 19 現代過渡實現，無任何外部 transition 依賴
  */
 export const CCollapse = ({
   children,
@@ -15,99 +13,87 @@ export const CCollapse = ({
   onHide,
   onShow,
   ref,
-  visible,
+  visible = false,
   ...rest
 }) => {
   const collapseRef = useRef(null)
   const forkedRef = useForkedRef(ref, collapseRef)
-  const [height, setHeight] = useState()
-  const [width, setWidth] = useState()
+  const isFirstRender = useRef(true)
+
+  const [state, setState] = useState(visible ? 'entered' : 'exited')
+  const [dimensionStyle, setDimensionStyle] = useState({})
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
+    const element = collapseRef.current
+    if (!element) return
+
+    if (visible) {
+      // 開始展開
+      onShow?.()
+      setState('entering')
+      if (horizontal) {
+        setDimensionStyle({ width: `${element.scrollWidth}px` })
+      } else {
+        setDimensionStyle({ height: `${element.scrollHeight}px` })
+      }
+
+      const timer = setTimeout(() => {
+        setState('entered')
+        setDimensionStyle({})
+      }, 350)
+
+      return () => clearTimeout(timer)
+    } else {
+      // 開始收合
+      onHide?.()
+      if (horizontal) {
+        setDimensionStyle({ width: `${element.scrollWidth}px` })
+      } else {
+        setDimensionStyle({ height: `${element.scrollHeight}px` })
+      }
+
+      // 強制重繪後設為 0
+      requestAnimationFrame(() => {
+        setState('exiting')
+        if (horizontal) {
+          setDimensionStyle({ width: '0px' })
+        } else {
+          setDimensionStyle({ height: '0px' })
+        }
+      })
+
+      const timer = setTimeout(() => {
+        setState('exited')
+        setDimensionStyle({})
+      }, 350)
+
+      return () => clearTimeout(timer)
+    }
+  }, [visible, horizontal, onShow, onHide])
 
   return (
-    <Transition
-      in={visible}
-      nodeRef={collapseRef}
-      onEntering={() => {
-        onShow?.()
-        if (horizontal) {
-          if (collapseRef.current) {
-            setWidth(collapseRef.current.scrollWidth)
-          }
-          return
+    <div
+      ref={forkedRef}
+      className={classNames(
+        className,
+        {
+          'collapse-horizontal': horizontal,
+          collapsing: state === 'entering' || state === 'exiting',
+          'collapse show': state === 'entered',
+          collapse: state === 'exited',
         }
-        if (collapseRef.current) {
-          setHeight(collapseRef.current.scrollHeight)
-        }
-      }}
-      onEntered={() => {
-        if (horizontal) {
-          setWidth(0)
-          return
-        }
-        setHeight(0)
-      }}
-      onExit={() => {
-        if (horizontal) {
-          if (collapseRef.current) {
-            setWidth(collapseRef.current.scrollWidth)
-          }
-          return
-        }
-        if (collapseRef.current) {
-          setHeight(collapseRef.current.scrollHeight)
-        }
-      }}
-      onExiting={() => {
-        onHide?.()
-        if (horizontal) {
-          setWidth(0)
-          return
-        }
-        setHeight(0)
-      }}
-      onExited={() => {
-        if (horizontal) {
-          setWidth(0)
-          return
-        }
-        setHeight(0)
-      }}
-      timeout={350}
+      )}
+      style={dimensionStyle}
+      {...rest}
     >
-      {(state) => {
-        const heightStyle = height === 0 ? null : { height }
-        const widthStyle = width === 0 ? null : { width }
-
-        return (
-          <div
-            ref={forkedRef}
-            className={classNames(
-              className,
-              {
-                'collapse-horizontal': horizontal,
-                collapsing: state === 'entering' || state === 'exiting',
-                'collapse show': state === 'entered',
-                collapse: state === 'exited',
-              }
-            )}
-            style={{ ...heightStyle, ...widthStyle }}
-            {...rest}
-          >
-            {children}
-          </div>
-        )
-      }}
-    </Transition>
+      {children}
+    </div>
   )
-}
-
-CCollapse.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  horizontal: PropTypes.bool,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  visible: PropTypes.bool,
 }
 
 CCollapse.displayName = 'CCollapse'

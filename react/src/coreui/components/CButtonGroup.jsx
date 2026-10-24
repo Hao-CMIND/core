@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 
 /**
  * CButtonGroup component.
- * Source: vanilla/react_dist/components/CButtonGroup.B3h49_8d.js
  */
 export const CButtonGroup = ({
   children,
@@ -29,13 +27,6 @@ export const CButtonGroup = ({
       {children}
     </div>
   )
-}
-
-CButtonGroup.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  size: PropTypes.oneOf(['sm', 'lg']),
-  vertical: PropTypes.bool,
 }
 
 CButtonGroup.displayName = 'CButtonGroup'

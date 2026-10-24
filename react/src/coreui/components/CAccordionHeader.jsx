@@ -1,11 +1,9 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import classNames from '../utils/classNames.js'
 import { CAccordionButton } from './CAccordionButton.jsx'
 
 /**
  * CAccordionHeader component.
- * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
 export const CAccordionHeader = ({
   children,
@@ -22,11 +20,6 @@ export const CAccordionHeader = ({
       <CAccordionButton>{children}</CAccordionButton>
     </div>
   )
-}
-
-CAccordionHeader.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CAccordionHeader.displayName = 'CAccordionHeader'
