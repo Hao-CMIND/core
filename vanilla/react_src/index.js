@@ -105,3 +105,7 @@ export { CFormSwitch } from './components/CFormSwitch.jsx'
 export { CFormRange } from './components/CFormRange.jsx'
 export { CInputGroup } from './components/CInputGroup.jsx'
 export { CInputGroupText } from './components/CInputGroupText.jsx'
+
+// Phase 4: One Time Password Controls
+export { COneTimePassword, COneTimePasswordContext } from './components/COneTimePassword.jsx'
+export { COneTimePasswordInput } from './components/COneTimePasswordInput.jsx'

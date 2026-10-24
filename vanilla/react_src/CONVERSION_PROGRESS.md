@@ -184,11 +184,13 @@ vanilla/react_src/
 | `components/CFormTextarea.jsx` | `components/CFormTextarea.Cl-lReS4.js` | Component | `CFormTextarea` | Approved | Committed (SHA: `9355021`) |
 | `components/CFormSelect.jsx` | `components/CFormSelect.DJkqIal0.js` | Component | `CFormSelect` | Approved | Committed (SHA: `9355021`) |
 | `components/CPasswordInput.jsx` | `components/CPasswordInput.BQ9L-0uV.js` | Component | `CPasswordInput` | Approved | Committed (SHA: `9355021`) |
-| `components/CFormCheck.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormCheck` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormSwitch.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormSwitch` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CFormRange.jsx` | `components/CFormRange.CKi1c99M.js` | Component | `CFormRange` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CInputGroup.jsx` | `components/CInputGroup.D9q3Uq-O.js` | Component | `CInputGroup` | Approved | Validated (React 19 ref, no legacy API) |
-| `components/CInputGroupText.jsx` | `components/CInputGroupText.BYZlH1O8.js` | Component | `CInputGroupText` | Approved | Validated (React 19 ref, no legacy API) |
+| `components/CFormCheck.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormCheck` | Approved | Committed (SHA: `5d8cae2`) |
+| `components/CFormSwitch.jsx` | `components/CFormCheck.CQf6G0sM.js` | Component | `CFormSwitch` | Approved | Committed (SHA: `5d8cae2`) |
+| `components/CFormRange.jsx` | `components/CFormRange.CKi1c99M.js` | Component | `CFormRange` | Approved | Committed (SHA: `5d8cae2`) |
+| `components/CInputGroup.jsx` | `components/CInputGroup.D9q3Uq-O.js` | Component | `CInputGroup` | Approved | Committed (SHA: `5d8cae2`) |
+| `components/CInputGroupText.jsx` | `components/CInputGroupText.BYZlH1O8.js` | Component | `CInputGroupText` | Approved | Committed (SHA: `5d8cae2`) |
+| `components/COneTimePassword.jsx` | `example/COneTimePasswordInput.C667faOn.js` | Component | `COneTimePassword, COneTimePasswordContext` | Approved | Committed (SHA: `fb8071b`) |
+| `components/COneTimePasswordInput.jsx` | `example/COneTimePasswordInput.C667faOn.js` | Component | `COneTimePasswordInput` | Approved | Committed (SHA: `fb8071b`) |
 
 ---
 
@@ -232,3 +234,6 @@ vanilla/react_src/
 | `CFormRange.CKi1c99M.js` | `l` | Component | 滑桿範圍元件 | `CFormRange` | 高 (`form-range`) |
 | `CInputGroup.D9q3Uq-O.js` | `l` | Component | 輸入框群組容器 | `CInputGroup` | 高 (`input-group`, `input-group-${sizing}`) |
 | `CInputGroupText.BYZlH1O8.js` | `p` | Component | 輸入框群組文字標籤 | `CInputGroupText` | 高 (`input-group-text`) |
+| `COneTimePasswordInput.C667faOn.js` | `d, f` | Utility | 驗證單字元有效性與清洗字串 | `isValidInput, sanitizeValue` | 高 (`/^\d$/.test`, `replaceAll(/\D/g, '')`) |
+| `COneTimePasswordInput.C667faOn.js` | `m, h` | Component | OTP 容器與輸入格元件 | `COneTimePassword, COneTimePasswordInput` | 高 (`form-otp`, `form-otp-control`, `autoSubmit`, `linear`) |
+| `COneTimePasswordInput.C667faOn.js` | `W, G, K, q, J` | Handler | 貼上分發、輸入、焦點、鍵盤、剪貼簿事件處理 | `fillMultiple, handleInput, handleFocus, handleKeyDown, handlePaste` | 高 (`getNextActiveElement`, `isRTL`, `select`) |
