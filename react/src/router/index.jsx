@@ -39,8 +39,6 @@ function makeDocRoute({ path, name, title, doc, kw }) {
   return {
     path,
     name,
-    component: Component,
-    Component,
     element: (
       <Suspense fallback={<div className="p-4 text-secondary">載入中...</div>}>
         <Component />
