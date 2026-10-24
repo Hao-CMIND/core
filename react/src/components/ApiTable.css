@@ -1,0 +1,23 @@
+.api-table {
+  margin-top: 2rem;
+}
+
+.api-table h3 {
+  margin-top: 2rem;
+}
+
+.api-props {
+  table-layout: fixed;
+}
+
+.api-props th:nth-child(1) {
+  width: 26%;
+}
+
+.api-props th:nth-child(3) {
+  width: 18%;
+}
+
+.api-prop > tr:first-child > td {
+  border-bottom-width: 0;
+}
