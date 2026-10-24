@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react'
-import classNames from '../utils/classNames.js'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './CLink.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 

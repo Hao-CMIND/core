@@ -1,5 +1,5 @@
 import React from 'react'
-import classNames from '../utils/classNames.js'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CNav component.

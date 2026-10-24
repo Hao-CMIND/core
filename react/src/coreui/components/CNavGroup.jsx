@@ -1,12 +1,10 @@
 import React, { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
 import { Transition } from 'react-transition-group'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CNavContext } from './CNavLink.jsx'
 
 /**
- * CNavGroup component.
- * Source: vanilla/react_dist/components/CNavGroup.Bff28tiK.js
+ * CNavGroup component (React 19 ref-as-prop).
  */
 export const CNavGroup = ({
   as: Component = 'li',
@@ -169,16 +167,6 @@ export const CNavGroup = ({
       </Component>
     </CNavContext.Provider>
   )
-}
-
-CNavGroup.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  compact: PropTypes.bool,
-  onVisibleChange: PropTypes.func,
-  toggler: PropTypes.oneOfType([PropTypes.string, PropTypes.node, PropTypes.func]),
-  visible: PropTypes.bool,
 }
 
 CNavGroup.displayName = 'CNavGroup'

@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CTabContent component.
- * Source: vanilla/react_dist/components/CTabContent.DJopzIvh.js
+ * CTabContent component (React 19 ref-as-prop).
  */
 export const CTabContent = ({
   children,
@@ -21,11 +19,6 @@ export const CTabContent = ({
       {children}
     </div>
   )
-}
-
-CTabContent.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CTabContent.displayName = 'CTabContent'

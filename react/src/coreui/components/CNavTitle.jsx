@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CNavTitle component.
- * Source: vanilla/react_dist/components/CNavTitle.C4FjUTO2.js
+ * CNavTitle component (React 19 ref-as-prop).
  */
 export const CNavTitle = ({
   as: Component = 'li',
@@ -18,12 +16,6 @@ export const CNavTitle = ({
       {children}
     </Component>
   )
-}
-
-CNavTitle.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CNavTitle.displayName = 'CNavTitle'

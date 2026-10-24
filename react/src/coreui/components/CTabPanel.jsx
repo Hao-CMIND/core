@@ -1,14 +1,12 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
 import { Transition } from 'react-transition-group'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CTabsContext } from './CTabs.jsx'
 import { getTransitionDurationFromElement } from '../utils/transition.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
- * CTabPanel component.
- * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
+ * CTabPanel component (React 19 ref-as-prop).
  */
 export const CTabPanel = ({
   children,
@@ -67,16 +65,6 @@ export const CTabPanel = ({
       )}
     </Transition>
   )
-}
-
-CTabPanel.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  itemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  transition: PropTypes.bool,
-  visible: PropTypes.bool,
 }
 
 CTabPanel.displayName = 'CTabPanel'

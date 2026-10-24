@@ -1,12 +1,10 @@
 import React, { useRef } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
 import { Transition } from 'react-transition-group'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
- * CTabPane component.
- * Source: vanilla/react_dist/components/CTabPane.BPVT_0Tb.js
+ * CTabPane component (React 19 ref-as-prop).
  */
 export const CTabPane = ({
   children,
@@ -48,15 +46,6 @@ export const CTabPane = ({
       )}
     </Transition>
   )
-}
-
-CTabPane.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  transition: PropTypes.bool,
-  visible: PropTypes.bool,
 }
 
 CTabPane.displayName = 'CTabPane'

@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CNavbarNav component.
- * Source: vanilla/react_dist/components/CNavbarNav.V9Rbvzuj.js
+ * CNavbarNav component (React 19 ref-as-prop).
  */
 export const CNavbarNav = ({
   as: Component = 'ul',
@@ -24,13 +22,6 @@ export const CNavbarNav = ({
       {children}
     </Component>
   )
-}
-
-CNavbarNav.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  role: PropTypes.string,
 }
 
 CNavbarNav.displayName = 'CNavbarNav'

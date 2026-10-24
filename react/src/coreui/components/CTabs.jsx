@@ -1,12 +1,10 @@
-import React, { createContext, useId, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import React, { createContext, useEffect, useId, useState } from 'react'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 export const CTabsContext = createContext({})
 
 /**
- * CTabs component.
- * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
+ * CTabs component (React 19 ref-as-prop).
  */
 export const CTabs = ({
   activeItemKey,
@@ -18,10 +16,16 @@ export const CTabs = ({
   ...rest
 }) => {
   const generatedId = useId()
-  const isControlled = activeItemKey !== undefined
-  const [uncontrolledKey, setUncontrolledKey] = useState(() =>
-    isControlled ? undefined : defaultActiveItemKey
+  const isControlled = activeItemKey !== undefined && onChange !== undefined
+  const [uncontrolledKey, setUncontrolledKey] = useState(
+    () => activeItemKey ?? defaultActiveItemKey
   )
+
+  useEffect(() => {
+    if (activeItemKey !== undefined) {
+      setUncontrolledKey(activeItemKey)
+    }
+  }, [activeItemKey])
 
   const currentActiveKey = isControlled ? activeItemKey : uncontrolledKey
 
@@ -45,14 +49,6 @@ export const CTabs = ({
       </div>
     </CTabsContext.Provider>
   )
-}
-
-CTabs.propTypes = {
-  activeItemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  children: PropTypes.node,
-  className: PropTypes.string,
-  defaultActiveItemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-  onChange: PropTypes.func,
 }
 
 CTabs.displayName = 'CTabs'

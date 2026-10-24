@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CNavbarText component.
- * Source: vanilla/react_dist/components/NavbarText.C8Chvz15.js
+ * CNavbarText component (React 19 ref-as-prop).
  */
 export const CNavbarText = ({
   children,
@@ -21,11 +19,6 @@ export const CNavbarText = ({
       {children}
     </span>
   )
-}
-
-CNavbarText.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CNavbarText.displayName = 'CNavbarText'

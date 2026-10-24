@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CNavbarToggler component.
- * Source: vanilla/react_dist/components/CNavbarToggler.B75P1iEU.js
+ * CNavbarToggler component (React 19 ref-as-prop).
  */
 export const CNavbarToggler = ({
   children,
@@ -23,12 +21,6 @@ export const CNavbarToggler = ({
       {children ?? <span className="navbar-toggler-icon" />}
     </button>
   )
-}
-
-CNavbarToggler.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  type: PropTypes.string,
 }
 
 CNavbarToggler.displayName = 'CNavbarToggler'

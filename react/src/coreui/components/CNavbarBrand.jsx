@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
- * CNavbarBrand component.
- * Source: vanilla/react_dist/components/CNavbarBrand.B8rFtILx.js
+ * CNavbarBrand component (React 19 ref-as-prop).
  */
 export const CNavbarBrand = ({
   as,
@@ -24,12 +22,6 @@ export const CNavbarBrand = ({
       {children}
     </Component>
   )
-}
-
-CNavbarBrand.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CNavbarBrand.displayName = 'CNavbarBrand'

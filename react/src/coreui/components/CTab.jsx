@@ -1,11 +1,9 @@
 import React, { useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CTabsContext } from './CTabs.jsx'
 
 /**
- * CTab component.
- * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
+ * CTab component (React 19 ref-as-prop).
  */
 export const CTab = ({
   children,
@@ -47,13 +45,6 @@ export const CTab = ({
       {children}
     </button>
   )
-}
-
-CTab.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
-  itemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
 }
 
 CTab.displayName = 'CTab'

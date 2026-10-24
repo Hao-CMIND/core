@@ -1,12 +1,10 @@
 import React, { useRef } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
- * CTabList component.
- * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
+ * CTabList component (React 19 ref-as-prop).
  */
 export const CTabList = ({
   children,
@@ -70,20 +68,6 @@ export const CTabList = ({
       {children}
     </div>
   )
-}
-
-CTabList.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  layout: PropTypes.oneOf(['fill', 'justified']),
-  variant: PropTypes.oneOf([
-    'enclosed',
-    'enclosed-pills',
-    'pills',
-    'tabs',
-    'underline',
-    'underline-border',
-  ]),
 }
 
 CTabList.displayName = 'CTabList'
