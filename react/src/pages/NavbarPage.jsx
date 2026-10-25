@@ -83,7 +83,7 @@ const c = [
   'Toggleable via the navbar brand.',
   'Offcanvas navbar',
   'Offcanvas',
-  '/assets/brand/coreui-signet.svg',
+  '/assets/brand/signet.svg',
   (list, stateDecl = '') => {
     const imp = list.length > 6 ? `{\n  ${list.join(',\n  ')},\n}` : `{ ${list.join(', ')} }`
     const hook = stateDecl ? ', { useState }' : ''
@@ -351,7 +351,7 @@ const apiItems = [
       {
         name: 'colorScheme',
         type: "'dark' | 'light'",
-        desc: '導覽列配色主題，以 data-coreui-theme 屬性套用到根元素。'
+        desc: '導覽列配色主題，以 data-theme 屬性套用到根元素。'
       },
       {
         name: 'container',

@@ -318,7 +318,7 @@ const apiItems = [
         name: 'dark',
         type: 'boolean',
         default: 'false',
-        desc: '為選單加上 data-coreui-theme="dark"，使用深色主題。',
+        desc: '為選單加上 data-theme="dark"，使用深色主題。',
       },
       {
         name: 'direction',

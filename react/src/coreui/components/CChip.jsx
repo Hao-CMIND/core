@@ -163,8 +163,8 @@ export const CChip = ({
         },
         className
       )}
-      data-coreui-chip-focusable={isFocusable || undefined}
-      data-coreui-chip-value={value}
+      data-chip-focusable={isFocusable || undefined}
+      data-chip-value={value}
       {...(effectiveDisabled && { 'aria-disabled': true })}
       {...(isSelectableOrFilter && { 'aria-selected': effectiveSelected })}
       {...(isFocusable && tabIndex === undefined && { tabIndex: 0 })}

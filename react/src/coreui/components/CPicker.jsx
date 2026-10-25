@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { usePopper } from '../hooks/usePopper.js'
@@ -24,6 +25,7 @@ export const CPicker = ({
   toggler,
   visible = false,
   ref,
+  ...rest
 }) => {
   const rootRef = useRef(null)
   const forkedRef = useForkedRef(ref, rootRef)
@@ -34,13 +36,20 @@ export const CPicker = ({
   const portalContainer = typeof container === 'string' ? undefined : container
   const usePortal = portal || Boolean(portalContainer)
 
+  const onShowRef = useRef(onShow)
+  const onHideRef = useRef(onHide)
+  useEffect(() => {
+    onShowRef.current = onShow
+    onHideRef.current = onHide
+  })
+
   useEffect(() => {
     setIsOpen(visible)
   }, [visible])
 
   useEffect(() => {
     if (container !== 'inline' && isOpen) {
-      onShow?.()
+      onShowRef.current?.()
 
       const handleKeyUp = (e) => {
         if (e.key === 'Escape') {
@@ -72,13 +81,13 @@ export const CPicker = ({
       }
 
       return () => {
-        onHide?.()
+        onHideRef.current?.()
         window.removeEventListener('mouseup', handleMouseUp)
         window.removeEventListener('keyup', handleKeyUp)
         destroyPopper()
       }
     }
-  }, [isOpen, container, onShow, onHide, initPopper, destroyPopper])
+  }, [isOpen, container, initPopper, destroyPopper])
 
   switch (container) {
     case 'inline':
@@ -86,6 +95,7 @@ export const CPicker = ({
         <div
           className={classNames('picker', { disabled }, className)}
           ref={forkedRef}
+          {...rest}
         >
           {children}
         </div>
@@ -97,16 +107,18 @@ export const CPicker = ({
           {...(usePortal && { additionalContainer: dropdownRef })}
         >
           <div
-            className={classNames('picker', { disabled }, className)}
+            className={classNames(className, { show: isOpen, disabled })}
+            onClick={() => !disabled && setIsOpen(true)}
             ref={forkedRef}
+            {...rest}
           >
-            <div className="picker-toggler" ref={togglerRef}>
-              {toggler}
-            </div>
+            {toggler &&
+              React.isValidElement(toggler) &&
+              React.cloneElement(toggler, { ref: togglerRef })}
             <CConditionalPortal container={portalContainer} portal={usePortal}>
               <div
-                className={classNames('picker-dropdown', dropdownClassNames, {
-                  show: isOpen,
+                className={classNames(dropdownClassNames, {
+                  show: usePortal && isOpen,
                 })}
                 ref={dropdownRef}
               >
@@ -121,3 +133,18 @@ export const CPicker = ({
 }
 
 CPicker.displayName = 'CPicker'
+
+CPicker.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  container: PropTypes.any,
+  disabled: PropTypes.bool,
+  dropdownClassNames: PropTypes.string,
+  footer: PropTypes.bool,
+  footerContent: PropTypes.node,
+  onHide: PropTypes.func,
+  onShow: PropTypes.func,
+  portal: PropTypes.bool,
+  toggler: PropTypes.node,
+  visible: PropTypes.bool,
+}

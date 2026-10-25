@@ -277,7 +277,7 @@ export const CCarousel = ({
         },
         className
       )}
-      {...(dark && { 'data-coreui-theme': 'dark' })}
+      {...(dark && { 'data-theme': 'dark' })}
       onMouseEnter={pauseTimer}
       onMouseLeave={startTimer}
       {...rest}
@@ -293,7 +293,7 @@ export const CCarousel = ({
                   if (!animating) goToSlide(i)
                 }}
                 className={classNames({ active: currentIndex === i })}
-                data-coreui-target=""
+                data-target=""
                 {...(currentIndex === i && { 'aria-current': true })}
                 aria-label={`Slide ${i + 1}`}
               />

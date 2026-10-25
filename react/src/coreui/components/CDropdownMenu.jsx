@@ -80,8 +80,8 @@ export const CDropdownMenu = ({
           className
         )}
         role="menu"
-        {...(!popper && { 'data-coreui-popper': 'static' })}
-        {...(dark && { 'data-coreui-theme': 'dark' })}
+        {...(!popper && { 'data-popper': 'static' })}
+        {...(dark && { 'data-theme': 'dark' })}
         {...rest}
       >
         {Component === 'ul' && Array.isArray(children)

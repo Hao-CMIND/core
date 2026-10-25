@@ -691,6 +691,7 @@ export const CCalendar = ({
   onSelectEndChange,
   onStartDateChange,
   onViewChanged,
+  range = false,
   renderDayCell,
   renderMonthCell,
   renderQuarterCell,
@@ -751,9 +752,27 @@ export const CCalendar = ({
     if (calendarDate === null) {
       setActiveDate(getDefaultCalendarDate())
     } else if (parsedCalendarDate) {
-      setActiveDate(parsedCalendarDate)
+      const isSame =
+        activeDate instanceof Date &&
+        parsedCalendarDate instanceof Date &&
+        activeDate.getTime() === parsedCalendarDate.getTime()
+      if (!isSame) {
+        setActiveDate(parsedCalendarDate)
+      }
     }
-  }, [calendarDate, parsedCalendarDate, getDefaultCalendarDate])
+  }, [calendarDate, parsedCalendarDate])
+
+  useEffect(() => {
+    if (parsedStartDate && !calendarDate) {
+      const isSame =
+        activeDate instanceof Date &&
+        parsedStartDate instanceof Date &&
+        activeDate.getTime() === parsedStartDate.getTime()
+      if (!isSame) {
+        setActiveDate(parsedStartDate)
+      }
+    }
+  }, [parsedStartDate, calendarDate])
 
   const getInitialView = () =>
     view ??
@@ -822,7 +841,7 @@ export const CCalendar = ({
       const next = new Date(base)
       next.setFullYear(date.getFullYear())
       setActiveDate(next)
-      setView('days')
+      setView('months')
       return
     }
     if (currentView === 'quarters') {
@@ -834,6 +853,11 @@ export const CCalendar = ({
     }
 
     const formatted = formatDateValue(date, selectionType)
+    if (!range) {
+      onStartDateChange?.(formatted)
+      return
+    }
+
     if (!startDate || (startDate && endDate)) {
       onStartDateChange?.(formatted)
       onEndDateChange?.(null)
@@ -853,50 +877,55 @@ export const CCalendar = ({
   return (
     <div
       className={classNames(
-        'calendar',
+        'calendars',
         {
-          [`calendar-${currentView}`]: currentView,
+          [`select-${selectionType}`]: selectionType && currentView === 'days',
+          'show-week-numbers': showWeekNumber,
         },
         className
       )}
       ref={forkedRef}
       {...rest}
     >
-      <CCalendarNavigation
-        ariaNavNextMonthLabel={ariaNavNextMonthLabel}
-        ariaNavNextYearLabel={ariaNavNextYearLabel}
-        ariaNavPrevMonthLabel={ariaNavPrevMonthLabel}
-        ariaNavPrevYearLabel={ariaNavPrevYearLabel}
-        calendarDate={activeDate}
-        locale={locale}
-        navigation={navigation}
-        navNextDoubleIcon={navNextDoubleIcon}
-        navNextIcon={navNextIcon}
-        navPrevDoubleIcon={navPrevDoubleIcon}
-        navPrevIcon={navPrevIcon}
-        navYearFirst={navYearFirst}
-        onMonthClick={() => setView('months')}
-        onNavigationClick={handleNavigationClick}
-        onYearClick={() => setView('years')}
-        view={currentView}
-      />
-      <div className="calendar-panels">
-        {Array.from({ length: calendars }, (_, index) => {
-          const base =
-            activeDate instanceof Date && !Number.isNaN(activeDate.getTime())
-              ? activeDate
-              : new Date()
-          const panelDate = new Date(base)
-          if (currentView === 'years') {
-            panelDate.setFullYear(panelDate.getFullYear() + index * 12)
-          } else if (currentView === 'months') {
-            panelDate.setFullYear(panelDate.getFullYear() + index)
-          } else {
-            panelDate.setMonth(panelDate.getMonth() + index)
-          }
-          return (
+      {Array.from({ length: calendars }, (_, index) => {
+        const base =
+          activeDate instanceof Date && !Number.isNaN(activeDate.getTime())
+            ? activeDate
+            : new Date()
+        const panelDate = new Date(base)
+        if (currentView === 'years') {
+          panelDate.setFullYear(panelDate.getFullYear() + index * 12)
+        } else if (currentView === 'months') {
+          panelDate.setFullYear(panelDate.getFullYear() + index)
+        } else {
+          panelDate.setMonth(panelDate.getMonth() + index)
+        }
+        return (
+          <div
+            key={index}
+            className={classNames('calendar', currentView, {
+              'date-picker-calendar': className?.includes('date-picker-calendars'),
+            })}
+          >
+            <CCalendarNavigation
+              ariaNavNextMonthLabel={ariaNavNextMonthLabel}
+              ariaNavNextYearLabel={ariaNavNextYearLabel}
+              ariaNavPrevMonthLabel={ariaNavPrevMonthLabel}
+              ariaNavPrevYearLabel={ariaNavPrevYearLabel}
+              calendarDate={panelDate}
+              locale={locale}
+              navigation={navigation}
+              navNextDoubleIcon={navNextDoubleIcon}
+              navNextIcon={navNextIcon}
+              navPrevDoubleIcon={navPrevDoubleIcon}
+              navPrevIcon={navPrevIcon}
+              navYearFirst={navYearFirst}
+              onMonthClick={() => setView('months')}
+              onNavigationClick={handleNavigationClick}
+              onYearClick={() => setView('years')}
+              view={currentView}
+            />
             <CCalendarPanel
-              key={index}
               calendarDate={panelDate}
               dayFormat={dayFormat}
               disabledDates={disabledDates}
@@ -927,13 +956,12 @@ export const CCalendar = ({
               weekNumbersLabel={weekNumbersLabel}
               yearFormat={yearFormat}
             />
-          )
-        })}
-      </div>
+          </div>
+        )
+      })}
     </div>
   )
 }
-
 
 CCalendar.displayName = 'CCalendar'
 

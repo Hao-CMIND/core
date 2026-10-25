@@ -299,7 +299,7 @@ export function FocusTrapPage() {
         </div>
       </TestDocCard>
 
-      <h2 id="coreui-components-with-built-in-focus-trapping">
+      <h2 id="components-with-built-in-focus-trapping">
         CoreUI Components with Built-in Focus Trapping
       </h2>
 

@@ -40,7 +40,7 @@ const apiItems = [
     props: [
       { name: 'aria-label', type: 'string', default: "'Close'", desc: '按鈕的 aria-label。' },
       { name: 'className', type: 'string', desc: '自訂 CSS 類別名稱。' },
-      { name: 'dark', type: 'boolean', default: 'false', desc: '加上 data-coreui-theme="dark"，使按鈕以深色主題顯示。' },
+      { name: 'dark', type: 'boolean', default: 'false', desc: '加上 data-theme="dark"，使按鈕以深色主題顯示。' },
       { name: 'disabled', type: 'boolean', default: 'false', desc: '停用按鈕；停用時不會觸發 click。' },
       { name: 'white', type: 'boolean', default: 'false', desc: '套用 btn-close-white，顯示白色關閉圖示。' },
     ],

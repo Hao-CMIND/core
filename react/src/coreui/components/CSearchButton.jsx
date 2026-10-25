@@ -221,7 +221,7 @@ export const CSearchButton = ({
             className={classNames('search-button-key', {
               active: activeKeys.includes(key),
             })}
-            data-coreui-search-button-key={key}
+            data-search-button-key={key}
           >
             {key}
           </span>

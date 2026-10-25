@@ -40,7 +40,8 @@ import { CDropdownItem } from '@/coreui/components/CDropdownItem.jsx'
 import { CDropdownDivider } from '@/coreui/components/CDropdownDivider.jsx'
 
 const CIcon = ({ icon, className = '', customClassName = '', width = 24, height = 24 }) => {
-  const [viewBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
+  const [rawBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
+  const viewBox = rawBox && String(rawBox).trim().split(/\s+/).length === 2 ? '0 0 ' + String(rawBox).trim() : rawBox
   return (
     <svg
       className={customClassName || `icon${className ? ` ${className}` : ''}`}

@@ -96,7 +96,7 @@ export const COffcanvas = ({
                 role="dialog"
                 tabIndex={-1}
                 onKeyDown={handleKeyDown}
-                {...(dark && { 'data-coreui-theme': 'dark' })}
+                {...(dark && { 'data-theme': 'dark' })}
                 {...rest}
               >
                 {children}

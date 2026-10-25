@@ -27,7 +27,7 @@ export const CNavbar = ({
         placement,
         className,
       )}
-      {...(colorScheme && { 'data-coreui-theme': colorScheme })}
+      {...(colorScheme && { 'data-theme': colorScheme })}
       {...rest}
       ref={ref}
     >

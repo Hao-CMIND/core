@@ -20,7 +20,7 @@ export const CCloseButton = ({
       className={classNames('btn', 'btn-close', { 'btn-close-white': white }, className)}
       aria-label={ariaLabel}
       disabled={disabled}
-      {...(dark && { 'data-coreui-theme': 'dark' })}
+      {...(dark && { 'data-theme': 'dark' })}
       {...rest}
       ref={ref}
     />

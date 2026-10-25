@@ -65,8 +65,8 @@ for (const d of svgPaths) {
 }
 
 for (const color of iconColors) {
-  s[10] += `\n    <${c[0]} color="${color}" textColor="${c[2]}">\n      <svg className="icon" id="cib-coreui-c" viewBox="0 0 32 32">${s[8]}\n      </svg>\n    </${c[0]}>`
-  s[11] += `\n  ${c[0]}(color="${color}", textColor="${c[2]}")\n    svg#cib-coreui-c.icon(viewBox="0 0 32 32")${s[9]}`
+  s[10] += `\n    <${c[0]} color="${color}" textColor="${c[2]}">\n      <svg className="icon" id="cib-c" viewBox="0 0 32 32">${s[8]}\n      </svg>\n    </${c[0]}>`
+  s[11] += `\n  ${c[0]}(color="${color}", textColor="${c[2]}")\n    svg#cib-c.icon(viewBox="0 0 32 32")${s[9]}`
 }
 
 for (const size of sizes) {
@@ -150,7 +150,7 @@ export default function AvatarPage() {
       <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
         {iconColors.map((color) => (
           <CAvatar key={color} color={color} textColor={c[2]}>
-            <svg className="icon" id="cib-coreui-c" viewBox="0 0 32 32">
+            <svg className="icon" id="cib-c" viewBox="0 0 32 32">
               {svgPaths.map((d, i) => (
                 <path key={i} d={d} />
               ))}

@@ -75,7 +75,7 @@ export const CPasswordInput = ({
       <button
         type="button"
         className="form-password-action"
-        data-coreui-toggle="password"
+        data-toggle="password"
         aria-label={ariaLabelToggler}
         aria-pressed={isVisible}
         onClick={() => setIsVisible((prev) => !prev)}

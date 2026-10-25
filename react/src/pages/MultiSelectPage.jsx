@@ -13,7 +13,8 @@ import { CRow } from '@/coreui/components/CRow.jsx'
 import { CCol } from '@/coreui/components/CCol.jsx'
 
 const CIcon = ({ icon, className = '', size }) => {
-  const [viewBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
+  const [rawBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
+  const viewBox = rawBox && String(rawBox).trim().split(/\s+/).length === 2 ? '0 0 ' + String(rawBox).trim() : rawBox
   return (
     <svg
       className={`icon${size ? ` icon-${size}` : ''}${className ? ` ${className}` : ''}`}
