@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 export const getTimeFormatOptions = (minutes, seconds) => ({
@@ -520,6 +519,7 @@ const CCalendarPanel = ({
                       {renderDayCell
                         ? renderDayCell(date, {
                             isDisabled,
+                            isInCurrentMonth: !isAdjacent,
                             isInRange,
                             isSelected,
                           })
@@ -834,65 +834,6 @@ export const CCalendar = ({
   )
 }
 
-CCalendar.propTypes = {
-  ariaNavNextMonthLabel: PropTypes.string,
-  ariaNavNextYearLabel: PropTypes.string,
-  ariaNavPrevMonthLabel: PropTypes.string,
-  ariaNavPrevYearLabel: PropTypes.string,
-  calendarDate: PropTypes.instanceOf(Date),
-  calendars: PropTypes.number,
-  className: PropTypes.string,
-  dayFormat: PropTypes.oneOfType([
-    PropTypes.func,
-    PropTypes.oneOf(['2-digit', 'numeric']),
-  ]),
-  disabledDates: PropTypes.oneOfType([
-    PropTypes.arrayOf(
-      PropTypes.oneOfType([
-        PropTypes.instanceOf(Date),
-        PropTypes.array,
-        PropTypes.func,
-      ])
-    ),
-    PropTypes.instanceOf(Date),
-    PropTypes.func,
-  ]),
-  endDate: PropTypes.instanceOf(Date),
-  firstDayOfWeek: PropTypes.number,
-  locale: PropTypes.string,
-  maxDate: PropTypes.instanceOf(Date),
-  minDate: PropTypes.instanceOf(Date),
-  monthFormat: PropTypes.string,
-  navigation: PropTypes.bool,
-  navNextDoubleIcon: PropTypes.node,
-  navNextIcon: PropTypes.node,
-  navPrevDoubleIcon: PropTypes.node,
-  navPrevIcon: PropTypes.node,
-  navYearFirst: PropTypes.bool,
-  onCalendarDateChange: PropTypes.func,
-  onDateHover: PropTypes.func,
-  onEndDateChange: PropTypes.func,
-  onSelectEndChange: PropTypes.func,
-  onStartDateChange: PropTypes.func,
-  onViewChanged: PropTypes.func,
-  renderDayCell: PropTypes.func,
-  renderMonthCell: PropTypes.func,
-  renderQuarterCell: PropTypes.func,
-  renderYearCell: PropTypes.func,
-  selectAdjacementDays: PropTypes.bool,
-  selectionType: PropTypes.oneOf(['day', 'week', 'month', 'quarter', 'year']),
-  showAdjacementDays: PropTypes.bool,
-  showWeekNumber: PropTypes.bool,
-  startDate: PropTypes.instanceOf(Date),
-  view: PropTypes.oneOf(['days', 'months', 'quarters', 'years']),
-  weekdayFormat: PropTypes.oneOfType([
-    PropTypes.func,
-    PropTypes.number,
-    PropTypes.oneOf(['long', 'narrow', 'short']),
-  ]),
-  weekNumbersLabel: PropTypes.string,
-  yearFormat: PropTypes.string,
-}
 
 CCalendar.displayName = 'CCalendar'
 

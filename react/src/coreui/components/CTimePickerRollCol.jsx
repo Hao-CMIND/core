@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
@@ -134,15 +133,6 @@ export const CTimePickerRollCol = ({
       })}
     </div>
   )
-}
-
-CTimePickerRollCol.propTypes = {
-  ariaLabel: PropTypes.string,
-  columnIndex: PropTypes.number,
-  columnRefs: PropTypes.array,
-  elements: PropTypes.array.isRequired,
-  onClick: PropTypes.func,
-  selected: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 }
 
 CTimePickerRollCol.displayName = 'CTimePickerRollCol'

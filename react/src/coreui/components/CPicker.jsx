@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
@@ -119,21 +118,6 @@ export const CPicker = ({
         </CFocusTrap>
       )
   }
-}
-
-CPicker.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  container: PropTypes.any,
-  disabled: PropTypes.bool,
-  dropdownClassNames: PropTypes.string,
-  footer: PropTypes.bool,
-  footerContent: PropTypes.node,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  portal: PropTypes.bool,
-  toggler: PropTypes.node,
-  visible: PropTypes.bool,
 }
 
 CPicker.displayName = 'CPicker'

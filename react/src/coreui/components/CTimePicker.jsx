@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useDebouncedCallback } from '../hooks/useDebouncedCallback.js'
 import { CButton } from './CButton.jsx'
 import { CFormControlWrapper } from './CFormControlWrapper.jsx'
@@ -555,63 +554,5 @@ export const CTimePicker = ({
   )
 }
 
-CTimePicker.propTypes = {
-  ampm: PropTypes.oneOfType([PropTypes.oneOf(['auto']), PropTypes.bool]),
-  ariaSelectHoursLabel: PropTypes.string,
-  ariaSelectMeridiemLabel: PropTypes.string,
-  ariaSelectMinutesLabel: PropTypes.string,
-  ariaSelectSecondsLabel: PropTypes.string,
-  cancelButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
-  cancelButtonColor: PropTypes.string,
-  cancelButtonSize: PropTypes.string,
-  cancelButtonVariant: PropTypes.string,
-  className: PropTypes.string,
-  cleaner: PropTypes.bool,
-  confirmButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
-  confirmButtonColor: PropTypes.string,
-  confirmButtonSize: PropTypes.string,
-  confirmButtonVariant: PropTypes.string,
-  container: PropTypes.any,
-  disabled: PropTypes.bool,
-  feedback: PropTypes.node,
-  feedbackInvalid: PropTypes.node,
-  feedbackValid: PropTypes.node,
-  footer: PropTypes.bool,
-  hours: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.number.isRequired),
-    PropTypes.func,
-  ]),
-  id: PropTypes.string,
-  indicator: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
-  inputOnChangeDelay: PropTypes.number,
-  inputReadOnly: PropTypes.bool,
-  invalid: PropTypes.bool,
-  label: PropTypes.node,
-  locale: PropTypes.string,
-  minutes: PropTypes.oneOfType([
-    PropTypes.bool,
-    PropTypes.arrayOf(PropTypes.number.isRequired),
-    PropTypes.func,
-  ]),
-  name: PropTypes.string,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  onTimeChange: PropTypes.func,
-  placeholder: PropTypes.string,
-  portal: PropTypes.bool,
-  required: PropTypes.bool,
-  seconds: PropTypes.oneOfType([
-    PropTypes.bool,
-    PropTypes.arrayOf(PropTypes.number.isRequired),
-    PropTypes.func,
-  ]),
-  size: PropTypes.oneOf(['sm', 'lg']),
-  text: PropTypes.node,
-  time: PropTypes.oneOfType([PropTypes.instanceOf(Date), PropTypes.string]),
-  tooltipFeedback: PropTypes.bool,
-  valid: PropTypes.bool,
-  variant: PropTypes.oneOf(['roll', 'select']),
-  visible: PropTypes.bool,
-}
 
 CTimePicker.displayName = 'CTimePicker'
