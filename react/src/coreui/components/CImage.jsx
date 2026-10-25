@@ -1,10 +1,8 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CoreUI React Image Component (React 19 ref-as-prop).
- * Source: vanilla/react_dist/components/CImage.q7nvWP9W.js
  */
 export const CImage = ({
   align,
@@ -33,14 +31,6 @@ export const CImage = ({
       ref={ref}
     />
   )
-}
-
-CImage.propTypes = {
-  align: PropTypes.oneOf(['start', 'center', 'end']),
-  className: PropTypes.string,
-  fluid: PropTypes.bool,
-  rounded: PropTypes.bool,
-  thumbnail: PropTypes.bool,
 }
 
 CImage.displayName = 'CImage'
