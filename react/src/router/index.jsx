@@ -19,24 +19,30 @@ const pages = import.meta.glob('../pages/**/*.jsx', {
  * @param {string} [title] - 頁面標題（如 'Alert'），若未傳入則自動從 name 推導
  * @returns {{ Component: () => Promise<React.ComponentType> }}
  */
-export const page = (name, title = '') => ({
-  Component: () => {
-    const load = pages[`../pages/${name}.jsx`]
-    const displayTitle = title || name.replace(/Page$/, '')
+export const page = (name, title = '') => async () => {
+  const load = pages[`../pages/${name}.jsx`]
+  const displayTitle = title || name.replace(/Page$/, '')
 
-    if (!load) {
-      return Promise.resolve(() => <PagePlaceholder name={name} title={displayTitle} />)
+  if (!load) {
+    return {
+      Component: () => <PagePlaceholder name={name} title={displayTitle} />
     }
-
-    return load().catch((err) => {
-      console.error(`[Router] 載入頁面模組 ${name} 失敗:`, err)
-      return () => <PagePlaceholder name={name} title={displayTitle} />
-    })
   }
-})
+
+  try {
+    const mod = await load()
+    const Component = typeof mod === 'function' ? mod : mod?.default || mod?.[name] || mod
+    return { Component }
+  } catch (err) {
+    console.error(`[Router] 載入頁面模組 ${name} 失敗:`, err)
+    return {
+      Component: () => <PagePlaceholder name={name} title={displayTitle} />
+    }
+  }
+}
 
 /**
- * 68 個 CoreUI 元件文檔頁面路由清單（靜態物件宣告）
+ * 65 個 CoreUI 元件文檔頁面路由清單（靜態物件宣告）
  */
 export const docRoutes = [
   {
@@ -146,15 +152,6 @@ export const docRoutes = [
     meta: {
       title: 'Carousel',
       doc: 'carousel.md'
-    }
-  },
-  {
-    path: '/react/chart',
-    name: 'ChartPage',
-    lazy: page('ChartPage'),
-    meta: {
-      title: 'Chart',
-      doc: 'chart.md'
     }
   },
   {
@@ -304,15 +301,6 @@ export const docRoutes = [
     meta: {
       title: 'Header',
       doc: 'header.md'
-    }
-  },
-  {
-    path: '/react/icon',
-    name: 'IconPage',
-    lazy: page('IconPage'),
-    meta: {
-      title: 'Icon',
-      doc: 'icon.md'
     }
   },
   {
@@ -663,15 +651,6 @@ export const docRoutes = [
       title: 'Virtual Scroller',
       doc: 'virtual-scroller.md'
     }
-  },
-  {
-    path: '/react/widgets',
-    name: 'WidgetsPage',
-    lazy: page('WidgetsPage'),
-    meta: {
-      title: 'Widgets',
-      doc: 'widgets.md'
-    }
   }
 ]
 
@@ -684,7 +663,6 @@ export const routes = [
     path: '/',
     Component: App,
     HydrateFallback: () => <div className="p-4 text-secondary">載入中...</div>,
-    hydrateFallbackElement: <div className="p-4 text-secondary">載入中...</div>,
     children: [
       {
         index: true,

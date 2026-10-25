@@ -727,55 +727,6 @@ export const tocData = {
       }
     ]
   },
-  "/react/chart": {
-    "title": "chart",
-    "doc": "chart.md",
-    "heading": "React component - Chart",
-    "items": [
-      {
-        "title": "Chart Types",
-        "id": "chart-types",
-        "level": 2,
-        "children": [
-          {
-            "title": "Line Chart",
-            "id": "line-chart",
-            "level": 3
-          },
-          {
-            "title": "Bar Chart",
-            "id": "bar-chart",
-            "level": 3
-          },
-          {
-            "title": "Radar Chart",
-            "id": "radar-chart",
-            "level": 3
-          },
-          {
-            "title": "Doughnut and Pie Charts",
-            "id": "doughnut-and-pie-charts",
-            "level": 3
-          },
-          {
-            "title": "Polar Area Chart",
-            "id": "polar-area-chart",
-            "level": 3
-          },
-          {
-            "title": "Bubble Chart",
-            "id": "bubble-chart",
-            "level": 3
-          },
-          {
-            "title": "Scatter Chart",
-            "id": "scatter-chart",
-            "level": 3
-          }
-        ]
-      }
-    ]
-  },
   "/react/checkbox": {
     "title": "checkbox",
     "doc": "checkbox.md",
@@ -1775,40 +1726,6 @@ export const tocData = {
         "title": "Supported content",
         "id": "supported-content",
         "level": 2
-      }
-    ]
-  },
-  "/react/icon": {
-    "title": "icon",
-    "doc": "icon.md",
-    "heading": "React component - Icon",
-    "items": [
-      {
-        "title": "Usage",
-        "id": "usage",
-        "level": 2,
-        "children": [
-          {
-            "title": "Single React icon",
-            "id": "single-react-icon",
-            "level": 3
-          },
-          {
-            "title": "Color",
-            "id": "color",
-            "level": 3
-          },
-          {
-            "title": "Sizing",
-            "id": "sizing",
-            "level": 3
-          },
-          {
-            "title": "Custom SVG Icons",
-            "id": "custom-svg-icons",
-            "level": 3
-          }
-        ]
       }
     ]
   },
@@ -3678,41 +3595,4 @@ export const tocData = {
       }
     ]
   },
-  "/react/widgets": {
-    "title": "widgets",
-    "doc": "widgets.md",
-    "heading": "React component - Widgets",
-    "items": [
-      {
-        "title": "CWidgetStatsA",
-        "id": "cwidgetstatsa",
-        "level": 2
-      },
-      {
-        "title": "CWidgetStatsB",
-        "id": "cwidgetstatsb",
-        "level": 2
-      },
-      {
-        "title": "CWidgetStatsC",
-        "id": "cwidgetstatsc",
-        "level": 2
-      },
-      {
-        "title": "CWidgetStatsD",
-        "id": "cwidgetstatsd",
-        "level": 2
-      },
-      {
-        "title": "CWidgetStatsE",
-        "id": "cwidgetstatse",
-        "level": 2
-      },
-      {
-        "title": "CWidgetStatsF",
-        "id": "cwidgetstatsf",
-        "level": 2
-      }
-    ]
-  }
 }

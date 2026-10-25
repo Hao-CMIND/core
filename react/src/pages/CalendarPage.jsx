@@ -448,42 +448,45 @@ export function CalendarPage() {
             onCalendarDateChange={handleCalendarDateChange}
             renderDayCell={(date, { isInCurrentMonth, isSelected }) => {
               const inMonth = isInCurrentMonth ?? true
-              const iso = toISODate(date)
-              const price = dayPrices[iso]
+              const isValid = date instanceof Date && !Number.isNaN(date.getTime())
+              const iso = isValid ? toISODate(date) : ''
+              const price = iso ? dayPrices[iso] : null
               return (
                 <div className={c[7]}>
-                  <div>{date.toLocaleDateString(c[3], { day: '2-digit' })}</div>
+                  <div>{isValid ? date.toLocaleDateString(c[3], { day: '2-digit' }) : ''}</div>
                   <small
                     className={
                       isSelected ? c[4] : !inMonth ? `${c[5]} opacity-75` : c[5]
                     }
                     style={{ fontSize: '0.75rem' }}
                   >
-                    {price ? `$${price}` : '-'}
+                    {price ? `${price}` : '-'}
                   </small>
                 </div>
               )
             }}
             renderMonthCell={(date, { isSelected }) => {
-              const key = monthKey(date.getFullYear(), date.getMonth())
-              const r = monthRanges[key]
+              const isValid = date instanceof Date && !Number.isNaN(date.getTime())
+              const key = isValid ? monthKey(date.getFullYear(), date.getMonth()) : ''
+              const r = key ? monthRanges[key] : null
               return (
                 <div className={c[7]}>
-                  <div>{date.toLocaleDateString(c[3], { month: 'short' })}</div>
+                  <div>{isValid ? date.toLocaleDateString(c[3], { month: 'short' }) : ''}</div>
                   <small className={isSelected ? c[4] : c[5]} style={{ fontSize: '0.75rem' }}>
-                    {r ? `$${r.min}-$${r.max}` : '-'}
+                    {r ? `${r.min}-${r.max}` : '-'}
                   </small>
                 </div>
               )
             }}
             renderYearCell={(date, { isSelected }) => {
-              const key = yearKey(date.getFullYear())
-              const r = yearRanges[key]
+              const isValid = date instanceof Date && !Number.isNaN(date.getTime())
+              const key = isValid ? yearKey(date.getFullYear()) : ''
+              const r = key ? yearRanges[key] : null
               return (
                 <div className={c[7]}>
-                  <div>{date.getFullYear()}</div>
+                  <div>{isValid ? date.getFullYear() : ''}</div>
                   <small className={isSelected ? c[4] : c[5]} style={{ fontSize: '0.75rem' }}>
-                    {r ? `$${r.min}-$${r.max}` : '-'}
+                    {r ? `${r.min}-${r.max}` : '-'}
                   </small>
                 </div>
               )

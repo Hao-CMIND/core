@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
@@ -220,6 +220,14 @@ export const parseDate = (
   return parseDateStringOrDate(dateString, selectionType)
 }
 
+export const ensureDate = (val, selectionType = 'day') => {
+  if (!val) return null
+  if (val instanceof Date) {
+    return Number.isNaN(val.getTime()) ? null : val
+  }
+  return parseDateStringOrDate(val, selectionType)
+}
+
 const chunkArray = (arr, size) => {
   const result = []
   for (let i = 0; i < arr.length; i += size) {
@@ -342,8 +350,10 @@ const CCalendarNavigation = ({
             className="calendar-nav-btn"
             onClick={() => navigation && onMonthClick?.()}
           >
-            {calendarDate &&
-              calendarDate.toLocaleDateString(locale, { month: 'long' })}
+            {(() => {
+              const vd = calendarDate instanceof Date && !Number.isNaN(calendarDate.getTime()) ? calendarDate : new Date()
+              return vd.toLocaleDateString(locale, { month: 'long' })
+            })()}
           </button>
         )}
         <button
@@ -352,8 +362,10 @@ const CCalendarNavigation = ({
           onClick={() => navigation && onYearClick?.()}
           {...(navYearFirst && { style: { order: -1 } })}
         >
-          {calendarDate &&
-            calendarDate.toLocaleDateString(locale, { year: 'numeric' })}
+          {(() => {
+            const vd = calendarDate instanceof Date && !Number.isNaN(calendarDate.getTime()) ? calendarDate : new Date()
+            return vd.toLocaleDateString(locale, { year: 'numeric' })
+          })()}
         </button>
       </div>
       {navigation && (
@@ -418,8 +430,12 @@ const CCalendarPanel = ({
   yearFormat = 'numeric',
   ref,
 }) => {
-  const currentYear = calendarDate.getFullYear()
-  const currentMonth = calendarDate.getMonth()
+  const validDate =
+    calendarDate instanceof Date && !Number.isNaN(calendarDate.getTime())
+      ? calendarDate
+      : new Date()
+  const currentYear = validDate.getFullYear()
+  const currentMonth = validDate.getMonth()
 
   const monthsMatrix = useMemo(() => {
     const months = Array.from({ length: 12 }, (_, i) =>
@@ -443,8 +459,8 @@ const CCalendarPanel = ({
 
   const isSelectedDate = (date) =>
     Boolean(
-      (startDate && isSameDay(date, startDate)) ||
-        (endDate && isSameDay(date, endDate))
+      (startDate instanceof Date && isSameDay(date, startDate)) ||
+        (endDate instanceof Date && isSameDay(date, endDate))
     )
 
   return (
@@ -694,17 +710,81 @@ export const CCalendar = ({
   const rootRef = useRef(null)
   const forkedRef = useForkedRef(ref, rootRef)
 
-  const [activeDate, setActiveDate] = useState(
-    calendarDate ?? startDate ?? endDate ?? new Date()
+  const parsedCalendarDate = useMemo(
+    () => ensureDate(calendarDate, selectionType),
+    [calendarDate, selectionType]
   )
-  const [currentView, setCurrentView] = useState(view)
-  const [hoverDate, setHoverDate] = useState(null)
+  const parsedStartDate = useMemo(
+    () => ensureDate(startDate, selectionType),
+    [startDate, selectionType]
+  )
+  const parsedEndDate = useMemo(
+    () => ensureDate(endDate, selectionType),
+    [endDate, selectionType]
+  )
+  const parsedMinDate = useMemo(
+    () => ensureDate(minDate, selectionType),
+    [minDate, selectionType]
+  )
+  const parsedMaxDate = useMemo(
+    () => ensureDate(maxDate, selectionType),
+    [maxDate, selectionType]
+  )
+
+  const getDefaultCalendarDate = useCallback(() => {
+    let d = new Date()
+    if (parsedMinDate && d < parsedMinDate) d = new Date(parsedMinDate)
+    if (parsedMaxDate && d > parsedMaxDate) d = new Date(parsedMaxDate)
+    return d
+  }, [parsedMinDate, parsedMaxDate])
+
+  const [activeDate, setActiveDate] = useState(() => {
+    return (
+      parsedCalendarDate ??
+      parsedStartDate ??
+      parsedEndDate ??
+      getDefaultCalendarDate()
+    )
+  })
 
   useEffect(() => {
-    if (calendarDate) {
-      setActiveDate(calendarDate)
+    if (calendarDate === null) {
+      setActiveDate(getDefaultCalendarDate())
+    } else if (parsedCalendarDate) {
+      setActiveDate(parsedCalendarDate)
     }
-  }, [calendarDate])
+  }, [calendarDate, parsedCalendarDate, getDefaultCalendarDate])
+
+  const getInitialView = () =>
+    view ??
+    {
+      day: 'days',
+      week: 'days',
+      month: 'months',
+      quarter: 'quarters',
+      year: 'years',
+    }[selectionType] ??
+    'days'
+
+  const [currentView, setCurrentView] = useState(getInitialView)
+
+  useEffect(() => {
+    if (view) {
+      setCurrentView(view)
+    } else if (selectionType) {
+      const v =
+        {
+          day: 'days',
+          week: 'days',
+          month: 'months',
+          quarter: 'quarters',
+          year: 'years',
+        }[selectionType] || 'days'
+      setCurrentView(v)
+    }
+  }, [view, selectionType])
+
+  const [hoverDate, setHoverDate] = useState(null)
 
   const setView = (newView) => {
     setCurrentView(newView)
@@ -712,50 +792,60 @@ export const CCalendar = ({
   }
 
   const handleNavigationClick = (dir, isYear = false) => {
-    const next = new Date(activeDate)
+    const base =
+      activeDate instanceof Date && !Number.isNaN(activeDate.getTime())
+        ? activeDate
+        : new Date()
+    const next = new Date(base)
     if (isYear) {
       next.setFullYear(next.getFullYear() + (dir === 'next' ? 1 : -1))
     } else {
       next.setMonth(next.getMonth() + (dir === 'next' ? 1 : -1))
     }
     setActiveDate(next)
-    onCalendarDateChange?.(next)
+    onCalendarDateChange?.(next, currentView)
   }
 
   const handleDateClick = (date) => {
+    const base =
+      activeDate instanceof Date && !Number.isNaN(activeDate.getTime())
+        ? activeDate
+        : new Date()
     if (currentView === 'months') {
-      const next = new Date(activeDate)
+      const next = new Date(base)
       next.setMonth(date.getMonth())
       setActiveDate(next)
       setView('days')
       return
     }
     if (currentView === 'years') {
-      const next = new Date(activeDate)
+      const next = new Date(base)
       next.setFullYear(date.getFullYear())
       setActiveDate(next)
       setView('days')
       return
     }
     if (currentView === 'quarters') {
-      const next = new Date(activeDate)
+      const next = new Date(base)
       next.setMonth(date.getMonth())
       setActiveDate(next)
       setView('days')
       return
     }
 
+    const formatted = formatDateValue(date, selectionType)
     if (!startDate || (startDate && endDate)) {
-      onStartDateChange?.(date)
+      onStartDateChange?.(formatted)
       onEndDateChange?.(null)
     } else if (startDate && !endDate) {
-      if (date < startDate) {
-        onStartDateChange?.(date)
+      const currentStart = parsedStartDate ?? new Date(startDate)
+      if (date < currentStart) {
+        onStartDateChange?.(formatted)
         onEndDateChange?.(startDate)
         onSelectEndChange?.(startDate)
       } else {
-        onEndDateChange?.(date)
-        onSelectEndChange?.(date)
+        onEndDateChange?.(formatted)
+        onSelectEndChange?.(formatted)
       }
     }
   }
@@ -792,20 +882,30 @@ export const CCalendar = ({
       />
       <div className="calendar-panels">
         {Array.from({ length: calendars }, (_, index) => {
-          const panelDate = new Date(activeDate)
-          panelDate.setMonth(panelDate.getMonth() + index)
+          const base =
+            activeDate instanceof Date && !Number.isNaN(activeDate.getTime())
+              ? activeDate
+              : new Date()
+          const panelDate = new Date(base)
+          if (currentView === 'years') {
+            panelDate.setFullYear(panelDate.getFullYear() + index * 12)
+          } else if (currentView === 'months') {
+            panelDate.setFullYear(panelDate.getFullYear() + index)
+          } else {
+            panelDate.setMonth(panelDate.getMonth() + index)
+          }
           return (
             <CCalendarPanel
               key={index}
               calendarDate={panelDate}
               dayFormat={dayFormat}
               disabledDates={disabledDates}
-              endDate={endDate}
+              endDate={parsedEndDate}
               firstDayOfWeek={firstDayOfWeek}
               hoverEndDate={hoverDate}
               locale={locale}
-              maxDate={maxDate}
-              minDate={minDate}
+              maxDate={parsedMaxDate}
+              minDate={parsedMinDate}
               monthFormat={monthFormat}
               onDateClick={handleDateClick}
               onDateHover={(d) => {
@@ -821,7 +921,7 @@ export const CCalendar = ({
               selectionType={selectionType}
               showAdjacementDays={showAdjacementDays}
               showWeekNumber={showWeekNumber}
-              startDate={startDate}
+              startDate={parsedStartDate}
               view={currentView}
               weekdayFormat={weekdayFormat}
               weekNumbersLabel={weekNumbersLabel}
