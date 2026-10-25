@@ -1,6 +1,5 @@
 import React, { useEffect, useId, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CTooltip } from './CTooltip.jsx'
 
 const TooltipWrapper = ({ children, content, tooltip }) =>

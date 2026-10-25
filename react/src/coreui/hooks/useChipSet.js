@@ -133,11 +133,8 @@ export const useChipSet = ({
     ]
   )
 
-  const renderChips = (children) => (
-    <CChipSetContext.Provider value={contextValue}>
-      {children}
-    </CChipSetContext.Provider>
-  )
+  const renderChips = (children) =>
+    React.createElement(CChipSetContext.Provider, { value: contextValue }, children)
 
   const renderChipsFromData = (items) => {
     return items.map((item, index) => {
@@ -149,17 +146,18 @@ export const useChipSet = ({
       const isRemovable = itemProps.removable ?? removable
       const isSelected = selectedValues.includes(chipValue)
 
-      return (
-        <CChip
-          key={chipValue}
-          ariaRemoveLabel={itemProps.ariaRemoveLabel ?? ariaRemoveLabel}
-          disabled={itemProps.disabled ?? disabled}
-          filter={isFilter}
-          removable={isRemovable}
-          removeIcon={itemProps.removeIcon ?? removeIcon}
-          selectable={isSelectable}
-          selectedIcon={itemProps.selectedIcon ?? selectedIcon}
-          {...(isSelectable || isFilter
+      return React.createElement(
+        CChip,
+        {
+          key: chipValue,
+          ariaRemoveLabel: itemProps.ariaRemoveLabel ?? ariaRemoveLabel,
+          disabled: itemProps.disabled ?? disabled,
+          filter: isFilter,
+          removable: isRemovable,
+          removeIcon: itemProps.removeIcon ?? removeIcon,
+          selectable: isSelectable,
+          selectedIcon: itemProps.selectedIcon ?? selectedIcon,
+          ...(isSelectable || isFilter
             ? {
                 selected: isSelected,
                 onSelectedChange: (sel, evt) => {
@@ -167,20 +165,19 @@ export const useChipSet = ({
                   itemProps.onSelectedChange?.(sel, evt)
                 },
               }
-            : {})}
-          {...(isRemovable
+            : {}),
+          ...(isRemovable
             ? {
                 onRemove: (evt) => {
                   removeChip(chipValue)
                   itemProps.onRemove?.(evt)
                 },
               }
-            : {})}
-          {...itemProps}
-          value={chipValue}
-        >
-          {label}
-        </CChip>
+            : {}),
+          ...itemProps,
+          value: chipValue,
+        },
+        label
       )
     })
   }
