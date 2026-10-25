@@ -1,8 +1,6 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './CLink.jsx'
-import { colorPropType } from '../utils/props.js'
 
 /**
  * CListGroupItem component.
@@ -42,15 +40,6 @@ export const CListGroupItem = ({
       {children}
     </Tag>
   )
-}
-
-CListGroupItem.propTypes = {
-  active: PropTypes.bool,
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  color: colorPropType,
-  disabled: PropTypes.bool,
 }
 
 CListGroupItem.displayName = 'CListGroupItem'

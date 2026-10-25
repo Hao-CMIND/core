@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './CLink.jsx'
 
 /**
@@ -13,11 +12,6 @@ export const CCardLink = ({ children, className, ref, ...rest }) => {
       {children}
     </CLink>
   )
-}
-
-CCardLink.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CCardLink.displayName = 'CCardLink'

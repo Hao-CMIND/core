@@ -1,7 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
-import { colorPropType, gradientColorPropType } from '../utils/props.js'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CoreUI React Card Component (React 19 ref-as-prop).
@@ -33,14 +31,6 @@ export const CCard = ({
       {children}
     </div>
   )
-}
-
-CCard.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
-  color: PropTypes.oneOfType([colorPropType, gradientColorPropType]),
-  textBgColor: colorPropType,
-  textColor: PropTypes.string,
 }
 
 CCard.displayName = 'CCard'

@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CoreUI React Card Image Overlay Component (React 19 ref-as-prop).
@@ -12,11 +11,6 @@ export const CCardImageOverlay = ({ children, className, ref, ...rest }) => {
       {children}
     </div>
   )
-}
-
-CCardImageOverlay.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CCardImageOverlay.displayName = 'CCardImageOverlay'

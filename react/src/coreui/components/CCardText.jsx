@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CoreUI React Card Text Component (React 19 ref-as-prop).
@@ -18,12 +17,6 @@ export const CCardText = ({
       {children}
     </Component>
   )
-}
-
-CCardText.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CCardText.displayName = 'CCardText'

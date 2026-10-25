@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CoreUI React Card Footer Component (React 19 ref-as-prop).
@@ -12,11 +11,6 @@ export const CCardFooter = ({ children, className, ref, ...rest }) => {
       {children}
     </div>
   )
-}
-
-CCardFooter.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CCardFooter.displayName = 'CCardFooter'
