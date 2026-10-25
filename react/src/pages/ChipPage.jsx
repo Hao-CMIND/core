@@ -8,23 +8,9 @@ import ApiTable from '@/components/ApiTable.jsx'
 import { CChip } from '@/coreui/components/CChip.jsx'
 import { CAvatar } from '@/coreui/components/CAvatar.jsx'
 import { CButton } from '@/coreui/components/CButton.jsx'
+import { CIcon } from '@/coreui/components/CIcon.jsx'
 import avatar1 from '@/assets/1.jpg'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
-
-const CIcon = ({ icon, className = '', width = 16, height = 16 }) => {
-  const [rawBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
-  const viewBox = rawBox && String(rawBox).trim().split(/\s+/).length === 2 ? '0 0 ' + String(rawBox).trim() : rawBox
-  return (
-    <svg
-      className={`icon${className ? ` ${className}` : ''}`}
-      viewBox={viewBox}
-      width={width}
-      height={height}
-      dangerouslySetInnerHTML={{ __html: svgContent }}
-      role="img"
-    />
-  )
-}
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const basicColors = [undefined, ...colors.slice(0, 6)]

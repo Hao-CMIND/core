@@ -8,6 +8,7 @@ import ApiTable from '@/components/ApiTable.jsx'
 import { CRating } from '@/coreui/components/CRating.jsx'
 import { CButton } from '@/coreui/components/CButton.jsx'
 import { CBadge } from '@/coreui/components/CBadge.jsx'
+import { CIcon } from '@/coreui/components/CIcon.jsx'
 import {
   cilStar,
   cilHeart,
@@ -22,21 +23,6 @@ const cisStar = [
   '512 512',
   '<polygon fill="var(--ci-primary-color, currentColor)" points="256 36.196 327.975 181.999 488.804 205.372 372.402 318.828 399.873 479.004 256 403.364 112.127 479.004 139.598 318.828 23.196 205.372 184.025 181.999 256 36.196"/>',
 ]
-
-const CIcon = ({ icon, className = '', width = 24, height = 24 }) => {
-  const [rawBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
-  const viewBox = rawBox && String(rawBox).trim().split(/\s+/).length === 2 ? '0 0 ' + String(rawBox).trim() : rawBox
-  return (
-    <svg
-      className={`icon${className ? ` ${className}` : ''}`}
-      viewBox={viewBox}
-      width={width}
-      height={height}
-      dangerouslySetInnerHTML={{ __html: svgContent }}
-      role="img"
-    />
-  )
-}
 
 const c = [
   'CRating',

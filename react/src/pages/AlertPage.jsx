@@ -10,21 +10,7 @@ import { CAlert } from '@/coreui/components/CAlert.jsx'
 import { CAlertHeading } from '@/coreui/components/CAlertHeading.jsx'
 import { CAlertLink } from '@/coreui/components/CAlertLink.jsx'
 import { CButton } from '@/coreui/components/CButton.jsx'
-
-const CIcon = ({ icon, className = '', width = 24, height = 24 }) => {
-  const [rawBox, svgContent] = Array.isArray(icon) ? icon : ['0 0 64 64', icon || '']
-  const viewBox = rawBox && String(rawBox).trim().split(/\s+/).length === 2 ? '0 0 ' + String(rawBox).trim() : rawBox
-  return (
-    <svg
-      className={`icon${className ? ` ${className}` : ''}`}
-      viewBox={viewBox}
-      width={width}
-      height={height}
-      dangerouslySetInnerHTML={{ __html: svgContent }}
-      role="img"
-    />
-  )
-}
+import { CIcon } from '@/coreui/components/CIcon.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 

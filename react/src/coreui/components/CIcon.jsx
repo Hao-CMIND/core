@@ -58,9 +58,16 @@ export const CIcon = ({
   }, [iconTuple, changeCount])
 
   const defaultViewBoxSize =
-    Array.isArray(iconTuple) && iconTuple.length > 1 ? iconTuple[0] : '64 64'
+    Array.isArray(iconTuple) && iconTuple.length > 1
+      ? String(iconTuple[0]).trim()
+      : '64 64'
 
-  const effectiveViewBox = viewBox || rest.viewBox || `0 0 ${defaultViewBoxSize}`
+  const normalizedDefaultBox =
+    defaultViewBoxSize.split(/\s+/).length === 2
+      ? `0 0 ${defaultViewBoxSize}`
+      : defaultViewBoxSize
+
+  const effectiveViewBox = viewBox || rest.viewBox || normalizedDefaultBox
 
   const classes = customClassName
     ? classNames(customClassName)
