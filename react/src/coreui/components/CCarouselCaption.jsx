@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
  * CCarouselCaption component.
@@ -21,11 +20,6 @@ export const CCarouselCaption = ({
       {children}
     </div>
   )
-}
-
-CCarouselCaption.propTypes = {
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CCarouselCaption.displayName = 'CCarouselCaption'

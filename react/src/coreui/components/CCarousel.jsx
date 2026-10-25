@@ -6,8 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { isInViewport } from '../utils/isInViewport.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
@@ -108,11 +107,12 @@ export const CCarouselContext = createContext({})
  * Source: vanilla/react_dist/components/CCarouselItem.DlQ5Fttm.js
  */
 export const CCarousel = ({
-  activeIndex = 0,
+  activeIndex,
   children,
   className,
   controls,
   dark,
+  index,
   indicators,
   interval = 5000,
   onSlid,
@@ -129,11 +129,18 @@ export const CCarousel = ({
   const timerObj = useRef({}).current
   const cycleFnRef = useRef(() => undefined)
 
-  const [currentIndex, setCurrentIndex] = useState(activeIndex)
+  const [currentIndex, setCurrentIndex] = useState(index ?? activeIndex ?? 0)
   const [animating, setAnimating] = useState(false)
   const [customInterval, setCustomInterval] = useState()
   const [direction, setDirection] = useState('next')
   const [isVisible, setIsVisible] = useState()
+
+  useEffect(() => {
+    const nextIndex = index ?? activeIndex
+    if (nextIndex !== undefined) {
+      setCurrentIndex(nextIndex)
+    }
+  }, [index, activeIndex])
 
   const counterRef = useRef(0)
   counterRef.current = 0
@@ -315,22 +322,6 @@ export const CCarousel = ({
       </CCarouselContext.Provider>
     </div>
   )
-}
-
-CCarousel.propTypes = {
-  activeIndex: PropTypes.number,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  controls: PropTypes.bool,
-  dark: PropTypes.bool,
-  indicators: PropTypes.bool,
-  interval: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
-  onSlid: PropTypes.func,
-  onSlide: PropTypes.func,
-  pause: PropTypes.oneOf([false, 'hover']),
-  touch: PropTypes.bool,
-  transition: PropTypes.oneOf(['slide', 'crossfade']),
-  wrap: PropTypes.bool,
 }
 
 CCarousel.displayName = 'CCarousel'

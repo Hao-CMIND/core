@@ -4,8 +4,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CCarouselContext } from './CCarousel.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
@@ -118,15 +117,6 @@ export const CCarouselItem = ({
       {children}
     </div>
   )
-}
-
-CCarouselItem.propTypes = {
-  active: PropTypes.bool,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  direction: PropTypes.string,
-  index: PropTypes.number,
-  interval: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
 }
 
 CCarouselItem.displayName = 'CCarouselItem'
