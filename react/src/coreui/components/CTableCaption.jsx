@@ -1,6 +1,4 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-
 /**
  * CTableCaption component.
  * Source: vanilla/react_dist/components/CTable.UUjUxz3b.js

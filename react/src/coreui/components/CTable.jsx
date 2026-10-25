@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { colorPropType } from '../utils/props.js'
 import { CTableHead } from './CTableHead.jsx'
 import { CTableHeaderCell } from './CTableHeaderCell.jsx'

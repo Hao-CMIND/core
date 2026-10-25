@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react'
-import PropTypes from 'prop-types'
-import CFormCheck from './CFormCheck'
-import CTableBody from './CTableBody'
-import CTableDataCell from './CTableDataCell'
-import CTableRow from './CTableRow'
-import { flattenColumns, getColumnKey } from './CSmartTableHead'
+import { CFormCheck } from './CFormCheck.jsx'
+import { CTableBody } from './CTableBody.jsx'
+import { CTableDataCell } from './CTableDataCell.jsx'
+import { CTableRow } from './CTableRow.jsx'
+import { flattenColumns, getColumnKey } from './CSmartTableHead.jsx'
 
 export const ignoredProps = ['_cellProps', '_props', '_selectable', '_selected']
 
@@ -144,20 +143,6 @@ export const CSmartTableBody = ({
   )
 }
 
-CSmartTableBody.propTypes = {
-  clickableRows: PropTypes.bool,
-  columnNames: PropTypes.array.isRequired,
-  columns: PropTypes.array.isRequired,
-  currentItems: PropTypes.array.isRequired,
-  firstItemOnActivePageIndex: PropTypes.number.isRequired,
-  noItemsLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
-  onRowChecked: PropTypes.func,
-  onRowClick: PropTypes.func,
-  ref: PropTypes.any,
-  scopedColumns: PropTypes.object,
-  selectable: PropTypes.bool,
-  selected: PropTypes.array,
-}
 
 CSmartTableBody.displayName = 'CSmartTableBody'
 

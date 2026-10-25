@@ -1,10 +1,9 @@
 import React, { useMemo, useRef, useEffect } from 'react'
-import PropTypes from 'prop-types'
-import CFormCheck from './CFormCheck'
-import CFormInput from './CFormInput'
-import CTableHead from './CTableHead'
-import CTableHeaderCell from './CTableHeaderCell'
-import CTableRow from './CTableRow'
+import { CFormCheck } from './CFormCheck.jsx'
+import { CFormInput } from './CFormInput.jsx'
+import { CTableHead } from './CTableHead.jsx'
+import { CTableHeaderCell } from './CTableHeaderCell.jsx'
+import { CTableRow } from './CTableRow.jsx'
 
 export const getColumnKey = (col) => (typeof col === 'object' ? col.key : col)
 
@@ -273,28 +272,6 @@ export const CSmartTableHead = ({
   )
 }
 
-CSmartTableHead.propTypes = {
-  as: PropTypes.elementType,
-  columnFilter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  columnFilterState: PropTypes.object,
-  columnSorter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  columns: PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.any, PropTypes.string])).isRequired,
-  handleOnCustomFilterChange: PropTypes.func,
-  handleFilterOnChange: PropTypes.func,
-  handleFilterOnInput: PropTypes.func,
-  handleSelectAllChecked: PropTypes.func,
-  handleSort: PropTypes.func,
-  items: PropTypes.array,
-  ref: PropTypes.any,
-  selectable: PropTypes.bool,
-  selectAll: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  selectedAll: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
-  showGroups: PropTypes.bool,
-  sorterState: PropTypes.array,
-  sortingIcon: PropTypes.node,
-  sortingIconAscending: PropTypes.node,
-  sortingIconDescending: PropTypes.node,
-}
 
 CSmartTableHead.displayName = 'CSmartTableHead'
 

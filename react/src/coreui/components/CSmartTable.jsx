@@ -1,16 +1,15 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react'
-import PropTypes from 'prop-types'
-import CElementCover from './CElementCover'
-import CFormInput from './CFormInput'
-import CFormLabel from './CFormLabel'
-import CFormSelect from './CFormSelect'
-import CSmartPagination from './CSmartPagination'
-import CSmartTableBody, { ignoredProps, isItemInArray } from './CSmartTableBody'
-import CSmartTableHead from './CSmartTableHead'
-import CTable from './CTable'
-import CTableFoot from './CTableFoot'
-import CTableHeaderCell from './CTableHeaderCell'
-import CTableRow from './CTableRow'
+import { CElementCover } from './CElementCover.jsx'
+import { CFormInput } from './CFormInput.jsx'
+import { CFormLabel } from './CFormLabel.jsx'
+import { CFormSelect } from './CFormSelect.jsx'
+import { CSmartPagination } from './CSmartPagination.jsx'
+import { CSmartTableBody, ignoredProps, isItemInArray } from './CSmartTableBody.jsx'
+import { CSmartTableHead } from './CSmartTableHead.jsx'
+import { CTable } from './CTable.jsx'
+import { CTableFoot } from './CTableFoot.jsx'
+import { CTableHeaderCell } from './CTableHeaderCell.jsx'
+import { CTableRow } from './CTableRow.jsx'
 
 export const filterItemsByColumns = (items, columnFilter, columnFilterValues, filterableColumns) => {
   if (
@@ -665,66 +664,6 @@ export const CSmartTable = ({
   )
 }
 
-CSmartTable.propTypes = {
-  activePage: PropTypes.number,
-  cleaner: PropTypes.bool,
-  clickableRows: PropTypes.bool,
-  columnFilter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  columnFilterValue: PropTypes.object,
-  columns: PropTypes.array,
-  columnSorter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  elementCover: PropTypes.node,
-  footer: PropTypes.oneOfType([PropTypes.bool, PropTypes.array]),
-  header: PropTypes.bool,
-  items: PropTypes.array,
-  itemsNumber: PropTypes.number,
-  itemsPerPage: PropTypes.number,
-  itemsPerPageLabel: PropTypes.string,
-  itemsPerPageOptions: PropTypes.array,
-  itemsPerPageSelect: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  loading: PropTypes.bool,
-  noItemsLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
-  onActivePageChange: PropTypes.func,
-  onColumnFilterChange: PropTypes.func,
-  onFilteredItemsChange: PropTypes.func,
-  onItemsPerPageChange: PropTypes.func,
-  onRowChecked: PropTypes.func,
-  onRowClick: PropTypes.func,
-  onSelectAll: PropTypes.func,
-  onSelectedItemsChange: PropTypes.func,
-  onSorterChange: PropTypes.func,
-  onTableFilterChange: PropTypes.func,
-  pagination: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  paginationProps: PropTypes.any,
-  ref: PropTypes.any,
-  scopedColumns: PropTypes.object,
-  selectable: PropTypes.bool,
-  selectAll: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  selected: PropTypes.array,
-  sorterValue: PropTypes.oneOfType([
-    PropTypes.shape({
-      column: PropTypes.string.isRequired,
-      state: PropTypes.oneOf(['asc', 'desc', 0]).isRequired,
-    }),
-    PropTypes.arrayOf(
-      PropTypes.shape({
-        column: PropTypes.string.isRequired,
-        state: PropTypes.oneOf(['asc', 'desc', 0]).isRequired,
-      }).isRequired
-    ),
-  ]),
-  sortingIcon: PropTypes.node,
-  sortingIconAscending: PropTypes.node,
-  sortingIconDescending: PropTypes.node,
-  tableBodyProps: PropTypes.object,
-  tableFootProps: PropTypes.object,
-  tableFilter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
-  tableFilterLabel: PropTypes.string,
-  tableFilterPlaceholder: PropTypes.string,
-  tableFilterValue: PropTypes.string,
-  tableHeadProps: PropTypes.object,
-  tableProps: PropTypes.object,
-}
 
 CSmartTable.displayName = 'CSmartTable'
 
