@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './CFormControlWrapper.jsx'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'

@@ -1,4 +1,5 @@
 import React, { useContext } from 'react'
+import PropTypes from 'prop-types'
 import { CCloseButton } from './CCloseButton.jsx'
 import { CToastContext } from './CToast.jsx'
 

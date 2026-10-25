@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CProgressBar } from './CProgressBar.jsx'
 

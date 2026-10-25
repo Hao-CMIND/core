@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
