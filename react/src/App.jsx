@@ -43,7 +43,15 @@ export function App() {
 
   // 取得動態註冊的 API TOC 與當前頁面靜態目錄
   const apiToc = useApiToc()
-  const currentToc = tocData[currentPath] || null
+  const currentToc = useMemo(() => {
+    return (
+      tocData[currentPath] ||
+      tocData[`/react${currentPath}`] ||
+      tocData[currentPath.replace(/^\/react/, '')] ||
+      null
+    )
+  }, [currentPath])
+
   const currentTocItems = useMemo(() => {
     const items = currentToc ? currentToc.items : []
     return apiToc ? [...items, apiToc] : items
@@ -58,12 +66,30 @@ export function App() {
 
   // 當前頁面索引與標題
   const currentIndex = useMemo(() => {
-    return allRoutes.findIndex((r) => r.path === currentPath)
+    return allRoutes.findIndex(
+      (r) =>
+        r.path === currentPath ||
+        r.path === `/react${currentPath}` ||
+        r.path === currentPath.replace(/^\/react/, '')
+    )
   }, [allRoutes, currentPath])
 
   const currentTitle = useMemo(() => {
-    return tocData[currentPath]?.heading || 'CoreUI React components'
-  }, [currentPath])
+    const heading = currentToc?.heading || tocData[currentPath]?.heading
+    if (heading) return heading
+
+    // 參考 Vue：若無直接命中 heading 則從 route meta.title 組成 "React component - {Title}"
+    const matchedRoute = allRoutes.find(
+      (r) =>
+        r.path === currentPath ||
+        r.path === `/react${currentPath}` ||
+        r.path === currentPath.replace(/^\/react/, '')
+    )
+    if (matchedRoute?.meta?.title) {
+      return `React component - ${matchedRoute.meta.title}`
+    }
+    return 'CoreUI React components'
+  }, [currentPath, currentToc, allRoutes])
 
   // 路由切換時重設內容滾動區域至頂部
   useEffect(() => {
@@ -73,7 +99,13 @@ export function App() {
   }, [currentPath])
 
   // 檢查當前路由項目是否應展示目錄展開按鈕
-  const showToc = (item) => currentPath === item.path && currentTocItems.length > 0
+  const showToc = (item) => {
+    const isMatch =
+      currentPath === item.path ||
+      currentPath === `/react${item.path}` ||
+      item.path === `/react${currentPath}`
+    return isMatch && currentTocItems.length > 0
+  }
 
   // 上一個 / 下一個 頁面導航
   const navigateOffset = (offset) => {
@@ -149,7 +181,10 @@ export function App() {
         <nav className="sidebar-nav">
           <ul className="nav flex-column">
             {filteredRoutes.map((item) => {
-              const isItemActive = currentPath === item.path
+              const isItemActive =
+                currentPath === item.path ||
+                currentPath === `/react${item.path}` ||
+                item.path === `/react${currentPath}`
               const hasToc = showToc(item)
 
               return (

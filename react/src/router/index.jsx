@@ -46,7 +46,7 @@ export const page = (name, title = '') => async () => {
  */
 export const docRoutes = [
   {
-    path: '/react/accordion',
+    path: '/accordion',
     name: 'AccordionPage',
     lazy: page('AccordionPage'),
     meta: {
@@ -55,7 +55,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/alert',
+    path: '/alert',
     name: 'AlertPage',
     lazy: page('AlertPage'),
     meta: {
@@ -64,7 +64,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/autocomplete',
+    path: '/autocomplete',
     name: 'AutocompletePage',
     lazy: page('AutocompletePage'),
     meta: {
@@ -74,7 +74,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/avatar',
+    path: '/avatar',
     name: 'AvatarPage',
     lazy: page('AvatarPage'),
     meta: {
@@ -83,7 +83,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/badge',
+    path: '/badge',
     name: 'BadgePage',
     lazy: page('BadgePage'),
     meta: {
@@ -92,7 +92,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/breadcrumb',
+    path: '/breadcrumb',
     name: 'BreadcrumbPage',
     lazy: page('BreadcrumbPage'),
     meta: {
@@ -101,7 +101,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/button',
+    path: '/button',
     name: 'ButtonPage',
     lazy: page('ButtonPage'),
     meta: {
@@ -110,7 +110,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/button-group',
+    path: '/button-group',
     name: 'ButtonGroupPage',
     lazy: page('ButtonGroupPage'),
     meta: {
@@ -119,7 +119,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/calendar',
+    path: '/calendar',
     name: 'CalendarPage',
     lazy: page('CalendarPage'),
     meta: {
@@ -128,7 +128,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/callout',
+    path: '/callout',
     name: 'CalloutPage',
     lazy: page('CalloutPage'),
     meta: {
@@ -137,7 +137,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/card',
+    path: '/card',
     name: 'CardPage',
     lazy: page('CardPage'),
     meta: {
@@ -146,7 +146,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/carousel',
+    path: '/carousel',
     name: 'CarouselPage',
     lazy: page('CarouselPage'),
     meta: {
@@ -155,7 +155,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/checkbox',
+    path: '/checkbox',
     name: 'CheckboxPage',
     lazy: page('CheckboxPage'),
     meta: {
@@ -165,7 +165,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/chip',
+    path: '/chip',
     name: 'ChipPage',
     lazy: page('ChipPage'),
     meta: {
@@ -174,7 +174,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/chip-input',
+    path: '/chip-input',
     name: 'ChipInputPage',
     lazy: page('ChipInputPage'),
     meta: {
@@ -184,7 +184,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/chip-set',
+    path: '/chip-set',
     name: 'ChipSetPage',
     lazy: page('ChipSetPage'),
     meta: {
@@ -193,7 +193,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/close-button',
+    path: '/close-button',
     name: 'CloseButtonPage',
     lazy: page('CloseButtonPage'),
     meta: {
@@ -202,7 +202,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/collapse',
+    path: '/collapse',
     name: 'CollapsePage',
     lazy: page('CollapsePage'),
     meta: {
@@ -211,7 +211,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/columns',
+    path: '/columns',
     name: 'ColumnsPage',
     lazy: page('ColumnsPage'),
     meta: {
@@ -220,7 +220,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/date-picker',
+    path: '/date-picker',
     name: 'DatePickerPage',
     lazy: page('DatePickerPage'),
     meta: {
@@ -230,7 +230,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/date-range-picker',
+    path: '/date-range-picker',
     name: 'DateRangePickerPage',
     lazy: page('DateRangePickerPage'),
     meta: {
@@ -240,7 +240,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/dropdown',
+    path: '/dropdown',
     name: 'DropdownPage',
     lazy: page('DropdownPage'),
     meta: {
@@ -249,7 +249,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/floating-labels',
+    path: '/floating-labels',
     name: 'FloatingLabelsPage',
     lazy: page('FloatingLabelsPage'),
     meta: {
@@ -259,7 +259,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/focus-trap',
+    path: '/focus-trap',
     name: 'FocusTrapPage',
     lazy: page('FocusTrapPage'),
     meta: {
@@ -268,7 +268,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/footer',
+    path: '/footer',
     name: 'FooterPage',
     lazy: page('FooterPage'),
     meta: {
@@ -277,7 +277,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/grid',
+    path: '/grid',
     name: 'GridPage',
     lazy: page('GridPage'),
     meta: {
@@ -286,7 +286,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/gutters',
+    path: '/gutters',
     name: 'GuttersPage',
     lazy: page('GuttersPage'),
     meta: {
@@ -295,7 +295,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/header',
+    path: '/header',
     name: 'HeaderPage',
     lazy: page('HeaderPage'),
     meta: {
@@ -304,7 +304,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/icon',
+    path: '/icon',
     name: 'IconPage',
     lazy: page('IconPage'),
     meta: {
@@ -313,7 +313,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/image',
+    path: '/image',
     name: 'ImagePage',
     lazy: page('ImagePage'),
     meta: {
@@ -322,7 +322,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/input',
+    path: '/input',
     name: 'InputPage',
     lazy: page('InputPage'),
     meta: {
@@ -332,7 +332,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/input-group',
+    path: '/input-group',
     name: 'InputGroupPage',
     lazy: page('InputGroupPage'),
     meta: {
@@ -342,7 +342,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/layout',
+    path: '/layout',
     name: 'LayoutPage',
     lazy: page('LayoutPage'),
     meta: {
@@ -352,7 +352,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/list-group',
+    path: '/list-group',
     name: 'ListGroupPage',
     lazy: page('ListGroupPage'),
     meta: {
@@ -361,7 +361,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/loading-button',
+    path: '/loading-button',
     name: 'LoadingButtonPage',
     lazy: page('LoadingButtonPage'),
     meta: {
@@ -370,7 +370,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/modal',
+    path: '/modal',
     name: 'ModalPage',
     lazy: page('ModalPage'),
     meta: {
@@ -379,7 +379,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/multi-select',
+    path: '/multi-select',
     name: 'MultiSelectPage',
     lazy: page('MultiSelectPage'),
     meta: {
@@ -389,7 +389,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/navbar',
+    path: '/navbar',
     name: 'NavbarPage',
     lazy: page('NavbarPage'),
     meta: {
@@ -398,7 +398,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/navs-tabs',
+    path: '/navs-tabs',
     name: 'NavsTabsPage',
     lazy: page('NavsTabsPage'),
     meta: {
@@ -407,7 +407,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/offcanvas',
+    path: '/offcanvas',
     name: 'OffcanvasPage',
     lazy: page('OffcanvasPage'),
     meta: {
@@ -416,7 +416,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/one-time-password-input',
+    path: '/one-time-password-input',
     name: 'OneTimePasswordInputPage',
     lazy: page('OneTimePasswordInputPage'),
     meta: {
@@ -426,7 +426,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/pagination',
+    path: '/pagination',
     name: 'PaginationPage',
     lazy: page('PaginationPage'),
     meta: {
@@ -435,7 +435,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/password-input',
+    path: '/password-input',
     name: 'PasswordInputPage',
     lazy: page('PasswordInputPage'),
     meta: {
@@ -445,7 +445,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/placeholder',
+    path: '/placeholder',
     name: 'PlaceholderPage',
     lazy: page('PlaceholderPage'),
     meta: {
@@ -454,7 +454,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/popover',
+    path: '/popover',
     name: 'PopoverPage',
     lazy: page('PopoverPage'),
     meta: {
@@ -463,7 +463,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/progress',
+    path: '/progress',
     name: 'ProgressPage',
     lazy: page('ProgressPage'),
     meta: {
@@ -472,7 +472,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/radio',
+    path: '/radio',
     name: 'RadioPage',
     lazy: page('RadioPage'),
     meta: {
@@ -482,7 +482,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/range',
+    path: '/range',
     name: 'RangePage',
     lazy: page('RangePage'),
     meta: {
@@ -492,7 +492,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/range-slider',
+    path: '/range-slider',
     name: 'RangeSliderPage',
     lazy: page('RangeSliderPage'),
     meta: {
@@ -502,7 +502,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/rating',
+    path: '/rating',
     name: 'RatingPage',
     lazy: page('RatingPage'),
     meta: {
@@ -512,7 +512,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/search-button',
+    path: '/search-button',
     name: 'SearchButtonPage',
     lazy: page('SearchButtonPage'),
     meta: {
@@ -521,7 +521,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/select',
+    path: '/select',
     name: 'SelectPage',
     lazy: page('SelectPage'),
     meta: {
@@ -531,7 +531,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/sidebar',
+    path: '/sidebar',
     name: 'SidebarPage',
     lazy: page('SidebarPage'),
     meta: {
@@ -540,7 +540,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/smart-pagination',
+    path: '/smart-pagination',
     name: 'SmartPaginationPage',
     lazy: page('SmartPaginationPage'),
     meta: {
@@ -549,7 +549,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/smart-table',
+    path: '/smart-table',
     name: 'SmartTablePage',
     lazy: page('SmartTablePage'),
     meta: {
@@ -558,7 +558,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/spinner',
+    path: '/spinner',
     name: 'SpinnerPage',
     lazy: page('SpinnerPage'),
     meta: {
@@ -567,7 +567,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/stepper',
+    path: '/stepper',
     name: 'StepperPage',
     lazy: page('StepperPage'),
     meta: {
@@ -577,7 +577,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/switch',
+    path: '/switch',
     name: 'SwitchPage',
     lazy: page('SwitchPage'),
     meta: {
@@ -587,7 +587,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/table',
+    path: '/table',
     name: 'TablePage',
     lazy: page('TablePage'),
     meta: {
@@ -596,7 +596,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/tabs',
+    path: '/tabs',
     name: 'TabsPage',
     lazy: page('TabsPage'),
     meta: {
@@ -605,7 +605,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/textarea',
+    path: '/textarea',
     name: 'TextareaPage',
     lazy: page('TextareaPage'),
     meta: {
@@ -615,7 +615,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/time-picker',
+    path: '/time-picker',
     name: 'TimePickerPage',
     lazy: page('TimePickerPage'),
     meta: {
@@ -625,7 +625,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/toast',
+    path: '/toast',
     name: 'ToastPage',
     lazy: page('ToastPage'),
     meta: {
@@ -634,7 +634,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/tooltip',
+    path: '/tooltip',
     name: 'TooltipPage',
     lazy: page('TooltipPage'),
     meta: {
@@ -643,7 +643,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/validation',
+    path: '/validation',
     name: 'ValidationPage',
     lazy: page('ValidationPage'),
     meta: {
@@ -653,7 +653,7 @@ export const docRoutes = [
     }
   },
   {
-    path: '/react/virtual-scroller',
+    path: '/virtual-scroller',
     name: 'VirtualScrollerPage',
     lazy: page('VirtualScrollerPage'),
     meta: {
@@ -675,20 +675,32 @@ export const routes = [
     children: [
       {
         index: true,
-        element: <Navigate to="/react/accordion" replace />
+        element: <Navigate to="/accordion" replace />
       },
       {
+        path: '',
+        element: <Navigate to="/accordion" replace />
+      },
+      {
+        path: '/',
+        element: <Navigate to="/accordion" replace />
+      },
+      ...docRoutes,
+      ...docRoutes.map((r) => ({
+        ...r,
+        path: r.path.startsWith('/react') ? r.path : `/react${r.path}`
+      })),
+      {
         path: 'react',
-        element: <Navigate to="/react/accordion" replace />
+        element: <Navigate to="/accordion" replace />
       },
       {
         path: 'react/',
-        element: <Navigate to="/react/accordion" replace />
+        element: <Navigate to="/accordion" replace />
       },
-      ...docRoutes,
       {
         path: '*',
-        element: <Navigate to="/react/accordion" replace />
+        element: <Navigate to="/accordion" replace />
       }
     ]
   }

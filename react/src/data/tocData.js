@@ -1,6 +1,6 @@
 // Auto-generated from react/md/*.md: only headings that contain an ```html example are kept.
 // `id` is the id of the matching <h2>-<h6> in the page; `heading` is the page title shown in the top bar.
-export const tocData = {
+const rawTocData = {
   "/react/accordion": {
     "title": "accordion",
     "doc": "accordion.md",
@@ -3630,3 +3630,25 @@ export const tocData = {
     ]
   },
 }
+
+export const tocData = new Proxy(rawTocData, {
+  has(target, prop) {
+    if (typeof prop !== 'string') return prop in target
+    if (prop in target) return true
+    const withReact = prop.startsWith('/react') ? prop : `/react${prop.startsWith('/') ? '' : '/'}${prop}`
+    if (withReact in target) return true
+    const withoutReact = prop.replace(/^\/react/, '') || '/'
+    if (withoutReact in target) return true
+    return false
+  },
+  get(target, prop) {
+    if (typeof prop !== 'string') return target[prop]
+    if (prop in target) return target[prop]
+    const withReact = prop.startsWith('/react') ? prop : `/react${prop.startsWith('/') ? '' : '/'}${prop}`
+    if (withReact in target) return target[withReact]
+    const withoutReact = prop.replace(/^\/react/, '') || '/'
+    if (withoutReact in target) return target[withoutReact]
+    return target[prop]
+  }
+})
+

@@ -54,11 +54,12 @@ export const COffcanvas = ({
 
   const handleDismiss = () => {
     setIsVisible(false)
+    onHide?.()
   }
 
   const handleBackdropClick = () => {
     if (backdrop !== 'static') {
-      setIsVisible(false)
+      handleDismiss()
     }
   }
 
