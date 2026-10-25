@@ -1,6 +1,4 @@
 import React, { useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
-
 const FOCUSABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',

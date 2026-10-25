@@ -1,6 +1,5 @@
 import React, { useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CCloseButton } from './CCloseButton.jsx'
 import { CModalContext } from './CModal.jsx'
 
