@@ -6,8 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CCollapse } from './CCollapse.jsx'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 

@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CNavContext } from './CNavLink.jsx'
 
 /**
