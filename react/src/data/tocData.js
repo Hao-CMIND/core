@@ -1729,6 +1729,40 @@ export const tocData = {
       }
     ]
   },
+  "/react/icon": {
+    "title": "icon",
+    "doc": "icon.md",
+    "heading": "React component - Icon",
+    "items": [
+      {
+        "title": "Usage",
+        "id": "usage",
+        "level": 2,
+        "children": [
+          {
+            "title": "Single React icon",
+            "id": "single-react-icon",
+            "level": 3
+          },
+          {
+            "title": "Color",
+            "id": "color",
+            "level": 3
+          },
+          {
+            "title": "Sizing",
+            "id": "sizing",
+            "level": 3
+          },
+          {
+            "title": "Custom SVG Icons",
+            "id": "custom-svg-icons",
+            "level": 3
+          }
+        ]
+      }
+    ]
+  },
   "/react/image": {
     "title": "image",
     "doc": "image.md",

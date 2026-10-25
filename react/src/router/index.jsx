@@ -42,7 +42,7 @@ export const page = (name, title = '') => async () => {
 }
 
 /**
- * 65 個 CoreUI 元件文檔頁面路由清單（靜態物件宣告）
+ * 66 個 CoreUI 元件文檔頁面路由清單（靜態物件宣告）
  */
 export const docRoutes = [
   {
@@ -301,6 +301,15 @@ export const docRoutes = [
     meta: {
       title: 'Header',
       doc: 'header.md'
+    }
+  },
+  {
+    path: '/react/icon',
+    name: 'IconPage',
+    lazy: page('IconPage'),
+    meta: {
+      title: 'Icon',
+      doc: 'icon.md'
     }
   },
   {
