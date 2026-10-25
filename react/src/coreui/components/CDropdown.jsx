@@ -5,21 +5,17 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 import { isRTL } from '../utils/isRTL.js'
-import { placementPropType } from '../utils/props.js'
 import { CFocusTrap } from './CFocusTrap.jsx'
 import {
   CDropdownContext,
   getDropdownPlacement,
   getDropdownReference,
 } from './CDropdownMenu.jsx'
-
-const alignmentDirectionPropType = PropTypes.oneOf(['start', 'end'])
 
 /**
  * CDropdown component.
@@ -182,7 +178,6 @@ export const CDropdown = ({
     if (!isVisible) return
     const menu = menuRef.current
     const toggle = toggleElement
-
     toggle?.addEventListener('keydown', handleKeyNav)
     menu?.addEventListener('keydown', handleKeyNav)
     window.addEventListener('click', handleClickOutside)
@@ -256,47 +251,6 @@ export const CDropdown = ({
       </CFocusTrap>
     </CDropdownContext.Provider>
   )
-}
-
-CDropdown.propTypes = {
-  alignment: PropTypes.oneOfType([
-    alignmentDirectionPropType,
-    PropTypes.shape({ xs: alignmentDirectionPropType.isRequired }),
-    PropTypes.shape({ sm: alignmentDirectionPropType.isRequired }),
-    PropTypes.shape({ md: alignmentDirectionPropType.isRequired }),
-    PropTypes.shape({ lg: alignmentDirectionPropType.isRequired }),
-    PropTypes.shape({ xl: alignmentDirectionPropType.isRequired }),
-    PropTypes.shape({ xxl: alignmentDirectionPropType.isRequired }),
-  ]),
-  as: PropTypes.elementType,
-  autoClose: PropTypes.oneOfType([
-    PropTypes.bool,
-    PropTypes.oneOf(['inside', 'outside']),
-  ]),
-  children: PropTypes.node,
-  className: PropTypes.string,
-  container: PropTypes.any,
-  dark: PropTypes.bool,
-  direction: PropTypes.oneOf([
-    'center',
-    'dropup',
-    'dropup-center',
-    'dropend',
-    'dropstart',
-  ]),
-  offset: PropTypes.any,
-  onHide: PropTypes.func,
-  onShow: PropTypes.func,
-  placement: placementPropType,
-  popper: PropTypes.bool,
-  popperConfig: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
-  portal: PropTypes.bool,
-  reference: PropTypes.oneOfType([
-    PropTypes.oneOf(['toggle', 'parent']),
-    PropTypes.any,
-  ]),
-  variant: PropTypes.oneOf(['btn-group', 'dropdown', 'input-group', 'nav-item']),
-  visible: PropTypes.bool,
 }
 
 CDropdown.displayName = 'CDropdown'

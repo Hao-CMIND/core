@@ -1,6 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './CLink.jsx'
 
 /**
@@ -24,12 +23,6 @@ export const CDropdownItem = ({
       {children}
     </CLink>
   )
-}
-
-CDropdownItem.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CDropdownItem.displayName = 'CDropdownItem'

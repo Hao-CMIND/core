@@ -1,7 +1,5 @@
 import React from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
-import { colorPropType } from '../utils/props.js'
+import { classNames } from '@/coreui/utils/classNames.js'
 
 const BREAKPOINTS = ['xxl', 'xl', 'lg', 'md', 'sm', 'xs']
 
@@ -42,7 +40,7 @@ export const CPlaceholder = ({
           [`placeholder-${size}`]: size,
         },
         classes,
-        className,
+        className
       )}
       {...rest}
       ref={ref}
@@ -50,15 +48,6 @@ export const CPlaceholder = ({
       {children}
     </Component>
   )
-}
-
-CPlaceholder.propTypes = {
-  animation: PropTypes.oneOf(['glow', 'wave']),
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
-  color: colorPropType,
-  size: PropTypes.oneOf(['xs', 'sm', 'lg']),
 }
 
 CPlaceholder.displayName = 'CPlaceholder'

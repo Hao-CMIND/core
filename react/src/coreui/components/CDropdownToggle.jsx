@@ -1,10 +1,8 @@
 import React, { useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CDropdownContext } from './CDropdownMenu.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { CButton } from './CButton.jsx'
-import { triggerPropType } from '../utils/props.js'
 
 /**
  * CDropdownToggle component.
@@ -99,18 +97,6 @@ export const CDropdownToggle = ({
       {split && <span className="visually-hidden">{splitLabel}</span>}
     </CButton>
   )
-}
-
-CDropdownToggle.propTypes = {
-  caret: PropTypes.bool,
-  children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
-  className: PropTypes.string,
-  custom: PropTypes.bool,
-  disabled: PropTypes.bool,
-  navLink: PropTypes.bool,
-  split: PropTypes.bool,
-  splitLabel: PropTypes.string,
-  trigger: triggerPropType,
 }
 
 CDropdownToggle.displayName = 'CDropdownToggle'

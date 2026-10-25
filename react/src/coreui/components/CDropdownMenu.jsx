@@ -1,6 +1,5 @@
 import React, { createContext, useContext } from 'react'
-import PropTypes from 'prop-types'
-import classNames from 'classnames'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { CConditionalPortal } from './CConditionalPortal.jsx'
 
@@ -93,12 +92,6 @@ export const CDropdownMenu = ({
       </Component>
     </CConditionalPortal>
   )
-}
-
-CDropdownMenu.propTypes = {
-  as: PropTypes.elementType,
-  children: PropTypes.node,
-  className: PropTypes.string,
 }
 
 CDropdownMenu.displayName = 'CDropdownMenu'
