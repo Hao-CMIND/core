@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { Transition } from 'react-transition-group'
@@ -50,11 +50,11 @@ export const COffcanvas = ({
         document.body.style.removeProperty('padding-right')
       }
     }
-  }, [isVisible, scroll])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVisible])
 
   const handleDismiss = () => {
     setIsVisible(false)
-    onHide?.()
   }
 
   const handleBackdropClick = () => {

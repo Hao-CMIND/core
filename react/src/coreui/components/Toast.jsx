@@ -1,9 +1,7 @@
-import React, {
+import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -35,54 +33,51 @@ export const CToast = ({
   visible = false,
   ...rest
 }) => {
-  const itemContext = useContext(CToasterItemContext)
   const toastRef = useRef(null)
   const forkedRef = useForkedRef(ref, toastRef)
-  const [isVisible, setIsVisible] = useState(itemContext ? itemContext.visible : visible)
+  // dist 由 CToaster 以 cloneElement 注入 visible/index/onClose（Legacy API），改以 Context 提供
+  const toasterItem = useContext(CToasterItemContext)
+  const toastVisible = toasterItem ? toasterItem.visible : visible
+  const toastIndex = toasterItem ? toasterItem.index : index
+  const [isVisible, setIsVisible] = useState(false)
   const timeoutRef = useRef(undefined)
 
   useEffect(() => {
-    if (itemContext) {
-      setIsVisible(itemContext.visible)
-    } else {
-      setIsVisible(visible)
-    }
-  }, [visible, itemContext])
+    setIsVisible(toastVisible)
+  }, [toastVisible])
 
-  const contextValue = useMemo(
-    () => ({
-      visible: isVisible,
-      setVisible: setIsVisible,
-    }),
-    [isVisible]
-  )
+  const contextValue = {
+    visible: isVisible,
+    setVisible: setIsVisible,
+  }
 
-  useEffect(() => {
-    return () => clearTimeout(timeoutRef.current)
-  }, [])
+  useEffect(() => () => clearTimeout(timeoutRef.current), [])
 
-  const startTimeout = useCallback(() => {
+  const startTimeout = () => {
     if (autohide) {
       clearTimeout(timeoutRef.current)
       timeoutRef.current = window.setTimeout(() => {
         setIsVisible(false)
       }, delay)
     }
-  }, [autohide, delay])
+  }
 
   useEffect(() => {
     startTimeout()
-  }, [isVisible, startTimeout])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVisible])
 
+  // dist 的 onClose 被 CToaster 注入的移除函式覆蓋，使用者傳入的 onClose 不會被呼叫
   const handleExited = () => {
-    const toastIndex = itemContext?.index ?? index ?? null
-    onClose?.(toastIndex)
-    itemContext?.onClose?.(toastIndex)
+    if (toasterItem) {
+      toasterItem.onClose(toastIndex ?? null)
+      return
+    }
+    onClose?.(toastIndex ?? null)
   }
 
   const handleEnter = () => {
-    const toastIndex = itemContext?.index ?? index ?? null
-    onShow?.(toastIndex)
+    onShow?.(toastIndex ?? null)
   }
 
   return (

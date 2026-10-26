@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CConditionalPortal } from './ConditionalPortal.jsx'
@@ -20,8 +20,8 @@ export const CToaster = ({
   const counterRef = useRef(0)
 
   useEffect(() => {
+    counterRef.current += 1
     if (push) {
-      counterRef.current += 1
       const currentIndex = counterRef.current
       setToasts((prev) => [
         ...prev,

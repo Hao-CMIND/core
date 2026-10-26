@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import { useRef } from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import { Transition } from 'react-transition-group'
@@ -11,7 +11,7 @@ import { useForkedRef } from '../hooks/useForkedRef.js'
 export const CBackdrop = ({
   ref,
   className = 'modal-backdrop',
-  visible = false,
+  visible,
   ...rest
 }) => {
   const backdropRef = useRef(null)
@@ -25,21 +25,15 @@ export const CBackdrop = ({
       timeout={150}
       unmountOnExit
     >
-      {(state) => {
-        // 參考 Vue CBackdrop：當非可見且處於 exited 狀態時，不渲染任何 DOM 節點，防止空 backdrop 覆蓋頁面
-        if (!visible && (state === 'exited' || state === 'unmounted')) {
-          return null
-        }
-        return (
-          <div
-            ref={forkedRef}
-            className={classNames(className, 'fade', {
-              show: state === 'entered',
-            })}
-            {...rest}
-          />
-        )
-      }}
+      {(state) => (
+        <div
+          className={classNames(className, 'fade', {
+            show: state === 'entered',
+          })}
+          {...rest}
+          ref={forkedRef}
+        />
+      )}
     </Transition>
   )
 }

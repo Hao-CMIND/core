@@ -1,4 +1,3 @@
-import React from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './Link.jsx'

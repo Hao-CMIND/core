@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useId,
   useRef,
@@ -10,7 +10,7 @@ import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { getRTLPlacement } from '../utils/getRTLPlacement.js'
 import { executeAfterTransition } from '../utils/transition.js'
-import { placementPropType, triggerPropType } from '../utils/props.js'
+import { alignPropType, triggerPropType } from '../utils/props.js'
 import { CConditionalPortal } from './ConditionalPortal.jsx'
 
 /**
@@ -200,7 +200,6 @@ CTooltip.propTypes = {
   animation: PropTypes.bool,
   as: PropTypes.elementType,
   children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
-  className: PropTypes.string,
   container: PropTypes.any,
   content: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   delay: PropTypes.oneOfType([
@@ -210,7 +209,7 @@ CTooltip.propTypes = {
       hide: PropTypes.number.isRequired,
     }),
   ]),
-  fallbackPlacements: placementPropType,
+  fallbackPlacements: alignPropType,
   offset: PropTypes.any,
   onHide: PropTypes.func,
   onShow: PropTypes.func,

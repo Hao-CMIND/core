@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CCloseButton } from './CloseButton.jsx'
@@ -28,7 +28,7 @@ export const CModalHeader = ({
       {closeButton && (
         <CCloseButton
           aria-label={ariaCloseLabel}
-          onClick={() => setVisible?.(false)}
+          onClick={() => setVisible(false)}
         />
       )}
     </div>

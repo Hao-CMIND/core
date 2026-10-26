@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useId,
   useRef,
@@ -10,7 +10,7 @@ import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { getRTLPlacement } from '../utils/getRTLPlacement.js'
 import { executeAfterTransition } from '../utils/transition.js'
-import { placementPropType, triggerPropType } from '../utils/props.js'
+import { alignPropType, triggerPropType } from '../utils/props.js'
 import { CConditionalPortal } from './ConditionalPortal.jsx'
 
 /**
@@ -185,7 +185,7 @@ export const CPopover = ({
             {...rest}
           >
             <div className="popover-arrow" />
-            {title && <div className="popover-header">{title}</div>}
+            <div className="popover-header">{title}</div>
             <div className="popover-body">{content}</div>
           </div>
         )}
@@ -208,7 +208,7 @@ CPopover.propTypes = {
       hide: PropTypes.number.isRequired,
     }),
   ]),
-  fallbackPlacements: placementPropType,
+  fallbackPlacements: alignPropType,
   offset: PropTypes.any,
   onHide: PropTypes.func,
   onShow: PropTypes.func,

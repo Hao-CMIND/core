@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import PropTypes from 'prop-types'
 import { CCloseButton } from './CloseButton.jsx'
 import { CToastContext } from './Toast.jsx'
@@ -19,7 +19,7 @@ export const CToastClose = ({
     return (
       <Component
         ref={ref}
-        onClick={() => setVisible?.(false)}
+        onClick={() => setVisible(false)}
         {...rest}
       >
         {children}
@@ -30,7 +30,7 @@ export const CToastClose = ({
   return (
     <CCloseButton
       ref={ref}
-      onClick={() => setVisible?.(false)}
+      onClick={() => setVisible(false)}
       {...rest}
     />
   )

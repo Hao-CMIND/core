@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -17,6 +17,10 @@ export const CDropdownDivider = ({
       {...rest}
     />
   )
+}
+
+CDropdownDivider.propTypes = {
+  className: PropTypes.string,
 }
 
 CDropdownDivider.displayName = 'CDropdownDivider'

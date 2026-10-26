@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -21,6 +21,12 @@ export const CDropdownHeader = ({
       {children}
     </Component>
   )
+}
+
+CDropdownHeader.propTypes = {
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CDropdownHeader.displayName = 'CDropdownHeader'

@@ -1,7 +1,8 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
+import { triggerPropType } from '../utils/props.js'
 import { CDropdownContext } from './DropdownMenu.jsx'
-import { useForkedRef } from '../hooks/useForkedRef.js'
 import { CButton } from './Button.jsx'
 
 /**
@@ -9,13 +10,11 @@ import { CButton } from './Button.jsx'
  * Source: vanilla/react_dist/components/CDropdownToggle.CxCqp8yW.js
  */
 export const CDropdownToggle = ({
-  caret = true,
   children,
-  className,
+  caret = true,
   custom,
-  disabled,
+  className,
   navLink = true,
-  ref,
   split,
   splitLabel = 'Toggle Dropdown',
   trigger = 'click',
@@ -23,8 +22,6 @@ export const CDropdownToggle = ({
 }) => {
   const { dropdownToggleRef, handleHide, handleShow, variant, visible } =
     useContext(CDropdownContext)
-
-  const forkedRef = useForkedRef(ref, dropdownToggleRef)
 
   const triggerHandlers = {
     ...((trigger === 'click' || trigger.includes('click')) && {
@@ -57,46 +54,43 @@ export const CDropdownToggle = ({
       className
     ),
     'aria-expanded': visible,
-    ...(!disabled && triggerHandlers),
+    ...(!rest.disabled && triggerHandlers),
   }
 
-  if (custom) {
-    if (typeof children === 'function') {
-      return children({ ref: forkedRef, ...toggleProps, ...rest })
-    }
-    return (
-      <span ref={forkedRef} {...toggleProps} {...rest}>
-        {children}
-      </span>
-    )
+  // dist 以 isValidElement + cloneElement 將 aria-expanded、事件與 ref 注入 children 元素（Legacy API），
+  // 改為 render prop：custom 時由呼叫端接收 { aria-expanded, 事件, ref } 並自行掛到目標元素
+  if (custom && typeof children === 'function') {
+    return children({
+      'aria-expanded': visible,
+      ...(!rest.disabled && triggerHandlers),
+      ref: dropdownToggleRef,
+    })
   }
 
   if (variant === 'nav-item' && navLink) {
     return (
-      <a
-        ref={forkedRef}
-        href="#"
-        role="button"
-        {...toggleProps}
-        {...rest}
-      >
+      <a href="#" {...toggleProps} role="button" {...rest} ref={dropdownToggleRef}>
         {children}
       </a>
     )
   }
 
   return (
-    <CButton
-      ref={forkedRef}
-      tabIndex={0}
-      disabled={disabled}
-      {...toggleProps}
-      {...rest}
-    >
+    <CButton {...toggleProps} tabIndex={0} {...rest} ref={dropdownToggleRef}>
       {children}
       {split && <span className="visually-hidden">{splitLabel}</span>}
     </CButton>
   )
+}
+
+CDropdownToggle.propTypes = {
+  caret: PropTypes.bool,
+  children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
+  className: PropTypes.string,
+  custom: PropTypes.bool,
+  split: PropTypes.bool,
+  splitLabel: PropTypes.string,
+  trigger: triggerPropType,
 }
 
 CDropdownToggle.displayName = 'CDropdownToggle'

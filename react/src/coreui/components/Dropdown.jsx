@@ -1,15 +1,17 @@
-import React, {
+import {
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 import { isRTL } from '../utils/isRTL.js'
+import { placementPropType } from '../utils/props.js'
 import { CFocusTrap } from './FocusTrap.jsx'
 import {
   CDropdownContext,
@@ -110,11 +112,9 @@ export const CDropdown = ({
   const handleClickOutside = useCallback(
     (e) => {
       if (!toggleElement || !menuRef.current || e.button === 2) return
-      const path = e.composedPath ? e.composedPath() : []
-      const isToggle =
-        path.includes(toggleElement) || toggleElement.contains(e.target)
-      const isMenu =
-        path.includes(menuRef.current) || menuRef.current.contains(e.target)
+      const path = e.composedPath()
+      const isToggle = path.includes(toggleElement)
+      const isMenu = path.includes(menuRef.current)
       if (isToggle) return
       const target = e.target
       if (
@@ -165,7 +165,8 @@ export const CDropdown = ({
     if (enablePopper && menu && refTarget && isVisible) {
       initPopper(refTarget, menu, popperOptions)
     }
-  }, [toggleElement, reference, enablePopper, isVisible, popperOptions, initPopper])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [toggleElement, reference])
 
   useEffect(() => {
     if (keyEvent !== null) {
@@ -252,6 +253,44 @@ export const CDropdown = ({
       </CFocusTrap>
     </CDropdownContext.Provider>
   )
+}
+
+const alignmentPropType = PropTypes.oneOf(['start', 'end'])
+
+CDropdown.propTypes = {
+  alignment: PropTypes.oneOfType([
+    alignmentPropType,
+    PropTypes.shape({ xs: alignmentPropType.isRequired }),
+    PropTypes.shape({ sm: alignmentPropType.isRequired }),
+    PropTypes.shape({ md: alignmentPropType.isRequired }),
+    PropTypes.shape({ lg: alignmentPropType.isRequired }),
+    PropTypes.shape({ xl: alignmentPropType.isRequired }),
+    PropTypes.shape({ xxl: alignmentPropType.isRequired }),
+  ]),
+  as: PropTypes.elementType,
+  autoClose: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.oneOf(['inside', 'outside']),
+  ]),
+  children: PropTypes.node,
+  className: PropTypes.string,
+  dark: PropTypes.bool,
+  direction: PropTypes.oneOf([
+    'center',
+    'dropup',
+    'dropup-center',
+    'dropend',
+    'dropstart',
+  ]),
+  offset: PropTypes.any,
+  onHide: PropTypes.func,
+  onShow: PropTypes.func,
+  placement: placementPropType,
+  popper: PropTypes.bool,
+  popperConfig: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
+  portal: PropTypes.bool,
+  variant: PropTypes.oneOf(['btn-group', 'dropdown', 'input-group', 'nav-item']),
+  visible: PropTypes.bool,
 }
 
 CDropdown.displayName = 'CDropdown'

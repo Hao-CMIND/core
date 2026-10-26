@@ -1,8 +1,7 @@
-import React, {
+import {
   createContext,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -50,13 +49,10 @@ export const CModal = ({
   const [isVisible, setIsVisible] = useState(visible)
   const [isStatic, setIsStatic] = useState(false)
 
-  const contextValue = useMemo(
-    () => ({
-      visible: isVisible,
-      setVisible: setIsVisible,
-    }),
-    [isVisible]
-  )
+  const contextValue = {
+    visible: isVisible,
+    setVisible: setIsVisible,
+  }
 
   useEffect(() => {
     setIsVisible(visible)
@@ -100,14 +96,16 @@ export const CModal = ({
       document.removeEventListener('mouseup', handleMouseUp)
       document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isVisible, keyboard, backdrop])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVisible])
 
   useLayoutEffect(() => {
     if (!isStatic) return
     onClosePrevented?.()
     const timer = setTimeout(() => setIsStatic(false), duration)
     return () => clearTimeout(timer)
-  }, [isStatic, duration, onClosePrevented])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isStatic])
 
   useLayoutEffect(() => {
     if (isVisible) {
@@ -131,7 +129,8 @@ export const CModal = ({
         document.body.style.removeProperty('padding-right')
       }
     }
-  }, [isVisible, backdrop])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVisible])
 
   return (
     <>
