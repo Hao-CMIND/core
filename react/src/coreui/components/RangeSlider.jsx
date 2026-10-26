@@ -104,8 +104,8 @@ const findClosestIndex = (val, values) => {
 
 const getThumbDimensions = (el, vertical) => {
   const prop = vertical
-    ? '--cui-range-slider-thumb-height'
-    : '--cui-range-slider-thumb-width'
+    ? '--range-slider-thumb-height'
+    : '--range-slider-thumb-width'
   const match = globalThis
     .getComputedStyle(el, null)
     .getPropertyValue(prop)
@@ -127,8 +127,8 @@ const getTrackGradient = (min, max, values, vertical, rtl) => {
       values.length === 1
         ? `linear-gradient(
     ${dir},
-    var(--cui-range-slider-track-in-range-bg) 0%,
-    var(--cui-range-slider-track-in-range-bg) ${endPct}%,
+    var(--range-slider-track-in-range-bg) 0%,
+    var(--range-slider-track-in-range-bg) ${endPct}%,
     transparent ${endPct}%,
     transparent 100%
   )`
@@ -136,8 +136,8 @@ const getTrackGradient = (min, max, values, vertical, rtl) => {
     ${dir},
     transparent 0%,
     transparent ${startPct}%,
-    var(--cui-range-slider-track-in-range-bg) ${startPct}%,
-    var(--cui-range-slider-track-in-range-bg) ${endPct}%,
+    var(--range-slider-track-in-range-bg) ${startPct}%,
+    var(--range-slider-track-in-range-bg) ${endPct}%,
     transparent ${endPct}%,
     transparent 100%
   )`,

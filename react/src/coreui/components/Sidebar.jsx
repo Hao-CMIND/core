@@ -7,7 +7,7 @@ import { useForkedRef } from '../hooks/useForkedRef.js'
 import { isInViewport } from '../utils/isInViewport.js'
 
 const isMobile = (element) =>
-  Boolean(getComputedStyle(element).getPropertyValue('--cui-is-mobile'))
+  Boolean(getComputedStyle(element).getPropertyValue('--is-mobile'))
 
 /**
  * CSidebar component.
