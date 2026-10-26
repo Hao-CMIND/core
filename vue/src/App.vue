@@ -106,7 +106,7 @@
       </ul>
     </nav>
   </aside>
-  <main class="main-content">
+  <main ref="scrollContainer" class="main-content">
     <header class="navbar main-header">
       <h1 class="main-title fs-4">
         {{ currentTitle }}
@@ -128,7 +128,7 @@
         </button>
       </div>
     </header>
-    <div ref="scrollContainer" class="content-body doc-page">
+    <div class="content-body doc-page">
       <div v-if="pageError" class="alert alert-danger">
         <h6 class="alert-heading fw-bold mb-1">❌ Page error</h6>
         <p class="mb-1 fw-bold">{{ pageError.message }}</p>

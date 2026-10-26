@@ -42,7 +42,7 @@
           </CNavItem>
           <CNavItem href="#">
             <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-            <CBadge color="primary ms-auto">NEW</CBadge>
+            <CBadge color="primary" class="ms-auto">NEW</CBadge>
           </CNavItem>
           <CNavGroup compact visible>
             <template #togglerContent="{ visible }">
@@ -199,7 +199,7 @@
           </CNavItem>
           <CNavItem href="#">
             <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-            <CBadge color="primary ms-auto">NEW</CBadge>
+            <CBadge color="primary" class="ms-auto">NEW</CBadge>
           </CNavItem>
           <CNavGroup visible>
             <template #togglerContent>
@@ -361,7 +361,7 @@
         </CNavItem>
         <CNavItem href="#">
           <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-          <CBadge color="primary ms-auto">NEW</CBadge>
+          <CBadge color="primary" class="ms-auto">NEW</CBadge>
         </CNavItem>
         <CNavGroup>
           <template #togglerContent>
