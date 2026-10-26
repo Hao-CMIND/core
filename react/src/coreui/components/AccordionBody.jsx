@@ -1,30 +1,28 @@
-import React, { useContext } from 'react'
-import classNames from '../utils/classNames.js'
+import { useContext } from 'react'
+import PropTypes from 'prop-types'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CCollapse } from './Collapse.jsx'
 import { CAccordionItemContext } from './AccordionItem.jsx'
 
 /**
  * CAccordionBody component.
+ * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
-export const CAccordionBody = ({
-  children,
-  className,
-  ref,
-  ...rest
-}) => {
+export const CAccordionBody = ({ ref, children, className, ...rest }) => {
   const { id, visible } = useContext(CAccordionItemContext)
 
   return (
     <CCollapse className="accordion-collapse" id={id} visible={visible}>
-      <div
-        ref={ref}
-        className={classNames('accordion-body', className)}
-        {...rest}
-      >
+      <div className={classNames('accordion-body', className)} {...rest} ref={ref}>
         {children}
       </div>
     </CCollapse>
   )
+}
+
+CAccordionBody.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CAccordionBody.displayName = 'CAccordionBody'

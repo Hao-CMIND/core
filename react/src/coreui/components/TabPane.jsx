@@ -1,51 +1,52 @@
-import React, { useRef } from 'react'
+import { useRef } from 'react'
+import PropTypes from 'prop-types'
 import { Transition } from 'react-transition-group'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
- * CTabPane component (React 19 ref-as-prop).
+ * CTabPane component.
+ * Source: vanilla/react_dist/components/CTabPane.BPVT_0Tb.js
  */
 export const CTabPane = ({
+  ref,
   children,
   className,
   onHide,
   onShow,
-  ref,
   transition = true,
   visible,
   ...rest
 }) => {
-  const paneRef = useRef(null)
-  const forkedRef = useForkedRef(ref, paneRef)
+  const tabPaneRef = useRef(null)
+  const forkedRef = useForkedRef(ref, tabPaneRef)
 
   return (
-    <Transition
-      in={visible}
-      nodeRef={paneRef}
-      onEnter={onShow}
-      onExit={onHide}
-      timeout={150}
-    >
+    <Transition in={visible} nodeRef={tabPaneRef} onEnter={onShow} onExit={onHide} timeout={150}>
       {(state) => (
         <div
-          ref={forkedRef}
           className={classNames(
             'tab-pane',
-            {
-              active: visible,
-              fade: transition,
-              show: state === 'entered',
-            },
+            { active: visible, fade: transition, show: state === 'entered' },
             className
           )}
           {...rest}
+          ref={forkedRef}
         >
           {children}
         </div>
       )}
     </Transition>
   )
+}
+
+CTabPane.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  onHide: PropTypes.func,
+  onShow: PropTypes.func,
+  transition: PropTypes.bool,
+  visible: PropTypes.bool,
 }
 
 CTabPane.displayName = 'CTabPane'

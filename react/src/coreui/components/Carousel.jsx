@@ -1,11 +1,5 @@
-import React, {
-  createContext,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import { createContext, useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { isInViewport } from '../utils/isInViewport.js'
@@ -20,8 +14,6 @@ class Swipe {
   constructor(element, callbacks = {}) {
     this.deltaX = 0
     this.supportPointerEvents = Boolean(window.PointerEvent)
-    this.element = element
-    this.callbacks = callbacks
 
     this.start = (e) => {
       if (!this.supportPointerEvents) {
@@ -34,10 +26,7 @@ class Swipe {
     }
 
     this.move = (e) => {
-      this.deltaX =
-        e.touches && e.touches.length > 1
-          ? 0
-          : e.touches[0].clientX - this.deltaX
+      this.deltaX = e.touches && e.touches.length > 1 ? 0 : e.touches[0].clientX - this.deltaX
     }
 
     this.end = (e) => {
@@ -48,15 +37,16 @@ class Swipe {
       this.callbacks.onEnd?.()
     }
 
+    this.element = element
+    this.callbacks = callbacks
+
     if (element && Swipe.isSupported()) {
       this.initEvents()
     }
   }
 
   static isSupported() {
-    return (
-      'ontouchstart' in document.documentElement || navigator.maxTouchPoints > 0
-    )
+    return 'ontouchstart' in document.documentElement || navigator.maxTouchPoints > 0
   }
 
   dispose() {
@@ -70,20 +60,24 @@ class Swipe {
 
   handleSwipe() {
     const absDeltaX = Math.abs(this.deltaX)
-    if (absDeltaX <= SWIPE_THRESHOLD) return
+    if (absDeltaX <= SWIPE_THRESHOLD) {
+      return
+    }
     const direction = absDeltaX / this.deltaX
     this.deltaX = 0
     if (direction) {
-      if (direction > 0) this.callbacks.onRight?.()
-      else this.callbacks.onLeft?.()
+      if (direction > 0) {
+        this.callbacks.onRight?.()
+      } else {
+        this.callbacks.onLeft?.()
+      }
     }
   }
 
   eventIsPointerPenTouch(e) {
     return (
       this.supportPointerEvents &&
-      (e.pointerType === POINTER_TYPE_PEN ||
-        e.pointerType === POINTER_TYPE_TOUCH)
+      (e.pointerType === POINTER_TYPE_PEN || e.pointerType === POINTER_TYPE_TOUCH)
     )
   }
 
@@ -103,22 +97,28 @@ class Swipe {
 export const CCarouselContext = createContext({})
 
 /**
+ * Legacy API（Children.map + cloneElement）的替代：
+ * dist 以 cloneElement 對每個子元素注入 active / direction，
+ * 這裡改由 CCarousel 以 Context 逐一提供給各投影片。
+ */
+export const CCarouselSlideContext = createContext(null)
+
+/**
  * CCarousel component.
  * Source: vanilla/react_dist/components/CCarouselItem.DlQ5Fttm.js
  */
 export const CCarousel = ({
-  activeIndex,
+  ref,
   children,
+  activeIndex = 0,
   className,
   controls,
   dark,
-  index,
   indicators,
   interval = 5000,
   onSlid,
   onSlide,
   pause = 'hover',
-  ref,
   touch = true,
   transition,
   wrap = true,
@@ -127,194 +127,168 @@ export const CCarousel = ({
   const carouselRef = useRef(null)
   const forkedRef = useForkedRef(ref, carouselRef)
   const timerObj = useRef({}).current
-  const cycleFnRef = useRef(() => undefined)
+  const cycleRef = useRef(() => undefined)
 
-  const [currentIndex, setCurrentIndex] = useState(index ?? activeIndex ?? 0)
+  const [active, setActive] = useState(activeIndex)
   const [animating, setAnimating] = useState(false)
   const [customInterval, setCustomInterval] = useState()
   const [direction, setDirection] = useState('next')
-  const [isVisible, setIsVisible] = useState()
+  const [count, setCount] = useState(0)
+  const [visible, setVisible] = useState()
+
+  // 以陣列展開 children（取代 Children.toArray / Children.map）
+  const slides = Array.isArray(children) ? children.flat(Infinity) : [children]
 
   useEffect(() => {
-    const nextIndex = index ?? activeIndex
-    if (nextIndex !== undefined) {
-      setCurrentIndex(nextIndex)
-    }
-  }, [index, activeIndex])
-
-  const counterRef = useRef(0)
-  counterRef.current = 0
-  const getNextIndex = useCallback(() => {
-    const idx = counterRef.current
-    counterRef.current += 1
-    return idx
-  }, [])
-
-  const slideCount = useMemo(() => {
-    if (Array.isArray(children)) {
-      return children.flat(Infinity).filter(Boolean).length
-    }
-    return children ? 1 : 0
+    setCount(slides.filter((child) => child != null && typeof child !== 'boolean').length)
   }, [children])
 
-  const clearTimer = useCallback(() => {
-    if (timerObj.timeout) {
-      clearTimeout(timerObj.timeout)
-      timerObj.timeout = null
-    }
-  }, [timerObj])
-
-  const nextSlide = useCallback(
-    (dir) => {
-      if (animating) return
-      setDirection(dir)
-      setCurrentIndex((prev) => {
-        if (dir === 'next') {
-          return prev === slideCount - 1 ? 0 : prev + 1
-        }
-        return prev === 0 ? slideCount - 1 : prev - 1
-      })
-    },
-    [animating, slideCount]
-  )
-
-  cycleFnRef.current = nextSlide
-
-  const handleCycle = useCallback(() => {
-    if (!document.hidden && carouselRef.current && isInViewport(carouselRef.current)) {
-      if (animating) return
-      nextSlide('next')
-    }
-  }, [animating, nextSlide])
-
-  const startTimer = useCallback(() => {
-    clearTimer()
-    if ((wrap || currentIndex !== slideCount - 1) && typeof interval === 'number') {
-      timerObj.timeout = setTimeout(
-        () => handleCycle(),
-        typeof customInterval === 'number' ? customInterval : interval
-      )
-    }
-  }, [clearTimer, wrap, currentIndex, slideCount, interval, customInterval, handleCycle, timerObj])
-
-  const pauseTimer = useCallback(() => {
-    if (pause) clearTimer()
-  }, [pause, clearTimer])
-
   useEffect(() => {
-    if (isVisible) startTimer()
-  }, [isVisible, startTimer])
+    if (visible) {
+      startTimer()
+    }
+  }, [visible])
 
   useEffect(() => {
     if (animating) {
-      onSlide?.(currentIndex, direction)
+      onSlide?.(active, direction)
     } else {
       startTimer()
-      onSlid?.(currentIndex, direction)
+      onSlid?.(active, direction)
     }
-  }, [animating, currentIndex, direction, onSlide, onSlid, startTimer])
-
-  const handleScroll = useCallback(() => {
-    if (!document.hidden && carouselRef.current && isInViewport(carouselRef.current)) {
-      setIsVisible(true)
-    } else {
-      setIsVisible(false)
-    }
-  }, [])
+  }, [animating])
 
   useEffect(() => {
     window.addEventListener('scroll', handleScroll)
     return () => {
       window.removeEventListener('scroll', handleScroll)
     }
-  }, [handleScroll])
+  }, [])
 
   useEffect(() => {
-    if (!touch || !carouselRef.current) return
-    const swipeInstance = new Swipe(carouselRef.current, {
-      onLeft: () =>
-        cycleFnRef.current(isRTL(carouselRef.current) ? 'prev' : 'next'),
-      onRight: () =>
-        cycleFnRef.current(isRTL(carouselRef.current) ? 'next' : 'prev'),
+    if (!touch || !carouselRef.current) {
+      return
+    }
+
+    const swipe = new Swipe(carouselRef.current, {
+      onLeft: () => cycleRef.current(isRTL(carouselRef.current) ? 'prev' : 'next'),
+      onRight: () => cycleRef.current(isRTL(carouselRef.current) ? 'next' : 'prev'),
     })
-    return () => swipeInstance.dispose()
+
+    return () => swipe.dispose()
   }, [touch])
 
-  useEffect(() => {
-    return () => clearTimer()
-  }, [clearTimer])
+  useEffect(() => () => clearTimer(), [])
 
-  const goToSlide = (targetIndex) => {
-    if (currentIndex !== targetIndex) {
-      if (currentIndex < targetIndex) {
+  const clearTimer = () => {
+    if (timerObj.timeout) {
+      clearTimeout(timerObj.timeout)
+      timerObj.timeout = null
+    }
+  }
+
+  const startTimer = () => {
+    clearTimer()
+    if ((wrap || active !== count - 1) && typeof interval === 'number') {
+      timerObj.timeout = setTimeout(
+        () => handleCycle(),
+        typeof customInterval === 'number' ? customInterval : interval
+      )
+    }
+  }
+
+  const pauseTimer = () => pause && clearTimer()
+
+  const handleCycle = () => {
+    if (!document.hidden && carouselRef.current && isInViewport(carouselRef.current)) {
+      if (animating) {
+        return
+      }
+      nextSlide('next')
+    }
+  }
+
+  const nextSlide = (dir) => {
+    if (animating) {
+      return
+    }
+    setDirection(dir)
+    setActive(
+      dir === 'next' ? (active === count - 1 ? 0 : active + 1) : active === 0 ? count - 1 : active - 1
+    )
+  }
+
+  cycleRef.current = nextSlide
+
+  const handleIndicatorClick = (index) => {
+    if (active !== index) {
+      if (active < index) {
         setDirection('next')
-        setCurrentIndex(targetIndex)
-      } else {
+        setActive(index)
+        return
+      }
+
+      if (active > index) {
         setDirection('prev')
-        setCurrentIndex(targetIndex)
+        setActive(index)
       }
     }
   }
 
-  const contextValue = useMemo(
-    () => ({
-      activeIndex: currentIndex,
-      direction,
-      getNextIndex,
-      setAnimating,
-      setCustomInterval,
-    }),
-    [currentIndex, direction, getNextIndex]
-  )
+  const handleScroll = () => {
+    if (!document.hidden && carouselRef.current && isInViewport(carouselRef.current)) {
+      setVisible(true)
+    } else {
+      setVisible(false)
+    }
+  }
 
   return (
     <div
-      ref={forkedRef}
-      className={classNames(
-        'carousel slide',
-        {
-          'carousel-fade': transition === 'crossfade',
-        },
-        className
-      )}
+      className={classNames('carousel slide', { 'carousel-fade': transition === 'crossfade' }, className)}
       {...(dark && { 'data-theme': 'dark' })}
       onMouseEnter={pauseTimer}
       onMouseLeave={startTimer}
       {...rest}
+      ref={forkedRef}
     >
-      <CCarouselContext.Provider value={contextValue}>
+      <CCarouselContext.Provider value={{ setAnimating, setCustomInterval }}>
         {indicators && (
           <div className="carousel-indicators">
-            {Array.from({ length: slideCount }, (_, i) => (
+            {Array.from({ length: count }, (_, index) => index).map((index) => (
               <button
-                key={`indicator${i}`}
-                type="button"
+                key={`indicator${index}`}
                 onClick={() => {
-                  if (!animating) goToSlide(i)
+                  if (!animating) {
+                    handleIndicatorClick(index)
+                  }
                 }}
-                className={classNames({ active: currentIndex === i })}
+                className={classNames({ active: active === index })}
                 data-target=""
-                {...(currentIndex === i && { 'aria-current': true })}
-                aria-label={`Slide ${i + 1}`}
+                {...(active === index && { 'aria-current': true })}
+                aria-label={`Slide ${index + 1}`}
               />
             ))}
           </div>
         )}
-        <div className="carousel-inner">{children}</div>
+        <div className="carousel-inner">
+          {slides.map((child, index) =>
+            child != null && typeof child === 'object' ? (
+              <CCarouselSlideContext.Provider
+                key={index}
+                value={{ active: active === index, direction }}
+              >
+                {child}
+              </CCarouselSlideContext.Provider>
+            ) : null
+          )}
+        </div>
         {controls && (
           <>
-            <button
-              type="button"
-              className="carousel-control-prev"
-              onClick={() => nextSlide('prev')}
-            >
+            <button className="carousel-control-prev" onClick={() => nextSlide('prev')}>
               <span className="carousel-control-prev-icon" aria-label="prev" />
             </button>
-            <button
-              type="button"
-              className="carousel-control-next"
-              onClick={() => nextSlide('next')}
-            >
+            <button className="carousel-control-next" onClick={() => nextSlide('next')}>
               <span className="carousel-control-next-icon" aria-label="next" />
             </button>
           </>
@@ -322,6 +296,22 @@ export const CCarousel = ({
       </CCarouselContext.Provider>
     </div>
   )
+}
+
+CCarousel.propTypes = {
+  activeIndex: PropTypes.number,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  controls: PropTypes.bool,
+  dark: PropTypes.bool,
+  indicators: PropTypes.bool,
+  interval: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
+  onSlid: PropTypes.func,
+  onSlide: PropTypes.func,
+  pause: PropTypes.oneOf([false, 'hover']),
+  touch: PropTypes.bool,
+  transition: PropTypes.oneOf(['slide', 'crossfade']),
+  wrap: PropTypes.bool,
 }
 
 CCarousel.displayName = 'CCarousel'

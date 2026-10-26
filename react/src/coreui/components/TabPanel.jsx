@@ -1,4 +1,5 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { Transition } from 'react-transition-group'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CTabsContext } from './Tabs.jsx'
@@ -6,58 +7,55 @@ import { getTransitionDurationFromElement } from '../utils/transition.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
- * CTabPanel component (React 19 ref-as-prop).
+ * CTabPanel component.
+ * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
  */
 export const CTabPanel = ({
+  ref,
   children,
   className,
   itemKey,
   onHide,
   onShow,
-  ref,
   transition = true,
   visible,
   ...rest
 }) => {
   const { _activeItemKey, id } = useContext(CTabsContext)
-  const panelRef = useRef(null)
-  const forkedRef = useForkedRef(ref, panelRef)
-  const [isVisible, setIsVisible] = useState(visible || _activeItemKey === itemKey)
+  const tabPaneRef = useRef(null)
+  const forkedRef = useForkedRef(ref, tabPaneRef)
+  const [_visible, setVisible] = useState(visible || _activeItemKey === itemKey)
 
   useEffect(() => {
     if (visible !== undefined) {
-      setIsVisible(visible)
+      setVisible(visible)
     }
   }, [visible])
 
   useEffect(() => {
-    setIsVisible(_activeItemKey === itemKey)
-  }, [_activeItemKey, itemKey])
+    setVisible(_activeItemKey === itemKey)
+  }, [_activeItemKey])
 
   return (
     <Transition
-      in={isVisible}
-      nodeRef={panelRef}
+      in={_visible}
+      nodeRef={tabPaneRef}
       onEnter={onShow}
       onExit={onHide}
-      timeout={panelRef.current ? getTransitionDurationFromElement(panelRef.current) : 0}
+      timeout={tabPaneRef.current ? getTransitionDurationFromElement(tabPaneRef.current) : 0}
     >
       {(state) => (
         <div
-          ref={forkedRef}
           className={classNames(
             'tab-pane',
-            {
-              active: isVisible,
-              fade: transition,
-              show: state === 'entered',
-            },
+            { active: _visible, fade: transition, show: state === 'entered' },
             className
           )}
           id={`${id}${itemKey}-tab-pane`}
           role="tabpanel"
           aria-labelledby={`${id}${itemKey}-tab`}
           tabIndex={0}
+          ref={forkedRef}
           {...rest}
         >
           {children}
@@ -65,6 +63,16 @@ export const CTabPanel = ({
       )}
     </Transition>
   )
+}
+
+CTabPanel.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  itemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+  onHide: PropTypes.func,
+  onShow: PropTypes.func,
+  transition: PropTypes.bool,
+  visible: PropTypes.bool,
 }
 
 CTabPanel.displayName = 'CTabPanel'

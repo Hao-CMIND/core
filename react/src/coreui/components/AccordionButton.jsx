@@ -1,37 +1,33 @@
-import React, { useContext } from 'react'
-import classNames from '../utils/classNames.js'
+import { useContext } from 'react'
+import PropTypes from 'prop-types'
+import { classNames } from '@/coreui/utils/classNames.js'
 import { CAccordionItemContext } from './AccordionItem.jsx'
 
 /**
  * CAccordionButton component.
+ * Source: vanilla/react_dist/components/CAccordionItem.CgzF7bcc.js
  */
-export const CAccordionButton = ({
-  children,
-  className,
-  ref,
-  ...rest
-}) => {
-  const { id, setVisible, visible } = useContext(CAccordionItemContext)
+export const CAccordionButton = ({ ref, children, className, ...rest }) => {
+  const { id, visible, setVisible } = useContext(CAccordionItemContext)
 
   return (
     <button
-      ref={ref}
       type="button"
-      className={classNames(
-        'accordion-button',
-        {
-          collapsed: !visible,
-        },
-        className
-      )}
+      className={classNames('accordion-button', { collapsed: !visible }, className)}
       aria-controls={id}
       aria-expanded={visible}
-      onClick={() => setVisible?.(!visible)}
+      onClick={() => setVisible(!visible)}
       {...rest}
+      ref={ref}
     >
       {children}
     </button>
   )
+}
+
+CAccordionButton.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CAccordionButton.displayName = 'CAccordionButton'

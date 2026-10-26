@@ -1,11 +1,7 @@
-import React, {
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
-import { CCarouselContext } from './Carousel.jsx'
+import { CCarouselContext, CCarouselSlideContext } from './Carousel.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
 /**
@@ -13,110 +9,109 @@ import { useForkedRef } from '../hooks/useForkedRef.js'
  * Source: vanilla/react_dist/components/CCarouselItem.DlQ5Fttm.js
  */
 export const CCarouselItem = ({
-  active: propActive,
+  ref,
   children,
   className,
+  active: propActive,
   direction: propDirection,
-  index: propIndex,
   interval = false,
-  ref,
   ...rest
 }) => {
-  const carousel = useContext(CCarouselContext)
+  const { setAnimating, setCustomInterval } = useContext(CCarouselContext)
+  // dist 由 CCarousel 以 cloneElement 覆寫 active / direction；改由 Context 提供，位於 CCarousel 內時以 Context 為準
+  const slide = useContext(CCarouselSlideContext)
+  const active = slide ? slide.active : propActive
+  const direction = slide ? slide.direction : propDirection
+
   const itemRef = useRef(null)
   const forkedRef = useForkedRef(ref, itemRef)
-
-  const [autoIndex] = useState(() =>
-    carousel?.getNextIndex ? carousel.getNextIndex() : 0
-  )
-  const index = propIndex ?? autoIndex
-
-  const isActive =
-    propActive !== undefined
-      ? propActive
-      : carousel
-        ? carousel.activeIndex === index
-        : false
-  const activeDirection =
-    propDirection !== undefined
-      ? propDirection
-      : carousel
-        ? carousel.direction
-        : 'next'
-
-  const wasActiveRef = useRef(undefined)
-  const [directionClass, setDirectionClass] = useState()
-  const [orderClass, setOrderClass] = useState()
-  const [activeClass, setActiveClass] = useState(isActive ? 'active' : '')
-  const [renderCount, setRenderCount] = useState(0)
+  const prevActiveRef = useRef(undefined)
+  const [directionClassName, setDirectionClassName] = useState()
+  const [orderClassName, setOrderClassName] = useState()
+  const [activeClassName, setActiveClassName] = useState(active && 'active')
+  const [count, setCount] = useState(0)
 
   useEffect(() => {
-    if (isActive) {
-      carousel?.setCustomInterval?.(interval)
-      if (renderCount !== 0) {
-        setOrderClass(`carousel-item-${activeDirection}`)
+    if (active) {
+      setCustomInterval(interval)
+      if (count !== 0) {
+        setOrderClassName(`carousel-item-${direction}`)
       }
     }
-    if (wasActiveRef.current && !isActive) {
-      setActiveClass('active')
+
+    if (prevActiveRef.current && !active) {
+      setActiveClassName('active')
     }
-    if (isActive || wasActiveRef.current) {
+
+    if (active || prevActiveRef.current) {
       setTimeout(() => {
-        if (renderCount !== 0) {
-          if (itemRef.current) {
-            void itemRef.current.offsetHeight
-          }
-          setDirectionClass(
-            `carousel-item-${activeDirection === 'next' ? 'start' : 'end'}`
-          )
+        if (count !== 0) {
+          void itemRef.current?.offsetHeight
+          setDirectionClassName(`carousel-item-${direction === 'next' ? 'start' : 'end'}`)
         }
       }, 0)
     }
-    wasActiveRef.current = isActive
-    if (renderCount === 0) {
-      setRenderCount((prev) => prev + 1)
+
+    prevActiveRef.current = active
+
+    if (count === 0) {
+      setCount(count + 1)
     }
-  }, [isActive, activeDirection, interval, renderCount, carousel])
+  }, [active])
 
   useEffect(() => {
-    const el = itemRef.current
-    if (!el) return
+    const element = itemRef.current
+    if (!element) {
+      return
+    }
 
     const handleTransitionStart = () => {
-      if (isActive) carousel?.setAnimating?.(true)
+      if (active) {
+        setAnimating(true)
+      }
     }
 
     const handleTransitionEnd = () => {
-      if (isActive) carousel?.setAnimating?.(false)
-      setDirectionClass('')
-      setOrderClass('')
-      setActiveClass(isActive ? 'active' : '')
+      if (active) {
+        setAnimating(false)
+      }
+      setDirectionClassName('')
+      setOrderClassName('')
+      setActiveClassName(active ? 'active' : '')
     }
 
-    el.addEventListener('transitionstart', handleTransitionStart)
-    el.addEventListener('transitionend', handleTransitionEnd)
+    element.addEventListener('transitionstart', handleTransitionStart)
+    element.addEventListener('transitionend', handleTransitionEnd)
 
     return () => {
-      el.removeEventListener('transitionstart', handleTransitionStart)
-      el.removeEventListener('transitionend', handleTransitionEnd)
+      element.removeEventListener('transitionstart', handleTransitionStart)
+      element.removeEventListener('transitionend', handleTransitionEnd)
     }
-  }, [isActive, carousel])
+  }, [active])
 
   return (
     <div
-      ref={forkedRef}
       className={classNames(
         'carousel-item',
-        activeClass,
-        directionClass,
-        orderClass,
+        activeClassName,
+        directionClassName,
+        orderClassName,
         className
       )}
+      ref={forkedRef}
       {...rest}
     >
       {children}
     </div>
   )
+}
+
+CCarouselItem.propTypes = {
+  active: PropTypes.bool,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  direction: PropTypes.string,
+  interval: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
 }
 
 CCarouselItem.displayName = 'CCarouselItem'

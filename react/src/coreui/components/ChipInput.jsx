@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
@@ -21,7 +21,8 @@ const normalizeValues = (arr) => [
 
 const extractValuesFromChildren = (children) => {
   const values = []
-  const list = Array.isArray(children) ? children : children ? [children] : []
+  // 以陣列展開 children（取代 Children.forEach / isValidElement）
+  const list = Array.isArray(children) ? children.flat(Infinity) : [children]
   list.forEach((child) => {
     if (!child || typeof child !== 'object' || !child.props) return
     const { value, children: childContent } = child.props

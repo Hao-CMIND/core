@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react'
+import { createContext, useContext } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CProgressBar } from './ProgressBar.jsx'
@@ -6,15 +6,22 @@ import { CProgressBar } from './ProgressBar.jsx'
 export const CProgressContext = createContext({})
 
 /**
+ * Legacy API（Children.map + cloneElement）的替代：
+ * dist 以 cloneElement 對每個 CProgressBar 子元素注入 value 與其餘 props，
+ * 這裡改由 CProgress 以 Context 提供，CProgressBar 讀取後覆寫自身 props。
+ */
+export const CProgressBarPropsContext = createContext(null)
+
+/**
  * CProgress component.
  * Source: vanilla/react_dist/components/CProgress.amGenii2.js
  */
 export const CProgress = ({
+  ref,
   children,
   className,
   height,
   progressBarClassName,
-  ref,
   thin,
   value,
   white,
@@ -22,33 +29,17 @@ export const CProgress = ({
 }) => {
   const { stacked } = useContext(CProgressContext)
 
-  const isExplicitChild =
-    Boolean(children) &&
-    (Array.isArray(children)
-      ? children.some(
-          (child) =>
-            child &&
-            typeof child === 'object' &&
-            child.type &&
-            (child.type === CProgressBar ||
-              child.type.displayName === 'CProgressBar')
-        )
-      : typeof children === 'object' &&
-        children.type &&
-        (children.type === CProgressBar ||
-          children.type.displayName === 'CProgressBar'))
+  // 以陣列展開 children（取代 Children.toArray / Children.map）
+  const childArray = (Array.isArray(children) ? children.flat(Infinity) : [children]).filter(
+    (child) => child != null && typeof child !== 'boolean'
+  )
+  const hasProgressBar = childArray.some(
+    (child) => child.type && child.type.displayName === 'CProgressBar'
+  )
 
   return (
     <div
-      ref={ref}
-      className={classNames(
-        'progress',
-        {
-          'progress-thin': thin,
-          'progress-white': white,
-        },
-        className
-      )}
+      className={classNames('progress', { 'progress-thin': thin, 'progress-white': white }, className)}
       {...(value !== undefined && {
         role: 'progressbar',
         'aria-valuenow': value,
@@ -59,9 +50,19 @@ export const CProgress = ({
         ...(height ? { height: `${height}px` } : {}),
         ...(stacked ? { width: `${value}%` } : {}),
       }}
+      ref={ref}
     >
-      {isExplicitChild ? (
-        children
+      {hasProgressBar ? (
+        childArray.map((child, index) =>
+          child.type && child.type.displayName === 'CProgressBar' ? (
+            <CProgressBarPropsContext.Provider
+              key={index}
+              value={{ ...(value && { value }), ...rest }}
+            >
+              {child}
+            </CProgressBarPropsContext.Provider>
+          ) : null
+        )
       ) : (
         <CProgressBar
           {...(progressBarClassName && { className: progressBarClassName })}

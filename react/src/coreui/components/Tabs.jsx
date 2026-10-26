@@ -1,54 +1,54 @@
-import React, { createContext, useEffect, useId, useState } from 'react'
+import { createContext, useId, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 export const CTabsContext = createContext({})
 
 /**
- * CTabs component (React 19 ref-as-prop).
+ * CTabs component.
+ * Source: vanilla/react_dist/components/CTabs.Bo_m8KSL.js
  */
 export const CTabs = ({
-  activeItemKey,
+  ref,
   children,
+  activeItemKey,
   className,
   defaultActiveItemKey,
   onChange,
-  ref,
-  ...rest
 }) => {
-  const generatedId = useId()
-  const isControlled = activeItemKey !== undefined && onChange !== undefined
-  const [uncontrolledKey, setUncontrolledKey] = useState(
-    () => activeItemKey ?? defaultActiveItemKey
+  const id = useId()
+  const isControlled = activeItemKey !== undefined
+  const [_activeItemKey, setActiveItemKey] = useState(() =>
+    isControlled ? undefined : defaultActiveItemKey
   )
-
-  useEffect(() => {
-    if (activeItemKey !== undefined) {
-      setUncontrolledKey(activeItemKey)
-    }
-  }, [activeItemKey])
-
-  const currentActiveKey = isControlled ? activeItemKey : uncontrolledKey
-
-  const setActiveItemKey = (key) => {
-    if (!isControlled) {
-      setUncontrolledKey(key)
-    }
-    onChange?.(key)
-  }
+  const currentActiveItemKey = isControlled ? activeItemKey : _activeItemKey
 
   return (
     <CTabsContext.Provider
       value={{
-        _activeItemKey: currentActiveKey,
-        id: generatedId,
-        setActiveItemKey,
+        _activeItemKey: currentActiveItemKey,
+        setActiveItemKey: (key) => {
+          if (!isControlled) {
+            setActiveItemKey(key)
+          }
+          onChange?.(key)
+        },
+        id,
       }}
     >
-      <div ref={ref} className={classNames('tabs', className)} {...rest}>
+      <div className={classNames('tabs', className)} ref={ref}>
         {children}
       </div>
     </CTabsContext.Provider>
   )
+}
+
+CTabs.propTypes = {
+  activeItemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  children: PropTypes.node,
+  className: PropTypes.string,
+  defaultActiveItemKey: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  onChange: PropTypes.func,
 }
 
 CTabs.displayName = 'CTabs'

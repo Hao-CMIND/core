@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from 'react'
+import { Fragment, useEffect, useId, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CTooltip } from './Tooltip.jsx'
@@ -11,12 +11,6 @@ const TooltipWrapper = ({ children, content, tooltip }) =>
   ) : (
     children
   )
-
-TooltipWrapper.propTypes = {
-  children: PropTypes.node,
-  content: PropTypes.any,
-  tooltip: PropTypes.bool,
-}
 
 /**
  * CRating component.
@@ -142,7 +136,7 @@ export const CRating = ({
                 )
 
                 return (
-                  <React.Fragment key={stepValue}>
+                  <Fragment key={stepValue}>
                     <label
                       className={classNames('rating-item-label', {
                         active: isActive,
@@ -187,12 +181,12 @@ export const CRating = ({
                       type="radio"
                       value={stepValue}
                     />
-                  </React.Fragment>
+                  </Fragment>
                 )
               })}
             </div>
           </TooltipWrapper>
-        );
+        )
       })}
     </div>
   )
@@ -214,7 +208,6 @@ CRating.propTypes = {
   precision: PropTypes.number,
   readOnly: PropTypes.bool,
   size: PropTypes.oneOf(['sm', 'lg', 'custom']),
-  tooltips: PropTypes.oneOfType([PropTypes.bool, PropTypes.array]),
   value: PropTypes.number,
 }
 
