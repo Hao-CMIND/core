@@ -67,12 +67,9 @@ export const CToast = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isVisible])
 
-  // dist 的 onClose 被 CToaster 注入的移除函式覆蓋，使用者傳入的 onClose 不會被呼叫
+  // dist 的 onClose 被 CToaster 注入的移除函式覆蓋；參考 Vue CToast 一律觸發 close，故兩者都呼叫
   const handleExited = () => {
-    if (toasterItem) {
-      toasterItem.onClose(toastIndex ?? null)
-      return
-    }
+    toasterItem?.onClose(toastIndex ?? null)
     onClose?.(toastIndex ?? null)
   }
 
