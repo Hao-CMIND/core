@@ -11,7 +11,6 @@ export const CListGroup = ({
   className,
   flush,
   layout,
-  numbered,
   ref,
   ...rest
 }) => {
@@ -21,7 +20,6 @@ export const CListGroup = ({
         'list-group',
         {
           'list-group-flush': flush,
-          'list-group-numbered': numbered,
           [`list-group-${layout}`]: layout,
         },
         className,
@@ -47,7 +45,6 @@ CListGroup.propTypes = {
     'horizontal-xl',
     'horizontal-xxl',
   ]),
-  numbered: PropTypes.bool,
 }
 
 CListGroup.displayName = 'CListGroup'

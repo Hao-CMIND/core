@@ -163,8 +163,8 @@ const ex = [
   wrapGroup(s[6], s[7]),
   wrapGroup(s[8], s[9]),
   wrapGroup(s[0], s[1], ' flush', '(flush)'),
-  wrapGroup(s[22], s[23], ' as="ol" numbered', '(as="ol", numbered)'),
-  wrapGroup(s[24], s[25], ' as="ol" numbered', '(as="ol", numbered)', 1),
+  wrapGroup(s[22], s[23], ' as="ol" className="list-group-numbered"', '(as="ol", className="list-group-numbered")'),
+  wrapGroup(s[24], s[25], ' as="ol" className="list-group-numbered"', '(as="ol", className="list-group-numbered")', 1),
   [
     `  {['', '-sm', '-md', '-lg', '-xl', '-xxl'].map((item) => (
     <${c[0]} key={item} className="mb-2" layout={\`horizontal\${item}\`}>${s[10]}
@@ -204,12 +204,6 @@ const apiItems = [
         name: 'layout',
         type: "'horizontal' | 'horizontal-sm' | 'horizontal-md' | 'horizontal-lg' | 'horizontal-xl' | 'horizontal-xxl'",
         desc: '水平排列；帶斷點的值表示從該斷點起才水平排列。',
-      },
-      {
-        name: 'numbered',
-        type: 'boolean',
-        default: 'false',
-        desc: '數字編號清單（list-group-numbered）。',
       },
     ],
   },
@@ -319,7 +313,7 @@ export default function ListGroupPage() {
 
       <h2 id="numbered">Numbered</h2>
       <TestDocCard code={ex[6][0]} pugCode={ex[6][1]}>
-        <CListGroup as="ol" numbered>
+        <CListGroup as="ol" className="list-group-numbered">
           {items.slice(0, 3).map((t) => (
             <CListGroupItem as="li" key={t}>
               {t}
@@ -328,7 +322,7 @@ export default function ListGroupPage() {
         </CListGroup>
       </TestDocCard>
       <TestDocCard code={ex[7][0]} pugCode={ex[7][1]}>
-        <CListGroup as="ol" numbered>
+        <CListGroup as="ol" className="list-group-numbered">
           {badgeItems.map((b) => (
             <CListGroupItem
               as="li"

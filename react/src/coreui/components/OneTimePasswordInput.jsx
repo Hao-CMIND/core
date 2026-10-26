@@ -2,9 +2,6 @@ import { useContext, useLayoutEffect, useRef, useState } from 'react'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { COneTimePasswordContext } from './OneTimePassword.jsx'
 
-// value 由父層 context 控制、實際輸入走 onInput，這裡提供空 onChange 避免 React 受控欄位警告
-const noop = () => {}
-
 /**
  * COneTimePasswordInput component.
  * Source: vanilla/react_dist/example/COneTimePasswordInput.C667faOn.js
@@ -149,7 +146,6 @@ export const COneTimePasswordInput = ({
       autoComplete={autoComplete}
       maxLength={maxLength}
       enterKeyHint={enterKeyHint}
-      onChange={noop}
       onInput={(e) => {
         handleInput(index, e)
         propOnInput?.(e)

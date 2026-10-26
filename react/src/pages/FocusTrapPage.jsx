@@ -2,7 +2,7 @@
  * 焦點陷阱組件文檔與實體驗證頁面 (FocusTrapPage)
  * 遵循規範：變數去重 c 表、雙語法切換 TestDocCard (JSX / PUG)、TOC 錨點與 ApiTable
  */
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
 import { CFocusTrap } from '@/coreui/components/FocusTrap.jsx'
@@ -79,7 +79,7 @@ const c = [
   'Focus on one of the buttons below, then activate a focus trap. When you deactivate the trap, notice where focus returns based on the restore-focus setting.',
   'This example shows how focus traps can be conditionally activated based on application',
   'state.',
-  (list, reactImports = 'React, { useState }') =>
+  (list, reactImports = 'React, { useRef, useState }') =>
     `import ${reactImports} from 'react'\nimport {\n  ${list.join(',\n  ')},\n} from '@coreui/react'`,
 ]
 
@@ -97,8 +97,8 @@ const sc = [
 const ex = [
   // 0: basic-usage
   [
-    `${sc[0]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n\n  return (\n    <div>\n      <${c[1]} color="primary" onClick={() => setTrapActive(!trapActive)}>\n        {trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      </${c[1]}>\n      <div className="mt-3 p-3 border rounded">\n        <${c[0]} active={trapActive}>\n          <div className="p-3 bg-light border rounded">\n            <h5>${c[29]}</h5>\n            <p>${c[30]}</p>\n            <div className="d-flex gap-2">\n              <input type="text" className="form-control" placeholder="First input" />\n              <input type="text" className="form-control" placeholder="Second input" />\n              <${c[1]} color="secondary">Button</${c[1]}>\n            </div>\n          </div>\n        </${c[0]}>\n      </div>\n      <div className="mt-3 p-3 border rounded">\n        <h5>${c[31]}</h5>\n        <p>${c[32]}</p>\n        <input type="text" className="form-control mb-2" placeholder="Outside input" />\n        <${c[1]} color="warning">Outside Button</${c[1]}>\n      </div>\n    </div>\n  )\n}`,
-    `${sc[0]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n\n  return pug\`\n    div\n      ${c[1]}(color="primary", onClick=() => setTrapActive(!trapActive))\n        | #{trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      div.mt-3.p-3.border.rounded\n        ${c[0]}(active=trapActive)\n          div.p-3.bg-light.border.rounded\n            h5 ${c[29]}\n            p ${c[30]}\n            div.d-flex.gap-2\n              input.form-control(type="text", placeholder="First input")\n              input.form-control(type="text", placeholder="Second input")\n              ${c[1]}(color="secondary") Button\n      div.mt-3.p-3.border.rounded\n        h5 ${c[31]}\n        p ${c[32]}\n        input.form-control.mb-2(type="text", placeholder="Outside input")\n        ${c[1]}(color="warning") Outside Button\n  \`\n}`,
+    `${sc[0]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const trapRef = useRef(null)\n\n  return (\n    <div>\n      <${c[1]} color="primary" onClick={() => setTrapActive(!trapActive)}>\n        {trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      </${c[1]}>\n      <div className="mt-3 p-3 border rounded">\n        <${c[0]} active={trapActive} ref={trapRef}>\n          <div ref={trapRef} className="p-3 bg-light border rounded">\n            <h5>${c[29]}</h5>\n            <p>${c[30]}</p>\n            <div className="d-flex gap-2">\n              <input type="text" className="form-control" placeholder="First input" />\n              <input type="text" className="form-control" placeholder="Second input" />\n              <${c[1]} color="secondary">Button</${c[1]}>\n            </div>\n          </div>\n        </${c[0]}>\n      </div>\n      <div className="mt-3 p-3 border rounded">\n        <h5>${c[31]}</h5>\n        <p>${c[32]}</p>\n        <input type="text" className="form-control mb-2" placeholder="Outside input" />\n        <${c[1]} color="warning">Outside Button</${c[1]}>\n      </div>\n    </div>\n  )\n}`,
+    `${sc[0]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const trapRef = useRef(null)\n\n  return pug\`\n    div\n      ${c[1]}(color="primary", onClick=() => setTrapActive(!trapActive))\n        | #{trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      div.mt-3.p-3.border.rounded\n        ${c[0]}(active=trapActive, ref=trapRef)\n          div.p-3.bg-light.border.rounded(ref=trapRef)\n            h5 ${c[29]}\n            p ${c[30]}\n            div.d-flex.gap-2\n              input.form-control(type="text", placeholder="First input")\n              input.form-control(type="text", placeholder="Second input")\n              ${c[1]}(color="secondary") Button\n      div.mt-3.p-3.border.rounded\n        h5 ${c[31]}\n        p ${c[32]}\n        input.form-control.mb-2(type="text", placeholder="Outside input")\n        ${c[1]}(color="warning") Outside Button\n  \`\n}`,
   ],
   // 1: modal-dialog-with-cmodal
   [
@@ -107,8 +107,8 @@ const ex = [
   ],
   // 2: enhanced-dropdown-menu
   [
-    `${sc[2]}\n\nexport const Example = () => (\n  <div>\n    <${c[10]}>\n      <${c[11]} color="primary">Enhanced Dropdown with Focus Trap</${c[11]}>\n      <${c[12]}>\n        <${c[0]} active={true}>\n          <div>\n            <${c[13]}>Search Options</${c[13]}>\n            <div className="px-3 py-2">\n              <${c[9]} size="sm" placeholder="Search items..." />\n            </div>\n            <${c[15]} />\n            <${c[14]} href="#">Action 1</${c[14]}>\n            <${c[14]} href="#">Action 2</${c[14]}>\n            <${c[14]} href="#">Action 3</${c[14]}>\n            <${c[15]} />\n            <div className="px-3 py-2">\n              <${c[1]} size="sm" color="primary" className="me-2">Apply</${c[1]}>\n              <${c[1]} size="sm" color="secondary">Cancel</${c[1]}>\n            </div>\n          </div>\n        </${c[0]}>\n      </${c[12]}>\n    </${c[10]}>\n  </div>\n)`,
-    `${sc[2]}\n\nexport const Example = () => pug\`\n  div\n    ${c[10]}\n      ${c[11]}(color="primary") Enhanced Dropdown with Focus Trap\n      ${c[12]}\n        ${c[0]}(active=true)\n          div\n            ${c[13]} Search Options\n            div.px-3.py-2\n              ${c[9]}(size="sm", placeholder="Search items...")\n            ${c[15]}\n            ${c[14]}(href="#") Action 1\n            ${c[14]}(href="#") Action 2\n            ${c[14]}(href="#") Action 3\n            ${c[15]}\n            div.px-3.py-2\n              ${c[1]}.me-2(size="sm", color="primary") Apply\n              ${c[1]}(size="sm", color="secondary") Cancel\n\`\n`,
+    `${sc[2]}\n\nexport const Example = () => {\n  const trapRef = useRef(null)\n\n  return (\n    <div>\n    <${c[10]}>\n      <${c[11]} color="primary">Enhanced Dropdown with Focus Trap</${c[11]}>\n      <${c[12]}>\n        <${c[0]} active={true} ref={trapRef}>\n          <div ref={trapRef}>\n            <${c[13]}>Search Options</${c[13]}>\n            <div className="px-3 py-2">\n              <${c[9]} size="sm" placeholder="Search items..." />\n            </div>\n            <${c[15]} />\n            <${c[14]} href="#">Action 1</${c[14]}>\n            <${c[14]} href="#">Action 2</${c[14]}>\n            <${c[14]} href="#">Action 3</${c[14]}>\n            <${c[15]} />\n            <div className="px-3 py-2">\n              <${c[1]} size="sm" color="primary" className="me-2">Apply</${c[1]}>\n              <${c[1]} size="sm" color="secondary">Cancel</${c[1]}>\n            </div>\n          </div>\n        </${c[0]}>\n      </${c[12]}>\n    </${c[10]}>\n  </div>\n  )\n}`,
+    `${sc[2]}\n\nexport const Example = () => {\n  const trapRef = useRef(null)\n\n  return pug\`\n  div\n    ${c[10]}\n      ${c[11]}(color="primary") Enhanced Dropdown with Focus Trap\n      ${c[12]}\n        ${c[0]}(active=true, ref=trapRef)\n          div(ref=trapRef)\n            ${c[13]} Search Options\n            div.px-3.py-2\n              ${c[9]}(size="sm", placeholder="Search items...")\n            ${c[15]}\n            ${c[14]}(href="#") Action 1\n            ${c[14]}(href="#") Action 2\n            ${c[14]}(href="#") Action 3\n            ${c[15]}\n            div.px-3.py-2\n              ${c[1]}.me-2(size="sm", color="primary") Apply\n              ${c[1]}(size="sm", color="secondary") Cancel\n  \`\n}`,
   ],
   // 3: sidebar-navigation-with-coffcanvas
   [
@@ -117,23 +117,23 @@ const ex = [
   ],
   // 4: focus-first-element-vs-container
   [
-    `${sc[4]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [focusFirstEnabled, setFocusFirstEnabled] = useState(true)\n\n  return (\n    <div>\n      <div className="mb-3">\n        <${c[1]} color="primary" className="me-2" onClick={() => { setFocusFirstEnabled(true); setTrapActive(true); }}>Focus First Element</${c[1]}>\n        <${c[1]} color="secondary" className="me-2" onClick={() => { setFocusFirstEnabled(false); setTrapActive(true); }}>Focus Container</${c[1]}>\n        <${c[1]} color="danger" onClick={() => setTrapActive(false)}>Deactivate</${c[1]}>\n      </div>\n      <div className="row">\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && focusFirstEnabled} focusFirstElement={true}>\n            <div className="border p-3" tabIndex={-1}>\n              <p>Container with tabindex="-1"</p>\n              <div className="mb-2"><${c[9]} placeholder="First tabbable element" /></div>\n              <div className="mb-2"><${c[24]} rows={2} placeholder="Textarea" /></div>\n              <${c[1]} color="success">Submit</${c[1]}>\n            </div>\n          </${c[0]}>\n        </div>\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && !focusFirstEnabled} focusFirstElement={false}>\n            <div className="border p-3" tabIndex={-1}>\n              <p>Container receives focus first</p>\n              <div className="mb-2"><${c[9]} placeholder="Input field" /></div>\n              <div className="mb-2"><${c[24]} rows={2} placeholder="Textarea" /></div>\n              <${c[1]} color="success">Submit</${c[1]}>\n            </div>\n          </${c[0]}>\n        </div>\n      </div>\n    </div>\n  )\n}`,
-    `${sc[4]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [focusFirstEnabled, setFocusFirstEnabled] = useState(true)\n\n  return pug\`\n    div\n      div.mb-3\n        ${c[1]}.me-2(color="primary", onClick=() => { setFocusFirstEnabled(true); setTrapActive(true); }) Focus First Element\n        ${c[1]}.me-2(color="secondary", onClick=() => { setFocusFirstEnabled(false); setTrapActive(true); }) Focus Container\n        ${c[1]}(color="danger", onClick=() => setTrapActive(false)) Deactivate\n      div.row\n        div.col-md-6\n          ${c[0]}(active=trapActive && focusFirstEnabled, focusFirstElement=true)\n            div.border.p-3(tabIndex=-1)\n              p Container with tabindex="-1"\n              div.mb-2\n                ${c[9]}(placeholder="First tabbable element")\n              div.mb-2\n                ${c[24]}(rows=2, placeholder="Textarea")\n              ${c[1]}(color="success") Submit\n        div.col-md-6\n          ${c[0]}(active=trapActive && !focusFirstEnabled, focusFirstElement=false)\n            div.border.p-3(tabIndex=-1)\n              p Container receives focus first\n              div.mb-2\n                ${c[9]}(placeholder="Input field")\n              div.mb-2\n                ${c[24]}(rows=2, placeholder="Textarea")\n              ${c[1]}(color="success") Submit\n  \`\n}`,
+    `${sc[4]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [focusFirstEnabled, setFocusFirstEnabled] = useState(true)\n  const firstRef = useRef(null)\n  const containerRef = useRef(null)\n\n  return (\n    <div>\n      <div className="mb-3">\n        <${c[1]} color="primary" className="me-2" onClick={() => { setFocusFirstEnabled(true); setTrapActive(true); }}>Focus First Element</${c[1]}>\n        <${c[1]} color="secondary" className="me-2" onClick={() => { setFocusFirstEnabled(false); setTrapActive(true); }}>Focus Container</${c[1]}>\n        <${c[1]} color="danger" onClick={() => setTrapActive(false)}>Deactivate</${c[1]}>\n      </div>\n      <div className="row">\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && focusFirstEnabled} focusFirstElement={true} ref={firstRef}>\n            <div ref={firstRef} className="border p-3" tabIndex={-1}>\n              <p>Container with tabindex="-1"</p>\n              <div className="mb-2"><${c[9]} placeholder="First tabbable element" /></div>\n              <div className="mb-2"><${c[24]} rows={2} placeholder="Textarea" /></div>\n              <${c[1]} color="success">Submit</${c[1]}>\n            </div>\n          </${c[0]}>\n        </div>\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && !focusFirstEnabled} focusFirstElement={false} ref={containerRef}>\n            <div ref={containerRef} className="border p-3" tabIndex={-1}>\n              <p>Container receives focus first</p>\n              <div className="mb-2"><${c[9]} placeholder="Input field" /></div>\n              <div className="mb-2"><${c[24]} rows={2} placeholder="Textarea" /></div>\n              <${c[1]} color="success">Submit</${c[1]}>\n            </div>\n          </${c[0]}>\n        </div>\n      </div>\n    </div>\n  )\n}`,
+    `${sc[4]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [focusFirstEnabled, setFocusFirstEnabled] = useState(true)\n  const firstRef = useRef(null)\n  const containerRef = useRef(null)\n\n  return pug\`\n    div\n      div.mb-3\n        ${c[1]}.me-2(color="primary", onClick=() => { setFocusFirstEnabled(true); setTrapActive(true); }) Focus First Element\n        ${c[1]}.me-2(color="secondary", onClick=() => { setFocusFirstEnabled(false); setTrapActive(true); }) Focus Container\n        ${c[1]}(color="danger", onClick=() => setTrapActive(false)) Deactivate\n      div.row\n        div.col-md-6\n          ${c[0]}(active=trapActive && focusFirstEnabled, focusFirstElement=true, ref=firstRef)\n            div.border.p-3(ref=firstRef, tabIndex=-1)\n              p Container with tabindex="-1"\n              div.mb-2\n                ${c[9]}(placeholder="First tabbable element")\n              div.mb-2\n                ${c[24]}(rows=2, placeholder="Textarea")\n              ${c[1]}(color="success") Submit\n        div.col-md-6\n          ${c[0]}(active=trapActive && !focusFirstEnabled, focusFirstElement=false, ref=containerRef)\n            div.border.p-3(ref=containerRef, tabIndex=-1)\n              p Container receives focus first\n              div.mb-2\n                ${c[9]}(placeholder="Input field")\n              div.mb-2\n                ${c[24]}(rows=2, placeholder="Textarea")\n              ${c[1]}(color="success") Submit\n  \`\n}`,
   ],
   // 5: focus-restoration
   [
-    `${sc[5]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [restoreFocusEnabled, setRestoreFocusEnabled] = useState(true)\n\n  return (\n    <div>\n      <div className="mb-4">\n        <${c[1]} id="trigger-btn-1" color="primary" className="me-2" onClick={() => { setRestoreFocusEnabled(true); setTrapActive(true); }}>Activate with Restore Focus</${c[1]}>\n        <${c[1]} id="trigger-btn-2" color="secondary" className="me-2" onClick={() => { setRestoreFocusEnabled(false); setTrapActive(true); }}>Activate without Restore Focus</${c[1]}>\n        <${c[1]} id="trigger-btn-3" color="info">Another Focusable Button</${c[1]}>\n      </div>\n      <div className="row">\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && restoreFocusEnabled} restoreFocus={true}>\n            <div className="border p-3">\n              <p>Focus will return to the triggering button when deactivated.</p>\n              <div className="mb-2"><${c[9]} placeholder="Type here..." /></div>\n              <div className="d-flex gap-2">\n                <${c[1]} color="success" size="sm">Save</${c[1]}>\n                <${c[1]} color="danger" size="sm" onClick={() => setTrapActive(false)}>Close</${c[1]}>\n              </div>\n            </div>\n          </${c[0]}>\n        </div>\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && !restoreFocusEnabled} restoreFocus={false}>\n            <div className="border p-3">\n              <p>Focus will not automatically return when deactivated.</p>\n              <div className="mb-2"><${c[9]} placeholder="Type here..." /></div>\n              <div className="d-flex gap-2">\n                <${c[1]} color="success" size="sm">Save</${c[1]}>\n                <${c[1]} color="danger" size="sm" onClick={() => setTrapActive(false)}>Close</${c[1]}>\n              </div>\n            </div>\n          </${c[0]}>\n        </div>\n      </div>\n    </div>\n  )\n}`,
-    `${sc[5]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [restoreFocusEnabled, setRestoreFocusEnabled] = useState(true)\n\n  return pug\`\n    div\n      div.mb-4\n        ${c[1]}#trigger-btn-1.me-2(color="primary", onClick=() => { setRestoreFocusEnabled(true); setTrapActive(true); }) Activate with Restore Focus\n        ${c[1]}#trigger-btn-2.me-2(color="secondary", onClick=() => { setRestoreFocusEnabled(false); setTrapActive(true); }) Activate without Restore Focus\n        ${c[1]}#trigger-btn-3(color="info") Another Focusable Button\n      div.row\n        div.col-md-6\n          ${c[0]}(active=trapActive && restoreFocusEnabled, restoreFocus=true)\n            div.border.p-3\n              p Focus will return to the triggering button when deactivated.\n              div.mb-2\n                ${c[9]}(placeholder="Type here...")\n              div.d-flex.gap-2\n                ${c[1]}(color="success", size="sm") Save\n                ${c[1]}(color="danger", size="sm", onClick=() => setTrapActive(false)) Close\n        div.col-md-6\n          ${c[0]}(active=trapActive && !restoreFocusEnabled, restoreFocus=false)\n            div.border.p-3\n              p Focus will not automatically return when deactivated.\n              div.mb-2\n                ${c[9]}(placeholder="Type here...")\n              div.d-flex.gap-2\n                ${c[1]}(color="success", size="sm") Save\n                ${c[1]}(color="danger", size="sm", onClick=() => setTrapActive(false)) Close\n  \`\n}`,
+    `${sc[5]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [restoreFocusEnabled, setRestoreFocusEnabled] = useState(true)\n  const restoreRef = useRef(null)\n  const noRestoreRef = useRef(null)\n\n  return (\n    <div>\n      <div className="mb-4">\n        <${c[1]} id="trigger-btn-1" color="primary" className="me-2" onClick={() => { setRestoreFocusEnabled(true); setTrapActive(true); }}>Activate with Restore Focus</${c[1]}>\n        <${c[1]} id="trigger-btn-2" color="secondary" className="me-2" onClick={() => { setRestoreFocusEnabled(false); setTrapActive(true); }}>Activate without Restore Focus</${c[1]}>\n        <${c[1]} id="trigger-btn-3" color="info">Another Focusable Button</${c[1]}>\n      </div>\n      <div className="row">\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && restoreFocusEnabled} restoreFocus={true} ref={restoreRef}>\n            <div ref={restoreRef} className="border p-3">\n              <p>Focus will return to the triggering button when deactivated.</p>\n              <div className="mb-2"><${c[9]} placeholder="Type here..." /></div>\n              <div className="d-flex gap-2">\n                <${c[1]} color="success" size="sm">Save</${c[1]}>\n                <${c[1]} color="danger" size="sm" onClick={() => setTrapActive(false)}>Close</${c[1]}>\n              </div>\n            </div>\n          </${c[0]}>\n        </div>\n        <div className="col-md-6">\n          <${c[0]} active={trapActive && !restoreFocusEnabled} restoreFocus={false} ref={noRestoreRef}>\n            <div ref={noRestoreRef} className="border p-3">\n              <p>Focus will not automatically return when deactivated.</p>\n              <div className="mb-2"><${c[9]} placeholder="Type here..." /></div>\n              <div className="d-flex gap-2">\n                <${c[1]} color="success" size="sm">Save</${c[1]}>\n                <${c[1]} color="danger" size="sm" onClick={() => setTrapActive(false)}>Close</${c[1]}>\n              </div>\n            </div>\n          </${c[0]}>\n        </div>\n      </div>\n    </div>\n  )\n}`,
+    `${sc[5]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const [restoreFocusEnabled, setRestoreFocusEnabled] = useState(true)\n  const restoreRef = useRef(null)\n  const noRestoreRef = useRef(null)\n\n  return pug\`\n    div\n      div.mb-4\n        ${c[1]}#trigger-btn-1.me-2(color="primary", onClick=() => { setRestoreFocusEnabled(true); setTrapActive(true); }) Activate with Restore Focus\n        ${c[1]}#trigger-btn-2.me-2(color="secondary", onClick=() => { setRestoreFocusEnabled(false); setTrapActive(true); }) Activate without Restore Focus\n        ${c[1]}#trigger-btn-3(color="info") Another Focusable Button\n      div.row\n        div.col-md-6\n          ${c[0]}(active=trapActive && restoreFocusEnabled, restoreFocus=true, ref=restoreRef)\n            div.border.p-3(ref=restoreRef)\n              p Focus will return to the triggering button when deactivated.\n              div.mb-2\n                ${c[9]}(placeholder="Type here...")\n              div.d-flex.gap-2\n                ${c[1]}(color="success", size="sm") Save\n                ${c[1]}(color="danger", size="sm", onClick=() => setTrapActive(false)) Close\n        div.col-md-6\n          ${c[0]}(active=trapActive && !restoreFocusEnabled, restoreFocus=false, ref=noRestoreRef)\n            div.border.p-3(ref=noRestoreRef)\n              p Focus will not automatically return when deactivated.\n              div.mb-2\n                ${c[9]}(placeholder="Type here...")\n              div.d-flex.gap-2\n                ${c[1]}(color="success", size="sm") Save\n                ${c[1]}(color="danger", size="sm", onClick=() => setTrapActive(false)) Close\n  \`\n}`,
   ],
   // 6: event-handling
   [
-    `${sc[6]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n\n  return (\n    <div>\n      <${c[1]} color="primary" onClick={() => setTrapActive(!trapActive)}>\n        {trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      </${c[1]}>\n      <${c[0]} active={trapActive} restoreFocus={true}>\n        <${c[7]} onSubmit={(e) => e.preventDefault()} className="border p-3 mt-3 bg-light">\n          <h5>Interactive Content</h5>\n          <div className="mb-3">\n            <${c[8]} htmlFor="event-username">Username</${c[8]}>\n            <${c[9]} id="event-username" placeholder="Enter username" />\n          </div>\n          <div className="mb-3">\n            <${c[8]} htmlFor="event-email">Email</${c[8]}>\n            <${c[9]} id="event-email" type="email" placeholder="Enter email" />\n          </div>\n          <div className="mb-3">\n            <${c[25]} id="event-sub" label="Subscribe to newsletter" />\n          </div>\n          <div className="d-flex gap-2">\n            <${c[1]} color="success" type="submit">Submit</${c[1]}>\n            <${c[1]} color="secondary" type="button" onClick={() => setTrapActive(false)}>Cancel</${c[1]}>\n          </div>\n        </${c[7]}>\n      </${c[0]}>\n    </div>\n  )\n}`,
-    `${sc[6]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n\n  return pug\`\n    div\n      ${c[1]}(color="primary", onClick=() => setTrapActive(!trapActive))\n        | #{trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      ${c[0]}(active=trapActive, restoreFocus=true)\n        ${c[7]}.border.p-3.mt-3.bg-light(onSubmit=(e) => e.preventDefault())\n          h5 Interactive Content\n          div.mb-3\n            ${c[8]}(htmlFor="event-username") Username\n            ${c[9]}#event-username(placeholder="Enter username")\n          div.mb-3\n            ${c[8]}(htmlFor="event-email") Email\n            ${c[9]}#event-email(type="email", placeholder="Enter email")\n          div.mb-3\n            ${c[25]}#event-sub(label="Subscribe to newsletter")\n          div.d-flex.gap-2\n            ${c[1]}(color="success", type="submit") Submit\n            ${c[1]}(color="secondary", type="button", onClick=() => setTrapActive(false)) Cancel\n  \`\n}`,
+    `${sc[6]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const formRef = useRef(null)\n\n  return (\n    <div>\n      <${c[1]} color="primary" onClick={() => setTrapActive(!trapActive)}>\n        {trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      </${c[1]}>\n      <${c[0]} active={trapActive} restoreFocus={true} ref={formRef}>\n        <${c[7]} ref={formRef} onSubmit={(e) => e.preventDefault()} className="border p-3 mt-3 bg-light">\n          <h5>Interactive Content</h5>\n          <div className="mb-3">\n            <${c[8]} htmlFor="event-username">Username</${c[8]}>\n            <${c[9]} id="event-username" placeholder="Enter username" />\n          </div>\n          <div className="mb-3">\n            <${c[8]} htmlFor="event-email">Email</${c[8]}>\n            <${c[9]} id="event-email" type="email" placeholder="Enter email" />\n          </div>\n          <div className="mb-3">\n            <${c[25]} id="event-sub" label="Subscribe to newsletter" />\n          </div>\n          <div className="d-flex gap-2">\n            <${c[1]} color="success" type="submit">Submit</${c[1]}>\n            <${c[1]} color="secondary" type="button" onClick={() => setTrapActive(false)}>Cancel</${c[1]}>\n          </div>\n        </${c[7]}>\n      </${c[0]}>\n    </div>\n  )\n}`,
+    `${sc[6]}\n\nexport const Example = () => {\n  const [trapActive, setTrapActive] = useState(false)\n  const formRef = useRef(null)\n\n  return pug\`\n    div\n      ${c[1]}(color="primary", onClick=() => setTrapActive(!trapActive))\n        | #{trapActive ? 'Deactivate' : 'Activate'} ${c[28]}\n      ${c[0]}(active=trapActive, restoreFocus=true, ref=formRef)\n        ${c[7]}.border.p-3.mt-3.bg-light(ref=formRef, onSubmit=(e) => e.preventDefault())\n          h5 Interactive Content\n          div.mb-3\n            ${c[8]}(htmlFor="event-username") Username\n            ${c[9]}#event-username(placeholder="Enter username")\n          div.mb-3\n            ${c[8]}(htmlFor="event-email") Email\n            ${c[9]}#event-email(type="email", placeholder="Enter email")\n          div.mb-3\n            ${c[25]}#event-sub(label="Subscribe to newsletter")\n          div.d-flex.gap-2\n            ${c[1]}(color="success", type="submit") Submit\n            ${c[1]}(color="secondary", type="button", onClick=() => setTrapActive(false)) Cancel\n  \`\n}`,
   ],
   // 7: conditional-focus-trapping
   [
-    `${sc[7]}\n\nexport const Example = () => {\n  const [userRole, setUserRole] = useState('guest')\n  const [isEditingMode, setIsEditingMode] = useState(false)\n\n  const mainPanelTrapActive = isEditingMode && userRole !== 'guest'\n\n  return (\n    <div>\n      <div className="mb-3">\n        <${c[8]}>User Role</${c[8]}>\n        <${c[26]} value={userRole} onChange={(e) => setUserRole(e.target.value)}>\n          <option value="guest">Guest</option>\n          <option value="user">Authenticated User</option>\n          <option value="admin">Administrator</option>\n        </${c[26]}>\n      </div>\n      <div className="mb-3">\n        <${c[25]} id="chk-edit" label="Editing Mode" checked={isEditingMode} onChange={(e) => setIsEditingMode(e.target.checked)} />\n      </div>\n      <${c[0]} active={mainPanelTrapActive}>\n        <div className={\`border p-3 \${mainPanelTrapActive ? 'border-success' : ''}\`}>\n          <h6>Content Editor</h6>\n          <${c[9]} className="mb-3" placeholder="Document title..." disabled={!isEditingMode} />\n          <${c[24]} rows={4} className="mb-3" placeholder="Document content..." disabled={!isEditingMode} />\n          <${c[1]} color="primary" size="sm" disabled={!isEditingMode}>Save</${c[1]}>\n        </div>\n      </${c[0]}>\n    </div>\n  )\n}`,
-    `${sc[7]}\n\nexport const Example = () => {\n  const [userRole, setUserRole] = useState('guest')\n  const [isEditingMode, setIsEditingMode] = useState(false)\n\n  const mainPanelTrapActive = isEditingMode && userRole !== 'guest'\n\n  return pug\`\n    div\n      div.mb-3\n        ${c[8]} User Role\n        ${c[26]}(value=userRole, onChange=(e) => setUserRole(e.target.value))\n          option(value="guest") Guest\n          option(value="user") Authenticated User\n          option(value="admin") Administrator\n      div.mb-3\n        ${c[25]}#chk-edit(label="Editing Mode", checked=isEditingMode, onChange=(e) => setIsEditingMode(e.target.checked))\n      ${c[0]}(active=mainPanelTrapActive)\n        div.border.p-3(className=mainPanelTrapActive ? 'border-success' : '')\n          h6 Content Editor\n          ${c[9]}.mb-3(placeholder="Document title...", disabled=!isEditingMode)\n          ${c[24]}.mb-3(rows=4, placeholder="Document content...", disabled=!isEditingMode)\n          ${c[1]}(color="primary", size="sm", disabled=!isEditingMode) Save\n  \`\n}`,
+    `${sc[7]}\n\nexport const Example = () => {\n  const [userRole, setUserRole] = useState('guest')\n  const [isEditingMode, setIsEditingMode] = useState(false)\n  const panelRef = useRef(null)\n\n  const mainPanelTrapActive = isEditingMode && userRole !== 'guest'\n\n  return (\n    <div>\n      <div className="mb-3">\n        <${c[8]}>User Role</${c[8]}>\n        <${c[26]} value={userRole} onChange={(e) => setUserRole(e.target.value)}>\n          <option value="guest">Guest</option>\n          <option value="user">Authenticated User</option>\n          <option value="admin">Administrator</option>\n        </${c[26]}>\n      </div>\n      <div className="mb-3">\n        <${c[25]} id="chk-edit" label="Editing Mode" checked={isEditingMode} onChange={(e) => setIsEditingMode(e.target.checked)} />\n      </div>\n      <${c[0]} active={mainPanelTrapActive} ref={panelRef}>\n        <div ref={panelRef} className={\`border p-3 \${mainPanelTrapActive ? 'border-success' : ''}\`}>\n          <h6>Content Editor</h6>\n          <${c[9]} className="mb-3" placeholder="Document title..." disabled={!isEditingMode} />\n          <${c[24]} rows={4} className="mb-3" placeholder="Document content..." disabled={!isEditingMode} />\n          <${c[1]} color="primary" size="sm" disabled={!isEditingMode}>Save</${c[1]}>\n        </div>\n      </${c[0]}>\n    </div>\n  )\n}`,
+    `${sc[7]}\n\nexport const Example = () => {\n  const [userRole, setUserRole] = useState('guest')\n  const [isEditingMode, setIsEditingMode] = useState(false)\n  const panelRef = useRef(null)\n\n  const mainPanelTrapActive = isEditingMode && userRole !== 'guest'\n\n  return pug\`\n    div\n      div.mb-3\n        ${c[8]} User Role\n        ${c[26]}(value=userRole, onChange=(e) => setUserRole(e.target.value))\n          option(value="guest") Guest\n          option(value="user") Authenticated User\n          option(value="admin") Administrator\n      div.mb-3\n        ${c[25]}#chk-edit(label="Editing Mode", checked=isEditingMode, onChange=(e) => setIsEditingMode(e.target.checked))\n      ${c[0]}(active=mainPanelTrapActive, ref=panelRef)\n        div.border.p-3(ref=panelRef, className=mainPanelTrapActive ? 'border-success' : '')\n          h6 Content Editor\n          ${c[9]}.mb-3(placeholder="Document title...", disabled=!isEditingMode)\n          ${c[24]}.mb-3(rows=4, placeholder="Document content...", disabled=!isEditingMode)\n          ${c[1]}(color="primary", size="sm", disabled=!isEditingMode) Save\n  \`\n}`,
   ],
 ]
 
@@ -185,6 +185,17 @@ const apiItems = [
 ]
 
 export function FocusTrapPage() {
+  const trap1Ref = useRef(null)
+  const dropdownTrapRef = useRef(null)
+  const trap5aRef = useRef(null)
+  const trap5bRef = useRef(null)
+  const trap6aRef = useRef(null)
+  const trap6bRef = useRef(null)
+  const trap7Ref = useRef(null)
+  const mainPanelRef = useRef(null)
+  const sidebarRef = useRef(null)
+  const toolbarRef = useRef(null)
+
   // example 1
   const [trapActive1, setTrapActive1] = useState(false)
 
@@ -277,8 +288,8 @@ export function FocusTrapPage() {
           </CButton>
 
           <div className="mt-3 p-3 border rounded">
-            <CFocusTrap active={trapActive1}>
-              <div className="p-3 bg-light border rounded">
+            <CFocusTrap active={trapActive1} ref={trap1Ref}>
+              <div ref={trap1Ref} className="p-3 bg-light border rounded">
                 <h5>{c[29]}</h5>
                 <p>{c[30]}</p>
                 <div className="d-flex gap-2">
@@ -350,8 +361,8 @@ export function FocusTrapPage() {
           <CDropdown visible={dropdownOpen} onToggle={(open) => setDropdownOpen(open)}>
             <CDropdownToggle color="primary">Enhanced Dropdown with Focus Trap</CDropdownToggle>
             <CDropdownMenu>
-              <CFocusTrap active={dropdownOpen}>
-                <div>
+              <CFocusTrap active={dropdownOpen} ref={dropdownTrapRef}>
+                <div ref={dropdownTrapRef}>
                   <CDropdownHeader>Search Options</CDropdownHeader>
                   <div className="px-3 py-2">
                     <CFormInput size="sm" placeholder="Search items..." />
@@ -478,8 +489,9 @@ export function FocusTrapPage() {
                   <CFocusTrap
                     active={trapActive5 && focusFirstEnabled}
                     focusFirstElement={true}
+                    ref={trap5aRef}
                   >
-                    <div className="border p-3" tabIndex={-1}>
+                    <div ref={trap5aRef} className="border p-3" tabIndex={-1}>
                       <p>Container with tabindex=&quot;-1&quot;</p>
                       <div className="mb-2">
                         <CFormInput placeholder="First tabbable element" />
@@ -505,8 +517,9 @@ export function FocusTrapPage() {
                   <CFocusTrap
                     active={trapActive5 && !focusFirstEnabled}
                     focusFirstElement={false}
+                    ref={trap5bRef}
                   >
-                    <div className="border p-3" tabIndex={-1}>
+                    <div ref={trap5bRef} className="border p-3" tabIndex={-1}>
                       <p>Container receives focus first</p>
                       <div className="mb-2">
                         <CFormInput placeholder="Input field" />
@@ -568,8 +581,9 @@ export function FocusTrapPage() {
                     active={trapActive6 && restoreFocusEnabled}
                     restoreFocus={true}
                     onDeactivate={onDeactivate6}
+                    ref={trap6aRef}
                   >
-                    <div className="border p-3">
+                    <div ref={trap6aRef} className="border p-3">
                       <p>Focus will return to the triggering button when deactivated.</p>
                       <div className="mb-2">
                         <CFormInput placeholder="Type here..." />
@@ -598,8 +612,9 @@ export function FocusTrapPage() {
                     active={trapActive6 && !restoreFocusEnabled}
                     restoreFocus={false}
                     onDeactivate={onDeactivate6}
+                    ref={trap6bRef}
                   >
-                    <div className="border p-3">
+                    <div ref={trap6bRef} className="border p-3">
                       <p>Focus will not automatically return when deactivated.</p>
                       <div className="mb-2">
                         <CFormInput placeholder="Type here..." />
@@ -655,8 +670,10 @@ export function FocusTrapPage() {
                     restoreFocus={true}
                     onActivate={onActivate}
                     onDeactivate={onDeactivate7}
+                    ref={trap7Ref}
                   >
                     <CForm
+                      ref={trap7Ref}
                       onSubmit={(e) => {
                         e.preventDefault()
                         handleSubmit()
@@ -838,8 +855,9 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={mainPanelTrapActive}>
+                  <CFocusTrap active={mainPanelTrapActive} ref={mainPanelRef}>
                     <div
+                      ref={mainPanelRef}
                       className={`border p-3 ${mainPanelTrapActive ? 'border-success' : ''}`}
                     >
                       <h6>Content Editor</h6>
@@ -879,8 +897,9 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={sidebarTrapActive}>
+                  <CFocusTrap active={sidebarTrapActive} ref={sidebarRef}>
                     <div
+                      ref={sidebarRef}
                       className={`border p-2 ${sidebarTrapActive ? 'border-success' : ''}`}
                     >
                       <CNav variant="pills" orientation="vertical">
@@ -916,8 +935,9 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={toolbarTrapActive}>
+                  <CFocusTrap active={toolbarTrapActive} ref={toolbarRef}>
                     <div
+                      ref={toolbarRef}
                       className={`border p-2 ${toolbarTrapActive ? 'border-success' : ''}`}
                     >
                       <div className="d-grid gap-2">

@@ -32,14 +32,13 @@ export const CFormCheck = ({
   const inputRef = useRef(null)
   const forkedRef = useForkedRef(ref, inputRef)
 
-  // dist 僅在 indeterminate 為真時賦值；不帶依賴陣列以便 input 因 label/button 切換重新掛載時重新套用
   useEffect(() => {
     if (inputRef.current && indeterminate) {
       inputRef.current.indeterminate = indeterminate
     }
-  })
+  }, [indeterminate, inputRef.current])
 
-  const renderInput = () => (
+  const FormControl = () => (
     <input
       type={type}
       className={classNames(button ? 'btn-check' : 'form-check-input', {
@@ -53,7 +52,7 @@ export const CFormCheck = ({
     />
   )
 
-  const renderValidation = () => (
+  const FormValidation = () => (
     <CFormControlValidation
       describedby={rest['aria-describedby']}
       feedback={feedback}
@@ -66,7 +65,7 @@ export const CFormCheck = ({
     />
   )
 
-  const renderLabel = () => (
+  const FormLabel = () => (
     <CFormLabel
       customClassName={classNames(
         button
@@ -76,7 +75,7 @@ export const CFormCheck = ({
               {
                 [`btn-${button.size}`]: button.size,
               },
-              button.shape,
+              `${button.shape}`,
             )
           : 'form-check-label',
       )}
@@ -86,53 +85,48 @@ export const CFormCheck = ({
     </CFormLabel>
   )
 
-  if (button) {
-    return (
+  const Content = () =>
+    button ? (
       <>
-        {renderInput()}
-        {label && renderLabel()}
-        {renderValidation()}
+        <FormControl />
+        {label && <FormLabel />}
+        <FormValidation />
       </>
-    )
-  }
-
-  if (label) {
-    if (hitArea) {
-      return (
+    ) : label ? (
+      hitArea ? (
         <>
-          {renderInput()}
+          <FormControl />
           <CFormLabel
             customClassName={classNames('form-check-label stretched-link', className)}
             {...(id && { htmlFor: id })}
           >
             {label}
           </CFormLabel>
-          {renderValidation()}
+          <FormValidation />
         </>
+      ) : (
+        <div
+          className={classNames(
+            'form-check',
+            {
+              'form-check-inline': inline,
+              'form-check-reverse': reverse,
+              'is-invalid': invalid,
+              'is-valid': valid,
+            },
+            className,
+          )}
+        >
+          <FormControl />
+          <FormLabel />
+          <FormValidation />
+        </div>
       )
-    }
-
-    return (
-      <div
-        className={classNames(
-          'form-check',
-          {
-            'form-check-inline': inline,
-            'form-check-reverse': reverse,
-            'is-invalid': invalid,
-            'is-valid': valid,
-          },
-          className,
-        )}
-      >
-        {renderInput()}
-        {renderLabel()}
-        {renderValidation()}
-      </div>
+    ) : (
+      <FormControl />
     )
-  }
 
-  return renderInput()
+  return <Content />
 }
 
 CFormCheck.propTypes = {

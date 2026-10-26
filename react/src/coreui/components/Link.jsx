@@ -10,26 +10,21 @@ export const CLink = ({
   as: Component = 'a',
   className,
   disabled,
-  onClick,
   ref,
   ...rest
 }) => {
-  const isNative = Component === 'a' || Component === 'button'
-
   return (
     <Component
       className={classNames(className, { active, disabled })}
       {...(active && { 'aria-current': 'page' })}
       {...(Component === 'a' && disabled && { 'aria-disabled': true, tabIndex: -1 })}
-      onClick={
-        isNative
-          ? (event) => {
-              if (!disabled) {
-                onClick?.(event)
-              }
-            }
-          : onClick
-      }
+      {...((Component === 'a' || Component === 'button') && {
+        onClick: (event) => {
+          if (!disabled) {
+            rest.onClick?.(event)
+          }
+        },
+      })}
       disabled={disabled}
       {...rest}
       ref={ref}
