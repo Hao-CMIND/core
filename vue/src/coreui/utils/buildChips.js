@@ -1,5 +1,5 @@
-import { h } from 'vue'
-import CChip from '../components/CChip.vue'
+﻿import { h } from 'vue'
+import CChip from '../components/Chip.vue'
 
 export const buildChips = (chips = []) =>
   chips.map(chip => {

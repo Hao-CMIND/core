@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
@@ -50,8 +50,8 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CPasswordInput from '@/coreui/components/CPasswordInput.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CPasswordInput from '@/coreui/components/PasswordInput.vue'
 
 const sizeItems = [
   ['Large', 'lg'],

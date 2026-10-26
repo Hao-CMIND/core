@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="how-to-use-vue-rating-component">How to use Vue Rating Component.</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CRating :value="3" />
@@ -103,10 +103,10 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CRating from '@/coreui/components/CRating.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
-import CBadge from '@/coreui/components/CBadge.vue'
+import CRating from '@/coreui/components/Rating.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CIcon from '@/coreui/components/Icon.vue'
+import CBadge from '@/coreui/components/Badge.vue'
 import {
   cilStar,
   cilHeart,

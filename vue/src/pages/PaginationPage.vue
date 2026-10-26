@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="overview">Overview</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CPagination :aria-label="c[3]">
@@ -48,8 +48,8 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CPagination from '@/coreui/components/CPagination.vue'
-import CPaginationItem from '@/coreui/components/CPaginationItem.vue'
+import CPagination from '@/coreui/components/Pagination.vue'
+import CPaginationItem from '@/coreui/components/PaginationItem.vue'
 
 const sizes = ['lg', 'sm']
 const aligns = ['center', 'end']

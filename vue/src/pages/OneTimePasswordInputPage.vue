@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
@@ -184,9 +184,9 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/CForm.vue'
-import COneTimePassword from '@/coreui/components/COneTimePassword.vue'
-import COneTimePasswordInput from '@/coreui/components/COneTimePasswordInput.vue'
+import CForm from '@/coreui/components/Form.vue'
+import COneTimePassword from '@/coreui/components/OneTimePassword.vue'
+import COneTimePasswordInput from '@/coreui/components/OneTimePasswordInput.vue'
 
 const typeItems = [
   ['Numeric OTP (default)', 'number', false, ' type="number"'],

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="slides-only">Slides only</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -65,9 +65,9 @@ import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import reactImg from '@/assets/react.jpg'
 import angularImg from '@/assets/angular.jpg'
-import CCarousel from '@/coreui/components/CCarousel.vue'
-import CCarouselItem from '@/coreui/components/CCarouselItem.vue'
-import CCarouselCaption from '@/coreui/components/CCarouselCaption.vue'
+import CCarousel from '@/coreui/components/Carousel.vue'
+import CCarouselItem from '@/coreui/components/CarouselItem.vue'
+import CCarouselCaption from '@/coreui/components/CarouselCaption.vue'
 
 const slides = [
   { id: 1, name: 'vue', img: vueImg, order: 'First' },

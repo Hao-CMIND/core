@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CSearchButton
@@ -80,21 +80,21 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CBadge from '@/coreui/components/CBadge.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CListGroup from '@/coreui/components/CListGroup.vue'
-import CListGroupItem from '@/coreui/components/CListGroupItem.vue'
-import CModal from '@/coreui/components/CModal.vue'
-import CModalBody from '@/coreui/components/CModalBody.vue'
-import CModalHeader from '@/coreui/components/CModalHeader.vue'
-import CModalTitle from '@/coreui/components/CModalTitle.vue'
-import CSearchButton from '@/coreui/components/CSearchButton.vue'
-import CAlert from '@/coreui/components/CAlert.vue'
-import CCloseButton from '@/coreui/components/CCloseButton.vue'
-import COffcanvas from '@/coreui/components/COffcanvas.vue'
-import COffcanvasBody from '@/coreui/components/COffcanvasBody.vue'
-import COffcanvasHeader from '@/coreui/components/COffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/COffcanvasTitle.vue'
+import CBadge from '@/coreui/components/Badge.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CListGroup from '@/coreui/components/ListGroup.vue'
+import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import CModal from '@/coreui/components/Modal.vue'
+import CModalBody from '@/coreui/components/ModalBody.vue'
+import CModalHeader from '@/coreui/components/ModalHeader.vue'
+import CModalTitle from '@/coreui/components/ModalTitle.vue'
+import CSearchButton from '@/coreui/components/SearchButton.vue'
+import CAlert from '@/coreui/components/Alert.vue'
+import CCloseButton from '@/coreui/components/CloseButton.vue'
+import COffcanvas from '@/coreui/components/Offcanvas.vue'
+import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
 
 const visible1 = ref(false)
 const count = ref(0)

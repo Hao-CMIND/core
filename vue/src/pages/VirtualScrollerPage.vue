@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="virtual-scroll-10000-items">Virtual scroll (10000 Items)</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CVirtualScroller class="border" :visible-items="20">
@@ -11,7 +11,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CVirtualScroller from '@/coreui/components/CVirtualScroller.vue'
+import CVirtualScroller from '@/coreui/components/VirtualScroller.vue'
 
 const c = [
   'template',

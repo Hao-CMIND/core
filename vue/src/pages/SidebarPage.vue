@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div class="position-relative overflow-hidden" style="height: 900px; transform: translate(0)">
@@ -407,24 +407,24 @@ import {
   cilChevronCircleDownAlt,
   cilChevronCircleUpAlt
 } from '@coreui/icons'
-import CAvatar from '@/coreui/components/CAvatar.vue'
-import CBadge from '@/coreui/components/CBadge.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CDropdown from '@/coreui/components/CDropdown.vue'
-import CDropdownDivider from '@/coreui/components/CDropdownDivider.vue'
-import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
-import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
-import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
-import CNavGroup from '@/coreui/components/CNavGroup.vue'
-import CNavItem from '@/coreui/components/CNavItem.vue'
-import CNavTitle from '@/coreui/components/CNavTitle.vue'
-import CSidebar from '@/coreui/components/CSidebar.vue'
-import CSidebarBrand from '@/coreui/components/CSidebarBrand.vue'
-import CSidebarFooter from '@/coreui/components/CSidebarFooter.vue'
-import CSidebarHeader from '@/coreui/components/CSidebarHeader.vue'
-import CSidebarNav from '@/coreui/components/CSidebarNav.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
-import CTooltip from '@/coreui/components/CTooltip.vue'
+import CAvatar from '@/coreui/components/Avatar.vue'
+import CBadge from '@/coreui/components/Badge.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CDropdown from '@/coreui/components/Dropdown.vue'
+import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import CDropdownItem from '@/coreui/components/DropdownItem.vue'
+import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import CNavGroup from '@/coreui/components/NavGroup.vue'
+import CNavItem from '@/coreui/components/NavItem.vue'
+import CNavTitle from '@/coreui/components/NavTitle.vue'
+import CSidebar from '@/coreui/components/Sidebar.vue'
+import CSidebarBrand from '@/coreui/components/SidebarBrand.vue'
+import CSidebarFooter from '@/coreui/components/SidebarFooter.vue'
+import CSidebarHeader from '@/coreui/components/SidebarHeader.vue'
+import CSidebarNav from '@/coreui/components/SidebarNav.vue'
+import CIcon from '@/coreui/components/Icon.vue'
+import CTooltip from '@/coreui/components/Tooltip.vue'
 
 // example 1
 const unfoldable = ref(false)

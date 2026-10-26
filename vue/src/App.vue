@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <aside class="sidebar-container">
     <div class="sidebar-header">
       <h5 class="m-0 text-white">CoreUI Vue</h5>
@@ -148,11 +148,11 @@ import { tocData } from './data/tocData.js'
 import { useSyntaxMode } from './composables/useSyntaxMode.js'
 import { useScrollSpy } from './composables/useScrollSpy.js'
 import { apiTocItem } from './composables/useApiToc.js'
-import CCollapse from '@/coreui/components/CCollapse.vue'
-import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
-import CNav from '@/coreui/components/CNav.vue'
-import CNavItem from '@/coreui/components/CNavItem.vue'
-import CNavLink from '@/coreui/components/CNavLink.vue'
+import CCollapse from '@/coreui/components/Collapse.vue'
+import CButtonGroup from '@/coreui/components/ButtonGroup.vue'
+import CNav from '@/coreui/components/Nav.vue'
+import CNavItem from '@/coreui/components/NavItem.vue'
+import CNavLink from '@/coreui/components/NavLink.vue'
 const route = useRoute()
 const router = useRouter()
 const { syntaxMode, setSyntaxMode } = useSyntaxMode()

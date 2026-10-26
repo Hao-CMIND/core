@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="overview">Overview</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormRange id="customRange1" :label="c[2]" />
@@ -21,7 +21,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormRange from '@/coreui/components/CFormRange.vue'
+import CFormRange from '@/coreui/components/FormRange.vue'
 
 const c = [
   'template',

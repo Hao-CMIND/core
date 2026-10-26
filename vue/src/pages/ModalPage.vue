@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="modal-components">Modal components</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -384,13 +384,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CModal from '@/coreui/components/CModal.vue'
-import CModalHeader from '@/coreui/components/CModalHeader.vue'
-import CModalTitle from '@/coreui/components/CModalTitle.vue'
-import CModalBody from '@/coreui/components/CModalBody.vue'
-import CModalFooter from '@/coreui/components/CModalFooter.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CLink from '@/coreui/components/CLink.vue'
+import CModal from '@/coreui/components/Modal.vue'
+import CModalHeader from '@/coreui/components/ModalHeader.vue'
+import CModalTitle from '@/coreui/components/ModalTitle.vue'
+import CModalBody from '@/coreui/components/ModalBody.vue'
+import CModalFooter from '@/coreui/components/ModalFooter.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CLink from '@/coreui/components/Link.vue'
 import { vCPopover } from '@/coreui/directives/vcPopover.js'
 import { vCTooltip } from '@/coreui/directives/vcTooltip.js'
 

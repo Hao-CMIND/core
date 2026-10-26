@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="usage">Usage</h2>
   <h3 id="single-vuejs-icon">Single Vue.js icon</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -57,9 +57,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
+import CIcon from '@/coreui/components/Icon.vue'
 import * as icon from '@coreui/icons'
-import CIconSvg from '@/coreui/components/CIconSvg.vue'
+import CIconSvg from '@/coreui/components/IconSvg.vue'
 
 const colors = ['', 'primary', 'secondary', 'success', 'danger', 'warning', 'info']
 const cssColors = ['red', 'green']

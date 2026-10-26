@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="supported-content">Supported content</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CHeader>
@@ -40,22 +40,22 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CHeader from '@/coreui/components/CHeader.vue'
-import CContainer from '@/coreui/components/CContainer.vue'
-import CHeaderBrand from '@/coreui/components/CHeaderBrand.vue'
-import CHeaderToggler from '@/coreui/components/CHeaderToggler.vue'
-import CCollapse from '@/coreui/components/CCollapse.vue'
-import CHeaderNav from '@/coreui/components/CHeaderNav.vue'
-import CNavItem from '@/coreui/components/CNavItem.vue'
-import CNavLink from '@/coreui/components/CNavLink.vue'
-import CDropdown from '@/coreui/components/CDropdown.vue'
-import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/CDropdownDivider.vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CHeader from '@/coreui/components/Header.vue'
+import CContainer from '@/coreui/components/Container.vue'
+import CHeaderBrand from '@/coreui/components/HeaderBrand.vue'
+import CHeaderToggler from '@/coreui/components/HeaderToggler.vue'
+import CCollapse from '@/coreui/components/Collapse.vue'
+import CHeaderNav from '@/coreui/components/HeaderNav.vue'
+import CNavItem from '@/coreui/components/NavItem.vue'
+import CNavLink from '@/coreui/components/NavLink.vue'
+import CDropdown from '@/coreui/components/Dropdown.vue'
+import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import CDropdownItem from '@/coreui/components/DropdownItem.vue'
+import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const visible = ref(true)
 const dropItems = ['Action', 'Another action', 'Something else here']

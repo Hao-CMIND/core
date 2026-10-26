@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CButton color="primary" href="#" @click.prevent="visible = !visible">{{ c[7] }}</CButton>
@@ -64,12 +64,12 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CCollapse from '@/coreui/components/CCollapse.vue'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CCollapse from '@/coreui/components/Collapse.vue'
+import CCard from '@/coreui/components/Card.vue'
+import CCardBody from '@/coreui/components/CardBody.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
 
 // example 1
 const visible = ref(false)

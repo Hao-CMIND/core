@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="container-fluid">
     <div class="mb-4">
       <h2>Widgets 儀表盤資訊小組件</h2>
@@ -102,13 +102,13 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-import CWidgetStatsF from '@/coreui/components/CWidgetStatsF.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
-import CLink from '@/coreui/components/CLink.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CCard from '@/coreui/components/Card.vue'
+import CCardBody from '@/coreui/components/CardBody.vue'
+import CWidgetStatsF from '@/coreui/components/WidgetStatsF.vue'
+import CIcon from '@/coreui/components/Icon.vue'
+import CLink from '@/coreui/components/Link.vue'
 import { cilSettings, cilArrowRight } from '@coreui/icons'
 
 const c = [

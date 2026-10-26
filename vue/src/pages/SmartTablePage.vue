@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CSmartTable
@@ -282,15 +282,15 @@ import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
 import { ref, computed, h, watch, onMounted } from 'vue'
 import { cilInfo } from '@coreui/icons'
-import CAvatar from '@/coreui/components/CAvatar.vue'
-import CBadge from '@/coreui/components/CBadge.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CCollapse from '@/coreui/components/CCollapse.vue'
-import CTooltip from '@/coreui/components/CTooltip.vue'
-import CSmartTable from '@/coreui/components/CSmartTable.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
-import CDateRangePicker from '@/coreui/components/CDateRangePicker.vue'
-import CMultiSelect from '@/coreui/components/CMultiSelect.vue'
+import CAvatar from '@/coreui/components/Avatar.vue'
+import CBadge from '@/coreui/components/Badge.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CCollapse from '@/coreui/components/Collapse.vue'
+import CTooltip from '@/coreui/components/Tooltip.vue'
+import CSmartTable from '@/coreui/components/SmartTable.vue'
+import CIcon from '@/coreui/components/Icon.vue'
+import CDateRangePicker from '@/coreui/components/DateRangePicker.vue'
+import CMultiSelect from '@/coreui/components/MultiSelect.vue'
 
 const c = [
   'template',

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="how-to-use-vue-table-component">How to use Vue Table Component</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CTable :columns="columns1" :items="items1" />
@@ -313,13 +313,13 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CTable from '@/coreui/components/CTable.vue'
-import CTableHead from '@/coreui/components/CTableHead.vue'
-import CTableRow from '@/coreui/components/CTableRow.vue'
-import CTableHeaderCell from '@/coreui/components/CTableHeaderCell.vue'
-import CTableBody from '@/coreui/components/CTableBody.vue'
-import CTableDataCell from '@/coreui/components/CTableDataCell.vue'
-import CTableCaption from '@/coreui/components/CTableCaption.vue'
+import CTable from '@/coreui/components/Table.vue'
+import CTableHead from '@/coreui/components/TableHead.vue'
+import CTableRow from '@/coreui/components/TableRow.vue'
+import CTableHeaderCell from '@/coreui/components/TableHeaderCell.vue'
+import CTableBody from '@/coreui/components/TableBody.vue'
+import CTableDataCell from '@/coreui/components/TableDataCell.vue'
+import CTableCaption from '@/coreui/components/TableCaption.vue'
 
 const c = [
   'template',

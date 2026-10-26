@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(item, idx) in examples" :key="idx">
     <h2 v-if="item.title" :id="item.id">{{ item.title }}</h2>
     <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
@@ -11,7 +11,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CSmartPagination from '@/coreui/components/CSmartPagination.vue'
+import CSmartPagination from '@/coreui/components/SmartPagination.vue'
 
 const examples = [
   { id: 'overview', title: 'Overview', attr: '' },

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="default">Default</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormSelect :aria-label="c[6]('Default')" :options="defaultOptions"></CFormSelect>
@@ -41,7 +41,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormSelect from '@/coreui/components/CFormSelect.vue'
+import CFormSelect from '@/coreui/components/FormSelect.vue'
 
 const opts = [
   { label: 'One', value: '1' },

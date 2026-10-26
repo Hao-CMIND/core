@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(sec, idx) in sections" :key="idx">
     <h2 v-if="sec.h2" :id="sec.h2Id">{{ sec.h2 }}</h2>
     <h3 v-if="sec.h3" :id="sec.h3Id">{{ sec.h3 }}</h3>
@@ -35,11 +35,11 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CTabs from '@/coreui/components/CTabs.vue'
-import CTabList from '@/coreui/components/CTabList.vue'
-import CTab from '@/coreui/components/CTab.vue'
-import CTabContent from '@/coreui/components/CTabContent.vue'
-import CTabPanel from '@/coreui/components/CTabPanel.vue'
+import CTabs from '@/coreui/components/Tabs.vue'
+import CTabList from '@/coreui/components/TabList.vue'
+import CTab from '@/coreui/components/Tab.vue'
+import CTabContent from '@/coreui/components/TabContent.vue'
+import CTabPanel from '@/coreui/components/TabPanel.vue'
 
 const tabs = [
   { id: 'home', num: 1, label: 'Home' },

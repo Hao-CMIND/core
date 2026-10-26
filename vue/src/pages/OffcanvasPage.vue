@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="offcanvas-components">Offcanvas components</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -95,13 +95,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import COffcanvas from '@/coreui/components/COffcanvas.vue'
-import COffcanvasHeader from '@/coreui/components/COffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/COffcanvasTitle.vue'
-import CCloseButton from '@/coreui/components/CCloseButton.vue'
-import COffcanvasBody from '@/coreui/components/COffcanvasBody.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CAlert from '@/coreui/components/CAlert.vue'
+import COffcanvas from '@/coreui/components/Offcanvas.vue'
+import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
+import CCloseButton from '@/coreui/components/CloseButton.vue'
+import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CAlert from '@/coreui/components/Alert.vue'
 
 const visible = ref(false)
 const visibleScrolling = ref(false)

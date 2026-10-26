@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="radios">Radios</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormCheck
@@ -119,7 +119,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
 
 // example 2
 const picked = ref('Four')

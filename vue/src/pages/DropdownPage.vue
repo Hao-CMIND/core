@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="single-button">Single button</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -231,22 +231,22 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CDropdown from '@/coreui/components/CDropdown.vue'
-import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CDropdownDivider from '@/coreui/components/CDropdownDivider.vue'
-import CNavbar from '@/coreui/components/CNavbar.vue'
-import CContainer from '@/coreui/components/CContainer.vue'
-import CNavbarBrand from '@/coreui/components/CNavbarBrand.vue'
-import CNavbarNav from '@/coreui/components/CNavbarNav.vue'
-import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
-import CDropdownHeader from '@/coreui/components/CDropdownHeader.vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CFormLabel from '@/coreui/components/CFormLabel.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
+import CDropdown from '@/coreui/components/Dropdown.vue'
+import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import CDropdownItem from '@/coreui/components/DropdownItem.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import CNavbar from '@/coreui/components/Navbar.vue'
+import CContainer from '@/coreui/components/Container.vue'
+import CNavbarBrand from '@/coreui/components/NavbarBrand.vue'
+import CNavbarNav from '@/coreui/components/NavbarNav.vue'
+import CButtonGroup from '@/coreui/components/ButtonGroup.vue'
+import CDropdownHeader from '@/coreui/components/DropdownHeader.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CFormLabel from '@/coreui/components/FormLabel.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
 
 const items = ['Action', 'Another action', 'Something else here']
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'danger']

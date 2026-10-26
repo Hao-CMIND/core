@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CChipInput v-model="tags1" :placeholder="c[7]" />
@@ -162,9 +162,9 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CChipInput from '@/coreui/components/CChipInput.vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CChipInput from '@/coreui/components/ChipInput.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const c = [
   'template',

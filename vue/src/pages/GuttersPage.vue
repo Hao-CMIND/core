@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="horizontal-gutters">Horizontal gutters</h2>
   <TestDocCard
     v-for="(cls, idx) in [c[6], c[7]]"
@@ -59,9 +59,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CContainer from '@/coreui/components/CContainer.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
+import CContainer from '@/coreui/components/Container.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
 
 const c = [
   'template',

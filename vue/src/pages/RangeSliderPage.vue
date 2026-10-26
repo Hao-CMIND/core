@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="overview">Overview</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CRangeSlider :value="[25, 75]" :labels="c[2]" />
@@ -112,7 +112,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CRangeSlider from '@/coreui/components/CRangeSlider.vue'
+import CRangeSlider from '@/coreui/components/RangeSlider.vue'
 
 const selected = ref(2)
 

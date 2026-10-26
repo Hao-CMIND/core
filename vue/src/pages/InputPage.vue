@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm>
@@ -97,11 +97,11 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CFormLabel from '@/coreui/components/CFormLabel.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CFormLabel from '@/coreui/components/FormLabel.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const c = [
   'template',

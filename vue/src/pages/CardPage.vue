@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CCard style="width: 18rem">
@@ -312,26 +312,26 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardImage from '@/coreui/components/CCardImage.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-import CCardTitle from '@/coreui/components/CCardTitle.vue'
-import CCardText from '@/coreui/components/CCardText.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CCardSubtitle from '@/coreui/components/CCardSubtitle.vue'
-import CCardLink from '@/coreui/components/CCardLink.vue'
-import CListGroup from '@/coreui/components/CListGroup.vue'
-import CListGroupItem from '@/coreui/components/CListGroupItem.vue'
-import CCardHeader from '@/coreui/components/CCardHeader.vue'
-import CCardFooter from '@/coreui/components/CCardFooter.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CNav from '@/coreui/components/CNav.vue'
-import CNavItem from '@/coreui/components/CNavItem.vue'
-import CNavLink from '@/coreui/components/CNavLink.vue'
-import CCardImageOverlay from '@/coreui/components/CCardImageOverlay.vue'
-import CImage from '@/coreui/components/CImage.vue'
-import CCardGroup from '@/coreui/components/CCardGroup.vue'
+import CCard from '@/coreui/components/Card.vue'
+import CCardImage from '@/coreui/components/CardImage.vue'
+import CCardBody from '@/coreui/components/CardBody.vue'
+import CCardTitle from '@/coreui/components/CardTitle.vue'
+import CCardText from '@/coreui/components/CardText.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CCardSubtitle from '@/coreui/components/CardSubtitle.vue'
+import CCardLink from '@/coreui/components/CardLink.vue'
+import CListGroup from '@/coreui/components/ListGroup.vue'
+import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import CCardHeader from '@/coreui/components/CardHeader.vue'
+import CCardFooter from '@/coreui/components/CardFooter.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CNav from '@/coreui/components/Nav.vue'
+import CNavItem from '@/coreui/components/NavItem.vue'
+import CNavLink from '@/coreui/components/NavLink.vue'
+import CCardImageOverlay from '@/coreui/components/CardImageOverlay.vue'
+import CImage from '@/coreui/components/Image.vue'
+import CCardGroup from '@/coreui/components/CardGroup.vue'
 
 const listItems = ['Cras justo odio', 'Dapibus ac facilisis in', 'Vestibulum at eros']
 const headerExamples = [

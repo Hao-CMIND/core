@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <template v-for="sec in [basicSections[0]]" :key="sec.id">
     <h3 :id="sec.id">{{ sec.title }}</h3>
@@ -119,12 +119,12 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CToast from '@/coreui/components/CToast.vue'
-import CToastHeader from '@/coreui/components/CToastHeader.vue'
-import CToastBody from '@/coreui/components/CToastBody.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CToaster from '@/coreui/components/CToaster.vue'
-import CToastClose from '@/coreui/components/CToastClose.vue'
+import CToast from '@/coreui/components/Toast.vue'
+import CToastHeader from '@/coreui/components/ToastHeader.vue'
+import CToastBody from '@/coreui/components/ToastBody.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CToaster from '@/coreui/components/Toaster.vue'
+import CToastClose from '@/coreui/components/ToastClose.vue'
 
 const c = [
   'template',

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFormInput
@@ -90,12 +90,12 @@
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CFormFloating from '@/coreui/components/CFormFloating.vue'
-import CFormTextarea from '@/coreui/components/CFormTextarea.vue'
-import CFormSelect from '@/coreui/components/CFormSelect.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CFormFloating from '@/coreui/components/FormFloating.vue'
+import CFormTextarea from '@/coreui/components/FormTextarea.vue'
+import CFormSelect from '@/coreui/components/FormSelect.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
 
 const c = [
   'template',

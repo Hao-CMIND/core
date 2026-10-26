@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="days">Days</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -155,7 +155,7 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
-import CDatePicker from '@/coreui/components/CDatePicker.vue'
+import CDatePicker from '@/coreui/components/DatePicker.vue'
 
 const c = [
   'template',

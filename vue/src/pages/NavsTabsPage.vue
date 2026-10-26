@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="base-nav">Base nav</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CNav>
@@ -244,15 +244,15 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CNav from '@/coreui/components/CNav.vue'
-import CNavItem from '@/coreui/components/CNavItem.vue'
-import CNavLink from '@/coreui/components/CNavLink.vue'
-import CDropdown from '@/coreui/components/CDropdown.vue'
-import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
-import CTabContent from '@/coreui/components/CTabContent.vue'
-import CTabPane from '@/coreui/components/CTabPane.vue'
+import CNav from '@/coreui/components/Nav.vue'
+import CNavItem from '@/coreui/components/NavItem.vue'
+import CNavLink from '@/coreui/components/NavLink.vue'
+import CDropdown from '@/coreui/components/Dropdown.vue'
+import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import CDropdownItem from '@/coreui/components/DropdownItem.vue'
+import CTabContent from '@/coreui/components/TabContent.vue'
+import CTabPane from '@/coreui/components/TabPane.vue'
 
 const c = [
   'template',

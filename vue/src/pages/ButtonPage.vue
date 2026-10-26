@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CButton v-for="color in colors" :key="color" :color="color">{{ c[4](color) }}</CButton>
@@ -142,7 +142,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const colors = [
   'primary',

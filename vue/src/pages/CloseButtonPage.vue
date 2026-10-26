@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CCloseButton />
@@ -17,7 +17,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CCloseButton from '@/coreui/components/CCloseButton.vue'
+import CCloseButton from '@/coreui/components/CloseButton.vue'
 
 const darkStates = [false, true]
 

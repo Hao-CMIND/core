@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CMultiSelect
@@ -199,12 +199,12 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CMultiSelect from '@/coreui/components/CMultiSelect.vue'
-import CAlert from '@/coreui/components/CAlert.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
+import CMultiSelect from '@/coreui/components/MultiSelect.vue'
+import CAlert from '@/coreui/components/Alert.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CIcon from '@/coreui/components/Icon.vue'
 
 const c = [
   'template',

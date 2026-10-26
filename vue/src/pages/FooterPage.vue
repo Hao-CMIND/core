@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CFooter>
@@ -18,8 +18,8 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFooter from '@/coreui/components/CFooter.vue'
-import CLink from '@/coreui/components/CLink.vue'
+import CFooter from '@/coreui/components/Footer.vue'
+import CLink from '@/coreui/components/Link.vue'
 
 const c = [
   'template',
