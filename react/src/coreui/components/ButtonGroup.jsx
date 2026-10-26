@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -27,6 +27,13 @@ export const CButtonGroup = ({
       {children}
     </div>
   )
+}
+
+CButtonGroup.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  size: PropTypes.oneOf(['sm', 'lg']),
+  vertical: PropTypes.bool,
 }
 
 CButtonGroup.displayName = 'CButtonGroup'

@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useRef } from 'react'
+import { createContext, useContext, useEffect, useRef } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './Link.jsx'
 import { useForkedRef } from '../hooks/useForkedRef.js'
@@ -54,6 +55,14 @@ export const CNavLink = ({
       {children}
     </CLink>
   )
+}
+
+CNavLink.propTypes = {
+  active: PropTypes.bool,
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  disabled: PropTypes.bool,
 }
 
 CNavLink.displayName = 'CNavLink'

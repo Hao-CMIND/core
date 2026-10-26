@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 
@@ -229,6 +230,17 @@ export const CSearchButton = ({
       </span>
     </button>
   )
+}
+
+CSearchButton.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  disabled: PropTypes.bool,
+  icon: PropTypes.node,
+  onTrigger: PropTypes.func,
+  placeholder: PropTypes.node,
+  preventDefault: PropTypes.bool,
+  shortcut: PropTypes.string,
 }
 
 CSearchButton.displayName = 'CSearchButton'

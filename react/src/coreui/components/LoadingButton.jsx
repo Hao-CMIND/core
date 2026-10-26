@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CButton } from './Button.jsx'
 import { CSpinner } from './Spinner.jsx'
@@ -46,6 +47,16 @@ export const CLoadingButton = ({
       {children}
     </CButton>
   )
+}
+
+CLoadingButton.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  disabledOnLoading: PropTypes.bool,
+  loading: PropTypes.bool,
+  onClick: PropTypes.func,
+  spinnerType: PropTypes.oneOf(['border', 'grow']),
+  timeout: PropTypes.number,
 }
 
 CLoadingButton.displayName = 'CLoadingButton'

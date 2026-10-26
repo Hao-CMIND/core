@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -32,6 +32,14 @@ export const CNav = ({
       {children}
     </Component>
   )
+}
+
+CNav.propTypes = {
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  layout: PropTypes.oneOf(['fill', 'justified']),
+  variant: PropTypes.oneOf(['enclosed', 'enclosed-pills', 'pills', 'tabs', 'underline', 'underline-border']),
 }
 
 CNav.displayName = 'CNav'

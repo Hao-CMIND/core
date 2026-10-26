@@ -1,10 +1,10 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './Link.jsx'
 
 /**
  * CPaginationItem component.
- * 遵循純 React 19 規範（Ref-as-a-prop，移除 PropTypes）
+ * React 19 ref-as-prop。
  */
 export const CPaginationItem = ({
   active,
@@ -40,6 +40,12 @@ export const CPaginationItem = ({
       )}
     </li>
   )
+}
+
+CPaginationItem.propTypes = {
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CPaginationItem.displayName = 'CPaginationItem'

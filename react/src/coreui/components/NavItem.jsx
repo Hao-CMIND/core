@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CNavLink } from './NavLink.jsx'
 
@@ -23,6 +23,12 @@ export const CNavItem = ({
       )}
     </Component>
   )
+}
+
+CNavItem.propTypes = {
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CNavItem.displayName = 'CNavItem'
