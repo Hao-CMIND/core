@@ -32,11 +32,10 @@ export const CListGroupItem = ({
         },
         className,
       )}
-      {...(isAction && { active, disabled, as: Component })}
+      {...(isAction && { active, disabled, as: Component, ref })}
       {...(active && { 'aria-current': true })}
       {...(disabled && { 'aria-disabled': true })}
       {...rest}
-      ref={ref}
     >
       {children}
     </Tag>

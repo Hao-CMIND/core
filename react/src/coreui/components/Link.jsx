@@ -45,7 +45,6 @@ CLink.propTypes = {
   children: PropTypes.node,
   className: PropTypes.string,
   disabled: PropTypes.bool,
-  onClick: PropTypes.func,
 }
 
 CLink.displayName = 'CLink'

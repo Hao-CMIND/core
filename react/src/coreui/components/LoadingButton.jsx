@@ -19,14 +19,14 @@ export const CLoadingButton = ({
   timeout,
   ...rest
 }) => {
-  const [isLoading, setIsLoading] = useState(loading)
+  const [isLoading, setIsLoading] = useState()
 
   useEffect(() => {
     setIsLoading(loading)
   }, [loading])
 
-  const handleClick = (event) => {
-    onClick?.(event)
+  const handleClick = () => {
+    onClick?.()
     if (timeout) {
       setIsLoading(true)
       setTimeout(() => {

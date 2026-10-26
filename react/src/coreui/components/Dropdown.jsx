@@ -224,6 +224,7 @@ export const CDropdown = ({
       <CFocusTrap
         active={portal && isVisible}
         additionalContainer={menuRef}
+        ref={dropdownRef}
         restoreFocus
       >
         {variant === 'input-group' ? (

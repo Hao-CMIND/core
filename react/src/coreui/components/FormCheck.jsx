@@ -32,9 +32,9 @@ export const CFormCheck = ({
   const inputRef = useRef(null)
   const forkedRef = useForkedRef(ref, inputRef)
 
-  // 不帶依賴陣列：input 因 label/button 切換而重新掛載時也能重新套用 indeterminate
+  // dist 僅在 indeterminate 為真時賦值；不帶依賴陣列以便 input 因 label/button 切換重新掛載時重新套用
   useEffect(() => {
-    if (inputRef.current && indeterminate !== undefined) {
+    if (inputRef.current && indeterminate) {
       inputRef.current.indeterminate = indeterminate
     }
   })
@@ -97,7 +97,7 @@ export const CFormCheck = ({
   }
 
   if (label) {
-    if (hitArea === 'full') {
+    if (hitArea) {
       return (
         <>
           {renderInput()}

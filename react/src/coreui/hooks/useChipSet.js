@@ -1,4 +1,4 @@
-import { createContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useEffect, useRef, useState } from 'react'
 import { jsx } from 'react/jsx-runtime'
 import { isRTL } from '../utils/isRTL.js'
 import { CChip } from '../components/Chip.jsx'
@@ -108,78 +108,34 @@ export const useChipSet = ({
     }
   }
 
-  const contextValue = useMemo(
-    () => ({
-      ariaRemoveLabel,
-      disabled,
-      filter,
-      removable,
-      removeIcon,
-      selectable,
-      selectedIcon,
-      selectedValues,
-      onSelectedChange: handleChipSelectionChange,
-      onRemove: removeChip,
-    }),
-    [
-      ariaRemoveLabel,
-      disabled,
-      filter,
-      removable,
-      removeIcon,
-      selectable,
-      selectedIcon,
-      selectedValues,
-    ]
-  )
+  // 對應 dist 的 renderChips：dist 以 Children.map + cloneElement 為每個子 Chip 注入屬性（Legacy API，禁用），
+  // 改以 context 提供同一組值，由 CChip 以「自身 props ?? context」取得
+  const contextValue = {
+    ariaRemoveLabel,
+    disabled,
+    filter,
+    removable,
+    removeIcon,
+    selectable,
+    selectedIcon,
+    selectedValues,
+    onSelectedChange: handleChipSelectionChange,
+    onRemove: removeChip,
+  }
 
   const renderChips = (children) =>
     jsx(CChipSetContext.Provider, { value: contextValue, children })
 
-  const renderChipsFromData = (items) => {
-    return items.map((item, index) => {
-      const { label, value, ...itemProps } = typeof item === 'string' ? { value: item } : item
-      const chipValue = value ?? String(index)
-      const isSelectable = itemProps.selectable ?? selectable
-      const isFilter = itemProps.filter ?? filter
-      const isRemovable = itemProps.removable ?? removable
-      const isSelected = selectedValues.includes(chipValue)
-
-      return jsx(
-        CChip,
-        {
-          ...itemProps,
-          value: chipValue,
-          children: label ?? chipValue,
-          ariaRemoveLabel: itemProps.ariaRemoveLabel ?? ariaRemoveLabel,
-          disabled: itemProps.disabled ?? disabled,
-          filter: isFilter,
-          removable: isRemovable,
-          removeIcon: itemProps.removeIcon ?? removeIcon,
-          selectable: isSelectable,
-          selectedIcon: itemProps.selectedIcon ?? selectedIcon,
-          ...(isSelectable || isFilter
-            ? {
-                selected: isSelected,
-                onSelectedChange: (sel, evt) => {
-                  handleChipSelectionChange(chipValue, sel)
-                  itemProps.onSelectedChange?.(sel, evt)
-                },
-              }
-            : {}),
-          ...(isRemovable
-            ? {
-                onRemove: (evt) => {
-                  removeChip(chipValue)
-                  itemProps.onRemove?.(evt)
-                },
-              }
-            : {}),
-        },
-        chipValue,
-      )
-    })
-  }
+  const renderChipsFromData = (items) =>
+    renderChips(
+      items.map((item) => {
+        if (typeof item === 'string') {
+          return jsx(CChip, { value: item, children: item }, item)
+        }
+        const { label, value, ...itemProps } = item
+        return jsx(CChip, { value, ...itemProps, children: label ?? value }, value)
+      }),
+    )
 
   return {
     rootRef,

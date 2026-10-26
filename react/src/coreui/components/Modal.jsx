@@ -147,7 +147,7 @@ export const CModal = ({
         {(state) => (
           <CConditionalPortal container={container} portal={portal}>
             <CModalContext.Provider value={contextValue}>
-              <CFocusTrap active={focus && state === 'entered'}>
+              <CFocusTrap active={focus && state === 'entered'} ref={modalRef}>
                 <div
                   ref={forkedRef}
                   className={classNames(

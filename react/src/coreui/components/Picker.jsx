@@ -104,6 +104,7 @@ export const CPicker = ({
       return (
         <CFocusTrap
           active={isOpen}
+          ref={rootRef}
           {...(usePortal && { additionalContainer: dropdownRef })}
         >
           <div

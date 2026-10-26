@@ -13,19 +13,29 @@ const isValidInput = (val, type) => {
     case 'number':
       return /^\d$/.test(val)
     default:
-      return /^.$/u.test(val)
+      return /^.$/.test(val)
   }
 }
 
 const sanitizeValue = (val, type) => {
-  if (val === null || val === undefined) return ''
-  const str = String(val)
   switch (type) {
     case 'number':
-      return str.replaceAll(/\D/g, '')
+      return val.replaceAll(/D/g, '')
     default:
-      return str
+      return val
   }
+}
+
+// 對應 dist 的 Children.count（Legacy API，禁用）：頂層 null/undefined 為 0，陣列攤平，其餘（含陣列內的 null、字串、元素）各算 1
+const countChildren = (children) => {
+  if (children == null) return 0
+  if (Array.isArray(children)) {
+    return children.reduce(
+      (total, child) => total + (Array.isArray(child) ? countChildren(child) : 1),
+      0,
+    )
+  }
+  return 1
 }
 
 /**
@@ -66,21 +76,16 @@ export const COneTimePassword = ({
 }) => {
   const inputRefs = useRef([])
   const hiddenInputRef = useRef(null)
-  const count = useMemo(() => {
-    if (Array.isArray(children)) {
-      return children.flat(Infinity).filter(Boolean).length
-    }
-    return children ? 1 : 0
-  }, [children])
+  const count = useMemo(() => countChildren(children), [children])
 
   const [values, setValues] = useState(() => {
-    const initial = sanitizeValue(value ?? defaultValue ?? '', type)
+    const initial = sanitizeValue(String(value ?? defaultValue ?? ''), type)
     return Array.from({ length: count }, (_, i) => initial[i] || '')
   })
 
   useEffect(() => {
     if (value !== undefined) {
-      const sanitized = sanitizeValue(value, type)
+      const sanitized = sanitizeValue(String(value), type)
       setValues(Array.from({ length: count }, (_, i) => sanitized[i] || ''))
     }
   }, [type, value, count])
@@ -213,48 +218,28 @@ export const COneTimePassword = ({
     inputRefs.current[index] = node
   }, [])
 
-  const contextValue = useMemo(
-    () => ({
-      values,
-      totalCount: count,
-      masked,
-      disabled,
-      readOnly,
-      required,
-      invalid,
-      valid,
-      id,
-      placeholder,
-      linear,
-      type,
-      ariaLabel,
-      handleInput,
-      handleFocus,
-      handleKeyDown,
-      handlePaste,
-      registerInputRef,
-    }),
-    [
-      values,
-      count,
-      masked,
-      disabled,
-      readOnly,
-      required,
-      invalid,
-      valid,
-      id,
-      placeholder,
-      linear,
-      type,
-      ariaLabel,
-      handleInput,
-      handleFocus,
-      handleKeyDown,
-      handlePaste,
-      registerInputRef,
-    ]
-  )
+  // dist 以 Children.map + cloneElement 為每個 COneTimePasswordInput 注入屬性（Legacy API，禁用），
+  // 改以 context 提供同一組值，由 COneTimePasswordInput 自行套用
+  const contextValue = {
+    values,
+    totalCount: count,
+    masked,
+    disabled,
+    readOnly,
+    required,
+    invalid,
+    valid,
+    id,
+    placeholder,
+    linear,
+    type,
+    ariaLabel,
+    handleInput,
+    handleFocus,
+    handleKeyDown,
+    handlePaste,
+    registerInputRef,
+  }
 
   return (
     <CFormControlWrapper

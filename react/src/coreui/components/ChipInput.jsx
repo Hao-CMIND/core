@@ -16,7 +16,7 @@ const resolveChipClassName = (chipClassName, item) => {
 }
 
 const normalizeValues = (arr) => [
-  ...new Set(arr.map((item) => String(item).trim()).filter(Boolean)),
+  ...new Set(arr.map((item) => item.trim()).filter(Boolean)),
 ]
 
 const extractValuesFromChildren = (children) => {

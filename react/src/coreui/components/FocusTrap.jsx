@@ -66,16 +66,15 @@ export const CFocusTrap = ({
   onActivate,
   onDeactivate,
   restoreFocus = true,
-  ref,
+  ref: containerRef,
 }) => {
-  const containerRef = useRef(null)
   const previousActiveElementRef = useRef(null)
   const isActiveRef = useRef(false)
   const directionRef = useRef('forward')
   const lastTargetContainerRef = useRef(null)
 
   useEffect(() => {
-    const container = containerRef.current
+    const container = containerRef?.current
     const additional = additionalContainer?.current || null
 
     if (!active || !container) {
@@ -93,24 +92,21 @@ export const CFocusTrap = ({
     previousActiveElementRef.current = document.activeElement
     isActiveRef.current = true
 
-    // 包裝元素為 display: contents 無法取得焦點；單一子元素時改以該子元素作為焦點目標（等同 dist cloneElement 後的行為）
-    const focusTarget = container.children.length === 1 ? container.firstElementChild : container
-
     if (focusFirstElement) {
       const focusables = getFocusableElements(container)
       if (focusables.length > 0) {
         focusables[0].focus({ preventScroll: true })
       } else {
-        focusTarget.focus({ preventScroll: true })
+        container.focus({ preventScroll: true })
       }
     } else {
-      focusTarget.focus({ preventScroll: true })
+      container.focus({ preventScroll: true })
     }
 
     onActivate?.()
 
     const handleFocusIn = (event) => {
-      if (containerRef.current !== lastTargetContainerRef.current) {
+      if (containerRef?.current !== lastTargetContainerRef.current) {
         return
       }
 
@@ -126,7 +122,7 @@ export const CFocusTrap = ({
 
       const focusables = getFocusableElements(container)
       if (focusables.length === 0) {
-        focusTarget.focus({ preventScroll: true })
+        container.focus({ preventScroll: true })
         return
       }
 
@@ -220,33 +216,21 @@ export const CFocusTrap = ({
       }
       previousActiveElementRef.current = null
     }
-  }, [active, additionalContainer, focusFirstElement, onActivate, onDeactivate, restoreFocus])
+  }, [active, additionalContainer, containerRef, focusFirstElement, onActivate, onDeactivate, restoreFocus])
 
-  return (
-    <div
-      ref={(node) => {
-        containerRef.current = node
-        if (typeof ref === 'function') {
-          ref(node)
-        } else if (ref && typeof ref === 'object') {
-          ref.current = node
-        }
-      }}
-      style={{ display: 'contents' }}
-    >
-      {typeof children === 'function' ? children({ ref: containerRef }) : children}
-    </div>
-  )
+  // dist 以 Children.only + cloneElement 將 ref 注入子元素（Legacy API，禁用）；
+  // 改由呼叫端將同一個 ref 物件掛在子元素上並以 ref prop 傳入，不多包任何 DOM
+  return children
 }
 
 CFocusTrap.propTypes = {
   active: PropTypes.bool,
   additionalContainer: PropTypes.shape({ current: PropTypes.any }),
-  children: PropTypes.oneOfType([PropTypes.element, PropTypes.func, PropTypes.node]),
+  children: PropTypes.element,
   focusFirstElement: PropTypes.bool,
   onActivate: PropTypes.func,
   onDeactivate: PropTypes.func,
-  ref: PropTypes.any,
+  ref: PropTypes.shape({ current: PropTypes.any }),
   restoreFocus: PropTypes.bool,
 }
 

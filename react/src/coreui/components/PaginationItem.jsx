@@ -34,7 +34,7 @@ export const CPaginationItem = ({
           {children}
         </CLink>
       ) : (
-        <Component className="page-link" {...rest} ref={ref}>
+        <Component className="page-link" ref={ref}>
           {children}
         </Component>
       )}

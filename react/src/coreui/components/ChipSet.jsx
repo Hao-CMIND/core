@@ -93,7 +93,6 @@ CChipSet.propTypes = {
   defaultSelected: PropTypes.array,
   disabled: PropTypes.bool,
   filter: PropTypes.bool,
-  onKeyDown: PropTypes.func,
   onRemove: PropTypes.func,
   onSelect: PropTypes.func,
   removable: PropTypes.bool,

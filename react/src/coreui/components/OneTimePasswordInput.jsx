@@ -1,5 +1,4 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react'
-import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { COneTimePasswordContext } from './OneTimePassword.jsx'
 
@@ -17,7 +16,6 @@ export const COneTimePasswordInput = ({
   disabled: propDisabled,
   enterKeyHint: propEnterKeyHint,
   id: propId,
-  index: propIndex,
   maxLength: propMaxLength,
   name: propName,
   onFocus: propOnFocus,
@@ -31,13 +29,12 @@ export const COneTimePasswordInput = ({
 }) => {
   const context = useContext(COneTimePasswordContext)
   const nodeRef = useRef(null)
-  const [autoIndex, setAutoIndex] = useState(0)
-  const index = propIndex ?? autoIndex
+  const [index, setIndex] = useState(0)
 
-  // 未指定 index 時，依 DOM 順序決定位置（取代 dist 以 cloneElement 注入 index；
+  // 依 DOM 順序決定位置（取代 dist 以 Children.map 計數 + cloneElement 注入 index；Legacy API 禁用，
   // 渲染期遞增計數器在 StrictMode 雙重呼叫下會跳號）
   useLayoutEffect(() => {
-    if (propIndex !== undefined || !context) {
+    if (!context) {
       return
     }
     const node = nodeRef.current
@@ -48,7 +45,7 @@ export const COneTimePasswordInput = ({
     const controls = group.querySelectorAll('input.form-otp-control')
     const position = Array.prototype.indexOf.call(controls, node)
     if (position !== -1) {
-      setAutoIndex(position)
+      setIndex(position)
     }
   })
 
@@ -110,7 +107,7 @@ export const COneTimePasswordInput = ({
       : contextPlaceholder)
   const tabIndex = !linear || index === 0 || values[index - 1] ? 0 : -1
   const ariaLabelText =
-    rest['aria-label'] || (typeof ariaLabel === 'function' ? ariaLabel(index, totalCount) : undefined)
+    rest['aria-label'] || ariaLabel(index, totalCount)
   const inputMode = inputType === 'number' ? 'numeric' : 'text'
   const pattern = inputType === 'number' ? '[0-9]*' : '.*'
   const autoComplete = propAutoComplete ?? (index === 0 ? 'one-time-code' : 'off')
@@ -120,11 +117,6 @@ export const COneTimePasswordInput = ({
   const setRef = (node) => {
     nodeRef.current = node
     registerInputRef(index, node)
-    if (typeof ref === 'function') {
-      ref(node)
-    } else if (ref && 'current' in ref) {
-      ref.current = node
-    }
   }
 
   return (
@@ -176,24 +168,6 @@ export const COneTimePasswordInput = ({
       }}
     />
   )
-}
-
-COneTimePasswordInput.propTypes = {
-  autoComplete: PropTypes.string,
-  className: PropTypes.string,
-  disabled: PropTypes.bool,
-  enterKeyHint: PropTypes.string,
-  id: PropTypes.string,
-  index: PropTypes.number,
-  maxLength: PropTypes.number,
-  name: PropTypes.string,
-  onFocus: PropTypes.func,
-  onInput: PropTypes.func,
-  onKeyDown: PropTypes.func,
-  onPaste: PropTypes.func,
-  placeholder: PropTypes.string,
-  readOnly: PropTypes.bool,
-  required: PropTypes.bool,
 }
 
 COneTimePasswordInput.displayName = 'COneTimePasswordInput'

@@ -11,7 +11,7 @@ import { CChipSetContext } from '../hooks/useChipSet.js'
  */
 export const CChip = ({
   active,
-  ariaRemoveLabel = 'Remove',
+  ariaRemoveLabel,
   as: Component = 'span',
   children,
   className,
@@ -47,6 +47,8 @@ export const CChip = ({
   const effectiveDisabled = disabled ?? chipSet?.disabled
   const effectiveAriaRemoveLabel =
     ariaRemoveLabel ?? chipSet?.ariaRemoveLabel ?? 'Remove'
+  // dist 的 ChipSet 以 value、字串 children、索引決定 chip 值；索引無法在無 Children.map 下取得
+  const chipValue = value ?? (typeof children === 'string' ? children : undefined)
   const effectiveRemoveIcon = removeIcon ?? chipSet?.removeIcon
   const effectiveSelectedIcon = selectedIcon ?? chipSet?.selectedIcon
 
@@ -56,9 +58,10 @@ export const CChip = ({
   const isControlled = selected !== undefined
   const [internalSelected, setInternalSelected] = useState(Boolean(selected))
 
+  // dist 的 ChipSet 會以注入的 selected 覆蓋 chip 自身的 selected
   const effectiveSelected =
-    chipSet && !isControlled && value !== undefined
-      ? chipSet.selectedValues.includes(value)
+    chipSet && isSelectableOrFilter && chipValue !== undefined
+      ? chipSet.selectedValues.includes(chipValue)
       : isControlled
         ? Boolean(selected)
         : internalSelected
@@ -88,10 +91,10 @@ export const CChip = ({
       } else {
         onDeselect?.(event)
       }
-      onSelectedChange?.(newSelected, event)
-      if (chipSet && value !== undefined) {
-        chipSet.onSelectedChange?.(value, newSelected, event)
+      if (chipSet && chipValue !== undefined) {
+        chipSet.onSelectedChange?.(chipValue, newSelected)
       }
+      onSelectedChange?.(newSelected, event)
     }
   }
 
@@ -100,10 +103,10 @@ export const CChip = ({
   }
 
   const handleRemove = (event) => {
-    onRemove?.(event)
-    if (chipSet && value !== undefined) {
-      chipSet.onRemove?.(value, event)
+    if (chipSet && chipValue !== undefined) {
+      chipSet.onRemove?.(chipValue)
     }
+    onRemove?.(event)
   }
 
   const handleRemoveClick = (event) => {
@@ -229,9 +232,7 @@ CChip.propTypes = {
   color: colorPropType,
   disabled: PropTypes.bool,
   filter: PropTypes.bool,
-  onClick: PropTypes.func,
   onDeselect: PropTypes.func,
-  onKeyDown: PropTypes.func,
   onRemove: PropTypes.func,
   onSelect: PropTypes.func,
   onSelectedChange: PropTypes.func,
@@ -241,7 +242,6 @@ CChip.propTypes = {
   selected: PropTypes.bool,
   selectedIcon: PropTypes.node,
   size: PropTypes.oneOf(['sm', 'lg']),
-  tabIndex: PropTypes.number,
   value: PropTypes.string,
   variant: PropTypes.oneOf(['outline']),
 }

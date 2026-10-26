@@ -80,7 +80,11 @@ export const COffcanvas = ({
       >
         {(state) => (
           <CConditionalPortal portal={portal}>
-            <CFocusTrap active={isVisible && !!backdrop} restoreFocus>
+            <CFocusTrap
+              active={isVisible && !!backdrop}
+              ref={offcanvasRef}
+              restoreFocus
+            >
               <div
                 ref={forkedRef}
                 className={classNames(
