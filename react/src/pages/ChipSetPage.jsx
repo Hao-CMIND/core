@@ -5,8 +5,8 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CChipSet } from '@/coreui/components/CChipSet.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CChipSet } from '@/coreui/components/ChipSet.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const c = [
   'CChipSet',

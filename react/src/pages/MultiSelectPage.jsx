@@ -6,12 +6,12 @@ import React, { useState } from 'react'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CMultiSelect } from '@/coreui/components/CMultiSelect.jsx'
-import { CAlert } from '@/coreui/components/CAlert.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CRow } from '@/coreui/components/CRow.jsx'
-import { CCol } from '@/coreui/components/CCol.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
+import { CMultiSelect } from '@/coreui/components/MultiSelect.jsx'
+import { CAlert } from '@/coreui/components/Alert.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CRow } from '@/coreui/components/Row.jsx'
+import { CCol } from '@/coreui/components/Col.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
 
 const c = [
   'CMultiSelect',

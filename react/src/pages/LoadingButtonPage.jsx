@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CLoadingButton } from '@/coreui/components/CLoadingButton.jsx'
+import { CLoadingButton } from '@/coreui/components/LoadingButton.jsx'
 
 const variants = [undefined, 'outline', 'ghost']
 

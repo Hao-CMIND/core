@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCloseButton } from '@/coreui/components/CCloseButton.jsx'
+import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
 
 const darkStates = [false, true]
 

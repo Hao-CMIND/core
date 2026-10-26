@@ -5,7 +5,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCalendar } from '@/coreui/components/CCalendar.jsx'
+import { CCalendar } from '@/coreui/components/Calendar.jsx'
 
 const c = [
   'CCalendar',

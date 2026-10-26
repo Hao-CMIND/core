@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CProgress } from '@/coreui/components/CProgress.jsx'
-import { CProgressBar } from '@/coreui/components/CProgressBar.jsx'
-import { CProgressStacked } from '@/coreui/components/CProgressStacked.jsx'
+import { CProgress } from '@/coreui/components/Progress.jsx'
+import { CProgressBar } from '@/coreui/components/ProgressBar.jsx'
+import { CProgressStacked } from '@/coreui/components/ProgressStacked.jsx'
 
 const basicValues = [0, 25, 50, 75, 100]
 const heights = [1, 20]

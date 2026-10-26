@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTooltip } from '@/coreui/components/CTooltip.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CLink } from '@/coreui/components/CLink.jsx'
+import { CTooltip } from '@/coreui/components/Tooltip.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CLink } from '@/coreui/components/Link.jsx'
 
 const placements = ['top', 'right', 'bottom', 'left']
 
@@ -25,7 +25,7 @@ const linkItems = [
 ]
 
 const customTooltipStyle = {
-  '--cui-tooltip-bg': 'var(--cui-primary)',
+  '--tooltip-bg': 'var(--primary)',
 }
 
 const c = [
@@ -55,7 +55,7 @@ const sc = [
   c[13]([c[2], c[0]]),
   c[13]([c[1], c[0]]),
   c[13]([c[1], c[0]]),
-  c[13]([c[1], c[0]], 'React', "const customTooltipStyle = {\n  '--cui-tooltip-bg': 'var(--cui-primary)',\n}"),
+  c[13]([c[1], c[0]], 'React', "const customTooltipStyle = {\n  '--tooltip-bg': 'var(--primary)',\n}"),
   c[13]([c[1], c[0]]),
 ]
 

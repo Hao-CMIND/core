@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRangeSlider } from '@/coreui/components/CRangeSlider.jsx'
+import { CRangeSlider } from '@/coreui/components/RangeSlider.jsx'
 
 const multiVals = [
   [20, 40],
@@ -235,9 +235,9 @@ export function RangeSliderPage() {
     <>
       <style>{`
         .range-slider {
-          --cui-range-slider-thumb-width: var(--range-slider-thumb-width, 1rem);
-          --cui-range-slider-thumb-height: var(--range-slider-thumb-height, 1rem);
-          --cui-range-slider-track-in-range-bg: var(--range-slider-track-in-range-bg, rgba(var(--cui-primary-rgb, 88, 86, 214), 0.5));
+          --range-slider-thumb-width: var(--range-slider-thumb-width, 1rem);
+          --range-slider-thumb-height: var(--range-slider-thumb-height, 1rem);
+          --range-slider-track-in-range-bg: var(--range-slider-track-in-range-bg, rgba(var(--primary-rgb, 88, 86, 214), 0.5));
         }
       `}</style>
 

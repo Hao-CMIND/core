@@ -5,11 +5,11 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTabs } from '@/coreui/components/CTabs.jsx'
-import { CTabList } from '@/coreui/components/CTabList.jsx'
-import { CTab } from '@/coreui/components/CTab.jsx'
-import { CTabContent } from '@/coreui/components/CTabContent.jsx'
-import { CTabPanel } from '@/coreui/components/CTabPanel.jsx'
+import { CTabs } from '@/coreui/components/Tabs.jsx'
+import { CTabList } from '@/coreui/components/TabList.jsx'
+import { CTab } from '@/coreui/components/Tab.jsx'
+import { CTabContent } from '@/coreui/components/TabContent.jsx'
+import { CTabPanel } from '@/coreui/components/TabPanel.jsx'
 
 const tabs = [
   { id: 'home', num: 1, label: 'Home' },

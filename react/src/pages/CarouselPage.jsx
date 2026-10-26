@@ -8,9 +8,9 @@ import ApiTable from '@/components/ApiTable.jsx'
 import vueImg from '../assets/vue.jpg'
 import reactImg from '../assets/react.jpg'
 import angularImg from '../assets/angular.jpg'
-import { CCarousel } from '@/coreui/components/CCarousel.jsx'
-import { CCarouselItem } from '@/coreui/components/CCarouselItem.jsx'
-import { CCarouselCaption } from '@/coreui/components/CCarouselCaption.jsx'
+import { CCarousel } from '@/coreui/components/Carousel.jsx'
+import { CCarouselItem } from '@/coreui/components/CarouselItem.jsx'
+import { CCarouselCaption } from '@/coreui/components/CarouselCaption.jsx'
 
 const slides = [
   { id: 1, name: 'vue', img: vueImg, order: 'First' },

@@ -8,7 +8,7 @@ import ApiTable from '@/components/ApiTable.jsx'
 import avatar1 from '../assets/1.jpg'
 import avatar2 from '../assets/2.jpg'
 import avatar3 from '../assets/3.jpg'
-import { CAvatar } from '@/coreui/components/CAvatar.jsx'
+import { CAvatar } from '@/coreui/components/Avatar.jsx'
 
 const avatars = [avatar1, avatar2, avatar3]
 

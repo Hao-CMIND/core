@@ -22,23 +22,23 @@ import {
 import avatar1 from '@/assets/1.jpg'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSidebar } from '@/coreui/components/CSidebar.jsx'
-import { CSidebarBrand } from '@/coreui/components/CSidebarBrand.jsx'
-import { CSidebarHeader } from '@/coreui/components/CSidebarHeader.jsx'
-import { CSidebarNav } from '@/coreui/components/CSidebarNav.jsx'
-import { CSidebarFooter } from '@/coreui/components/CSidebarFooter.jsx'
-import { CNavTitle } from '@/coreui/components/CNavTitle.jsx'
-import { CNavItem } from '@/coreui/components/CNavItem.jsx'
-import { CNavGroup } from '@/coreui/components/CNavGroup.jsx'
-import { CBadge } from '@/coreui/components/CBadge.jsx'
-import { CAvatar } from '@/coreui/components/CAvatar.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CDropdown } from '@/coreui/components/CDropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/CDropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/CDropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/CDropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/CDropdownDivider.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
+import { CSidebar } from '@/coreui/components/Sidebar.jsx'
+import { CSidebarBrand } from '@/coreui/components/SidebarBrand.jsx'
+import { CSidebarHeader } from '@/coreui/components/SidebarHeader.jsx'
+import { CSidebarNav } from '@/coreui/components/SidebarNav.jsx'
+import { CSidebarFooter } from '@/coreui/components/SidebarFooter.jsx'
+import { CNavTitle } from '@/coreui/components/NavTitle.jsx'
+import { CNavItem } from '@/coreui/components/NavItem.jsx'
+import { CNavGroup } from '@/coreui/components/NavGroup.jsx'
+import { CBadge } from '@/coreui/components/Badge.jsx'
+import { CAvatar } from '@/coreui/components/Avatar.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CDropdown } from '@/coreui/components/Dropdown.jsx'
+import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
 
 const c = [
   'CSidebar',
@@ -451,30 +451,35 @@ export function SidebarPage() {
 
       <h3 id="unfoldable-sidebar">Unfoldable sidebar</h3>
       <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CSidebar className="border-end" unfoldable>
-          <CSidebarHeader className="border-bottom">
-            <CSidebarBrand>
-              <CoreUILogo full className="d-sidebar-narrow-none" />
-              <CoreUILogo full={false} className="d-sidebar-narrow" />
-            </CSidebarBrand>
-          </CSidebarHeader>
-          <CSidebarNav>
-            <CNavTitle>{c[20]}</CNavTitle>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-            </CNavItem>
-            <CNavGroup
-              toggler={
-                <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
-                </>
-              }
-              visible
-            >
-              <CNavItem href="#">Nav dropdown item</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+        <div
+          className="position-relative overflow-hidden"
+          style={{ height: '30rem', transform: 'translate(0)' }}
+        >
+          <CSidebar className="border-end" unfoldable>
+            <CSidebarHeader className="border-bottom">
+              <CSidebarBrand>
+                <CoreUILogo full className="d-sidebar-narrow-none" />
+                <CoreUILogo full={false} className="d-sidebar-narrow" />
+              </CSidebarBrand>
+            </CSidebarHeader>
+            <CSidebarNav>
+              <CNavTitle>{c[20]}</CNavTitle>
+              <CNavItem href="#">
+                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+              </CNavItem>
+              <CNavGroup
+                toggler={
+                  <>
+                    <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
+                  </>
+                }
+                visible
+              >
+                <CNavItem href="#">Nav dropdown item</CNavItem>
+              </CNavGroup>
+            </CSidebarNav>
+          </CSidebar>
+        </div>
       </TestDocCard>
 
       <h2 id="navigation">Navigation</h2>

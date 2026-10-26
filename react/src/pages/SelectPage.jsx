@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormSelect } from '@/coreui/components/CFormSelect.jsx'
+import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
 
 const opts = [
   { label: 'One', value: '1' },

@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAccordion } from '@/coreui/components/CAccordion.jsx'
-import { CAccordionItem } from '@/coreui/components/CAccordionItem.jsx'
-import { CAccordionHeader } from '@/coreui/components/CAccordionHeader.jsx'
-import { CAccordionBody } from '@/coreui/components/CAccordionBody.jsx'
+import { CAccordion } from '@/coreui/components/Accordion.jsx'
+import { CAccordionItem } from '@/coreui/components/AccordionItem.jsx'
+import { CAccordionHeader } from '@/coreui/components/AccordionHeader.jsx'
+import { CAccordionBody } from '@/coreui/components/AccordionBody.jsx'
 
 const items = [
   { key: 1, order: 'first' },

@@ -5,21 +5,21 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CPopover } from '@/coreui/components/CPopover.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CPopover } from '@/coreui/components/Popover.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const directions = ['top', 'right', 'bottom', 'left']
 
 const customPopoverStyle = {
-  '--cui-popover-max-width': '200px',
-  '--cui-popover-border-color': 'var(--cui-primary)',
-  '--cui-popover-header-bg': 'var(--cui-primary)',
-  '--cui-popover-header-color': 'var(--cui-white)',
-  '--cui-popover-body-padding-x': '1rem',
-  '--cui-popover-body-padding-y': '.5rem',
+  '--popover-max-width': '200px',
+  '--popover-border-color': 'var(--primary)',
+  '--popover-header-bg': 'var(--primary)',
+  '--popover-header-color': 'var(--white)',
+  '--popover-body-padding-x': '1rem',
+  '--popover-body-padding-y': '.5rem',
 }
 
-const customPopoverStyleStr = `const customPopoverStyle = {\n  '--cui-popover-max-width': '200px',\n  '--cui-popover-border-color': 'var(--cui-primary)',\n  '--cui-popover-header-bg': 'var(--cui-primary)',\n  '--cui-popover-header-color': 'var(--cui-white)',\n  '--cui-popover-body-padding-x': '1rem',\n  '--cui-popover-body-padding-y': '.5rem',\n}`
+const customPopoverStyleStr = `const customPopoverStyle = {\n  '--popover-max-width': '200px',\n  '--popover-border-color': 'var(--primary)',\n  '--popover-header-bg': 'var(--primary)',\n  '--popover-header-color': 'var(--white)',\n  '--popover-body-padding-x': '1rem',\n  '--popover-body-padding-y': '.5rem',\n}`
 
 const c = [
   'CPopover',

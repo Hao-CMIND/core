@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CBadge } from '@/coreui/components/CBadge.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CBadge } from '@/coreui/components/Badge.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const positions = ['top-start', 'top-end', 'bottom-start', 'bottom-end']
 const colors = ['primary', 'success', 'danger', 'warning', 'info', 'light', 'dark']

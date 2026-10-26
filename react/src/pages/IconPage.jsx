@@ -6,8 +6,8 @@ import React from 'react'
 import { cilList, cilShieldAlt } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
-import { CIconSvg } from '@/coreui/components/CIconSvg.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
+import { CIconSvg } from '@/coreui/components/IconSvg.jsx'
 
 const colors = ['', 'primary', 'secondary', 'success', 'danger', 'warning', 'info']
 const cssColors = ['red', 'green']

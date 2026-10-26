@@ -5,15 +5,15 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CBreadcrumb } from '@/coreui/components/CBreadcrumb.jsx'
-import { CBreadcrumbItem } from '@/coreui/components/CBreadcrumbItem.jsx'
+import { CBreadcrumb } from '@/coreui/components/Breadcrumb.jsx'
+import { CBreadcrumbItem } from '@/coreui/components/BreadcrumbItem.jsx'
 
 const labels = ['Home', 'Library', 'Data']
 
 const c = [
   'CBreadcrumb',
   'CBreadcrumbItem',
-  '--cui-breadcrumb-divider',
+  '--breadcrumb-divider',
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E")`,
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
   (body, script, isFragment = false) =>
@@ -120,21 +120,21 @@ export function BreadcrumbPage() {
 
       <h2 id="dividers">Dividers</h2>
       <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CBreadcrumb style={{ '--cui-breadcrumb-divider': "'>'" }}>
+        <CBreadcrumb style={{ '--breadcrumb-divider': "'>'" }}>
           <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
           <CBreadcrumbItem active>Library</CBreadcrumbItem>
         </CBreadcrumb>
       </TestDocCard>
 
       <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CBreadcrumb style={{ '--cui-breadcrumb-divider': c[3] }}>
+        <CBreadcrumb style={{ '--breadcrumb-divider': c[3] }}>
           <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
           <CBreadcrumbItem active>Library</CBreadcrumbItem>
         </CBreadcrumb>
       </TestDocCard>
 
       <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CBreadcrumb style={{ '--cui-breadcrumb-divider': "''" }}>
+        <CBreadcrumb style={{ '--breadcrumb-divider': "''" }}>
           <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
           <CBreadcrumbItem active>Library</CBreadcrumbItem>
         </CBreadcrumb>

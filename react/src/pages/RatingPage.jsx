@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRating } from '@/coreui/components/CRating.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CBadge } from '@/coreui/components/CBadge.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
+import { CRating } from '@/coreui/components/Rating.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CBadge } from '@/coreui/components/Badge.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
 import {
   cilStar,
   cilHeart,

@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CVirtualScroller } from '@/coreui/components/CVirtualScroller.jsx'
+import { CVirtualScroller } from '@/coreui/components/VirtualScroller.jsx'
 
 const c = [
   'CVirtualScroller',

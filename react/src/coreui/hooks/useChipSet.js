@@ -1,11 +1,18 @@
-import React, { createContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useEffect, useRef, useState } from 'react'
+import { jsx } from 'react/jsx-runtime'
 import { isRTL } from '../utils/isRTL.js'
-import { CChip } from '../components/CChip.jsx'
+import { CChip } from '../components/Chip.jsx'
 
 export const CChipSetContext = createContext(null)
 
-const FOCUSABLE_CHIP_SELECTOR =
-  '[data-coreui-chip-focusable="true"]:not(.disabled)'
+// 提供 chip 在 ChipSet 子節點中的索引（對應 dist Children.map 的 index），供無 value 且非字串 children 的 chip 作為後備值
+export const CChipIndexContext = createContext(undefined)
+
+// 以陣列展開 children（取代 Children.map，保留 null 節點的索引）
+const toNodeArray = (children) =>
+  children == null ? [] : Array.isArray(children) ? children.flat(Infinity) : [children]
+
+const FOCUSABLE_CHIP_SELECTOR = '[data-chip-focusable="true"]:not(.disabled)'
 
 /**
  * useChipSet hook.
@@ -34,7 +41,7 @@ export const useChipSet = ({
 
   useEffect(() => {
     if (nextFocusValueRef.current === null) return
-    const selector = `[data-coreui-chip-value="${nextFocusValueRef.current}"]`
+    const selector = `[data-chip-value="${nextFocusValueRef.current}"]`
     rootRef.current?.querySelector(selector)?.focus()
     nextFocusValueRef.current = null
   })
@@ -71,9 +78,9 @@ export const useChipSet = ({
   const removeChip = (chipValue) => {
     if (restoreFocusOnRemove) {
       const chips = getFocusableChips()
-      const index = chips.findIndex((el) => el.dataset.coreuiChipValue === chipValue)
+      const index = chips.findIndex((el) => el.dataset.chipValue === chipValue)
       const nextTarget = chips[index + 1] ?? chips[index - 1] ?? null
-      nextFocusValueRef.current = nextTarget?.dataset.coreuiChipValue ?? null
+      nextFocusValueRef.current = nextTarget?.dataset.chipValue ?? null
     }
     updateSelection(selectedValues.filter((v) => v !== chipValue))
     onRemoveChip?.(chipValue)
@@ -108,79 +115,45 @@ export const useChipSet = ({
     }
   }
 
-  const contextValue = useMemo(
-    () => ({
-      ariaRemoveLabel,
-      disabled,
-      filter,
-      removable,
-      removeIcon,
-      selectable,
-      selectedIcon,
-      selectedValues,
-      onSelectedChange: handleChipSelectionChange,
-      onRemove: removeChip,
-    }),
-    [
-      ariaRemoveLabel,
-      disabled,
-      filter,
-      removable,
-      removeIcon,
-      selectable,
-      selectedIcon,
-      selectedValues,
-    ]
-  )
+  // 對應 dist 的 renderChips：dist 以 Children.map + cloneElement 為每個子 Chip 注入屬性（Legacy API，禁用），
+  // 改以 context 提供同一組值，由 CChip 以「自身 props ?? context」取得
+  const contextValue = {
+    ariaRemoveLabel,
+    disabled,
+    filter,
+    removable,
+    removeIcon,
+    selectable,
+    selectedIcon,
+    selectedValues,
+    onSelectedChange: handleChipSelectionChange,
+    onRemove: removeChip,
+  }
 
   const renderChips = (children) =>
-    React.createElement(CChipSetContext.Provider, { value: contextValue }, children)
-
-  const renderChipsFromData = (items) => {
-    return items.map((item, index) => {
-      const chipValue = typeof item === 'string' ? item : item.value ?? String(index)
-      const label = typeof item === 'string' ? item : item.label ?? item.value
-      const itemProps = typeof item === 'object' ? item : {}
-      const isSelectable = itemProps.selectable ?? selectable
-      const isFilter = itemProps.filter ?? filter
-      const isRemovable = itemProps.removable ?? removable
-      const isSelected = selectedValues.includes(chipValue)
-
-      return React.createElement(
-        CChip,
-        {
-          key: chipValue,
-          ariaRemoveLabel: itemProps.ariaRemoveLabel ?? ariaRemoveLabel,
-          disabled: itemProps.disabled ?? disabled,
-          filter: isFilter,
-          removable: isRemovable,
-          removeIcon: itemProps.removeIcon ?? removeIcon,
-          selectable: isSelectable,
-          selectedIcon: itemProps.selectedIcon ?? selectedIcon,
-          ...(isSelectable || isFilter
-            ? {
-                selected: isSelected,
-                onSelectedChange: (sel, evt) => {
-                  handleChipSelectionChange(chipValue, sel)
-                  itemProps.onSelectedChange?.(sel, evt)
-                },
-              }
-            : {}),
-          ...(isRemovable
-            ? {
-                onRemove: (evt) => {
-                  removeChip(chipValue)
-                  itemProps.onRemove?.(evt)
-                },
-              }
-            : {}),
-          ...itemProps,
-          value: chipValue,
-        },
-        label
-      )
+    jsx(CChipSetContext.Provider, {
+      value: contextValue,
+      children: toNodeArray(children).map((child, index) =>
+        child !== null && typeof child === 'object' && child.type
+          ? jsx(
+              CChipIndexContext.Provider,
+              { value: index, children: child },
+              child.key ?? index,
+            )
+          : child,
+      ),
     })
-  }
+
+  const renderChipsFromData = (items) =>
+    renderChips(
+      items.map((item) => {
+        if (typeof item === 'string') {
+          return jsx(CChip, { value: item, children: item }, item)
+        }
+        const { label, value, ...itemProps } = item
+        return jsx(CChip, { value, ...itemProps, children: label ?? value }, value)
+      }),
+    )
 
   return {
     rootRef,

@@ -5,14 +5,14 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTable } from '@/coreui/components/CTable.jsx'
-import { CTableHead } from '@/coreui/components/CTableHead.jsx'
-import { CTableRow } from '@/coreui/components/CTableRow.jsx'
-import { CTableHeaderCell } from '@/coreui/components/CTableHeaderCell.jsx'
-import { CTableBody } from '@/coreui/components/CTableBody.jsx'
-import { CTableDataCell } from '@/coreui/components/CTableDataCell.jsx'
-import { CTableCaption } from '@/coreui/components/CTableCaption.jsx'
-import { CTableFoot } from '@/coreui/components/CTableFoot.jsx'
+import { CTable } from '@/coreui/components/Table.jsx'
+import { CTableHead } from '@/coreui/components/TableHead.jsx'
+import { CTableRow } from '@/coreui/components/TableRow.jsx'
+import { CTableHeaderCell } from '@/coreui/components/TableHeaderCell.jsx'
+import { CTableBody } from '@/coreui/components/TableBody.jsx'
+import { CTableDataCell } from '@/coreui/components/TableDataCell.jsx'
+import { CTableCaption } from '@/coreui/components/TableCaption.jsx'
+import { CTableFoot } from '@/coreui/components/TableFoot.jsx'
 
 const c = [
   'CTable',

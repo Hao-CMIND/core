@@ -5,9 +5,9 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CChipInput } from '@/coreui/components/CChipInput.jsx'
-import { CForm } from '@/coreui/components/CForm.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CChipInput } from '@/coreui/components/ChipInput.jsx'
+import { CForm } from '@/coreui/components/Form.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const c = [
   'CChipInput',

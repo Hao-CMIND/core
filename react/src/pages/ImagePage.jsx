@@ -6,7 +6,7 @@ import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
 import vueImg from '../assets/vue.jpg'
-import { CImage } from '@/coreui/components/CImage.jsx'
+import { CImage } from '@/coreui/components/Image.jsx'
 
 const alignGroups = [
   { cls: 'clearfix', aligns: ['start', 'end'] },

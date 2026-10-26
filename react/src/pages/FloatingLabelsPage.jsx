@@ -5,11 +5,11 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormInput } from '@/coreui/components/CFormInput.jsx'
-import { CFormTextarea } from '@/coreui/components/CFormTextarea.jsx'
-import { CFormSelect } from '@/coreui/components/CFormSelect.jsx'
-import { CRow } from '@/coreui/components/CRow.jsx'
-import { CCol } from '@/coreui/components/CCol.jsx'
+import { CFormInput } from '@/coreui/components/FormInput.jsx'
+import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
+import { CRow } from '@/coreui/components/Row.jsx'
+import { CCol } from '@/coreui/components/Col.jsx'
 
 const c = [
   'CFormInput',

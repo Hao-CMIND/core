@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSmartPagination } from '@/coreui/components/CSmartPagination.jsx'
+import { CSmartPagination } from '@/coreui/components/SmartPagination.jsx'
 
 const c = [
   'CSmartPagination',
