@@ -451,30 +451,35 @@ export function SidebarPage() {
 
       <h3 id="unfoldable-sidebar">Unfoldable sidebar</h3>
       <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CSidebar className="border-end" unfoldable>
-          <CSidebarHeader className="border-bottom">
-            <CSidebarBrand>
-              <CoreUILogo full className="d-sidebar-narrow-none" />
-              <CoreUILogo full={false} className="d-sidebar-narrow" />
-            </CSidebarBrand>
-          </CSidebarHeader>
-          <CSidebarNav>
-            <CNavTitle>{c[20]}</CNavTitle>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-            </CNavItem>
-            <CNavGroup
-              toggler={
-                <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
-                </>
-              }
-              visible
-            >
-              <CNavItem href="#">Nav dropdown item</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+        <div
+          className="position-relative overflow-hidden"
+          style={{ height: '30rem', transform: 'translate(0)' }}
+        >
+          <CSidebar className="border-end" unfoldable>
+            <CSidebarHeader className="border-bottom">
+              <CSidebarBrand>
+                <CoreUILogo full className="d-sidebar-narrow-none" />
+                <CoreUILogo full={false} className="d-sidebar-narrow" />
+              </CSidebarBrand>
+            </CSidebarHeader>
+            <CSidebarNav>
+              <CNavTitle>{c[20]}</CNavTitle>
+              <CNavItem href="#">
+                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+              </CNavItem>
+              <CNavGroup
+                toggler={
+                  <>
+                    <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
+                  </>
+                }
+                visible
+              >
+                <CNavItem href="#">Nav dropdown item</CNavItem>
+              </CNavGroup>
+            </CSidebarNav>
+          </CSidebar>
+        </div>
       </TestDocCard>
 
       <h2 id="navigation">Navigation</h2>
