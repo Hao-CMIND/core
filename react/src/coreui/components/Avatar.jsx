@@ -1,5 +1,6 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
+import { colorPropType, roundedPropType, textColorPropType } from '../utils/props.js'
 
 /**
  * CoreUI React Avatar Component (React 19 ref-as-prop).
@@ -37,6 +38,17 @@ export const CAvatar = ({
       {status && <span className={statusClass} />}
     </div>
   )
+}
+
+CAvatar.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  color: colorPropType,
+  shape: roundedPropType,
+  size: PropTypes.string,
+  src: PropTypes.string,
+  status: PropTypes.string,
+  textColor: textColorPropType,
 }
 
 CAvatar.displayName = 'CAvatar'

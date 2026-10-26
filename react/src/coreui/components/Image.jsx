@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -31,6 +31,14 @@ export const CImage = ({
       ref={ref}
     />
   )
+}
+
+CImage.propTypes = {
+  align: PropTypes.oneOf(['start', 'center', 'end']),
+  className: PropTypes.string,
+  fluid: PropTypes.bool,
+  rounded: PropTypes.bool,
+  thumbnail: PropTypes.bool,
 }
 
 CImage.displayName = 'CImage'

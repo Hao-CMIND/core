@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -25,6 +25,14 @@ export const CCloseButton = ({
       ref={ref}
     />
   )
+}
+
+CCloseButton.propTypes = {
+  'aria-label': PropTypes.string,
+  className: PropTypes.string,
+  dark: PropTypes.bool,
+  disabled: PropTypes.bool,
+  white: PropTypes.bool,
 }
 
 CCloseButton.displayName = 'CCloseButton'

@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -11,6 +11,11 @@ export const CCardBody = ({ children, className, ref, ...rest }) => {
       {children}
     </div>
   )
+}
+
+CCardBody.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CCardBody.displayName = 'CCardBody'

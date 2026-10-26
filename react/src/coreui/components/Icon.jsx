@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import { CIconSvg } from './IconSvg'
@@ -7,6 +7,9 @@ export const toCamelCase = (value) =>
   String(value)
     .replace(/([-_][a-z0-9])/gi, ($1) => $1.toUpperCase())
     .replace(/-/gi, '')
+
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`)
 
 export const CIcon = ({
   className,
@@ -23,14 +26,9 @@ export const CIcon = ({
   width,
   ...rest
 }) => {
-  const [changeCount, setChangeCount] = useState(0)
   const currentIcon = icon || content || name
 
-  useEffect(() => {
-    setChangeCount((prev) => prev + 1)
-  }, [currentIcon])
-
-  const titleMarkup = title ? `<title>${title}</title>` : ''
+  const titleMarkup = title ? `<title>${escapeHtml(title)}</title>` : ''
 
   const iconTuple = useMemo(() => {
     const iconName =
@@ -51,11 +49,11 @@ export const CIcon = ({
       }
     }
     return undefined
-  }, [currentIcon, changeCount])
+  }, [currentIcon])
 
   const pathData = useMemo(() => {
     return Array.isArray(iconTuple) ? iconTuple[1] || iconTuple[0] : iconTuple
-  }, [iconTuple, changeCount])
+  }, [iconTuple])
 
   const defaultViewBoxSize =
     Array.isArray(iconTuple) && iconTuple.length > 1

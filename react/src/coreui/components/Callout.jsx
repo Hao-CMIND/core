@@ -1,5 +1,6 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
+import { colorPropType } from '../utils/props.js'
 
 /**
  * CoreUI React Callout Component (React 19 ref-as-prop).
@@ -15,6 +16,12 @@ export const CCallout = ({ children, className, color, ref, ...rest }) => {
       {children}
     </div>
   )
+}
+
+CCallout.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  color: colorPropType,
 }
 
 CCallout.displayName = 'CCallout'

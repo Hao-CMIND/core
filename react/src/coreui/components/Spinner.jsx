@@ -37,8 +37,7 @@ export const CSpinner = ({
 }
 
 CSpinner.propTypes = {
-  as: PropTypes.string,
-  className: PropTypes.string,
+  as: PropTypes.string,  className: PropTypes.string,
   color: colorPropType,
   size: PropTypes.oneOf(['sm']),
   variant: PropTypes.oneOf(['border', 'grow']),

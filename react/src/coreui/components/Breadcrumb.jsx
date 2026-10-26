@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -12,6 +12,11 @@ export const CBreadcrumb = ({ children, className, ref, ...rest }) => {
       </ol>
     </nav>
   )
+}
+
+CBreadcrumb.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
 }
 
 CBreadcrumb.displayName = 'CBreadcrumb'

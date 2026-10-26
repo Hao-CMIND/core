@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CLink } from './Link.jsx'
 
@@ -30,6 +30,13 @@ export const CBreadcrumbItem = ({
       )}
     </li>
   )
+}
+
+CBreadcrumbItem.propTypes = {
+  active: PropTypes.bool,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  href: PropTypes.string,
 }
 
 CBreadcrumbItem.displayName = 'CBreadcrumbItem'

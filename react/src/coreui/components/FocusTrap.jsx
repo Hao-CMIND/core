@@ -93,15 +93,18 @@ export const CFocusTrap = ({
     previousActiveElementRef.current = document.activeElement
     isActiveRef.current = true
 
+    // 包裝元素為 display: contents 無法取得焦點；單一子元素時改以該子元素作為焦點目標（等同 dist cloneElement 後的行為）
+    const focusTarget = container.children.length === 1 ? container.firstElementChild : container
+
     if (focusFirstElement) {
       const focusables = getFocusableElements(container)
       if (focusables.length > 0) {
         focusables[0].focus({ preventScroll: true })
       } else {
-        container.focus({ preventScroll: true })
+        focusTarget.focus({ preventScroll: true })
       }
     } else {
-      container.focus({ preventScroll: true })
+      focusTarget.focus({ preventScroll: true })
     }
 
     onActivate?.()
@@ -123,7 +126,7 @@ export const CFocusTrap = ({
 
       const focusables = getFocusableElements(container)
       if (focusables.length === 0) {
-        container.focus({ preventScroll: true })
+        focusTarget.focus({ preventScroll: true })
         return
       }
 

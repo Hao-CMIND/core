@@ -1,11 +1,11 @@
-import React, { createContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useEffect, useMemo, useRef, useState } from 'react'
+import { jsx } from 'react/jsx-runtime'
 import { isRTL } from '../utils/isRTL.js'
 import { CChip } from '../components/Chip.jsx'
 
 export const CChipSetContext = createContext(null)
 
-const FOCUSABLE_CHIP_SELECTOR =
-  '[data-coreui-chip-focusable="true"]:not(.disabled)'
+const FOCUSABLE_CHIP_SELECTOR = '[data-chip-focusable="true"]:not(.disabled)'
 
 /**
  * useChipSet hook.
@@ -34,7 +34,7 @@ export const useChipSet = ({
 
   useEffect(() => {
     if (nextFocusValueRef.current === null) return
-    const selector = `[data-coreui-chip-value="${nextFocusValueRef.current}"]`
+    const selector = `[data-chip-value="${nextFocusValueRef.current}"]`
     rootRef.current?.querySelector(selector)?.focus()
     nextFocusValueRef.current = null
   })
@@ -71,9 +71,9 @@ export const useChipSet = ({
   const removeChip = (chipValue) => {
     if (restoreFocusOnRemove) {
       const chips = getFocusableChips()
-      const index = chips.findIndex((el) => el.dataset.coreuiChipValue === chipValue)
+      const index = chips.findIndex((el) => el.dataset.chipValue === chipValue)
       const nextTarget = chips[index + 1] ?? chips[index - 1] ?? null
-      nextFocusValueRef.current = nextTarget?.dataset.coreuiChipValue ?? null
+      nextFocusValueRef.current = nextTarget?.dataset.chipValue ?? null
     }
     updateSelection(selectedValues.filter((v) => v !== chipValue))
     onRemoveChip?.(chipValue)
@@ -134,22 +134,23 @@ export const useChipSet = ({
   )
 
   const renderChips = (children) =>
-    React.createElement(CChipSetContext.Provider, { value: contextValue }, children)
+    jsx(CChipSetContext.Provider, { value: contextValue, children })
 
   const renderChipsFromData = (items) => {
     return items.map((item, index) => {
-      const chipValue = typeof item === 'string' ? item : item.value ?? String(index)
-      const label = typeof item === 'string' ? item : item.label ?? item.value
-      const itemProps = typeof item === 'object' ? item : {}
+      const { label, value, ...itemProps } = typeof item === 'string' ? { value: item } : item
+      const chipValue = value ?? String(index)
       const isSelectable = itemProps.selectable ?? selectable
       const isFilter = itemProps.filter ?? filter
       const isRemovable = itemProps.removable ?? removable
       const isSelected = selectedValues.includes(chipValue)
 
-      return React.createElement(
+      return jsx(
         CChip,
         {
-          key: chipValue,
+          ...itemProps,
+          value: chipValue,
+          children: label ?? chipValue,
           ariaRemoveLabel: itemProps.ariaRemoveLabel ?? ariaRemoveLabel,
           disabled: itemProps.disabled ?? disabled,
           filter: isFilter,
@@ -174,10 +175,8 @@ export const useChipSet = ({
                 },
               }
             : {}),
-          ...itemProps,
-          value: chipValue,
         },
-        label
+        chipValue,
       )
     })
   }

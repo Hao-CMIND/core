@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import classNames from '../utils/classNames.js'
 
 /**
@@ -10,21 +10,26 @@ export const CLink = ({
   as: Component = 'a',
   className,
   disabled,
+  onClick,
   ref,
   ...rest
 }) => {
+  const isNative = Component === 'a' || Component === 'button'
+
   return (
     <Component
       className={classNames(className, { active, disabled })}
       {...(active && { 'aria-current': 'page' })}
       {...(Component === 'a' && disabled && { 'aria-disabled': true, tabIndex: -1 })}
-      {...((Component === 'a' || Component === 'button') && {
-        onClick: (event) => {
-          if (!disabled) {
-            rest.onClick?.(event)
-          }
-        },
-      })}
+      onClick={
+        isNative
+          ? (event) => {
+              if (!disabled) {
+                onClick?.(event)
+              }
+            }
+          : onClick
+      }
       disabled={disabled}
       {...rest}
       ref={ref}
@@ -32,6 +37,15 @@ export const CLink = ({
       {children}
     </Component>
   )
+}
+
+CLink.propTypes = {
+  active: PropTypes.bool,
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  disabled: PropTypes.bool,
+  onClick: PropTypes.func,
 }
 
 CLink.displayName = 'CLink'
