@@ -19,7 +19,6 @@ import { CConditionalPortal } from './ConditionalPortal.jsx'
  */
 export const CPopover = ({
   animation = true,
-  as: TriggerComponent = 'span',
   children,
   className,
   container,
@@ -159,13 +158,13 @@ export const CPopover = ({
       {typeof children === 'function' ? (
         children({ ref: triggerRef, ...triggerHandlers })
       ) : (
-        <TriggerComponent
+        <span
           ref={triggerRef}
           className="d-inline-block"
           {...triggerHandlers}
         >
           {children}
-        </TriggerComponent>
+        </span>
       )}
       <CConditionalPortal container={container} portal>
         {mounted && (
@@ -196,7 +195,6 @@ export const CPopover = ({
 
 CPopover.propTypes = {
   animation: PropTypes.bool,
-  as: PropTypes.elementType,
   children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
   className: PropTypes.string,
   container: PropTypes.any,

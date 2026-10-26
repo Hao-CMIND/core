@@ -19,7 +19,6 @@ import { CConditionalPortal } from './ConditionalPortal.jsx'
  */
 export const CTooltip = ({
   animation = true,
-  as: TriggerComponent = 'span',
   children,
   className,
   container,
@@ -162,13 +161,13 @@ export const CTooltip = ({
       {typeof children === 'function' ? (
         children({ ref: triggerRef, ...triggerHandlers })
       ) : (
-        <TriggerComponent
+        <span
           ref={triggerRef}
           className="d-inline-block"
           {...triggerHandlers}
         >
           {children}
-        </TriggerComponent>
+        </span>
       )}
       <CConditionalPortal container={container} portal>
         {mounted && (
@@ -198,7 +197,6 @@ export const CTooltip = ({
 
 CTooltip.propTypes = {
   animation: PropTypes.bool,
-  as: PropTypes.elementType,
   children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
   container: PropTypes.any,
   content: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
