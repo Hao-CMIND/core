@@ -3,7 +3,7 @@ import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { colorPropType } from '../utils/props.js'
-import { CChipSetContext } from '../hooks/useChipSet.js'
+import { CChipIndexContext, CChipSetContext } from '../hooks/useChipSet.js'
 
 /**
  * CChip component.
@@ -38,6 +38,7 @@ export const CChip = ({
   ...rest
 }) => {
   const chipSet = useContext(CChipSetContext)
+  const chipIndex = useContext(CChipIndexContext)
 
   const effectiveFilter = filter ?? chipSet?.filter
   const effectiveSelectable = selectable ?? chipSet?.selectable
@@ -47,8 +48,14 @@ export const CChip = ({
   const effectiveDisabled = disabled ?? chipSet?.disabled
   const effectiveAriaRemoveLabel =
     ariaRemoveLabel ?? chipSet?.ariaRemoveLabel ?? 'Remove'
-  // dist 的 ChipSet 以 value、字串 children、索引決定 chip 值；索引無法在無 Children.map 下取得
-  const chipValue = value ?? (typeof children === 'string' ? children : undefined)
+  // 同 dist：value、字串 children、子節點索引（由 ChipSet 的 index context 提供）依序作為 chip 值
+  const chipValue =
+    value ??
+    (typeof children === 'string'
+      ? children
+      : chipIndex === undefined
+        ? undefined
+        : String(chipIndex))
   const effectiveRemoveIcon = removeIcon ?? chipSet?.removeIcon
   const effectiveSelectedIcon = selectedIcon ?? chipSet?.selectedIcon
 

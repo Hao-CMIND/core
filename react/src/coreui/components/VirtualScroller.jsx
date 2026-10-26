@@ -92,6 +92,7 @@ export const CVirtualScroller = ({
                   index + 1 > currentItemIndex + visibleItems || index + 1 < currentItemIndex,
               })}
               style={{
+                ...itemProps.style,
                 ...(currentItemIndex > buffer && {
                   transform: `translateY(${(currentItemIndex - buffer) * itemHeight}px)`,
                 }),

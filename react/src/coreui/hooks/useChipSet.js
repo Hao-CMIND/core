@@ -5,6 +5,13 @@ import { CChip } from '../components/Chip.jsx'
 
 export const CChipSetContext = createContext(null)
 
+// 提供 chip 在 ChipSet 子節點中的索引（對應 dist Children.map 的 index），供無 value 且非字串 children 的 chip 作為後備值
+export const CChipIndexContext = createContext(undefined)
+
+// 以陣列展開 children（取代 Children.map，保留 null 節點的索引）
+const toNodeArray = (children) =>
+  children == null ? [] : Array.isArray(children) ? children.flat(Infinity) : [children]
+
 const FOCUSABLE_CHIP_SELECTOR = '[data-chip-focusable="true"]:not(.disabled)'
 
 /**
@@ -124,7 +131,18 @@ export const useChipSet = ({
   }
 
   const renderChips = (children) =>
-    jsx(CChipSetContext.Provider, { value: contextValue, children })
+    jsx(CChipSetContext.Provider, {
+      value: contextValue,
+      children: toNodeArray(children).map((child, index) =>
+        child !== null && typeof child === 'object' && child.type
+          ? jsx(
+              CChipIndexContext.Provider,
+              { value: index, children: child },
+              child.key ?? index,
+            )
+          : child,
+      ),
+    })
 
   const renderChipsFromData = (items) =>
     renderChips(
