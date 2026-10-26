@@ -7,7 +7,7 @@ import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CDatePicker } from '@/coreui/components/CDatePicker.jsx'
+import { CDatePicker } from '@/coreui/components/DatePicker.jsx'
 
 const c = [
   'CDatePicker',

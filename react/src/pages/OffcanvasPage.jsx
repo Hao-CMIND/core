@@ -5,13 +5,13 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { COffcanvas } from '@/coreui/components/COffcanvas.jsx'
-import { COffcanvasHeader } from '@/coreui/components/COffcanvasHeader.jsx'
-import { COffcanvasTitle } from '@/coreui/components/COffcanvasTitle.jsx'
-import { COffcanvasBody } from '@/coreui/components/COffcanvasBody.jsx'
-import { CCloseButton } from '@/coreui/components/CCloseButton.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CAlert } from '@/coreui/components/CAlert.jsx'
+import { COffcanvas } from '@/coreui/components/Offcanvas.jsx'
+import { COffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
+import { COffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
+import { COffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
+import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CAlert } from '@/coreui/components/Alert.jsx'
 
 const c = [
   'COffcanvas',

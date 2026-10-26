@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CBreadcrumb } from '@/coreui/components/CBreadcrumb.jsx'
-import { CBreadcrumbItem } from '@/coreui/components/CBreadcrumbItem.jsx'
+import { CBreadcrumb } from '@/coreui/components/Breadcrumb.jsx'
+import { CBreadcrumbItem } from '@/coreui/components/BreadcrumbItem.jsx'
 
 const labels = ['Home', 'Library', 'Data']
 

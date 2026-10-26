@@ -1,6 +1,6 @@
 import React, { createContext, useEffect, useMemo, useRef, useState } from 'react'
 import { isRTL } from '../utils/isRTL.js'
-import { CChip } from '../components/CChip.jsx'
+import { CChip } from '../components/Chip.jsx'
 
 export const CChipSetContext = createContext(null)
 

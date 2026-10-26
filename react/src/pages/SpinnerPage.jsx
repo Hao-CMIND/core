@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSpinner } from '@/coreui/components/CSpinner.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CSpinner } from '@/coreui/components/Spinner.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const variants = [undefined, 'grow']

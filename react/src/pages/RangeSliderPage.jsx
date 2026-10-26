@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRangeSlider } from '@/coreui/components/CRangeSlider.jsx'
+import { CRangeSlider } from '@/coreui/components/RangeSlider.jsx'
 
 const multiVals = [
   [20, 40],

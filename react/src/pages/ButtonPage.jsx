@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const colors = [
   'primary',

@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CListGroup } from '@/coreui/components/CListGroup.jsx'
-import { CListGroupItem } from '@/coreui/components/CListGroupItem.jsx'
-import { CBadge } from '@/coreui/components/CBadge.jsx'
-import { CFormCheck } from '@/coreui/components/CFormCheck.jsx'
+import { CListGroup } from '@/coreui/components/ListGroup.jsx'
+import { CListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
+import { CBadge } from '@/coreui/components/Badge.jsx'
+import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const items = [
   'Cras justo odio',

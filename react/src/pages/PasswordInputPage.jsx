@@ -5,8 +5,8 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/CForm.jsx'
-import { CPasswordInput } from '@/coreui/components/CPasswordInput.jsx'
+import { CForm } from '@/coreui/components/Form.jsx'
+import { CPasswordInput } from '@/coreui/components/PasswordInput.jsx'
 
 const sizeItems = [
   ['Large', 'lg'],

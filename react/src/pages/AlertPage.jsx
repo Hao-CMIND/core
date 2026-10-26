@@ -6,11 +6,11 @@ import React, { useState } from 'react'
 import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAlert } from '@/coreui/components/CAlert.jsx'
-import { CAlertHeading } from '@/coreui/components/CAlertHeading.jsx'
-import { CAlertLink } from '@/coreui/components/CAlertLink.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
+import { CAlert } from '@/coreui/components/Alert.jsx'
+import { CAlertHeading } from '@/coreui/components/AlertHeading.jsx'
+import { CAlertLink } from '@/coreui/components/AlertLink.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 

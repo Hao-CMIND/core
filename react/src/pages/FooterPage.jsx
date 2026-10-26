@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFooter } from '@/coreui/components/CFooter.jsx'
-import { CLink } from '@/coreui/components/CLink.jsx'
+import { CFooter } from '@/coreui/components/Footer.jsx'
+import { CLink } from '@/coreui/components/Link.jsx'
 
 const c = [
   'CFooter',

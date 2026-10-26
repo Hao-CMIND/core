@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CPopover } from '@/coreui/components/CPopover.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
+import { CPopover } from '@/coreui/components/Popover.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
 
 const directions = ['top', 'right', 'bottom', 'left']
 

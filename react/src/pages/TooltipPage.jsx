@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTooltip } from '@/coreui/components/CTooltip.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CLink } from '@/coreui/components/CLink.jsx'
+import { CTooltip } from '@/coreui/components/Tooltip.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CLink } from '@/coreui/components/Link.jsx'
 
 const placements = ['top', 'right', 'bottom', 'left']
 

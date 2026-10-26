@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTimePicker } from '@/coreui/components/CTimePicker.jsx'
+import { CTimePicker } from '@/coreui/components/TimePicker.jsx'
 
 const c = [
   'CTimePicker',

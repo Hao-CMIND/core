@@ -5,9 +5,9 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/CForm.jsx'
-import { COneTimePassword } from '@/coreui/components/COneTimePassword.jsx'
-import { COneTimePasswordInput } from '@/coreui/components/COneTimePasswordInput.jsx'
+import { CForm } from '@/coreui/components/Form.jsx'
+import { COneTimePassword } from '@/coreui/components/OneTimePassword.jsx'
+import { COneTimePasswordInput } from '@/coreui/components/OneTimePasswordInput.jsx'
 
 const typeItems = [
   ['Numeric OTP (default)', 'number', false, ' type="number"'],

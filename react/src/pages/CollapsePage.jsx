@@ -5,12 +5,12 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCollapse } from '@/coreui/components/CCollapse.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CCard } from '@/coreui/components/CCard.jsx'
-import { CCardBody } from '@/coreui/components/CCardBody.jsx'
-import { CRow } from '@/coreui/components/CRow.jsx'
-import { CCol } from '@/coreui/components/CCol.jsx'
+import { CCollapse } from '@/coreui/components/Collapse.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CCard } from '@/coreui/components/Card.jsx'
+import { CCardBody } from '@/coreui/components/CardBody.jsx'
+import { CRow } from '@/coreui/components/Row.jsx'
+import { CCol } from '@/coreui/components/Col.jsx'
 
 const c = [
   'CCollapse',

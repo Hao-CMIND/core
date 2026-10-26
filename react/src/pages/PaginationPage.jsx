@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CPagination } from '@/coreui/components/CPagination.jsx'
-import { CPaginationItem } from '@/coreui/components/CPaginationItem.jsx'
+import { CPagination } from '@/coreui/components/Pagination.jsx'
+import { CPaginationItem } from '@/coreui/components/PaginationItem.jsx'
 
 
 const c = [

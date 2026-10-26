@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormSwitch } from '@/coreui/components/CFormSwitch.jsx'
+import { CFormSwitch } from '@/coreui/components/FormSwitch.jsx'
 
 const c = [
   'CFormSwitch',

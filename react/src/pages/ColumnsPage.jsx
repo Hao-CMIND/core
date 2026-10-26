@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CContainer } from '@/coreui/components/CContainer.jsx'
-import { CRow } from '@/coreui/components/CRow.jsx'
-import { CCol } from '@/coreui/components/CCol.jsx'
+import { CContainer } from '@/coreui/components/Container.jsx'
+import { CRow } from '@/coreui/components/Row.jsx'
+import { CCol } from '@/coreui/components/Col.jsx'
 
 const aligns = ['start', 'center', 'end']
 const justifies = ['start', 'center', 'end', 'around', 'between', 'evenly']

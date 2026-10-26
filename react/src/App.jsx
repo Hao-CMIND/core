@@ -12,11 +12,11 @@ import { useSyntaxMode } from './context/SyntaxModeContext.jsx'
 import { useScrollSpy } from './hooks/useScrollSpy.js'
 import { useApiToc } from './hooks/useApiToc.js'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
-import { CCollapse } from './coreui/components/CCollapse.jsx'
-import { CButtonGroup } from './coreui/components/CButtonGroup.jsx'
-import { CNav } from './coreui/components/CNav.jsx'
-import { CNavItem } from './coreui/components/CNavItem.jsx'
-import { CNavLink } from './coreui/components/CNavLink.jsx'
+import { CCollapse } from './coreui/components/Collapse.jsx'
+import { CButtonGroup } from './coreui/components/ButtonGroup.jsx'
+import { CNav } from './coreui/components/Nav.jsx'
+import { CNavItem } from './coreui/components/NavItem.jsx'
+import { CNavLink } from './coreui/components/NavLink.jsx'
 
 export function App() {
   const location = useLocation()

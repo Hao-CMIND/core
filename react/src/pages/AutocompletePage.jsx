@@ -6,10 +6,10 @@ import React, { useRef, useState } from 'react'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAutocomplete } from '@/coreui/components/CAutocomplete.jsx'
-import { CRow } from '@/coreui/components/CRow.jsx'
-import { CCol } from '@/coreui/components/CCol.jsx'
-import { CIcon } from '@/coreui/components/CIcon.jsx'
+import { CAutocomplete } from '@/coreui/components/Autocomplete.jsx'
+import { CRow } from '@/coreui/components/Row.jsx'
+import { CCol } from '@/coreui/components/Col.jsx'
+import { CIcon } from '@/coreui/components/Icon.jsx'
 
 const c = [
   'CAutocomplete',

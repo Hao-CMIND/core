@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormRange } from '@/coreui/components/CFormRange.jsx'
+import { CFormRange } from '@/coreui/components/FormRange.jsx'
 
 const c = [
   'CFormRange',

@@ -5,12 +5,12 @@
 import React, { useRef, useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CToast } from '@/coreui/components/CToast.jsx'
-import { CToastHeader } from '@/coreui/components/CToastHeader.jsx'
-import { CToastBody } from '@/coreui/components/CToastBody.jsx'
-import { CButton } from '@/coreui/components/CButton.jsx'
-import { CToaster } from '@/coreui/components/CToaster.jsx'
-import { CToastClose } from '@/coreui/components/CToastClose.jsx'
+import { CToast } from '@/coreui/components/Toast.jsx'
+import { CToastHeader } from '@/coreui/components/ToastHeader.jsx'
+import { CToastBody } from '@/coreui/components/ToastBody.jsx'
+import { CButton } from '@/coreui/components/Button.jsx'
+import { CToaster } from '@/coreui/components/Toaster.jsx'
+import { CToastClose } from '@/coreui/components/ToastClose.jsx'
 
 const c = [
   'CToast',

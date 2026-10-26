@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormCheck } from '@/coreui/components/CFormCheck.jsx'
+import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const c = [
   'CFormCheck',

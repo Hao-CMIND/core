@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/CForm.jsx'
-import { CFormTextarea } from '@/coreui/components/CFormTextarea.jsx'
+import { CForm } from '@/coreui/components/Form.jsx'
+import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
 
 const c = [
   'CFormTextarea',
