@@ -3,7 +3,7 @@
 ## 開發伺服器
 
 - 專案路徑：`D:\coreUI`
-- 開發指令：`npm run vue`
+- 開發指令：`npm run react`
 - 開始正式開發前，確認 Vite 開發伺服器已啟動。
 - 開發期間維持同一個伺服器，不要每次修改都重新啟動。
 - 若已經有運作中的開發伺服器，不要重複啟動。
@@ -40,9 +40,16 @@
 
 ## 基本原則
 
-- Git 分支：`react-pages`。
-- 只允許自動提交 `react` 內的異動。
-- 不得自動加入或提交 `vue/`、`vanilla/`、`react/md/`。
+- Git 分支：依目前所在分支決定，不需因切換分支而修改本文件；分支與允許提交範圍對照如下：
+
+  | 目前分支      | 允許自動提交的範圍 |
+  | ------------- | ------------------ |
+  | `react-pages` | `react/src/` |
+  | `vue-pages`   | `vue/src/`         |
+
+- 只允許自動提交「目前分支」對應範圍內的異動；範圍以外（含其他分支的資料夾與 `react/md/`）一律不得自動加入或提交。
+- 目前分支不在上表中時，不自動 Commit，並回報使用者。
+- 若本次修改的檔案不屬於目前分支的允許範圍，不得自動切換分支，應停止並回報「請切換到 <對應分支>」。
 - 不得自動提交 `.ai-handoff/` 中的 Claude 工作紀錄。
 - 根據本次實際修改內容產生 Commit Summary 與 Commit Description。
 - Commit Summary 使用 Conventional Commits 格式。
@@ -73,12 +80,12 @@
 
 ### 3. 自動建立 Git Commit
 
-確認目前分支為 `react-dev`。
+先確認目前分支（`git branch --show-current`），並依上方對照表取得本分支的允許範圍 `<允許範圍>`。
 
 只允許暫存指定範圍：
 
 ```powershell
-git add -A -- vanilla/react_src/
+git add -A -- <允許範圍>
 ```
 
 Commit 前必須執行：
