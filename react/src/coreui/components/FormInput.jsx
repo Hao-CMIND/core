@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './FormControlWrapper.jsx'
 
@@ -29,14 +30,24 @@ export const CFormInput = ({
   ...rest
 }) => {
   const [changeEvent, setChangeEvent] = useState()
+  // 以 ref 保存最新的 onChange / delay：計時器只在 changeEvent 變動時重設（對齊 dist 的 [w] 依賴），
+  // 避免父層每次 render 傳入新的 onChange 造成重複觸發。
+  const latestRef = useRef({ onChange, delay })
 
   useEffect(() => {
+    latestRef.current = { onChange, delay }
+  })
+
+  useEffect(() => {
+    if (!changeEvent) {
+      return undefined
+    }
     const timeout = setTimeout(
-      () => changeEvent && onChange && onChange(changeEvent),
-      typeof delay === 'number' ? delay : 500,
+      () => latestRef.current.onChange?.(changeEvent),
+      typeof latestRef.current.delay === 'number' ? latestRef.current.delay : 500,
     )
     return () => clearTimeout(timeout)
-  }, [changeEvent, delay, onChange])
+  }, [changeEvent])
 
   const handleChange = (event) => {
     if (delay) {
@@ -82,6 +93,16 @@ export const CFormInput = ({
       </input>
     </CFormControlWrapper>
   )
+}
+
+CFormInput.propTypes = {
+  className: PropTypes.string,
+  id: PropTypes.string,
+  delay: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
+  plainText: PropTypes.bool,
+  size: PropTypes.oneOf(['sm', 'lg']),
+  type: PropTypes.oneOfType([PropTypes.oneOf(['color', 'file', 'text']), PropTypes.string]),
+  ...CFormControlWrapper.propTypes,
 }
 
 CFormInput.displayName = 'CFormInput'

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
 import { CFormControlValidation } from './FormControlValidation.jsx'
@@ -31,11 +32,12 @@ export const CFormCheck = ({
   const inputRef = useRef(null)
   const forkedRef = useForkedRef(ref, inputRef)
 
+  // 不帶依賴陣列：input 因 label/button 切換而重新掛載時也能重新套用 indeterminate
   useEffect(() => {
     if (inputRef.current && indeterminate !== undefined) {
       inputRef.current.indeterminate = indeterminate
     }
-  }, [indeterminate])
+  })
 
   const renderInput = () => (
     <input
@@ -74,7 +76,7 @@ export const CFormCheck = ({
               {
                 [`btn-${button.size}`]: button.size,
               },
-              `${button.shape}`,
+              button.shape,
             )
           : 'form-check-label',
       )}
@@ -131,6 +133,19 @@ export const CFormCheck = ({
   }
 
   return renderInput()
+}
+
+CFormCheck.propTypes = {
+  button: PropTypes.object,
+  className: PropTypes.string,
+  hitArea: PropTypes.oneOf(['full']),
+  id: PropTypes.string,
+  indeterminate: PropTypes.bool,
+  inline: PropTypes.bool,
+  label: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  reverse: PropTypes.bool,
+  type: PropTypes.oneOf(['checkbox', 'radio']),
+  ...CFormControlValidation.propTypes,
 }
 
 CFormCheck.displayName = 'CFormCheck'

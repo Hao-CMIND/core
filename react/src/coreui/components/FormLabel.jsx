@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -21,6 +21,12 @@ export const CFormLabel = ({
       {children}
     </label>
   )
+}
+
+CFormLabel.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  customClassName: PropTypes.string,
 }
 
 CFormLabel.displayName = 'CFormLabel'

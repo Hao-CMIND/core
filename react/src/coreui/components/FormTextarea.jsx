@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './FormControlWrapper.jsx'
 
@@ -56,6 +56,13 @@ export const CFormTextarea = ({
       </textarea>
     </CFormControlWrapper>
   )
+}
+
+CFormTextarea.propTypes = {
+  className: PropTypes.string,
+  id: PropTypes.string,
+  plainText: PropTypes.bool,
+  ...CFormControlWrapper.propTypes,
 }
 
 CFormTextarea.displayName = 'CFormTextarea'

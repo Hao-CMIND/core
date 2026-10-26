@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { CFormControlWrapper } from './FormControlWrapper.jsx'
@@ -66,15 +66,6 @@ export const COneTimePassword = ({
 }) => {
   const inputRefs = useRef([])
   const hiddenInputRef = useRef(null)
-  const inputCounterRef = useRef(0)
-  inputCounterRef.current = 0
-
-  const getNextIndex = useCallback(() => {
-    const idx = inputCounterRef.current
-    inputCounterRef.current += 1
-    return idx
-  }, [])
-
   const count = useMemo(() => {
     if (Array.isArray(children)) {
       return children.flat(Infinity).filter(Boolean).length
@@ -242,7 +233,6 @@ export const COneTimePassword = ({
       handleKeyDown,
       handlePaste,
       registerInputRef,
-      getNextIndex,
     }),
     [
       values,
@@ -263,7 +253,6 @@ export const COneTimePassword = ({
       handleKeyDown,
       handlePaste,
       registerInputRef,
-      getNextIndex,
     ]
   )
 

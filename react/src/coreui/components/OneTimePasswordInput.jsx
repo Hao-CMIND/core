@@ -1,7 +1,10 @@
-import React, { useContext, useState } from 'react'
+import { useContext, useLayoutEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { COneTimePasswordContext } from './OneTimePassword.jsx'
+
+// value 由父層 context 控制、實際輸入走 onInput，這裡提供空 onChange 避免 React 受控欄位警告
+const noop = () => {}
 
 /**
  * COneTimePasswordInput component.
@@ -27,8 +30,27 @@ export const COneTimePasswordInput = ({
   ...rest
 }) => {
   const context = useContext(COneTimePasswordContext)
-  const [autoIndex] = useState(() => (context?.getNextIndex ? context.getNextIndex() : 0))
+  const nodeRef = useRef(null)
+  const [autoIndex, setAutoIndex] = useState(0)
   const index = propIndex ?? autoIndex
+
+  // 未指定 index 時，依 DOM 順序決定位置（取代 dist 以 cloneElement 注入 index；
+  // 渲染期遞增計數器在 StrictMode 雙重呼叫下會跳號）
+  useLayoutEffect(() => {
+    if (propIndex !== undefined || !context) {
+      return
+    }
+    const node = nodeRef.current
+    const group = node?.closest('.form-otp')
+    if (!group) {
+      return
+    }
+    const controls = group.querySelectorAll('input.form-otp-control')
+    const position = Array.prototype.indexOf.call(controls, node)
+    if (position !== -1) {
+      setAutoIndex(position)
+    }
+  })
 
   if (!context) {
     return (
@@ -77,13 +99,13 @@ export const COneTimePasswordInput = ({
   } = context
 
   const val = values[index] || ''
-  const isDisabled = propDisabled ?? contextDisabled
-  const isReadOnly = propReadOnly ?? contextReadOnly
-  const isRequired = propRequired ?? contextRequired
+  const isDisabled = contextDisabled || propDisabled
+  const isReadOnly = contextReadOnly || propReadOnly
+  const isRequired = contextRequired || propRequired
   const inputId = propId || (contextId ? `${contextId}-${index}` : undefined)
   const placeholder =
     propPlaceholder ||
-    (Array.isArray(contextPlaceholder) && contextPlaceholder.length > 1
+    (contextPlaceholder && contextPlaceholder.length > 1
       ? contextPlaceholder[index]
       : contextPlaceholder)
   const tabIndex = !linear || index === 0 || values[index - 1] ? 0 : -1
@@ -96,6 +118,7 @@ export const COneTimePasswordInput = ({
   const enterKeyHint = propEnterKeyHint ?? (index === totalCount - 1 ? 'done' : 'next')
 
   const setRef = (node) => {
+    nodeRef.current = node
     registerInputRef(index, node)
     if (typeof ref === 'function') {
       ref(node)
@@ -106,6 +129,10 @@ export const COneTimePasswordInput = ({
 
   return (
     <input
+      autoCapitalize="off"
+      autoCorrect="off"
+      spellCheck={false}
+      {...rest}
       ref={setRef}
       type={masked ? 'password' : 'text'}
       className={classNames(
@@ -130,9 +157,7 @@ export const COneTimePasswordInput = ({
       autoComplete={autoComplete}
       maxLength={maxLength}
       enterKeyHint={enterKeyHint}
-      autoCapitalize="off"
-      autoCorrect="off"
-      spellCheck={false}
+      onChange={noop}
       onInput={(e) => {
         handleInput(index, e)
         propOnInput?.(e)
@@ -149,7 +174,6 @@ export const COneTimePasswordInput = ({
         handlePaste(index, e)
         propOnPaste?.(e)
       }}
-      {...rest}
     />
   )
 }

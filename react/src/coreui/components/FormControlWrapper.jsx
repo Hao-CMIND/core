@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { CFormControlValidation } from './FormControlValidation.jsx'
 import { CFormFloating } from './FormFloating.jsx'
 import { CFormLabel } from './FormLabel.jsx'
@@ -54,6 +54,15 @@ export const CFormControlWrapper = ({
       {renderValidation()}
     </>
   )
+}
+
+CFormControlWrapper.propTypes = {
+  children: PropTypes.node,
+  floatingClassName: PropTypes.string,
+  floatingLabel: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  label: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  text: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  ...CFormControlValidation.propTypes,
 }
 
 CFormControlWrapper.displayName = 'CFormControlWrapper'

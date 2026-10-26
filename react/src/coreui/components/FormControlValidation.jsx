@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { CFormFeedback } from './FormFeedback.jsx'
 
 /**
@@ -38,6 +38,16 @@ export const CFormControlValidation = ({
       )}
     </>
   )
+}
+
+CFormControlValidation.propTypes = {
+  describedby: PropTypes.string,
+  feedback: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  feedbackValid: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  feedbackInvalid: PropTypes.oneOfType([PropTypes.node, PropTypes.string]),
+  invalid: PropTypes.bool,
+  tooltipFeedback: PropTypes.bool,
+  valid: PropTypes.bool,
 }
 
 CFormControlValidation.displayName = 'CFormControlValidation'

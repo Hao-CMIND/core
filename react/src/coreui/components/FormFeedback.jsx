@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -30,6 +30,15 @@ export const CFormFeedback = ({
       {children}
     </Component>
   )
+}
+
+CFormFeedback.propTypes = {
+  as: PropTypes.elementType,
+  children: PropTypes.node,
+  className: PropTypes.string,
+  invalid: PropTypes.bool,
+  tooltip: PropTypes.bool,
+  valid: PropTypes.bool,
 }
 
 CFormFeedback.displayName = 'CFormFeedback'

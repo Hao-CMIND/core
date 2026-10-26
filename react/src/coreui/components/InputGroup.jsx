@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 
 /**
@@ -21,6 +21,12 @@ export const CInputGroup = ({
       {children}
     </div>
   )
+}
+
+CInputGroup.propTypes = {
+  children: PropTypes.node,
+  className: PropTypes.string,
+  size: PropTypes.oneOf(['sm', 'lg']),
 }
 
 CInputGroup.displayName = 'CInputGroup'
