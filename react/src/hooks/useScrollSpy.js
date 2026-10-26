@@ -230,7 +230,10 @@ export function useScrollSpy(scrollContainerRef, currentTocItems = [], routePath
       clearTimeout(initialTimer1)
       clearTimeout(initialTimer2)
       if (pinTimerRef.current) clearTimeout(pinTimerRef.current)
-      if (throttleIdRef.current) clearTimeout(throttleIdRef.current)
+      if (throttleIdRef.current) {
+        clearTimeout(throttleIdRef.current)
+        throttleIdRef.current = null // 否則 schedule() 會永遠因 ref 非空而略過，滾動追蹤中斷
+      }
     }
   }, [getContainer, schedule, currentTocItems])
 
