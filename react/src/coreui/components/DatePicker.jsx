@@ -1,4 +1,4 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 import { CDateRangePicker } from './DateRangePicker.jsx'
 
 /**
@@ -27,6 +27,14 @@ export const CDatePicker = ({
       {...rest}
     />
   )
+}
+
+CDatePicker.propTypes = {
+  ...CDateRangePicker.propTypes,
+  date: PropTypes.oneOfType([PropTypes.instanceOf(Date), PropTypes.string]),
+  id: PropTypes.string,
+  name: PropTypes.string,
+  onDateChange: PropTypes.func,
 }
 
 CDatePicker.displayName = 'CDatePicker'

@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
+import PropTypes from 'prop-types'
 import { CFormCheck } from './FormCheck.jsx'
 import { CTableBody } from './TableBody.jsx'
 import { CTableDataCell } from './TableDataCell.jsx'
@@ -8,7 +9,7 @@ import { flattenColumns, getColumnKey } from './SmartTableHead.jsx'
 export const ignoredProps = ['_cellProps', '_props', '_selectable', '_selected']
 
 export const isItemInArray = (items, item, ignored = []) =>
-  (items || []).some((target) => {
+  items.some((target) => {
     let match = true
     for (const key in target) {
       if (!ignored.includes(key) && item[key] !== target[key]) {
@@ -19,40 +20,44 @@ export const isItemInArray = (items, item, ignored = []) =>
     return match
   })
 
-export const getColumnNameFromTarget = (target, columnNames, selectable) => {
+const getColumnNameFromTarget = (target, columnNames, selectable) => {
   const td = target.closest('td')
   if (!td) return ''
   const tr = td.closest('tr')
   if (!tr) return ''
   let index = Array.from(tr.children).indexOf(td)
   if (selectable) --index
-  return (columnNames && columnNames[index]) || ''
+  return columnNames[index] || ''
 }
 
-export const getCellProps = (col, item, key) => ({
+const getCellProps = (col, item, key) => ({
   ...(typeof col === 'object' && col._colProps),
   ...item._cellProps?.all,
   ...item._cellProps?.[key],
 })
 
-export const getCellStyle = (col, item, key) => ({
+const getCellStyle = (col, item, key) => ({
   ...(typeof col === 'object' && col._colStyle),
   ...item._cellStyle?.all,
   ...item._cellStyle?.[key],
 })
 
+/**
+ * CSmartTableBody component.
+ * Source: vanilla/react_dist/components/CSmartTable.DiwgrJmU.js
+ */
 export const CSmartTableBody = ({
   clickableRows,
-  columnNames = [],
-  columns = [],
-  currentItems = [],
-  firstItemOnActivePageIndex = 0,
-  noItemsLabel = 'No items found',
+  columnNames,
+  columns,
+  currentItems,
+  firstItemOnActivePageIndex,
+  noItemsLabel,
   onRowChecked,
   onRowClick,
   scopedColumns,
   selectable,
-  selected = [],
+  selected,
   ref,
   ...rest
 }) => {
@@ -60,16 +65,20 @@ export const CSmartTableBody = ({
   const flatColumns = useMemo(() => flattenColumns(columns), [columns])
 
   return (
-    <CTableBody {...(clickableRows && { style: { cursor: 'pointer' } })} {...rest} ref={ref}>
+    <CTableBody
+      {...(clickableRows && { style: { cursor: 'pointer' } })}
+      {...rest}
+      ref={ref}
+    >
       {currentItems.length > 0 ? (
         currentItems.map((item, idx) => (
-          <React.Fragment key={idx}>
+          <Fragment key={idx}>
             <CTableRow
               {...(item._props && { ...item._props })}
               {...(clickableRows && { tabIndex: 0 })}
               onClick={(e) =>
-                clickableRows &&
-                onRowClick?.(
+                onRowClick &&
+                onRowClick(
                   item,
                   idx + firstItemOnActivePageIndex,
                   getColumnNameFromTarget(e.target, columnNames, selectable),
@@ -85,22 +94,21 @@ export const CSmartTableBody = ({
                     onChange={(e) => {
                       const cleanItem = { ...item }
                       for (const prop of ignoredProps) delete cleanItem[prop]
-                      onRowChecked?.(cleanItem, e.target.checked)
+                      if (onRowChecked) onRowChecked(cleanItem, e.target.checked)
                     }}
                   />
                 </CTableDataCell>
               )}
               {flatColumns.map((col, cIdx) => {
                 const key = getColumnKey(col)
-                if (scopedColumns && scopedColumns[key]) {
-                  const content =
-                    typeof scopedColumns[key] === 'function'
-                      ? scopedColumns[key](item, idx + firstItemOnActivePageIndex)
-                      : scopedColumns[key]
-                  return <React.Fragment key={cIdx}>{content}</React.Fragment>
-                }
-                if (item[key] !== undefined) {
-                  return (
+                // dist 以 cloneElement 注入 key（Legacy API，禁用）；改以帶 key 的 Fragment 包裹，不影響 DOM
+                return (
+                  (scopedColumns && scopedColumns[key] && (
+                    <Fragment key={cIdx}>
+                      {scopedColumns[key](item, idx + firstItemOnActivePageIndex)}
+                    </Fragment>
+                  )) ||
+                  (item[key] !== undefined && (
                     <CTableDataCell
                       {...getCellProps(col, item, key)}
                       style={getCellStyle(col, item, key)}
@@ -108,13 +116,12 @@ export const CSmartTableBody = ({
                     >
                       {item[key]}
                     </CTableDataCell>
-                  )
-                }
-                return null
+                  ))
+                )
               })}
             </CTableRow>
             {scopedColumns && scopedColumns.details && (
-              <React.Fragment key={`details${idx}`}>
+              <>
                 <CTableRow>
                   <CTableDataCell
                     colSpan={totalColumnsCount}
@@ -123,16 +130,18 @@ export const CSmartTableBody = ({
                     tabIndex={-1}
                   />
                 </CTableRow>
-                <CTableRow className="p-0">
-                  <CTableDataCell colSpan={totalColumnsCount} className="p-0" style={{ border: 0 }}>
-                    {typeof scopedColumns.details === 'function'
-                      ? scopedColumns.details(item, idx + firstItemOnActivePageIndex)
-                      : scopedColumns.details}
+                <CTableRow className="p-0" key={`details${idx}`}>
+                  <CTableDataCell
+                    colSpan={totalColumnsCount}
+                    className="p-0"
+                    style={{ border: 0 }}
+                  >
+                    {scopedColumns.details(item, idx + firstItemOnActivePageIndex)}
                   </CTableDataCell>
                 </CTableRow>
-              </React.Fragment>
+              </>
             )}
-          </React.Fragment>
+          </Fragment>
         ))
       ) : (
         <CTableRow>
@@ -143,7 +152,18 @@ export const CSmartTableBody = ({
   )
 }
 
+CSmartTableBody.propTypes = {
+  clickableRows: PropTypes.bool,
+  columns: PropTypes.array.isRequired,
+  currentItems: PropTypes.array.isRequired,
+  firstItemOnActivePageIndex: PropTypes.number.isRequired,
+  noItemsLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  onRowChecked: PropTypes.func,
+  onRowClick: PropTypes.func,
+  columnNames: PropTypes.array.isRequired,
+  scopedColumns: PropTypes.object,
+  selectable: PropTypes.bool,
+  selected: PropTypes.array,
+}
 
 CSmartTableBody.displayName = 'CSmartTableBody'
-
-export default CSmartTableBody

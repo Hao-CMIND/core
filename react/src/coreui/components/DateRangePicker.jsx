@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useDebouncedCallback } from '../hooks/useDebouncedCallback.js'
 import { CButton } from './Button.jsx'
@@ -14,25 +15,23 @@ import {
 } from './Calendar.jsx'
 import { CTimePicker } from './TimePicker.jsx'
 
-const isMobileDevice = () => {
-  if (typeof window === 'undefined') return false
-  return (
-    /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent
-    ) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  )
-}
+// dist 以第三方 UA 偵測套件（react-device-detect / ua-parser-js）於模組載入時求值 isMobile；
+// 目前 package.json 未含該套件，改以原生 navigator 判斷（待使用者決定是否補回依賴）
+const isMobile =
+  typeof window !== 'undefined' &&
+  (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent
+  ) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
 
-const getFieldName = (name, range, type) => {
-  if (type && !Array.isArray(name)) {
-    return `${name}-${type}-date`
-  }
-  if (Array.isArray(name)) {
-    return type === 'start' ? name[0] : name[1]
-  }
-  return name
-}
+const getFieldName = (name, range, type) =>
+  range && !Array.isArray(name)
+    ? `${name}-${type}-date`
+    : Array.isArray(name)
+      ? type === 'start'
+        ? name[0]
+        : name[1]
+      : name
 
 /**
  * CDateRangePicker component.
@@ -120,7 +119,7 @@ export const CDateRangePicker = ({
   weekdayFormat,
   weekNumbersLabel,
   yearFormat,
-  calendarDate,
+  calendarDate = startDate || endDate || null,
   ref,
   ...rest
 }) => {
@@ -128,9 +127,7 @@ export const CDateRangePicker = ({
   const startInputRef = useRef(null)
   const formRef = useRef(null)
 
-  const [activeCalendarDate, setActiveCalendarDate] = useState(
-    calendarDate ?? startDate ?? endDate ?? null
-  )
+  const [activeCalendarDate, setActiveCalendarDate] = useState(calendarDate)
   const [currentEndDate, setCurrentEndDate] = useState(endDate ?? null)
   const [maxBound, setMaxBound] = useState(maxDate ?? null)
   const [minBound, setMinBound] = useState(minDate ?? null)
@@ -144,9 +141,6 @@ export const CDateRangePicker = ({
     valid ?? (invalid !== true && undefined)
   )
   const [selectingEnd, setSelectingEnd] = useState(false)
-
-  const isMobile = isMobileDevice()
-  const effectiveCalendars = isMobile ? 1 : calendars
 
   useEffect(() => {
     setValidationState(valid ?? (invalid !== true && undefined))
@@ -183,7 +177,10 @@ export const CDateRangePicker = ({
 
   const checkValidation = (form) => {
     if (form.classList.contains('was-validated')) {
-      if ((range && currentStartDate && currentEndDate) || (!range && currentStartDate)) {
+      if (
+        (range && currentStartDate && currentEndDate) ||
+        (!range && currentStartDate)
+      ) {
         setValidationState(true)
         return
       }
@@ -202,29 +199,30 @@ export const CDateRangePicker = ({
     return () => {
       form.removeEventListener('submit', handleSubmit)
     }
-  }, [currentStartDate, currentEndDate, range])
+  }, [currentStartDate, currentEndDate])
 
   const formatDateToString = (val) => {
     if (inputDateFormat) {
-      const d =
+      const date =
         val instanceof Date
           ? new Date(val)
           : parseDateStringOrDate(val, selectionType)
-      return !d || (d instanceof Date && Number.isNaN(d.getTime()))
+      return !date || (date instanceof Date && Number.isNaN(date.getTime()))
         ? ''
-        : inputDateFormat(d)
+        : inputDateFormat(date)
     }
-    if (selectionType !== 'day') return String(val)
-    const d = new Date(val)
-    if (Number.isNaN(d.getTime())) return ''
-    return timepicker
-      ? d.toLocaleString(locale, {
-          year: 'numeric',
-          month: 'numeric',
-          day: 'numeric',
-          ...getTimeFormatOptions(minutes, seconds),
-        })
-      : d.toLocaleDateString(locale)
+    if (selectionType !== 'day') return val
+    const date = new Date(val)
+    return Number.isNaN(date.getTime())
+      ? ''
+      : timepicker
+        ? date.toLocaleString(locale, {
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric',
+            ...getTimeFormatOptions(minutes, seconds),
+          })
+        : date.toLocaleDateString(locale)
   }
 
   const formatOutput = (val) =>
@@ -238,7 +236,21 @@ export const CDateRangePicker = ({
 
   const updateInputValue = (input, val) => {
     if (input) {
-      input.value = val ? formatDateToString(val) : ''
+      if (val) {
+        input.value = formatDateToString(val)
+        return
+      }
+      input.value = ''
+    }
+  }
+
+  const handleHover = (val) => {
+    if (previewDateOnHover) {
+      if (selectingEnd) {
+        setHoverEnd(val)
+      } else {
+        setHoverStart(val)
+      }
     }
   }
 
@@ -252,7 +264,7 @@ export const CDateRangePicker = ({
     onEndDateChange?.(null)
   }
 
-  const handleEndDateSelected = (val) => {
+  const handleEndDateChange = (val) => {
     setCurrentEndDate(val)
     updateInputValue(endInputRef.current, val)
     setHoverEnd(null)
@@ -262,7 +274,7 @@ export const CDateRangePicker = ({
     }
   }
 
-  const handleStartDateSelected = (val) => {
+  const handleStartDateChange = (val) => {
     setCurrentStartDate(val)
     updateInputValue(startInputRef.current, val)
     setHoverStart(null)
@@ -274,19 +286,17 @@ export const CDateRangePicker = ({
 
   const handleDebouncedInput = useDebouncedCallback((val, type) => {
     let parsed = null
-    if (inputDateParse) {
-      parsed = inputDateParse(val)
-    } else if (selectionType === 'day') {
-      parsed = parseDate(
-        val,
-        locale,
-        Boolean(timepicker),
-        selectionType
-      )
-    } else {
-      parsed = parseDateStringOrDate(val, selectionType)
-    }
-
+    parsed = inputDateParse
+      ? inputDateParse(val)
+      : selectionType === 'day'
+        ? parseDate(
+            val,
+            locale,
+            timepicker,
+            selectionType,
+            getTimeFormatOptions(minutes, seconds)
+          )
+        : parseDateStringOrDate(val, selectionType)
     if (
       parsed instanceof Date &&
       isDateDisabled(
@@ -298,38 +308,36 @@ export const CDateRangePicker = ({
     ) {
       return
     }
-
     const isStart = type === 'start'
-    const targetInput = isStart ? startInputRef : endInputRef
-    const setter = isStart ? setCurrentStartDate : setCurrentEndDate
+    const inputRef = isStart ? startInputRef : endInputRef
+    const setDate = isStart ? setCurrentStartDate : setCurrentEndDate
     const callback = isStart ? onStartDateChange : onEndDateChange
-    let resolved = parsed ?? null
-
+    const resolved = parsed ?? null
+    let value = resolved
     if (resolved instanceof Date && resolved.getTime()) {
       if (selectionType !== 'day') {
-        resolved = formatDateValue(resolved, selectionType)
+        value = formatDateValue(resolved, selectionType)
       }
-      setActiveCalendarDate(resolved)
-      updateInputValue(targetInput.current, resolved)
+      setActiveCalendarDate(value)
+      updateInputValue(inputRef.current, value)
     }
-    setter(resolved)
-    callback?.(resolved, formatOutput(resolved))
+    setDate(value)
+    callback?.(value, formatOutput(value))
   }, inputOnChangeDelay)
 
-  const renderSingleInput = (type) => {
+  const renderInput = (type) => {
     const isStart = type === 'start'
-    const hoverVal = isStart ? hoverStart : hoverEnd
-    const targetRef = isStart ? startInputRef : endInputRef
+    const hoverValue = isStart ? hoverStart : hoverEnd
+    const inputRef = isStart ? startInputRef : endInputRef
     const placeholderText = isStart
       ? Array.isArray(placeholder)
         ? placeholder[0]
         : placeholder
       : placeholder[1]
-
-    const inputElement = (
+    const input = (
       <input
         autoComplete="off"
-        className={classNames('date-picker-input', { hover: hoverVal })}
+        className={classNames('date-picker-input', { hover: hoverValue })}
         disabled={disabled}
         {...(id && { id: getFieldName(id, range, type) })}
         {...(name && { name: getFieldName(name, range, type) })}
@@ -345,99 +353,61 @@ export const CDateRangePicker = ({
         placeholder={placeholderText}
         readOnly={inputReadOnly}
         required={required}
-        onChange={(e) => handleDebouncedInput(e.target.value, type)}
+        onChange={(e) => {
+          handleDebouncedInput(e.target.value, type)
+        }}
         onClick={() => setSelectingEnd(!isStart)}
-        ref={targetRef}
+        ref={inputRef}
       />
     )
-
     return previewDateOnHover && !disabled ? (
       <div className="date-picker-input-wrapper">
-        {inputElement}
-        {hoverVal && (
+        {input}
+        {hoverValue && (
           <input
             className="date-picker-input date-picker-input-preview"
             readOnly
-            value={formatDateToString(hoverVal)}
+            value={formatDateToString(hoverValue)}
           />
         )}
       </div>
     ) : (
-      inputElement
+      input
     )
   }
 
   const renderInputGroup = () => (
     <div className="date-picker-input-group">
-      {renderSingleInput('start')}
+      {renderInput('start')}
       {range && separator !== false && <div className="date-picker-separator" />}
-      {range && renderSingleInput('end')}
-      {indicator && (
-        <div
-          className="date-picker-indicator"
-          {...(!disabled && {
-            onClick: () => setIsOpen(!isOpen),
-            onKeyDown: (e) => {
-              if (e.key === 'Enter') setIsOpen(!isOpen)
-            },
-            tabIndex: 0,
-          })}
-        />
-      )}
-      {cleaner && (currentStartDate || currentEndDate) && (
-        <div className="date-picker-cleaner" onClick={handleClear} />
-      )}
-    </div>
-  )
-
-  const footerActions = (
-    <div className="date-picker-footer">
-      {todayButton && (
-        <CButton
-          className="me-auto"
-          color={todayButtonColor}
-          disabled={isDateDisabled(
-            new Date(new Date().setHours(0, 0, 0, 0)),
-            minBound ? parseDateStringOrDate(minBound, selectionType) : null,
-            maxBound ? parseDateStringOrDate(maxBound, selectionType) : null,
-            disabledDates
-          )}
-          size={todayButtonSize}
-          variant={todayButtonVariant}
-          onClick={() => {
-            const today = new Date()
-            handleStartDateSelected(today)
-            if (range) handleEndDateSelected(today)
-            setActiveCalendarDate(today)
-          }}
-        >
-          {todayButton}
-        </CButton>
-      )}
-      {cancelButton && (
-        <CButton
-          color={cancelButtonColor}
-          size={cancelButtonSize}
-          variant={cancelButtonVariant}
-          onClick={() => {
-            handleStartDateSelected(snapshotStart)
-            if (range) handleEndDateSelected(snapshotEnd)
-            setIsOpen(false)
-          }}
-        >
-          {cancelButton}
-        </CButton>
-      )}
-      {confirmButton && (
-        <CButton
-          color={confirmButtonColor}
-          size={confirmButtonSize}
-          variant={confirmButtonVariant}
-          onClick={() => setIsOpen(false)}
-        >
-          {confirmButton}
-        </CButton>
-      )}
+      {range && renderInput('end')}
+      {indicator &&
+        (typeof indicator === 'boolean' ? (
+          <div
+            className="date-picker-indicator"
+            {...(!disabled && {
+              onClick: () => setIsOpen(!isOpen),
+              onKeyDown: (e) => {
+                if (e.key === 'Enter') setIsOpen(!isOpen)
+              },
+              tabIndex: 0,
+            })}
+          />
+        ) : (
+          indicator
+        ))}
+      {cleaner &&
+        (currentStartDate || currentEndDate) &&
+        (typeof cleaner === 'boolean' ? (
+          <div className="date-picker-cleaner" onClick={(e) => handleClear(e)} />
+        ) : (
+          typeof cleaner === 'object' && (
+            // dist 以 cloneElement 注入 onClick（Legacy API，禁用）；改以 display: contents 容器承接事件
+            <span style={{ display: 'contents' }} onClick={(e) => handleClear(e)}>
+              {cleaner}
+            </span>
+          )
+        ))}
     </div>
   )
 
@@ -467,8 +437,59 @@ export const CDateRangePicker = ({
         )}
         disabled={disabled}
         dropdownClassNames="date-picker-dropdown"
-        footer={footer || Boolean(timepicker)}
-        footerContent={footerActions}
+        footer={footer || timepicker}
+        footerContent={
+          <div className="date-picker-footer">
+            {todayButton && (
+              <CButton
+                className="me-auto"
+                color={todayButtonColor}
+                disabled={isDateDisabled(
+                  new Date(new Date().setHours(0, 0, 0, 0)),
+                  minBound ? parseDateStringOrDate(minBound, selectionType) : null,
+                  maxBound ? parseDateStringOrDate(maxBound, selectionType) : null,
+                  disabledDates
+                )}
+                size={todayButtonSize}
+                variant={todayButtonVariant}
+                onClick={() => {
+                  const today = new Date()
+                  handleStartDateChange(today)
+                  if (range) handleEndDateChange(today)
+                  setActiveCalendarDate(today)
+                }}
+              >
+                {todayButton}
+              </CButton>
+            )}
+            {cancelButton && (
+              <CButton
+                color={cancelButtonColor}
+                size={cancelButtonSize}
+                variant={cancelButtonVariant}
+                onClick={() => {
+                  handleStartDateChange(snapshotStart)
+                  if (range) handleEndDateChange(snapshotEnd)
+                  setIsOpen(false)
+                }}
+              >
+                {cancelButton}
+              </CButton>
+            )}
+            {confirmButton && (
+              <CButton
+                color={confirmButtonColor}
+                size={confirmButtonSize}
+                variant={confirmButtonVariant}
+                onClick={() => {
+                  setIsOpen(false)
+                }}
+              >
+                {confirmButton}
+              </CButton>
+            )}
+          </div>
+        }
         toggler={toggler ?? renderInputGroup()}
         portal={portal}
         onHide={() => {
@@ -484,8 +505,8 @@ export const CDateRangePicker = ({
           onShow?.()
         }}
         visible={isOpen}
-        ref={ref}
         {...rest}
+        ref={ref}
       >
         <div className="date-picker-body">
           {ranges && (
@@ -495,8 +516,8 @@ export const CDateRangePicker = ({
                   key={index}
                   color={rangesButtonsColor}
                   onClick={() => {
-                    handleStartDateSelected(ranges[key][0])
-                    handleEndDateSelected(ranges[key][1])
+                    handleStartDateChange(ranges[key][0])
+                    handleEndDateChange(ranges[key][1])
                   }}
                   size={rangesButtonsSize}
                   variant={rangesButtonsVariant}
@@ -512,7 +533,7 @@ export const CDateRangePicker = ({
             ariaNavPrevMonthLabel={ariaNavPrevMonthLabel}
             ariaNavPrevYearLabel={ariaNavPrevYearLabel}
             calendarDate={activeCalendarDate}
-            calendars={effectiveCalendars}
+            calendars={isMobile ? 1 : calendars}
             className="date-picker-calendars"
             dayFormat={dayFormat}
             disabledDates={disabledDates}
@@ -524,24 +545,13 @@ export const CDateRangePicker = ({
             monthFormat={monthFormat}
             navigation={navigation}
             navYearFirst={navYearFirst}
-            onCalendarDateChange={setActiveCalendarDate}
-            onDateHover={(d) => {
-              if (previewDateOnHover) {
-                if (selectingEnd) {
-                  setHoverEnd(d)
-                } else {
-                  setHoverStart(d)
-                }
-              }
-            }}
-            onEndDateChange={handleEndDateSelected}
-            onStartDateChange={handleStartDateSelected}
-            onViewChanged={onViewChanged}
+            range={range}
             renderDayCell={renderDayCell}
             renderMonthCell={renderMonthCell}
             renderQuarterCell={renderQuarterCell}
             renderYearCell={renderYearCell}
             selectAdjacementDays={selectAdjacementDays}
+            selectEndDate={selectingEnd}
             selectionType={selectionType}
             showAdjacementDays={showAdjacementDays}
             showWeekNumber={showWeekNumber}
@@ -549,42 +559,71 @@ export const CDateRangePicker = ({
             weekdayFormat={weekdayFormat}
             weekNumbersLabel={weekNumbersLabel}
             yearFormat={yearFormat}
+            onDateHover={(e) => handleHover(e)}
+            onCalendarDateChange={(e) => setActiveCalendarDate(e)}
+            onStartDateChange={(e) => handleStartDateChange(e)}
+            onEndDateChange={(e) => handleEndDateChange(e)}
+            onSelectEndChange={(e) => setSelectingEnd(e)}
+            onViewChanged={onViewChanged}
           />
           {timepicker && (
             <div className="date-picker-timepickers">
-              <CTimePicker
-                container="inline"
-                disabled={disabled}
-                hours={hours}
-                minutes={minutes}
-                seconds={seconds}
-                time={currentStartDate}
-                onTimeChange={(val) => {
-                  if (val) {
-                    const next = currentStartDate ? new Date(currentStartDate) : new Date()
-                    const timeObj = new Date(`1970-01-01 ${val}`)
-                    next.setHours(timeObj.getHours(), timeObj.getMinutes(), timeObj.getSeconds())
-                    handleStartDateSelected(next)
-                  }
-                }}
-              />
-              {range && (
-                <CTimePicker
-                  container="inline"
-                  disabled={disabled}
-                  hours={hours}
-                  minutes={minutes}
-                  seconds={seconds}
-                  time={currentEndDate}
-                  onTimeChange={(val) => {
-                    if (val) {
-                      const next = currentEndDate ? new Date(currentEndDate) : new Date()
-                      const timeObj = new Date(`1970-01-01 ${val}`)
-                      next.setHours(timeObj.getHours(), timeObj.getMinutes(), timeObj.getSeconds())
-                      handleEndDateSelected(next)
+              {(isMobile && range) || (range && calendars === 1) ? (
+                <>
+                  <CTimePicker
+                    container="inline"
+                    disabled={currentStartDate === null}
+                    hours={hours}
+                    locale={locale}
+                    minutes={minutes}
+                    onTimeChange={(_e, _t, date) =>
+                      date && handleStartDateChange(date)
                     }
-                  }}
-                />
+                    seconds={minutes && seconds}
+                    time={currentStartDate && new Date(currentStartDate)}
+                    variant="select"
+                  />
+                  <CTimePicker
+                    container="inline"
+                    disabled={currentEndDate === null}
+                    hours={hours}
+                    locale={locale}
+                    minutes={minutes}
+                    onTimeChange={(_e, _t, date) =>
+                      date && handleEndDateChange(date)
+                    }
+                    seconds={minutes && seconds}
+                    time={currentEndDate && new Date(currentEndDate)}
+                    variant="select"
+                  />
+                </>
+              ) : (
+                Array.from({ length: calendars }).map((_, index) => (
+                  <CTimePicker
+                    key={index}
+                    container="inline"
+                    disabled={
+                      index === 0
+                        ? currentStartDate === null
+                        : currentEndDate === null
+                    }
+                    hours={hours}
+                    locale={locale}
+                    minutes={minutes}
+                    onTimeChange={(_e, _t, date) =>
+                      index === 0
+                        ? date && handleStartDateChange(date)
+                        : date && handleEndDateChange(date)
+                    }
+                    seconds={minutes && seconds}
+                    time={
+                      index === 0
+                        ? currentStartDate && new Date(currentStartDate)
+                        : currentEndDate && new Date(currentEndDate)
+                    }
+                    variant="select"
+                  />
+                ))
               )}
             </div>
           )}
@@ -594,5 +633,61 @@ export const CDateRangePicker = ({
   )
 }
 
+CDateRangePicker.propTypes = {
+  ...CCalendar.propTypes,
+  ...CFormControlWrapper.propTypes,
+  ...CPicker.propTypes,
+  calendars: PropTypes.number,
+  cancelButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  cancelButtonColor: CButton.propTypes?.color,
+  cancelButtonSize: CButton.propTypes?.size,
+  cancelButtonVariant: CButton.propTypes?.variant,
+  className: PropTypes.string,
+  cleaner: PropTypes.bool,
+  closeOnSelect: PropTypes.bool,
+  confirmButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  confirmButtonColor: CButton.propTypes?.color,
+  confirmButtonSize: CButton.propTypes?.size,
+  confirmButtonVariant: CButton.propTypes?.variant,
+  hours: PropTypes.oneOfType([
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  id: PropTypes.oneOfType([PropTypes.string, PropTypes.any]),
+  indicator: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  inputDateFormat: PropTypes.func,
+  inputDateParse: PropTypes.func,
+  inputOnChangeDelay: PropTypes.number,
+  inputReadOnly: PropTypes.bool,
+  minutes: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  name: PropTypes.oneOfType([PropTypes.string, PropTypes.any]),
+  placeholder: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.arrayOf(PropTypes.string.isRequired),
+  ]),
+  previewDateOnHover: PropTypes.bool,
+  range: PropTypes.bool,
+  ranges: PropTypes.object,
+  rangesButtonsColor: CButton.propTypes?.color,
+  rangesButtonsSize: CButton.propTypes?.size,
+  rangesButtonsVariant: CButton.propTypes?.variant,
+  required: PropTypes.bool,
+  seconds: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  separator: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  size: PropTypes.oneOf(['sm', 'lg']),
+  timepicker: PropTypes.bool,
+  todayButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  todayButtonColor: CButton.propTypes?.color,
+  todayButtonSize: CButton.propTypes?.size,
+  todayButtonVariant: CButton.propTypes?.variant,
+}
 
 CDateRangePicker.displayName = 'CDateRangePicker'

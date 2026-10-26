@@ -1,51 +1,64 @@
-import React, { useMemo, useRef, useState, useEffect } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
+import {
+  cilArrowBottom,
+  cilArrowTop,
+  cilFilterX,
+  cilSwapVertical,
+} from '@coreui/icons'
 import { CElementCover } from './ElementCover.jsx'
 import { CFormInput } from './FormInput.jsx'
 import { CFormLabel } from './FormLabel.jsx'
 import { CFormSelect } from './FormSelect.jsx'
+import { CIcon } from './Icon.jsx'
 import { CSmartPagination } from './SmartPagination.jsx'
 import { CSmartTableBody, ignoredProps, isItemInArray } from './SmartTableBody.jsx'
 import { CSmartTableHead } from './SmartTableHead.jsx'
 import { CTable } from './Table.jsx'
+import { CTableDataCell } from './TableDataCell.jsx'
 import { CTableFoot } from './TableFoot.jsx'
-import { CTableHeaderCell } from './TableHeaderCell.jsx'
 import { CTableRow } from './TableRow.jsx'
 
-export const filterItemsByColumns = (items, columnFilter, columnFilterValues, filterableColumns) => {
+const filterColumns = (items, columnFilter, columnFilterState, itemsDataColumns) => {
   if (
     (columnFilter && typeof columnFilter === 'object' && columnFilter.external) ||
-    Object.entries(columnFilterValues || {}).length === 0
+    Object.entries(columnFilterState).length === 0
   ) {
     return items
   }
   let result = [...items]
-  for (const [column, filterValue] of Object.entries(columnFilterValues)) {
-    if (typeof filterValue === 'function') {
-      result = result.filter((item) => filterValue(item[column]))
+  for (const [key, value] of Object.entries(columnFilterState)) {
+    if (typeof value === 'function') {
+      result = result.filter((item) => value(item[key]))
     } else {
-      const str = String(filterValue).toLowerCase()
-      if (str && filterableColumns.includes(column)) {
-        result = result.filter((item) => String(item[column]).toLowerCase().includes(str))
+      const text = String(value).toLowerCase()
+      if (text && itemsDataColumns.includes(key)) {
+        result = result.filter((item) =>
+          String(item[key]).toLowerCase().includes(text)
+        )
       }
     }
   }
   return result
 }
 
-export const filterItemsByTable = (items, tableFilter, filterValue, searchableColumns) => {
-  if (!filterValue || (tableFilter && typeof tableFilter === 'object' && tableFilter.external)) {
+const filterTable = (items, tableFilter, tableFilterState, itemsDataColumns) => {
+  if (
+    !tableFilterState ||
+    (tableFilter && typeof tableFilter === 'object' && tableFilter.external)
+  ) {
     return items
   }
-  const searchStr = filterValue.toLowerCase()
+  const text = tableFilterState.toLowerCase()
   return items.filter((item) =>
-    searchableColumns.some((col) => String(item[col]).toLowerCase().includes(searchStr))
+    itemsDataColumns.some((key) => String(item[key]).toLowerCase().includes(text))
   )
 }
 
-export const getKeysFromItems = (items) =>
-  Object.keys((items && items[0]) || {}).filter((key) => key.charAt(0) !== '_')
+const getKeysFromItems = (items) =>
+  Object.keys(items[0] || {}).filter((key) => key.charAt(0) !== '_')
 
-export const getColumnKeys = (columns, items) => {
+const getColumnKeys = (columns, items) => {
   if (columns) {
     const keys = []
     for (const col of columns) {
@@ -64,13 +77,13 @@ export const getColumnKeys = (columns, items) => {
   return getKeysFromItems(items)
 }
 
-export const getSorter = (col) => {
+const getSorter = (col) => {
   if (col && typeof col === 'object' && col.sorter && typeof col.sorter === 'function') {
     return col.sorter
   }
 }
 
-export const sortItems = (col, items, key, direction) => {
+const sortItems = (col, items, key, direction) => {
   const sorter = getSorter(col)
   const sorted = items.toSorted(
     sorter ||
@@ -85,105 +98,43 @@ export const sortItems = (col, items, key, direction) => {
   return direction === 'desc' ? sorted.toReversed() : sorted
 }
 
-export const multiColumnSort = (columns, columnSorter, items, sortableColumns, sorterState) => {
+const multiColumnSort = (columns, columnSorter, items, itemsDataColumns, sorterState) => {
   if (
     (columnSorter && typeof columnSorter === 'object' && columnSorter.external) ||
-    !sorterState ||
     sorterState.length === 0
   ) {
     return items
   }
   let result = [...items]
   for (const sort of sorterState.toReversed()) {
-    const colName = sort.column
+    const key = sort.column
     const state = sort.state
-    const col = columns && columns.find((c) => typeof c === 'object' && c.key === colName)
-    if (colName && sortableColumns.includes(colName)) {
-      result = sortItems(col, result, colName, state)
+    const col =
+      columns && columns.find((c) => typeof c === 'object' && c.key === key)
+    if (key && itemsDataColumns.includes(key)) {
+      result = sortItems(col, result, key, state)
     }
   }
   return result
 }
 
-export const isSortable = (index, columns, columnSorter, sortableColumns, allColumns) => {
-  const colName = allColumns[index]
-  const isInSortable = sortableColumns.includes(colName)
+const isSortable = (index, columns, columnSorter, itemsDataColumns, columnNames) => {
+  const key = columnNames[index]
+  const inData = itemsDataColumns.includes(key)
   const col = columns ? columns[index] : undefined
   return (
     !!columnSorter &&
-    (!columns || typeof col !== 'object' || (typeof col === 'object' && (col.sorter === undefined || col.sorter))) &&
-    isInSortable
+    (!columns ||
+      typeof col !== 'object' ||
+      (typeof col === 'object' && (col.sorter === undefined || col.sorter))) &&
+    inData
   )
 }
 
-const DefaultSortingIcon = (
-  <svg
-    width={18}
-    height={18}
-    viewBox="0 0 512 512"
-    fill="currentColor"
-    role="img"
-    aria-hidden="true"
-    className="icon"
-  >
-    <path
-      fill="var(--ci-primary-color, currentcolor)"
-      d="M384 433.373V160h-32v274.51l-69.823-69.823-22.626 22.626 107.882 107.883 107.881-107.883-22.626-22.626zM159.432 17.372 51.55 125.255l22.627 22.627L144 78.059V352h32V79.195l68.687 68.687 22.626-22.627z"
-    />
-  </svg>
-)
-
-const DefaultSortingIconAscending = (
-  <svg
-    width={18}
-    height={18}
-    viewBox="0 0 512 512"
-    fill="currentColor"
-    role="img"
-    aria-hidden="true"
-    className="icon"
-  >
-    <path
-      fill="var(--ci-primary-color, currentcolor)"
-      d="M390.624 150.625 256 16 121.376 150.625l22.628 22.627 95.997-95.998v417.982h32V77.257l95.995 95.995z"
-    />
-  </svg>
-)
-
-const DefaultSortingIconDescending = (
-  <svg
-    width={18}
-    height={18}
-    viewBox="0 0 512 512"
-    fill="currentColor"
-    role="img"
-    aria-hidden="true"
-    className="icon"
-  >
-    <path
-      fill="var(--ci-primary-color, currentcolor)"
-      d="m367.997 338.75-95.998 95.997V17.503h-32v417.242l-95.996-95.995-22.627 22.627L256 496l134.624-134.623z"
-    />
-  </svg>
-)
-
-const DefaultCleanerIcon = (
-  <svg
-    width={18}
-    height={18}
-    viewBox="0 0 512 512"
-    fill="currentColor"
-    role="img"
-    aria-hidden="true"
-    className="icon"
-  >
-    <path
-      fill="var(--ci-primary-color, currentcolor)"
-      d="M384 433.373V160h-32v274.51l-69.823-69.823-22.626 22.626 107.882 107.883 107.881-107.883-22.626-22.626zM159.432 17.372 51.55 125.255l22.627 22.627L144 78.059V352h32V79.195l68.687 68.687 22.626-22.627z"
-    />
-  </svg>
-)
-
+/**
+ * CSmartTable component.
+ * Source: vanilla/react_dist/components/CSmartTable.DiwgrJmU.js
+ */
 export const CSmartTable = ({
   activePage = 1,
   cleaner,
@@ -216,13 +167,13 @@ export const CSmartTable = ({
   pagination,
   paginationProps,
   scopedColumns,
+  selected,
   selectable,
   selectAll = true,
-  selected = [],
   sorterValue,
-  sortingIcon = DefaultSortingIcon,
-  sortingIconAscending = DefaultSortingIconAscending,
-  sortingIconDescending = DefaultSortingIconDescending,
+  sortingIcon = <CIcon width={18} icon={cilSwapVertical} key="csv" />,
+  sortingIconAscending = <CIcon width={18} icon={cilArrowTop} key="cat" />,
+  sortingIconDescending = <CIcon width={18} icon={cilArrowBottom} key="cab" />,
   tableBodyProps,
   tableFootProps,
   tableFilter,
@@ -235,27 +186,27 @@ export const CSmartTable = ({
   ...rest
 }) => {
   const isMounted = useRef(false)
-  const [activePageVal, setActivePageVal] = useState(activePage)
-  const [tableItems, setTableItems] = useState([])
-  const [perPage, setPerPage] = useState(itemsPerPage)
+  const [activePageState, setActivePageState] = useState(activePage)
+  const [itemsState, setItemsState] = useState([])
+  const [perPageState, setPerPageState] = useState(itemsPerPage)
   const [selectedItems, setSelectedItems] = useState([])
-  const [colFilterVal, setColFilterVal] = useState({})
+  const [columnFilterState, setColumnFilterState] = useState({})
   const [selectedAllState, setSelectedAllState] = useState()
-  const [sorter, setSorter] = useState([])
-  const [tblFilterVal, setTblFilterVal] = useState(tableFilterValue ?? '')
+  const [sorterState, setSorterState] = useState([])
+  const [tableFilterState, setTableFilterState] = useState(tableFilterValue ?? '')
 
-  const totalItemsCount = useMemo(
+  const totalItems = useMemo(
     () => itemsNumber ?? items.length,
     [itemsNumber, items.length]
   )
 
   useEffect(() => {
-    setActivePageVal(activePage)
+    setActivePageState(activePage)
   }, [activePage])
 
   useEffect(() => {
-    if (items.length < perPage * activePageVal - perPage) {
-      setActivePageVal(1)
+    if (items.length < perPageState * activePageState - perPageState) {
+      setActivePageState(1)
     }
     const preSelected = []
     for (const item of items) {
@@ -266,10 +217,10 @@ export const CSmartTable = ({
       }
     }
     if (preSelected.length > 0) {
-      setSelectedItems((prev) => [...prev, ...preSelected])
+      setSelectedItems([...selectedItems, ...preSelected])
     }
     if (Array.isArray(items)) {
-      setTableItems([...items])
+      setItemsState([...items])
     }
   }, [JSON.stringify(items)])
 
@@ -281,58 +232,56 @@ export const CSmartTable = ({
 
   useEffect(() => {
     if (columnFilterValue) {
-      setColFilterVal(columnFilterValue)
+      setColumnFilterState(columnFilterValue)
     }
   }, [JSON.stringify(columnFilterValue)])
 
   useEffect(() => {
     if (sorterValue) {
-      setSorter(Array.isArray(sorterValue) ? sorterValue : [sorterValue])
+      setSorterState(Array.isArray(sorterValue) ? sorterValue : [sorterValue])
     }
   }, [JSON.stringify(sorterValue)])
 
-  useEffect(() => {
-    setPerPage(itemsPerPage)
-  }, [itemsPerPage])
+  useEffect(() => setPerPageState(itemsPerPage), [itemsPerPage])
 
   useEffect(() => {
     if (isMounted.current && onActivePageChange) {
-      onActivePageChange(activePageVal)
+      onActivePageChange(activePageState)
     }
-  }, [activePageVal])
+  }, [activePageState])
 
   useEffect(() => {
     if (isMounted.current && onItemsPerPageChange) {
-      onItemsPerPageChange(perPage)
+      onItemsPerPageChange(perPageState)
     }
-    if (itemsPerPage !== perPage) {
-      setActivePageVal(1)
+    if (itemsPerPage !== perPageState) {
+      setActivePageState(1)
     }
-  }, [perPage])
+  }, [perPageState])
 
   useEffect(() => {
     const isMultiple = typeof columnSorter === 'object' && columnSorter.multiple
-    if (isMounted.current && sorter && onSorterChange) {
-      onSorterChange(isMultiple ? sorter : sorter[0])
+    if (isMounted.current && sorterState && onSorterChange) {
+      onSorterChange(isMultiple ? sorterState : sorterState[0])
     }
-  }, [sorter])
+  }, [sorterState])
 
   useEffect(() => {
     if (isMounted.current && onColumnFilterChange) {
-      onColumnFilterChange(colFilterVal)
+      onColumnFilterChange(columnFilterState)
     }
-  }, [colFilterVal])
+  }, [columnFilterState])
 
   useEffect(() => {
     if (isMounted.current && onTableFilterChange) {
-      onTableFilterChange(tblFilterVal)
+      onTableFilterChange(tableFilterState)
     }
-  }, [tblFilterVal])
+  }, [tableFilterState])
 
   useEffect(() => {
     if (selectable) {
-      onSelectedItemsChange?.(selectedItems)
-      if (selectedItems.length === totalItemsCount) {
+      if (onSelectedItemsChange) onSelectedItemsChange(selectedItems)
+      if (selectedItems.length === totalItems) {
         setSelectedAllState(true)
         return
       }
@@ -340,42 +289,47 @@ export const CSmartTable = ({
         setSelectedAllState(false)
         return
       }
-      if (selectedItems.length > 0 && selectedItems.length !== totalItemsCount) {
+      if (selectedItems.length > 0 && selectedItems.length !== totalItems) {
         setSelectedAllState('indeterminate')
       }
     }
-  }, [JSON.stringify(selectedItems), totalItemsCount])
+  }, [JSON.stringify(selectedItems), totalItems])
 
-  const allColumns = useMemo(
-    () => getColumnKeys(columns, tableItems),
-    [columns, tableItems]
+  const columnNames = useMemo(
+    () => getColumnKeys(columns, itemsState),
+    [columns, itemsState]
   )
 
-  const visibleColumns = useMemo(
-    () => allColumns.filter((col) => getKeysFromItems(tableItems).includes(col)),
-    [allColumns, tableItems]
+  const itemsDataColumns = useMemo(
+    () => columnNames.filter((name) => getKeysFromItems(itemsState).includes(name)),
+    [columnNames, itemsState]
   )
 
-  const colFiltered = useMemo(
-    () => filterItemsByColumns(tableItems, columnFilter, colFilterVal, visibleColumns),
-    [colFilterVal, tableItems, columnFilter, visibleColumns]
+  const columnFiltered = useMemo(
+    () => filterColumns(itemsState, columnFilter, columnFilterState, itemsDataColumns),
+    [columnFilterState, itemsState]
   )
 
-  const tblFiltered = useMemo(
-    () => filterItemsByTable(colFiltered, tableFilter, tblFilterVal, visibleColumns),
-    [tblFilterVal, colFiltered, tableFilter, visibleColumns]
+  const tableFiltered = useMemo(
+    () => filterTable(columnFiltered, tableFilter, tableFilterState, itemsDataColumns),
+    [tableFilterState, tableFilterValue, columnFiltered]
   )
 
   const sorted = useMemo(
-    () => multiColumnSort(columns, columnSorter, tblFiltered, visibleColumns, sorter),
-    [columns, columnSorter, sorter, tblFiltered, visibleColumns]
+    () => multiColumnSort(columns, columnSorter, tableFiltered, itemsDataColumns, sorterState),
+    [columnSorter, sorterState, tableFiltered]
   )
 
-  const totalPages = perPage ? Math.ceil(sorted.length / perPage) : 1
-  const firstItemIndex = activePageVal ? (activePageVal - 1) * perPage : 0
+  const numberOfPages = perPageState ? Math.ceil(sorted.length / perPageState) : 1
+  const firstItemOnActivePageIndex = activePageState
+    ? (activePageState - 1) * perPageState
+    : 0
   const currentItems =
-    activePageVal && pagination
-      ? sorted.slice(firstItemIndex, firstItemIndex + perPage)
+    activePageState && pagination
+      ? sorted.slice(
+          firstItemOnActivePageIndex,
+          firstItemOnActivePageIndex + perPageState
+        )
       : sorted
 
   useEffect(() => {
@@ -384,74 +338,80 @@ export const CSmartTable = ({
     }
   }, [JSON.stringify(sorted)])
 
-  const handleCleaner = () => {
-    setTblFilterVal('')
-    setColFilterVal({})
-    setSorter([])
+  const clean = () => {
+    setTableFilterState('')
+    setColumnFilterState({})
+    setSorterState([])
   }
 
-  const handleColFilterChange = (col, val, eventType) => {
+  const handleColumnFilterChange = (key, value, eventType) => {
     const isLazy =
       columnFilter && typeof columnFilter === 'object' && columnFilter.lazy === true
-    if ((isLazy && eventType === 'input') || (!isLazy && eventType === 'change')) return
-    setActivePageVal(1)
-    setColFilterVal((prev) => {
+    if ((isLazy && eventType === 'input') || (!isLazy && eventType === 'change')) {
+      return
+    }
+    setActivePageState(1)
+    setColumnFilterState((prev) => {
       const next = { ...prev }
-      if (val === '') {
-        delete next[col]
+      if (value === '') {
+        delete next[key]
       } else {
-        next[col] = val
+        next[key] = value
       }
       return next
     })
   }
 
-  const handleItemsPerPageChange = (e) => {
+  const handleItemsPerPageChange = (event) => {
     if (
       typeof itemsPerPageSelect !== 'object' ||
       (typeof itemsPerPageSelect === 'object' && !itemsPerPageSelect.external)
     ) {
-      setPerPage(Number(e.target.value))
+      setPerPageState(Number(event.target.value))
     }
   }
 
   const handleRowChecked = (item, checked) => {
-    onRowChecked?.(item, checked)
+    if (onRowChecked) onRowChecked(item, checked)
     if (checked && !isItemInArray(selectedItems, item, ignoredProps)) {
       setSelectedItems((prev) => [...prev, item])
       return
     }
-    setSelectedItems((prev) => prev.filter((sel) => !isItemInArray([sel], item, ignoredProps)))
+    setSelectedItems((prev) =>
+      prev.filter((target) => !isItemInArray([target], item, ignoredProps))
+    )
   }
 
   const handleSelectAll = () => {
-    onSelectAll?.()
+    if (onSelectAll) onSelectAll()
     if (selectedAllState === true) {
-      setSelectedItems(tableItems.filter((i) => i._selectable === false))
+      setSelectedItems(itemsState.filter((item) => item._selectable === false))
       return
     }
     if (selectAll && typeof selectAll === 'object' && selectAll.external) return
-    const selectableItems = tableItems.filter(
-      (i) => i._selectable !== false || i._selected === true
+    const selectableItems = itemsState.filter(
+      (item) => item._selectable !== false || item._selected === true
     )
     if (selectableItems.length === selectedItems.length) {
       setSelectedItems(
-        tableItems.filter((i) => i._selectable === false && i._selected === true)
+        itemsState.filter((item) => item._selectable === false && item._selected === true)
       )
       return
     }
-    const cloned = selectableItems.map((i) => ({ ...i }))
+    const cloned = selectableItems.map((item) => ({ ...item }))
     setSelectedItems(
-      cloned.map((i) => {
-        for (const prop of ignoredProps) delete i[prop]
-        return i
+      cloned.map((item) => {
+        for (const prop of ignoredProps) delete item[prop]
+        return item
       })
     )
   }
 
-  const handleSort = (column, index, direction) => {
-    if (!isSortable(index, columns, columnSorter, visibleColumns, allColumns)) return
-    const current = sorter.find((s) => s.column === column)
+  const handleSort = (key, index, direction) => {
+    if (!isSortable(index, columns, columnSorter, itemsDataColumns, columnNames)) {
+      return
+    }
+    const current = sorterState.find((sort) => sort.column === key)
     const isMultiple = typeof columnSorter === 'object' && columnSorter.multiple
     if (current) {
       if (current.state === direction) return
@@ -461,26 +421,34 @@ export const CSmartTable = ({
         current.state === 'desc' &&
         direction !== 'asc'
       ) {
-        setSorter(isMultiple ? sorter.filter((s) => s.column !== column) : [])
+        setSorterState(
+          isMultiple ? sorterState.filter((sort) => sort.column !== key) : []
+        )
       } else {
-        const updated = {
-          column,
+        const next = {
+          column: key,
           state: direction || (current.state === 'asc' ? 'desc' : 'asc'),
         }
-        setSorter(isMultiple ? sorter.map((s) => (s.column === column ? updated : s)) : [updated])
+        setSorterState(
+          isMultiple
+            ? sorterState.map((sort) => (sort.column === key ? next : sort))
+            : [next]
+        )
       }
     } else {
-      const newSort = { column, state: direction || 'asc' }
-      setSorter(isMultiple ? [...sorter, newSort] : [newSort])
+      const next = { column: key, state: direction || 'asc' }
+      setSorterState(isMultiple ? [...sorterState, next] : [next])
     }
   }
 
-  const handleTableFilterChange = (val, eventType) => {
+  const handleTableFilterChange = (value, eventType) => {
     const isLazy =
       tableFilter && typeof tableFilter === 'object' && tableFilter.lazy === true
-    if ((isLazy && eventType === 'input') || (!isLazy && eventType === 'change')) return
-    setActivePageVal(1)
-    setTblFilterVal(val)
+    if ((isLazy && eventType === 'input') || (!isLazy && eventType === 'change')) {
+      return
+    }
+    setActivePageState(1)
+    setTableFilterState(value)
   }
 
   useEffect(() => {
@@ -502,10 +470,14 @@ export const CSmartTable = ({
                       </CFormLabel>
                       <div className="col-sm-auto">
                         <CFormInput
-                          onInput={(e) => handleTableFilterChange(e.target.value, 'input')}
-                          onChange={(e) => handleTableFilterChange(e.target.value, 'change')}
+                          onInput={(e) => {
+                            handleTableFilterChange(e.target.value, 'input')
+                          }}
+                          onChange={(e) => {
+                            handleTableFilterChange(e.target.value, 'change')
+                          }}
                           placeholder={tableFilterPlaceholder}
-                          value={tblFilterVal || ''}
+                          value={tableFilterState || ''}
                         />
                       </div>
                     </div>
@@ -517,19 +489,19 @@ export const CSmartTable = ({
                       type="button"
                       className="btn btn-transparent"
                       {...(!(
-                        tblFilterVal ||
-                        sorter.length > 0 ||
-                        Object.values(colFilterVal).join('')
+                        tableFilterState ||
+                        sorterState.length > 0 ||
+                        Object.values(columnFilterState).join('')
                       ) && {
                         disabled: true,
                         tabIndex: -1,
                       })}
-                      onClick={handleCleaner}
+                      onClick={() => clean()}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleCleaner()
+                        if (e.key === 'Enter') clean()
                       }}
                     >
-                      {DefaultCleanerIcon}
+                      <CIcon width={18} icon={cilFilterX} />
                     </button>
                   )}
                 </div>
@@ -537,134 +509,203 @@ export const CSmartTable = ({
             )}
           </div>
         )}
-
-        <div className="position-relative">
-          <CTable {...tableProps}>
-            {header && (
-              <CSmartTableHead
-                {...tableHeadProps}
-                columnFilter={columnFilter}
-                columnFilterState={colFilterVal}
-                columns={columns ?? allColumns}
-                columnSorter={columnSorter}
-                items={tableItems}
-                selectable={selectable}
-                selectAll={selectAll}
-                selectedAll={selectedAllState}
-                sorterState={sorter}
-                sortingIcon={sortingIcon}
-                sortingIconAscending={sortingIconAscending}
-                sortingIconDescending={sortingIconDescending}
-                handleFilterOnChange={(col, val) => handleColFilterChange(col, val, 'change')}
-                handleFilterOnInput={(col, val) => handleColFilterChange(col, val, 'input')}
-                handleOnCustomFilterChange={(col, val) => handleColFilterChange(col, val)}
-                handleSelectAllChecked={handleSelectAll}
-                handleSort={(col, idx, dir) => handleSort(col, idx, dir)}
-              />
-            )}
-            <CSmartTableBody
-              clickableRows={clickableRows}
-              columnNames={allColumns}
-              columns={columns ?? allColumns}
-              currentItems={currentItems}
-              firstItemOnActivePageIndex={firstItemIndex}
-              noItemsLabel={noItemsLabel}
-              onRowClick={(item, idx, colName, e) =>
-                clickableRows && onRowClick?.(item, idx, colName, e)
-              }
-              onRowChecked={handleRowChecked}
-              scopedColumns={scopedColumns}
+      </div>
+      <div className="position-relative">
+        <CTable {...tableProps}>
+          {header && (
+            <CSmartTableHead
+              {...tableHeadProps}
+              columnFilter={columnFilter}
+              columnFilterState={columnFilterState}
+              columns={columns ?? columnNames}
+              columnSorter={columnSorter}
+              items={itemsState}
               selectable={selectable}
-              selected={selectedItems}
-              {...tableBodyProps}
+              selectAll={selectAll}
+              selectedAll={selectedAllState}
+              sorterState={sorterState}
+              sortingIcon={sortingIcon}
+              sortingIconAscending={sortingIconAscending}
+              sortingIconDescending={sortingIconDescending}
+              handleFilterOnChange={(key, value) =>
+                handleColumnFilterChange(key, value, 'change')
+              }
+              handleFilterOnInput={(key, value) =>
+                handleColumnFilterChange(key, value, 'input')
+              }
+              handleOnCustomFilterChange={(key, value) =>
+                handleColumnFilterChange(key, value)
+              }
+              handleSelectAllChecked={() => handleSelectAll()}
+              handleSort={(key, index, direction) =>
+                handleSort(key, index, direction)
+              }
             />
-            {typeof footer === 'boolean' && footer && (
-              <CSmartTableHead
-                as={CTableFoot}
-                {...tableFootProps}
-                columnFilter={false}
-                columnSorter={false}
-                columns={columns ?? allColumns}
-                items={tableItems}
-                handleSelectAllChecked={handleSelectAll}
-                selectable={selectable}
-                selectAll={selectAll}
-                selectedAll={selectedAllState}
-                showGroups={false}
-              />
-            )}
-            {Array.isArray(footer) && (
-              <CTableFoot {...tableFootProps}>
-                <CTableRow>
-                  {footer.map((fItem, fIdx) => (
-                    <CTableHeaderCell
-                      {...(typeof fItem === 'object' && fItem._props && { ...fItem._props })}
-                      key={fIdx}
-                    >
-                      {typeof fItem === 'object' ? fItem.label : fItem}
-                    </CTableHeaderCell>
-                  ))}
-                </CTableRow>
-              </CTableFoot>
-            )}
-          </CTable>
-          {loading && (
-            <CElementCover
-              boundaries={[
-                { sides: ['top'], query: 'tbody' },
-                { sides: ['bottom'], query: 'tbody' },
-              ]}
-            >
-              {elementCover}
-            </CElementCover>
           )}
-        </div>
-
-        {pagination && (
-          <div className="row">
-            <div className="col">
-              {((pagination && totalPages > 1) || (paginationProps && paginationProps.pages > 1)) && (
-                <CSmartPagination
-                  activePage={activePageVal}
-                  onActivePageChange={(page) => {
-                    if (pagination && typeof pagination === 'object' && pagination.external) {
-                      onActivePageChange?.(page)
-                    } else {
-                      setActivePageVal(page)
-                    }
-                  }}
-                  pages={totalPages}
-                  {...paginationProps}
-                />
-              )}
-            </div>
-            <div className="col-auto ms-auto">
-              {itemsPerPageSelect && (
-                <div className="row">
-                  <CFormLabel className="col-auto col-form-label">
-                    {itemsPerPageLabel}
-                  </CFormLabel>
-                  <div className="col-auto">
-                    <CFormSelect defaultValue={perPage} onChange={handleItemsPerPageChange}>
-                      {itemsPerPageOptions &&
-                        itemsPerPageOptions.map((opt, oIdx) => (
-                          <option value={opt} key={oIdx}>
-                            {opt}
-                          </option>
-                        ))}
-                    </CFormSelect>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
+          <CSmartTableBody
+            clickableRows={clickableRows}
+            columnNames={columnNames}
+            columns={columns ?? columnNames}
+            currentItems={currentItems}
+            firstItemOnActivePageIndex={firstItemOnActivePageIndex}
+            noItemsLabel={noItemsLabel}
+            onRowClick={(item, index, columnName, event) =>
+              clickableRows &&
+              onRowClick &&
+              onRowClick(item, index, columnName, event)
+            }
+            onRowChecked={(item, checked) => handleRowChecked(item, checked)}
+            scopedColumns={scopedColumns}
+            selectable={selectable}
+            selected={selectedItems}
+            {...tableBodyProps}
+          />
+          {typeof footer === 'boolean' && footer && (
+            <CSmartTableHead
+              as={CTableFoot}
+              {...tableFootProps}
+              columnFilter={false}
+              columnSorter={false}
+              columns={columns ?? columnNames}
+              items={itemsState}
+              handleSelectAllChecked={() => handleSelectAll()}
+              selectable={selectable}
+              selectAll={selectAll}
+              selectedAll={selectedAllState}
+              showGroups={false}
+            />
+          )}
+          {Array.isArray(footer) && (
+            <CTableFoot {...tableFootProps}>
+              <CTableRow>
+                {footer.map((item, index) => (
+                  <CTableDataCell
+                    {...(typeof item === 'object' && item._props && { ...item._props })}
+                    key={index}
+                  >
+                    {typeof item === 'object' ? item.label : item}
+                  </CTableDataCell>
+                ))}
+              </CTableRow>
+            </CTableFoot>
+          )}
+        </CTable>
+        {loading && (
+          <CElementCover
+            boundaries={[
+              { sides: ['top'], query: 'tbody' },
+              { sides: ['bottom'], query: 'tbody' },
+            ]}
+          >
+            {elementCover}
+          </CElementCover>
         )}
       </div>
+      {pagination && (
+        <div className="row">
+          <div className="col">
+            {((pagination && numberOfPages > 1) ||
+              (paginationProps && paginationProps.pages > 1)) && (
+              <CSmartPagination
+                activePage={activePageState}
+                onActivePageChange={(page) => {
+                  if (pagination && typeof pagination === 'object' && pagination.external) {
+                    if (onActivePageChange) onActivePageChange(page)
+                  } else {
+                    setActivePageState(page)
+                  }
+                }}
+                pages={numberOfPages}
+                {...paginationProps}
+              />
+            )}
+          </div>
+          <div className="col-auto ms-auto">
+            {itemsPerPageSelect && (
+              <div className="row">
+                <CFormLabel className="col-auto col-form-label">
+                  {itemsPerPageLabel}
+                </CFormLabel>
+                <div className="col-auto">
+                  <CFormSelect
+                    defaultValue={perPageState}
+                    onChange={(e) => handleItemsPerPageChange(e)}
+                  >
+                    {itemsPerPageOptions &&
+                      itemsPerPageOptions.map((option, index) => (
+                        <option value={option} key={index}>
+                          {option}
+                        </option>
+                      ))}
+                  </CFormSelect>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </>
   )
 }
 
+CSmartTable.propTypes = {
+  activePage: PropTypes.number,
+  cleaner: PropTypes.bool,
+  clickableRows: PropTypes.bool,
+  columnFilter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  columnFilterValue: PropTypes.object,
+  columns: PropTypes.array,
+  columnSorter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  elementCover: PropTypes.node,
+  footer: PropTypes.oneOfType([PropTypes.bool, PropTypes.array]),
+  header: PropTypes.bool,
+  items: PropTypes.array,
+  itemsNumber: PropTypes.number,
+  itemsPerPage: PropTypes.number,
+  itemsPerPageLabel: PropTypes.string,
+  itemsPerPageOptions: PropTypes.array,
+  itemsPerPageSelect: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  loading: PropTypes.bool,
+  noItemsLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  onActivePageChange: PropTypes.func,
+  onColumnFilterChange: PropTypes.func,
+  onFilteredItemsChange: PropTypes.func,
+  onItemsPerPageChange: PropTypes.func,
+  onRowChecked: PropTypes.func,
+  onRowClick: PropTypes.func,
+  onSelectAll: PropTypes.func,
+  onSelectedItemsChange: PropTypes.func,
+  onSorterChange: PropTypes.func,
+  onTableFilterChange: PropTypes.func,
+  pagination: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  paginationProps: PropTypes.any,
+  scopedColumns: PropTypes.object,
+  selectable: PropTypes.bool,
+  selectAll: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  selected: PropTypes.array,
+  sorterValue: PropTypes.oneOfType([
+    PropTypes.shape({
+      column: PropTypes.string.isRequired,
+      state: PropTypes.oneOf(['asc', 'desc', 0]).isRequired,
+    }),
+    PropTypes.arrayOf(
+      PropTypes.shape({
+        column: PropTypes.string.isRequired,
+        state: PropTypes.oneOf(['asc', 'desc', 0]).isRequired,
+      }).isRequired
+    ),
+  ]),
+  sortingIcon: PropTypes.node,
+  sortingIconAscending: PropTypes.node,
+  sortingIconDescending: PropTypes.node,
+  tableBodyProps: PropTypes.object,
+  tableFootProps: PropTypes.object,
+  tableFilter: PropTypes.oneOfType([PropTypes.bool, PropTypes.object]),
+  tableFilterLabel: PropTypes.string,
+  tableFilterPlaceholder: PropTypes.string,
+  tableFilterValue: PropTypes.string,
+  tableHeadProps: PropTypes.object,
+  tableProps: PropTypes.object,
+}
 
 CSmartTable.displayName = 'CSmartTable'
-
-export default CSmartTable

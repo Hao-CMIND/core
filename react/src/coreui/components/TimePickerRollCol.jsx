@@ -1,8 +1,24 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { getNextActiveElement } from '../utils/getNextActiveElement.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
+
+// dist 內部 hook：以 IntersectionObserver 判斷元素是否位於可視範圍
+const useIsIntersecting = (elementRef) => {
+  const [isIntersecting, setIsIntersecting] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsIntersecting(entry.isIntersecting)
+    )
+    if (elementRef.current) observer.observe(elementRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  return isIntersecting
+}
 
 /**
  * CTimePickerRollCol component.
@@ -12,7 +28,7 @@ export const CTimePickerRollCol = ({
   ariaLabel,
   columnIndex,
   columnRefs,
-  elements = [],
+  elements,
   onClick,
   selected,
   ref,
@@ -20,6 +36,7 @@ export const CTimePickerRollCol = ({
   const colRef = useRef(null)
   const isInitial = useRef(true)
   const forkedRef = useForkedRef(ref, colRef)
+  const isVisible = useIsIntersecting(colRef)
 
   const scrollToSelected = useCallback((behavior) => {
     const selectedEl = colRef.current?.querySelector('.selected')
@@ -29,12 +46,14 @@ export const CTimePickerRollCol = ({
   }, [])
 
   useEffect(() => {
-    scrollToSelected(isInitial.current ? 'instant' : 'smooth')
-    isInitial.current = false
-  }, [selected, scrollToSelected])
+    if (isVisible) {
+      scrollToSelected(isInitial.current ? 'instant' : 'smooth')
+      isInitial.current = false
+    }
+  }, [isVisible, selected])
 
   const focusNextCol = useCallback(() => {
-    if (columnRefs?.length && columnIndex < columnRefs.length - 1) {
+    if (columnRefs?.length !== 0 && columnIndex < columnRefs.length - 1) {
       columnRefs[columnIndex + 1]
         ?.querySelector('.time-picker-roll-cell[tabindex="0"]')
         ?.focus()
@@ -42,7 +61,7 @@ export const CTimePickerRollCol = ({
   }, [columnIndex, columnRefs])
 
   const focusPrevCol = useCallback(() => {
-    if (columnRefs?.length && columnIndex > 0) {
+    if (columnRefs?.length !== 0 && columnIndex > 0) {
       columnRefs[columnIndex - 1]
         ?.querySelector('.time-picker-roll-cell[tabindex="0"]')
         ?.focus()
@@ -70,7 +89,7 @@ export const CTimePickerRollCol = ({
           event.target,
           event.key === 'ArrowDown',
           true
-        )?.focus()
+        ).focus()
         return
       }
       if (colRef.current && (event.key === 'Home' || event.key === 'End')) {
@@ -78,7 +97,7 @@ export const CTimePickerRollCol = ({
         const cells = [
           ...colRef.current.querySelectorAll('.time-picker-roll-cell'),
         ]
-        cells[event.key === 'Home' ? 0 : cells.length - 1]?.focus()
+        cells[event.key === 'Home' ? 0 : cells.length - 1].focus()
         return
       }
       if (
@@ -133,6 +152,12 @@ export const CTimePickerRollCol = ({
       })}
     </div>
   )
+}
+
+CTimePickerRollCol.propTypes = {
+  elements: PropTypes.array.isRequired,
+  onClick: PropTypes.func,
+  selected: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
 }
 
 CTimePickerRollCol.displayName = 'CTimePickerRollCol'

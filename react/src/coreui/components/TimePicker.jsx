@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { useDebouncedCallback } from '../hooks/useDebouncedCallback.js'
 import { CButton } from './Button.jsx'
@@ -6,7 +7,7 @@ import { CFormControlWrapper } from './FormControlWrapper.jsx'
 import { CPicker } from './Picker.jsx'
 import { CTimePickerRollCol } from './TimePickerRollCol.jsx'
 
-export const to24Hours = (meridiem, hour12) =>
+const to24Hours = (meridiem, hour12) =>
   meridiem === 'am' && hour12 === 12
     ? 0
     : meridiem === 'am'
@@ -15,16 +16,12 @@ export const to24Hours = (meridiem, hour12) =>
         ? 12
         : hour12 + 12
 
-export const to12Hours = (hour24) => hour24 % 12 || 12
+const to12Hours = (hour24) => hour24 % 12 || 12
 
-export const parseTime = (val) => {
-  if (!val) return null
-  if (val instanceof Date) return val
-  const d = new Date(`1970-01-01 ${val}`)
-  return Number.isNaN(d.getTime()) ? null : d
-}
+const parseTime = (val) =>
+  val ? (val instanceof Date ? val : new Date(`1970-01-01 ${val}`)) : null
 
-export const getMeridiem = (date, locale) => {
+const getMeridiem = (date, locale) => {
   const str = date.toLocaleTimeString(locale)
   return str.includes('AM')
     ? 'am'
@@ -65,7 +62,7 @@ const formatTimeItems = (items, locale, type, hour12) => {
   })
 }
 
-export const getTimeLists = (
+const getTimeLists = (
   locale,
   ampm = 'auto',
   customHours = [],
@@ -166,7 +163,7 @@ export const CTimePicker = ({
   tooltipFeedback,
   valid,
   variant = 'roll',
-  visible = false,
+  visible,
   ref,
   ...rest
 }) => {
@@ -200,12 +197,11 @@ export const CTimePicker = ({
   }, [valid, invalid])
 
   useEffect(() => {
-    const config = getTimeLists(locale, ampm, hours, minutes, seconds)
-    setTimeConfig(config)
+    setTimeConfig(getTimeLists(locale, ampm, hours, minutes, seconds))
     if (inputRef.current) {
       inputRef.current.value = currentTime
         ? currentTime.toLocaleTimeString(locale, {
-            hour12: config && config.hour12,
+            hour12: timeConfig && timeConfig.hour12,
             hour: 'numeric',
             ...(minutes && { minute: 'numeric' }),
             ...(seconds && { second: 'numeric' }),
@@ -215,7 +211,7 @@ export const CTimePicker = ({
     if (currentTime) {
       setCurrentMeridiem(getMeridiem(new Date(currentTime), locale))
     }
-  }, [currentTime, locale, ampm, hours, minutes, seconds])
+  }, [currentTime])
 
   useEffect(() => {
     if (inputRef.current && inputRef.current.form) {
@@ -267,7 +263,7 @@ export const CTimePicker = ({
   }, inputOnChangeDelay)
 
   const handleTimePartSelect = (type, val) => {
-    const base = currentTime ? new Date(currentTime) : new Date(1970, 0, 1)
+    const base = currentTime || new Date(1970, 0, 1)
 
     if (type === 'meridiem') {
       const h = base.getHours()
@@ -282,25 +278,20 @@ export const CTimePicker = ({
     }
     if (type === 'hours') {
       if (timeConfig.hour12) {
-        base.setHours(to24Hours(currentMeridiem ?? 'am', Number.parseInt(val, 10)))
+        base.setHours(to24Hours(currentMeridiem ?? 'am', Number.parseInt(val)))
       } else {
-        base.setHours(Number.parseInt(val, 10))
+        base.setHours(Number.parseInt(val))
       }
     }
     if (type === 'minutes') {
-      base.setMinutes(Number.parseInt(val, 10))
+      base.setMinutes(Number.parseInt(val))
     }
     if (type === 'seconds') {
-      base.setSeconds(Number.parseInt(val, 10))
+      base.setSeconds(Number.parseInt(val))
     }
 
-    const nextDate = new Date(base)
-    setCurrentTime(nextDate)
-    onTimeChange?.(
-      nextDate.toTimeString(),
-      nextDate.toLocaleTimeString(),
-      nextDate
-    )
+    setCurrentTime(new Date(base))
+    onTimeChange?.(base.toTimeString(), base.toLocaleTimeString(), base)
   }
 
   const renderInputGroup = () => (
@@ -317,32 +308,44 @@ export const CTimePicker = ({
         required={required}
         ref={inputRef}
       />
-      {indicator && (
-        <div
-          className="time-picker-indicator"
-          {...(!disabled && {
-            onClick: () => setIsOpen(!isOpen),
-            onKeyDown: (e) => {
-              if (e.key === 'Enter') setIsOpen(!isOpen)
-            },
-            tabIndex: 0,
-          })}
-        />
-      )}
-      {cleaner && currentTime && (
-        <div className="time-picker-cleaner" onClick={handleClear} />
-      )}
+      {indicator &&
+        (typeof indicator === 'boolean' ? (
+          <div
+            className="time-picker-indicator"
+            {...(!disabled && {
+              onClick: () => setIsOpen(!isOpen),
+              onKeyDown: (e) => {
+                if (e.key === 'Enter') setIsOpen(!isOpen)
+              },
+              tabIndex: 0,
+            })}
+          />
+        ) : (
+          indicator
+        ))}
+      {cleaner &&
+        currentTime &&
+        (typeof cleaner === 'boolean' ? (
+          <div className="time-picker-cleaner" onClick={(e) => handleClear(e)} />
+        ) : (
+          typeof cleaner === 'object' && (
+            // dist 以 cloneElement 注入 onClick（Legacy API，禁用）；改以 display: contents 容器承接事件
+            <span style={{ display: 'contents' }} onClick={(e) => handleClear(e)}>
+              {cleaner}
+            </span>
+          )
+        ))}
     </div>
   )
 
   const renderSelectVariant = () => (
-    <React.Fragment>
+    <>
       <span className="time-picker-inline-icon" />
       <select
         className="time-picker-inline-select"
         disabled={disabled}
         onChange={(e) => handleTimePartSelect('hours', e.target.value)}
-        value={getHourValue(currentTime, locale, ampm)}
+        value={getHourValue(currentTime, locale)}
         aria-label={ariaSelectHoursLabel}
       >
         {timeConfig.listOfHours.map((item, idx) => (
@@ -352,8 +355,8 @@ export const CTimePicker = ({
         ))}
       </select>
       {minutes && (
-        <React.Fragment>
-          <span>:</span>
+        <>
+          :
           <select
             className="time-picker-inline-select"
             disabled={disabled}
@@ -367,11 +370,11 @@ export const CTimePicker = ({
               </option>
             ))}
           </select>
-        </React.Fragment>
+        </>
       )}
       {seconds && (
-        <React.Fragment>
-          <span>:</span>
+        <>
+          :
           <select
             className="time-picker-inline-select"
             disabled={disabled}
@@ -385,7 +388,7 @@ export const CTimePicker = ({
               </option>
             ))}
           </select>
-        </React.Fragment>
+        </>
       )}
       {timeConfig.hour12 && (
         <select
@@ -399,11 +402,11 @@ export const CTimePicker = ({
           <option value="pm">PM</option>
         </select>
       )}
-    </React.Fragment>
+    </>
   )
 
   const renderRollVariant = () => (
-    <React.Fragment>
+    <>
       <CTimePickerRollCol
         ariaLabel={ariaSelectHoursLabel}
         columnIndex={0}
@@ -459,7 +462,7 @@ export const CTimePicker = ({
           }}
         />
       )}
-    </React.Fragment>
+    </>
   )
 
   const footerActions = (
@@ -537,8 +540,8 @@ export const CTimePicker = ({
         portal={portal}
         toggler={renderInputGroup()}
         visible={isOpen}
-        ref={ref}
         {...rest}
+        ref={ref}
       >
         <div
           className={classNames('time-picker-body', {
@@ -554,5 +557,41 @@ export const CTimePicker = ({
   )
 }
 
+CTimePicker.propTypes = {
+  ...CFormControlWrapper.propTypes,
+  ...CPicker.propTypes,
+  ampm: PropTypes.oneOfType([PropTypes.oneOf(['auto']), PropTypes.bool]),
+  cancelButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  cancelButtonColor: CButton.propTypes?.color,
+  cancelButtonSize: CButton.propTypes?.size,
+  cancelButtonVariant: CButton.propTypes?.variant,
+  className: PropTypes.string,
+  confirmButton: PropTypes.oneOfType([PropTypes.bool, PropTypes.node]),
+  confirmButtonColor: CButton.propTypes?.color,
+  confirmButtonSize: CButton.propTypes?.size,
+  confirmButtonVariant: CButton.propTypes?.variant,
+  hours: PropTypes.oneOfType([
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  id: PropTypes.string,
+  inputOnChangeDelay: PropTypes.number,
+  locale: PropTypes.string,
+  minutes: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  name: PropTypes.string,
+  onTimeChange: PropTypes.func,
+  required: PropTypes.bool,
+  seconds: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.arrayOf(PropTypes.number.isRequired),
+    PropTypes.func,
+  ]),
+  time: PropTypes.oneOfType([PropTypes.instanceOf(Date), PropTypes.string]),
+  variant: PropTypes.oneOf(['roll', 'select']),
+}
 
 CTimePicker.displayName = 'CTimePicker'
