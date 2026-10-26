@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CAutocomplete
@@ -198,10 +198,10 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CAutocomplete from '@/coreui/components/CAutocomplete.vue'
-import CRow from '@/coreui/components/CRow.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
+import CAutocomplete from '@/coreui/components/Autocomplete.vue'
+import CRow from '@/coreui/components/Row.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CIcon from '@/coreui/components/Icon.vue'
 import { useDebouncedCallback } from '@/coreui/composables/useDebouncedCallback.js'
 
 const c = [

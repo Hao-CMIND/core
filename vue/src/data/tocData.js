@@ -1,7 +1,7 @@
 // Auto-generated from vue/doc/*.md: only headings that contain an ```html example are kept.
 // `id` is the id of the matching <h2>-<h6> in the page; `heading` is the page title shown in the top bar.
 export const tocData = {
-  "/vue/accordion": {
+  "/accordion": {
     "title": "accordion",
     "doc": "accordion.md",
     "heading": "Vue component - Accordion",
@@ -25,7 +25,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/alert": {
+  "/alert": {
     "title": "alert",
     "doc": "alert.md",
     "heading": "Vue component - Alert",
@@ -69,7 +69,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/autocomplete": {
+  "/autocomplete": {
     "title": "autocomplete",
     "doc": "autocomplete.md",
     "heading": "Vue component - Autocomplete",
@@ -184,7 +184,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/avatar": {
+  "/avatar": {
     "title": "avatar",
     "doc": "avatar.md",
     "heading": "Vue component - Avatar",
@@ -226,7 +226,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/badge": {
+  "/badge": {
     "title": "badge",
     "doc": "badge.md",
     "heading": "Vue component - Badge",
@@ -260,7 +260,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/breadcrumb": {
+  "/breadcrumb": {
     "title": "breadcrumb",
     "doc": "breadcrumb.md",
     "heading": "Vue component - Breadcrumb",
@@ -277,7 +277,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/button-group": {
+  "/button-group": {
     "title": "button-group",
     "doc": "button-group.md",
     "heading": "Vue component - Button Group",
@@ -324,7 +324,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/button": {
+  "/button": {
     "title": "button",
     "doc": "button.md",
     "heading": "Vue component - Buttons",
@@ -407,7 +407,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/calendar": {
+  "/calendar": {
     "title": "calendar",
     "doc": "calendar.md",
     "heading": "Vue component - Calendar",
@@ -529,7 +529,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/callout": {
+  "/callout": {
     "title": "callout",
     "doc": "callout.md",
     "heading": "Vue component - Callout",
@@ -541,7 +541,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/card": {
+  "/card": {
     "title": "card",
     "doc": "card.md",
     "heading": "Vue component - Card",
@@ -683,7 +683,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/carousel": {
+  "/carousel": {
     "title": "carousel",
     "doc": "carousel.md",
     "heading": "Vue component - Carousel",
@@ -727,7 +727,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/checkbox": {
+  "/checkbox": {
     "title": "checkbox",
     "doc": "checkbox.md",
     "heading": "Vue component - Checkbox",
@@ -790,7 +790,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/chip-input": {
+  "/chip-input": {
     "title": "chip-input",
     "doc": "chip-input.md",
     "heading": "Vue component - Chip Input",
@@ -910,7 +910,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/chip-set": {
+  "/chip-set": {
     "title": "chip-set",
     "doc": "chip-set.md",
     "heading": "Vue component - Chip Set",
@@ -944,7 +944,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/chip": {
+  "/chip": {
     "title": "chip",
     "doc": "chip.md",
     "heading": "Vue component - Chip",
@@ -1020,7 +1020,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/close-button": {
+  "/close-button": {
     "title": "close-button",
     "doc": "close-button.md",
     "heading": "Vue component - Close Button",
@@ -1042,7 +1042,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/collapse": {
+  "/collapse": {
     "title": "collapse",
     "doc": "collapse.md",
     "heading": "Vue component - Collapse",
@@ -1064,7 +1064,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/columns": {
+  "/columns": {
     "title": "columns",
     "doc": "columns.md",
     "heading": "Vue component - Columns",
@@ -1120,7 +1120,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/date-picker": {
+  "/date-picker": {
     "title": "date-picker",
     "doc": "date-picker.md",
     "heading": "Vue component - Date Picker",
@@ -1267,7 +1267,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/date-range-picker": {
+  "/date-range-picker": {
     "title": "date-range-picker",
     "doc": "date-range-picker.md",
     "heading": "Vue component - Date Range Picker",
@@ -1414,7 +1414,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/dropdown": {
+  "/dropdown": {
     "title": "dropdown",
     "doc": "dropdown.md",
     "heading": "Vue component - Dropdown",
@@ -1524,7 +1524,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/floating-labels": {
+  "/floating-labels": {
     "title": "floating-labels",
     "doc": "floating-labels.md",
     "heading": "Vue component - Floating Labels",
@@ -1551,7 +1551,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/focus-trap": {
+  "/focus-trap": {
     "title": "focus-trap",
     "doc": "focus-trap.md",
     "heading": "Vue component - Focus Trap",
@@ -1612,7 +1612,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/footer": {
+  "/footer": {
     "title": "footer",
     "doc": "footer.md",
     "heading": "Vue component - Footer",
@@ -1624,7 +1624,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/grid": {
+  "/grid": {
     "title": "grid",
     "doc": "grid.md",
     "heading": "Vue component - Grid",
@@ -1685,7 +1685,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/gutters": {
+  "/gutters": {
     "title": "gutters",
     "doc": "gutters.md",
     "heading": "Vue component - Gutters",
@@ -1717,7 +1717,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/header": {
+  "/header": {
     "title": "header",
     "doc": "header.md",
     "heading": "Vue component - Header",
@@ -1729,7 +1729,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/icon": {
+  "/icon": {
     "title": "icon",
     "doc": "icon.md",
     "heading": "Vue component - Icon",
@@ -1763,7 +1763,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/image": {
+  "/image": {
     "title": "image",
     "doc": "image.md",
     "heading": "Vue component - Image",
@@ -1785,7 +1785,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/input-group": {
+  "/input-group": {
     "title": "input-group",
     "doc": "input-group.md",
     "heading": "Vue component - Input Group",
@@ -1854,7 +1854,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/input": {
+  "/input": {
     "title": "input",
     "doc": "input.md",
     "heading": "Vue component - Input",
@@ -1896,7 +1896,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/layout": {
+  "/layout": {
     "title": "layout",
     "doc": "layout.md",
     "heading": "Vue component - Layout",
@@ -1940,7 +1940,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/list-group": {
+  "/list-group": {
     "title": "list-group",
     "doc": "list-group.md",
     "heading": "Vue component - List Group",
@@ -1997,7 +1997,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/loading-button": {
+  "/loading-button": {
     "title": "loading-button",
     "doc": "loading-button.md",
     "heading": "Vue component - Loading Button",
@@ -2026,7 +2026,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/modal": {
+  "/modal": {
     "title": "modal",
     "doc": "modal.md",
     "heading": "Vue component - Modal",
@@ -2085,7 +2085,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/multi-select": {
+  "/multi-select": {
     "title": "multi-select",
     "doc": "multi-select.md",
     "heading": "Vue component - Multi Select",
@@ -2220,7 +2220,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/navbar": {
+  "/navbar": {
     "title": "navbar",
     "doc": "navbar.md",
     "heading": "Vue component - Navbar",
@@ -2291,7 +2291,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/navs-tabs": {
+  "/navs-tabs": {
     "title": "navs-tabs",
     "doc": "navs-tabs.md",
     "heading": "Vue component - Navs & Tabs",
@@ -2382,7 +2382,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/offcanvas": {
+  "/offcanvas": {
     "title": "offcanvas",
     "doc": "offcanvas.md",
     "heading": "Vue component - Offcanvas",
@@ -2436,7 +2436,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/one-time-password-input": {
+  "/one-time-password-input": {
     "title": "one-time-password-input",
     "doc": "one-time-password-input.md",
     "heading": "Vue component - OTP Input",
@@ -2493,7 +2493,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/pagination": {
+  "/pagination": {
     "title": "pagination",
     "doc": "pagination.md",
     "heading": "Vue component - Pagination",
@@ -2525,7 +2525,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/password-input": {
+  "/password-input": {
     "title": "password-input",
     "doc": "password-input.md",
     "heading": "Vue component - Password Input",
@@ -2552,7 +2552,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/placeholder": {
+  "/placeholder": {
     "title": "placeholder",
     "doc": "placeholder.md",
     "heading": "Vue component - Placeholder",
@@ -2591,7 +2591,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/popover": {
+  "/popover": {
     "title": "popover",
     "doc": "popover.md",
     "heading": "Vue component - Popover",
@@ -2637,7 +2637,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/progress": {
+  "/progress": {
     "title": "progress",
     "doc": "progress.md",
     "heading": "Vue component - Progress",
@@ -2679,7 +2679,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/radio": {
+  "/radio": {
     "title": "radio",
     "doc": "radio.md",
     "heading": "Vue component - Radio",
@@ -2735,7 +2735,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/range-slider": {
+  "/range-slider": {
     "title": "range-slider",
     "doc": "range-slider.md",
     "heading": "Vue component - Range Slider",
@@ -2830,7 +2830,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/range": {
+  "/range": {
     "title": "range",
     "doc": "range.md",
     "heading": "Vue component - Range",
@@ -2857,7 +2857,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/rating": {
+  "/rating": {
     "title": "rating",
     "doc": "rating.md",
     "heading": "Vue component - Rating",
@@ -2926,7 +2926,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/search-button": {
+  "/search-button": {
     "title": "search-button",
     "doc": "search-button.md",
     "heading": "Vue component - Search Button",
@@ -2948,7 +2948,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/select": {
+  "/select": {
     "title": "select",
     "doc": "select.md",
     "heading": "Vue component - Select",
@@ -2970,7 +2970,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/sidebar": {
+  "/sidebar": {
     "title": "sidebar",
     "doc": "sidebar.md",
     "heading": "Vue component - Sidebar",
@@ -3031,7 +3031,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/smart-pagination": {
+  "/smart-pagination": {
     "title": "smart-pagination",
     "doc": "smart-pagination.md",
     "heading": "Vue component - Smart Pagination",
@@ -3053,7 +3053,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/smart-table": {
+  "/smart-table": {
     "title": "smart-table",
     "doc": "smart-table.md",
     "heading": "Vue component - Smart Table",
@@ -3116,7 +3116,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/spinner": {
+  "/spinner": {
     "title": "spinner",
     "doc": "spinner.md",
     "heading": "Vue component - Spinner",
@@ -3150,7 +3150,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/stepper": {
+  "/stepper": {
     "title": "stepper",
     "doc": "stepper.md",
     "heading": "Vue component - Stepper",
@@ -3204,7 +3204,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/switch": {
+  "/switch": {
     "title": "switch",
     "doc": "switch.md",
     "heading": "Vue component - Switch",
@@ -3226,7 +3226,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/table": {
+  "/table": {
     "title": "table",
     "doc": "table.md",
     "heading": "Vue component - Table",
@@ -3329,7 +3329,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/tabs": {
+  "/tabs": {
     "title": "tabs",
     "doc": "tabs.md",
     "heading": "Vue component - Tabs",
@@ -3383,7 +3383,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/textarea": {
+  "/textarea": {
     "title": "textarea",
     "doc": "textarea.md",
     "heading": "Vue component - Textarea",
@@ -3405,7 +3405,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/time-picker": {
+  "/time-picker": {
     "title": "time-picker",
     "doc": "time-picker.md",
     "heading": "Vue component - Time Picker",
@@ -3500,7 +3500,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/toast": {
+  "/toast": {
     "title": "toast",
     "doc": "toast.md",
     "heading": "Vue component - Toast",
@@ -3539,7 +3539,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/tooltip": {
+  "/tooltip": {
     "title": "tooltip",
     "doc": "tooltip.md",
     "heading": "Vue component - Tooltip",
@@ -3585,7 +3585,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/validation": {
+  "/validation": {
     "title": "validation",
     "doc": "validation.md",
     "heading": "Vue component - Validation",
@@ -3617,7 +3617,7 @@ export const tocData = {
       }
     ]
   },
-  "/vue/virtual-scroller": {
+  "/virtual-scroller": {
     "title": "virtual-scroller",
     "doc": "virtual-scroller.md",
     "heading": "Vue component - Virtual Scroller",

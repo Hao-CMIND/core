@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CProgress v-for="v in basicValues" :key="v" :value="v" />
@@ -63,9 +63,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CProgress from '@/coreui/components/CProgress.vue'
-import CProgressBar from '@/coreui/components/CProgressBar.vue'
-import CProgressStacked from '@/coreui/components/CProgressStacked.vue'
+import CProgress from '@/coreui/components/Progress.vue'
+import CProgressBar from '@/coreui/components/ProgressBar.vue'
+import CProgressStacked from '@/coreui/components/ProgressStacked.vue'
 
 const basicValues = [0, 25, 50, 75, 100]
 const heights = [1, 20]

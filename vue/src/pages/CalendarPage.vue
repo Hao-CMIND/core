@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(item, i) in demoItems" :key="i">
     <h2 v-if="item.h2" :id="item.h2[0]">{{ item.h2[1] }}</h2>
     <h3 v-if="item.h3" :id="item.h3[0]">{{ item.h3[1] }}</h3>
@@ -53,7 +53,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref, onMounted } from 'vue'
-import CCalendar from '@/coreui/components/CCalendar.vue'
+import CCalendar from '@/coreui/components/Calendar.vue'
 
 const c = [
   'template',

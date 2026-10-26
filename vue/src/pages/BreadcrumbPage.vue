@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CBreadcrumb v-for="n in 3" :key="n">
@@ -29,8 +29,8 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CBreadcrumb from '@/coreui/components/CBreadcrumb.vue'
-import CBreadcrumbItem from '@/coreui/components/CBreadcrumbItem.vue'
+import CBreadcrumb from '@/coreui/components/Breadcrumb.vue'
+import CBreadcrumbItem from '@/coreui/components/BreadcrumbItem.vue'
 
 const c = [
   'template',

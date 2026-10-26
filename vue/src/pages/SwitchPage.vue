@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(sec, idx) in sections" :key="sec.id">
     <h2 :id="sec.id">{{ sec.title }}</h2>
     <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
@@ -21,7 +21,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormSwitch from '@/coreui/components/CFormSwitch.vue'
+import CFormSwitch from '@/coreui/components/FormSwitch.vue'
 
 const c = [
   'template',

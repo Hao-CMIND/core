@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div class="d-flex justify-content-around">
@@ -85,13 +85,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CCard from '@/coreui/components/CCard.vue'
-import CCardImage from '@/coreui/components/CCardImage.vue'
-import CCardBody from '@/coreui/components/CCardBody.vue'
-import CCardTitle from '@/coreui/components/CCardTitle.vue'
-import CCardText from '@/coreui/components/CCardText.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CPlaceholder from '@/coreui/components/CPlaceholder.vue'
+import CCard from '@/coreui/components/Card.vue'
+import CCardImage from '@/coreui/components/CardImage.vue'
+import CCardBody from '@/coreui/components/CardBody.vue'
+import CCardTitle from '@/coreui/components/CardTitle.vue'
+import CCardText from '@/coreui/components/CardText.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CPlaceholder from '@/coreui/components/Placeholder.vue'
 import { vCPlaceholder } from '@/coreui/directives/vcPlaceholder.js'
 
 const cardXs = [7, 4, 4, 6, 8]

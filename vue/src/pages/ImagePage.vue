@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="responsive-images">Responsive images</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CImage fluid :src="vueImg" />
@@ -33,7 +33,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CImage from '@/coreui/components/CImage.vue'
+import CImage from '@/coreui/components/Image.vue'
 
 const alignGroups = [
   { cls: 'clearfix', aligns: ['start', 'end'] },

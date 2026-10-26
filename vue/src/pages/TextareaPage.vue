@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(item, idx) in sections" :key="item.id">
     <h2 :id="item.id">{{ item.title }}</h2>
     <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
@@ -11,7 +11,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormTextarea from '@/coreui/components/CFormTextarea.vue'
+import CFormTextarea from '@/coreui/components/FormTextarea.vue'
 
 const c = [
   'template',

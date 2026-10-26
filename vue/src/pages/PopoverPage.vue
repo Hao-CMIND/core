@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="component">Component</h3>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
@@ -68,8 +68,8 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CPopover from '@/coreui/components/CPopover.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CPopover from '@/coreui/components/Popover.vue'
+import CButton from '@/coreui/components/Button.vue'
 import { vCPopover } from '@/coreui/directives/vcPopover.js'
 
 const directions = ['top', 'right', 'bottom', 'left']

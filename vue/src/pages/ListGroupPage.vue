@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CListGroup>
@@ -116,10 +116,10 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CListGroup from '@/coreui/components/CListGroup.vue'
-import CListGroupItem from '@/coreui/components/CListGroupItem.vue'
-import CBadge from '@/coreui/components/CBadge.vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
+import CListGroup from '@/coreui/components/ListGroup.vue'
+import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import CBadge from '@/coreui/components/Badge.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
 
 const items = [
   'Cras justo odio',

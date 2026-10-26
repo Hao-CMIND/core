@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CCallout v-for="color in colors" :key="color" :color="color">
@@ -11,7 +11,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CCallout from '@/coreui/components/CCallout.vue'
+import CCallout from '@/coreui/components/Callout.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 

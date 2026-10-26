@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CLoadingButton v-for="(v, i) in variants" :key="i" :color="c[2]" :timeout="2000" :variant="v">
@@ -37,7 +37,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CLoadingButton from '@/coreui/components/CLoadingButton.vue'
+import CLoadingButton from '@/coreui/components/LoadingButton.vue'
 
 const variants = [undefined, 'outline', 'ghost']
 

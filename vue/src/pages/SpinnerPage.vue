@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CSpinner />
@@ -31,8 +31,8 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CSpinner from '@/coreui/components/CSpinner.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CSpinner from '@/coreui/components/Spinner.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const variants = [undefined, 'grow']

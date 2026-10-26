@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div :class="c[5]">
@@ -76,7 +76,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CTimePicker from '@/coreui/components/CTimePicker.vue'
+import CTimePicker from '@/coreui/components/TimePicker.vue'
 
 const c = [
   'template',

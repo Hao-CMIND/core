@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-example">Basic example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CButtonGroup role="group" :aria-label="c[13][0]">
@@ -153,18 +153,18 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CButtonGroup from '@/coreui/components/CButtonGroup.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
-import CButtonToolbar from '@/coreui/components/CButtonToolbar.vue'
-import CInputGroup from '@/coreui/components/CInputGroup.vue'
-import CInputGroupText from '@/coreui/components/CInputGroupText.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CDropdown from '@/coreui/components/CDropdown.vue'
-import CDropdownToggle from '@/coreui/components/CDropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/CDropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/CDropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/CDropdownDivider.vue'
+import CButtonGroup from '@/coreui/components/ButtonGroup.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
+import CButtonToolbar from '@/coreui/components/ButtonToolbar.vue'
+import CInputGroup from '@/coreui/components/InputGroup.vue'
+import CInputGroupText from '@/coreui/components/InputGroupText.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CDropdown from '@/coreui/components/Dropdown.vue'
+import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import CDropdownItem from '@/coreui/components/DropdownItem.vue'
+import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
 
 const dirs = ['Left', 'Middle', 'Right']
 const mixedColors = ['danger', 'warning', 'success']

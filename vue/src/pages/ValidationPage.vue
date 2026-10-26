@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="example">Example</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CForm
@@ -331,16 +331,16 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/CForm.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CFormLabel from '@/coreui/components/CFormLabel.vue'
-import CInputGroup from '@/coreui/components/CInputGroup.vue'
-import CInputGroupText from '@/coreui/components/CInputGroupText.vue'
-import CFormSelect from '@/coreui/components/CFormSelect.vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CFormTextarea from '@/coreui/components/CFormTextarea.vue'
+import CForm from '@/coreui/components/Form.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CFormLabel from '@/coreui/components/FormLabel.vue'
+import CInputGroup from '@/coreui/components/InputGroup.vue'
+import CInputGroupText from '@/coreui/components/InputGroupText.vue'
+import CFormSelect from '@/coreui/components/FormSelect.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CFormTextarea from '@/coreui/components/FormTextarea.vue'
 
 const c = [
   'template',

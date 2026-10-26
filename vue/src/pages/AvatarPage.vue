@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="image-avatars">Image avatars</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CAvatar v-for="(src, i) in avatars" :key="i" :src="src" />
@@ -63,7 +63,7 @@ import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
-import CAvatar from '@/coreui/components/CAvatar.vue'
+import CAvatar from '@/coreui/components/Avatar.vue'
 
 const avatars = [avatar1, avatar2, avatar3]
 

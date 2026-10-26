@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CAlert v-for="color in colors" :key="color" :color="color">
@@ -102,11 +102,11 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
-import CAlert from '@/coreui/components/CAlert.vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CAlertLink from '@/coreui/components/CAlertLink.vue'
-import CAlertHeading from '@/coreui/components/CAlertHeading.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
+import CAlert from '@/coreui/components/Alert.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CAlertLink from '@/coreui/components/AlertLink.vue'
+import CAlertHeading from '@/coreui/components/AlertHeading.vue'
+import CIcon from '@/coreui/components/Icon.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 

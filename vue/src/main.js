@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import * as icons from '@coreui/icons'
-import '../../vanilla/origin/dist/css/coreui.css'
+import '../../vanilla/coreui/css/coreui.css'
 import App from './App.vue'
 import router from './router/index.js'
 

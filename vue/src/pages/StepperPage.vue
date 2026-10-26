@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <template v-for="(d, idx) in demos" :key="idx">
     <h2 v-if="d.h2" :id="d.h2[0]">{{ d.h2[1] }}</h2>
     <h3 v-if="d.h3" :id="d.h3[0]">{{ d.h3[1] }}</h3>
@@ -122,16 +122,16 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref, useId } from 'vue'
-import CButton from '@/coreui/components/CButton.vue'
-import CCol from '@/coreui/components/CCol.vue'
-import CFormCheck from '@/coreui/components/CFormCheck.vue'
-import CFormInput from '@/coreui/components/CFormInput.vue'
-import CFormLabel from '@/coreui/components/CFormLabel.vue'
-import CFormSelect from '@/coreui/components/CFormSelect.vue'
-import CInputGroup from '@/coreui/components/CInputGroup.vue'
-import CInputGroupText from '@/coreui/components/CInputGroupText.vue'
-import CPasswordInput from '@/coreui/components/CPasswordInput.vue'
-import CStepper from '@/coreui/components/CStepper.vue'
+import CButton from '@/coreui/components/Button.vue'
+import CCol from '@/coreui/components/Col.vue'
+import CFormCheck from '@/coreui/components/FormCheck.vue'
+import CFormInput from '@/coreui/components/FormInput.vue'
+import CFormLabel from '@/coreui/components/FormLabel.vue'
+import CFormSelect from '@/coreui/components/FormSelect.vue'
+import CInputGroup from '@/coreui/components/InputGroup.vue'
+import CInputGroupText from '@/coreui/components/InputGroupText.vue'
+import CPasswordInput from '@/coreui/components/PasswordInput.vue'
+import CStepper from '@/coreui/components/Stepper.vue'
 
 const step1Fields = [
   ['Łukasz', 'First name'],

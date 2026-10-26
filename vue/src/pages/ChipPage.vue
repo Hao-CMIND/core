@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="basic-chips">Basic chips</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <div :class="c[5]">
@@ -150,10 +150,10 @@ import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import { ref, computed } from 'vue'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
-import CChip from '@/coreui/components/CChip.vue'
-import CIcon from '@/coreui/components/CIcon.vue'
-import CAvatar from '@/coreui/components/CAvatar.vue'
-import CButton from '@/coreui/components/CButton.vue'
+import CChip from '@/coreui/components/Chip.vue'
+import CIcon from '@/coreui/components/Icon.vue'
+import CAvatar from '@/coreui/components/Avatar.vue'
+import CButton from '@/coreui/components/Button.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const basicColors = [undefined, ...colors.slice(0, 6)]

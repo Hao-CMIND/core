@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <h2 id="examples">Examples</h2>
   <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
     <CAccordion>
@@ -41,10 +41,10 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CAccordion from '@/coreui/components/CAccordion.vue'
-import CAccordionItem from '@/coreui/components/CAccordionItem.vue'
-import CAccordionHeader from '@/coreui/components/CAccordionHeader.vue'
-import CAccordionBody from '@/coreui/components/CAccordionBody.vue'
+import CAccordion from '@/coreui/components/Accordion.vue'
+import CAccordionItem from '@/coreui/components/AccordionItem.vue'
+import CAccordionHeader from '@/coreui/components/AccordionHeader.vue'
+import CAccordionBody from '@/coreui/components/AccordionBody.vue'
 
 const items = [
   { key: 1, order: 'first' },
