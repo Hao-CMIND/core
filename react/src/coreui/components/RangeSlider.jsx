@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
@@ -216,7 +217,7 @@ export const CRangeSlider = ({
       setRtl(isRTL(rootRef.current))
       setThumbDimensions(getThumbDimensions(rootRef.current, vertical))
     }
-  }, [vertical])
+  }, [rootRef])
 
   useEffect(() => {
     const maxDim = Math.max(
@@ -226,7 +227,7 @@ export const CRangeSlider = ({
       labelsContainerRef.current.style[vertical ? 'width' : 'height'] =
         `${maxDim}px`
     }
-  }, [vertical])
+  }, [labelRefs])
 
   const handlePointerUp = () => {
     setIsDragging(false)
@@ -252,6 +253,8 @@ export const CRangeSlider = ({
     onChange?.(nextVals)
   }
 
+  // 偏離 dist（待使用者決定）：dist 依賴為 [currentValues]，mouseup 後 mousemove 閉包仍持有 isDragging=true（dist bug）；
+  // 此處每次 render 重新綁定，行為對齊 Vue 版 watch(isDragging)。
   useEffect(() => {
     if (isDragging) {
       document.addEventListener('mousemove', handlePointerMove)
@@ -268,7 +271,7 @@ export const CRangeSlider = ({
     const next = [...currentValues]
     next[targetIdx] = clampValue(val, currentValues, distance, targetIdx)
     setTimeout(() => {
-      inputRefs.current[targetIdx]?.focus()
+      inputRefs.current[targetIdx].focus()
     })
     setCurrentValues(next)
     onChange?.(next)
@@ -340,7 +343,7 @@ export const CRangeSlider = ({
               : `Value ${index + 1}`)
 
           return (
-            <React.Fragment key={index}>
+            <Fragment key={index}>
               <input
                 className="range-slider-input"
                 type="range"
@@ -388,7 +391,7 @@ export const CRangeSlider = ({
                   <div className="range-slider-tooltip-arrow" />
                 </div>
               )}
-            </React.Fragment>
+            </Fragment>
           )
         })}
         <div
@@ -438,5 +441,21 @@ export const CRangeSlider = ({
   )
 }
 
+CRangeSlider.propTypes = {
+  ariaLabels: PropTypes.arrayOf(PropTypes.string.isRequired),
+  clickableLabels: PropTypes.bool,
+  disabled: PropTypes.bool,
+  distance: PropTypes.number,
+  labels: PropTypes.any,
+  max: PropTypes.number,
+  min: PropTypes.number,
+  name: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
+  step: PropTypes.number,
+  tooltips: PropTypes.bool,
+  tooltipsFormat: PropTypes.func,
+  track: PropTypes.oneOfType([PropTypes.bool, PropTypes.oneOf(['fill'])]),
+  value: PropTypes.oneOfType([PropTypes.array, PropTypes.number]),
+  vertical: PropTypes.bool,
+}
 
 CRangeSlider.displayName = 'CRangeSlider'

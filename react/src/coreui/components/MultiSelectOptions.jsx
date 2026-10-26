@@ -1,4 +1,4 @@
-import React from 'react'
+import { Fragment } from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import {
@@ -25,7 +25,7 @@ export const CMultiSelectOptions = ({
   optionsGroupsStyle,
   optionsGroupsTemplate,
   searchNoResultsLabel,
-  selected = [],
+  selected,
   virtualScroller,
   visibleItems = 10,
   ref,
@@ -160,7 +160,7 @@ export const CMultiSelectOptions = ({
             disabled: item.disabled,
             'form-multi-select-optgroup-label-with-checkbox': canSelectGroup,
             'form-multi-selected': canSelectGroup && groupCheck === 'all',
-            'form-multi-indeterminate':
+            'form-multi-select-indeterminate':
               canSelectGroup && groupCheck === 'indeterminate',
           })}
           {...(canSelectGroup && {
@@ -177,7 +177,7 @@ export const CMultiSelectOptions = ({
   }
 
   return (
-    <React.Fragment>
+    <Fragment>
       {virtualScroller ? (
         <CVirtualScroller
           className="form-multi-select-options"
@@ -200,14 +200,13 @@ export const CMultiSelectOptions = ({
         </div>
       )}
       {loading && <CElementCover />}
-    </React.Fragment>
+    </Fragment>
   )
 }
 
 CMultiSelectOptions.propTypes = {
   loading: PropTypes.bool,
   onGroupOnClick: PropTypes.func,
-  onKeyDown: PropTypes.func,
   onOptionOnClick: PropTypes.func,
   options: PropTypes.array.isRequired,
   optionsMaxHeight: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
@@ -220,7 +219,6 @@ CMultiSelectOptions.propTypes = {
     PropTypes.string,
     PropTypes.node,
   ]),
-  selected: PropTypes.array,
   virtualScroller: PropTypes.bool,
   visibleItems: PropTypes.number,
 }

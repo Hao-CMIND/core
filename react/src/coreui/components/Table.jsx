@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { colorPropType } from '../utils/props.js'
@@ -23,7 +23,7 @@ const CTableResponsiveWrapper = ({ children, responsive, ...rest }) =>
       {children}
     </div>
   ) : (
-    <React.Fragment>{children}</React.Fragment>
+    <Fragment>{children}</Fragment>
   )
 
 CTableResponsiveWrapper.propTypes = {
@@ -37,7 +37,7 @@ CTableResponsiveWrapper.propTypes = {
 CTableResponsiveWrapper.displayName = 'CTableResponsiveWrapper'
 
 const formatHeaderLabel = (text) =>
-  String(text)
+  text
     .replaceAll(/[-_.]/g, ' ')
     .replaceAll(/ +/g, ' ')
     .replaceAll(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -118,9 +118,9 @@ export const CTable = ({
             <CTableRow>
               {columns.map((col, index) => (
                 <CTableHeaderCell
-                  key={index}
                   {...(col._props && { ...col._props })}
                   {...(col._style && { style: { ...col._style } })}
+                  key={index}
                 >
                   {getHeaderLabel(col)}
                 </CTableHeaderCell>
@@ -131,16 +131,16 @@ export const CTable = ({
         {items && (
           <CTableBody>
             {items.map((item, itemIndex) => (
-              <CTableRow key={itemIndex} {...(item._props && { ...item._props })}>
+              <CTableRow {...(item._props && { ...item._props })} key={itemIndex}>
                 {columnKeys &&
                   columnKeys.map((key, keyIndex) =>
                     item[key] === undefined ? null : (
                       <CTableDataCell
-                        key={keyIndex}
                         {...(item._cellProps && {
                           ...(item._cellProps.all && { ...item._cellProps.all }),
                           ...(item._cellProps[key] && { ...item._cellProps[key] }),
                         })}
+                        key={keyIndex}
                       >
                         {item[key]}
                       </CTableDataCell>
@@ -156,9 +156,9 @@ export const CTable = ({
             <CTableRow>
               {footer.map((footItem, index) => (
                 <CTableDataCell
-                  key={index}
                   {...(typeof footItem === 'object' &&
                     footItem._props && { ...footItem._props })}
+                  key={index}
                 >
                   {typeof footItem === 'object' ? footItem.label : footItem}
                 </CTableDataCell>
@@ -195,8 +195,8 @@ CTable.propTypes = {
   small: PropTypes.bool,
   striped: PropTypes.bool,
   stripedColumns: PropTypes.bool,
-  tableFootProps: PropTypes.object,
-  tableHeadProps: PropTypes.object,
+  tableFootProps: PropTypes.shape({ ...CTableFoot.propTypes }),
+  tableHeadProps: PropTypes.shape({ ...CTableHead.propTypes }),
 }
 
 CTable.displayName = 'CTable'

@@ -1,4 +1,4 @@
-import React, {
+import {
   useCallback,
   useEffect,
   useId,
@@ -10,6 +10,7 @@ import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { usePopper } from '../hooks/usePopper.js'
 import { useForkedRef } from '../hooks/useForkedRef.js'
+import { isRTL } from '../utils/isRTL.js'
 import { CConditionalPortal } from './ConditionalPortal.jsx'
 import { CFormControlWrapper } from './FormControlWrapper.jsx'
 import {
@@ -109,17 +110,18 @@ export const CAutocomplete = ({
   feedback,
   feedbackInvalid,
   feedbackValid,
-  highlightOptionsOnSearch,
-  indicator = true,
+  highlightOptionsOnSearch = false,
+  id,
+  indicator,
   invalid,
   label,
-  loading = false,
+  loading,
   name,
   onChange,
   onHide,
   onInput,
   onShow,
-  options = [],
+  options,
   optionsMaxHeight = 'auto',
   optionsTemplate,
   optionsGroupsTemplate,
@@ -128,159 +130,110 @@ export const CAutocomplete = ({
   readOnly,
   required,
   resetSelectionOnOptionsChange = false,
-  search = 'global',
-  searchNoResultsLabel = 'No results found',
-  showHints = true,
+  search,
+  searchNoResultsLabel = false,
+  showHints = false,
   size,
   text,
   tooltipFeedback,
   valid,
   value,
   virtualScroller,
-  visible = false,
+  visible,
   visibleItems = 10,
   ref,
   ...rest
 }) => {
   const rootRef = useRef(null)
+  const forkedRef = useForkedRef(ref, rootRef)
+  const dropdownRef = useRef(null)
+  const inputGroupRef = useRef(null)
   const inputRef = useRef(null)
   const hintRef = useRef(null)
-  const inputGroupRef = useRef(null)
-  const dropdownRef = useRef(null)
-  const forkedRef = useForkedRef(ref, rootRef)
   const generatedId = useId()
-
-  const [isOpen, setIsOpen] = useState(Boolean(visible))
-  const [query, setQuery] = useState('')
-  const [selectedOption, setSelectedOption] = useState(null)
 
   const { initPopper, destroyPopper } = usePopper()
 
-  const normalizedOptions = useMemo(
-    () => markDisabled(options, disabled),
-    [options, disabled]
+  const [isOpen, setIsOpen] = useState(visible)
+  const [hintOption, setHintOption] = useState()
+  const [query, setQuery] = useState('')
+  const [selectedOption, setSelectedOption] = useState(null)
+
+  const normalizedOptions = useMemo(() => markDisabled(options), [options])
+
+  const filteredOptions = useMemo(
+    () =>
+      isExternalSearch(search)
+        ? normalizedOptions
+        : filterOptions(normalizedOptions, query),
+    [normalizedOptions, query, search]
   )
 
-  const filteredOptions = useMemo(() => {
-    if (isExternalSearch(search) || query === '') {
-      return normalizedOptions
-    }
-    return filterOptions(normalizedOptions, query)
-  }, [normalizedOptions, query, search])
-
-  const matchedHintOption = useMemo(() => {
-    if (!showHints || query === '') return null
-    const flat = flattenOptions(filteredOptions)
-    return (
-      flat.find(
-        (opt) =>
-          !isOptionDisabled(opt) &&
-          getOptionLabel(opt).toLowerCase().startsWith(query.toLowerCase())
-      ) ?? null
-    )
-  }, [showHints, query, filteredOptions])
-
-  useEffect(() => {
-    if (value !== undefined) {
-      const found =
-        findOptionByValue(value, normalizedOptions) ??
-        findOptionByLabel(String(value), normalizedOptions)
-      setSelectedOption(found ?? (allowOnlyDefinedOptions ? null : value))
-      if (inputRef.current) {
-        inputRef.current.value = found ? getOptionLabel(found) : value ? String(value) : ''
-      }
-    }
-  }, [value, normalizedOptions, allowOnlyDefinedOptions])
+  // dist 依賴為 [rootRef.current]
+  const popperOptions = useMemo(
+    () => ({
+      placement: isRTL(rootRef.current) ? 'bottom-end' : 'bottom-start',
+      modifiers: [
+        { name: 'preventOverflow', options: { boundary: 'clippingParents' } },
+        { name: 'offset', options: { offset: [0, 2] } },
+      ],
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rootRef.current]
+  )
 
   useEffect(() => {
     if (resetSelectionOnOptionsChange) {
-      setSelectedOption(null)
-      if (inputRef.current) {
-        inputRef.current.value = ''
-      }
+      clearInput()
     }
-  }, [options, resetSelectionOnOptionsChange])
-
-  const handleGlobalMouseUp = useCallback(
-    (event) => {
-      if (
-        rootRef.current &&
-        !rootRef.current.contains(event.target) &&
-        (!dropdownRef.current || !dropdownRef.current.contains(event.target))
-      ) {
-        closeMenu()
-      }
-    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  )
+  }, [normalizedOptions])
 
-  const handleGlobalKeyUp = useCallback(
-    (event) => {
-      if (event.key === 'Escape') {
-        closeMenu()
-      }
-      if (
-        rootRef.current &&
-        !rootRef.current.contains(event.target) &&
-        (!dropdownRef.current || !dropdownRef.current.contains(event.target))
-      ) {
-        closeMenu()
-      }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  )
-
-  const openMenu = useCallback(() => {
-    if (disabled || readOnly || isOpen) return
-    if (!isExternalSearch(search) && filteredOptions.length === 0 && searchNoResultsLabel === false) {
+  useEffect(() => {
+    if (value && typeof value === 'string') {
+      selectOption(value)
       return
     }
-
-    if (portal && dropdownRef.current && inputGroupRef.current) {
-      dropdownRef.current.style.minWidth = `${inputGroupRef.current.offsetWidth}px`
+    if (value && typeof value === 'number') {
+      const found = findOptionByValue(value, normalizedOptions)
+      if (found) selectOption(found)
+      return
     }
+    const preSelected = flattenOptions(filteredOptions).find(
+      (opt) => typeof opt !== 'string' && opt.selected === true
+    )
+    if (preSelected) selectOption(preSelected)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [normalizedOptions, value])
 
-    setIsOpen(true)
-    onShow?.()
-    window.addEventListener('mouseup', handleGlobalMouseUp)
-    window.addEventListener('keyup', handleGlobalKeyUp)
+  useEffect(() => {
+    if (!showHints) return
+    const hint =
+      query.length > 0
+        ? filteredOptions.find(
+            (opt) =>
+              !isOptionDisabled(opt) &&
+              getOptionLabel(opt).toLowerCase().startsWith(query.toLowerCase())
+          )
+        : undefined
+    setHintOption(hint)
+  }, [filteredOptions, query, showHints])
 
-    if (inputGroupRef.current && dropdownRef.current) {
-      setTimeout(() => {
-        initPopper(inputGroupRef.current, dropdownRef.current, {
-          placement: 'bottom-start',
-          modifiers: [
-            { name: 'preventOverflow', options: { boundary: 'clippingParents' } },
-            { name: 'offset', options: { offset: [0, 2] } },
-          ],
-        })
-      }, 1)
+  useEffect(() => {
+    if (
+      !searchNoResultsLabel &&
+      query.length > 0 &&
+      filteredOptions.length === 0 &&
+      isOpen
+    ) {
+      closeMenu()
+      return
     }
-    inputRef.current?.focus()
-  }, [
-    disabled,
-    readOnly,
-    isOpen,
-    search,
-    filteredOptions.length,
-    searchNoResultsLabel,
-    portal,
-    onShow,
-    handleGlobalMouseUp,
-    handleGlobalKeyUp,
-    initPopper,
-  ])
-
-  const closeMenu = useCallback(() => {
-    setIsOpen(false)
-    onHide?.()
-    window.removeEventListener('mouseup', handleGlobalMouseUp)
-    window.removeEventListener('keyup', handleGlobalKeyUp)
-    destroyPopper()
-    inputRef.current?.focus()
-  }, [onHide, handleGlobalMouseUp, handleGlobalKeyUp, destroyPopper])
+    if (query.length > 0 && filteredOptions.length > 0 && !isOpen) {
+      openMenu()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredOptions])
 
   useEffect(() => {
     if (visible === true) {
@@ -288,116 +241,32 @@ export const CAutocomplete = ({
     } else if (visible === false) {
       closeMenu()
     }
-  }, [visible, openMenu, closeMenu])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible])
 
-  useEffect(() => {
-    return () => {
-      window.removeEventListener('mouseup', handleGlobalMouseUp)
-      window.removeEventListener('keyup', handleGlobalKeyUp)
-      destroyPopper()
-    }
-  }, [handleGlobalMouseUp, handleGlobalKeyUp, destroyPopper])
+  const clearInput = () => {
+    if (inputRef.current) inputRef.current.value = ''
+    setQuery('')
+    setSelectedOption(null)
+    onChange?.(null)
+  }
 
-  const handleSelect = (opt) => {
+  const updateQuery = (val) => {
+    onInput?.(val)
+    setQuery(val)
+  }
+
+  const selectOption = (opt) => {
     if (inputRef.current) {
       inputRef.current.value = opt ? getOptionLabel(opt) : ''
     }
     if (clearSearchOnSelect) {
-      setQuery('')
-      onInput?.('')
+      updateQuery('')
     } else {
-      setQuery('')
+      setHintOption('')
     }
     setSelectedOption(opt ?? null)
     onChange?.(opt ?? null)
-  }
-
-  const handleOptionClick = (opt) => {
-    handleSelect(opt)
-    closeMenu()
-  }
-
-  const clearSelection = () => {
-    handleSelect(null)
-    setQuery('')
-    onInput?.('')
-    if (inputRef.current) {
-      inputRef.current.value = ''
-    }
-  }
-
-  const handleInputChange = (event) => {
-    const val = event.target.value
-    setQuery(val)
-    onInput?.(val)
-    if (selectedOption !== null) {
-      onChange?.(null)
-      setSelectedOption(null)
-    }
-    if (!isOpen) {
-      openMenu()
-    }
-  }
-
-  const handleInputBlur = (event) => {
-    const val = event.target.value
-    if (val.length === 0) return
-    const lower = val.toLowerCase()
-    const matches = flattenOptions(normalizedOptions).filter(
-      (opt) => !isOptionDisabled(opt) && getOptionLabel(opt).toLowerCase() === lower
-    )
-    if (matches.length === 1) {
-      handleSelect(matches[0])
-      return
-    }
-    if (allowOnlyDefinedOptions) {
-      clearSelection()
-      return
-    }
-    setQuery('')
-    onChange?.(val)
-  }
-
-  const handleInputKeyDown = (event) => {
-    if (event.key === 'Escape') {
-      closeMenu()
-      return
-    }
-    if (
-      (event.key === 'Down' || event.key === 'ArrowDown') &&
-      inputRef.current?.value.length === inputRef.current?.selectionStart
-    ) {
-      event.preventDefault()
-      openMenu()
-      const firstOpt = dropdownRef.current?.querySelector(
-        '.autocomplete-option:not(.disabled)'
-      )
-      firstOpt?.focus()
-      return
-    }
-    if (showHints && matchedHintOption && event.key === 'Tab') {
-      event.preventDefault()
-      handleSelect(matchedHintOption)
-      closeMenu()
-      return
-    }
-    if (event.key === 'Enter') {
-      const val = event.target.value
-      const found = findOptionByLabel(val, filteredOptions)
-      if (found && !isOptionDisabled(found)) {
-        handleSelect(found)
-      } else if (!allowOnlyDefinedOptions) {
-        handleSelect(val)
-      }
-      closeMenu()
-      return
-    }
-    if (event.key === 'Backspace' || event.key === 'Delete') {
-      if (selectedOption !== null) {
-        setSelectedOption(null)
-        onChange?.(null)
-      }
-    }
   }
 
   const handleRootKeyDown = (event) => {
@@ -412,7 +281,147 @@ export const CAutocomplete = ({
     }
   }
 
-  const inputId = rest.id || `autocomplete-${generatedId}`
+  const handleInputBlur = (event) => {
+    const val = event.target.value
+    if (val.length === 0) return
+    const lower = val.toLowerCase()
+    const matches = flattenOptions(normalizedOptions).filter(
+      (opt) => !isOptionDisabled(opt) && getOptionLabel(opt).toLowerCase() === lower
+    )
+    if (matches.length === 1) {
+      selectOption(matches[0])
+      return
+    }
+    if (allowOnlyDefinedOptions) {
+      clearInput()
+      return
+    }
+    setHintOption(undefined)
+    onChange?.(val)
+  }
+
+  const handleInputChange = (event) => {
+    updateQuery(event.target.value)
+    if (selectedOption !== null) {
+      onChange?.(null)
+      setSelectedOption(null)
+    }
+  }
+
+  const handleInputKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      closeMenu()
+      return
+    }
+    if (
+      (event.key === 'Down' || event.key === 'ArrowDown') &&
+      inputRef.current?.value.length === inputRef.current?.selectionStart
+    ) {
+      event.preventDefault()
+      openMenu()
+      const firstOpt = event.target.parentElement?.parentElement?.querySelectorAll(
+        '.autocomplete-option:not(.disabled)'
+      )[0]
+      if (firstOpt) firstOpt.focus()
+      return
+    }
+    if (showHints && hintOption && event.key === 'Tab') {
+      event.preventDefault()
+      selectOption(hintOption)
+      closeMenu()
+      return
+    }
+    if (event.key === 'Enter') {
+      const target = event.target
+      const found = findOptionByLabel(target.value, filteredOptions)
+      if (found && !isOptionDisabled(found)) {
+        selectOption(found)
+      } else if (!allowOnlyDefinedOptions) {
+        selectOption(target.value)
+      }
+      closeMenu()
+      return
+    }
+    if (event.key === 'Backspace' || event.key === 'Delete') {
+      if (selectedOption !== null) {
+        setSelectedOption(null)
+        onChange?.(null)
+      }
+    }
+  }
+
+  const handleGlobalKeyUp = useCallback((event) => {
+    if (event.key === 'Escape') closeMenu()
+    if (rootRef.current && !rootRef.current.contains(event.target)) closeMenu()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleGlobalMouseUp = useCallback((event) => {
+    if (rootRef.current && rootRef.current.contains(event.target)) return
+    closeMenu()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleOptionClick = (opt) => {
+    selectOption(opt)
+    closeMenu()
+  }
+
+  // dist 依賴不含 search / portal
+  const openMenu = useCallback(() => {
+    if (disabled || readOnly || isOpen) return
+    if (
+      !(
+        isExternalSearch(search) ||
+        filteredOptions.length !== 0 ||
+        searchNoResultsLabel !== false
+      )
+    ) {
+      return
+    }
+    if (portal && dropdownRef.current && inputGroupRef.current) {
+      dropdownRef.current.style.minWidth = `${inputGroupRef.current.offsetWidth}px`
+    }
+    setIsOpen(true)
+    onShow?.()
+    window.addEventListener('mouseup', handleGlobalMouseUp)
+    window.addEventListener('keyup', handleGlobalKeyUp)
+    if (inputGroupRef.current && dropdownRef.current) {
+      setTimeout(() => {
+        initPopper(inputGroupRef.current, dropdownRef.current, popperOptions)
+      }, 1)
+    }
+    inputRef.current?.focus()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    disabled,
+    readOnly,
+    isOpen,
+    filteredOptions.length,
+    searchNoResultsLabel,
+    allowOnlyDefinedOptions,
+    onShow,
+    handleGlobalMouseUp,
+    handleGlobalKeyUp,
+    initPopper,
+    popperOptions,
+  ])
+
+  const closeMenu = useCallback(() => {
+    setIsOpen(false)
+    onHide?.()
+    window.removeEventListener('mouseup', handleGlobalMouseUp)
+    window.removeEventListener('keyup', handleGlobalKeyUp)
+    destroyPopper()
+    inputRef.current?.focus()
+  }, [onHide, handleGlobalMouseUp, handleGlobalKeyUp, destroyPopper])
+
+  useEffect(() => {
+    return () => {
+      window.removeEventListener('mouseup', handleGlobalMouseUp)
+      window.removeEventListener('keyup', handleGlobalKeyUp)
+    }
+  }, [handleGlobalMouseUp, handleGlobalKeyUp])
 
   return (
     <CFormControlWrapper
@@ -420,7 +429,7 @@ export const CAutocomplete = ({
       feedback={feedback}
       feedbackInvalid={feedbackInvalid}
       feedbackValid={feedbackValid}
-      id={inputId}
+      id={id || `autocomplete-${generatedId}`}
       invalid={invalid}
       label={label}
       text={text}
@@ -444,7 +453,7 @@ export const CAutocomplete = ({
       >
         <div
           className="autocomplete-input-group"
-          onClick={openMenu}
+          onClick={() => openMenu()}
           ref={inputGroupRef}
         >
           {showHints && query !== '' && (
@@ -455,8 +464,8 @@ export const CAutocomplete = ({
               tabIndex={-1}
               aria-hidden="true"
               value={
-                matchedHintOption
-                  ? `${query}${getOptionLabel(matchedHintOption).slice(query.length)}`
+                hintOption
+                  ? `${query}${getOptionLabel(hintOption).slice(query.length)}`
                   : ''
               }
               ref={hintRef}
@@ -466,7 +475,7 @@ export const CAutocomplete = ({
             type="text"
             className="autocomplete-input"
             disabled={disabled}
-            id={inputId}
+            id={id || `autocomplete-${generatedId}`}
             name={name}
             onBlur={handleInputBlur}
             onChange={handleInputChange}
@@ -495,7 +504,7 @@ export const CAutocomplete = ({
                   onClick={(e) => {
                     e.preventDefault()
                     e.stopPropagation()
-                    clearSelection()
+                    clearInput()
                   }}
                 />
               )}
@@ -529,13 +538,13 @@ export const CAutocomplete = ({
             })}
             id={`autocomplete-listbox-${generatedId}`}
             role="listbox"
-            aria-labelledby={inputId}
+            aria-labelledby={id || `autocomplete-${generatedId}`}
             ref={dropdownRef}
           >
             <CAutocompleteOptions
               highlightOptionsOnSearch={highlightOptionsOnSearch}
               loading={loading}
-              onOptionClick={handleOptionClick}
+              onOptionClick={(opt) => !disabled && !readOnly && handleOptionClick(opt)}
               options={filteredOptions}
               optionsMaxHeight={optionsMaxHeight}
               optionsTemplate={optionsTemplate}
@@ -562,13 +571,8 @@ CAutocomplete.propTypes = {
   cleaner: PropTypes.bool,
   container: PropTypes.any,
   disabled: PropTypes.bool,
-  feedback: PropTypes.node,
-  feedbackInvalid: PropTypes.node,
-  feedbackValid: PropTypes.node,
   highlightOptionsOnSearch: PropTypes.bool,
   indicator: PropTypes.bool,
-  invalid: PropTypes.bool,
-  label: PropTypes.node,
   loading: PropTypes.bool,
   name: PropTypes.string,
   onChange: PropTypes.func,
@@ -581,7 +585,6 @@ CAutocomplete.propTypes = {
   optionsGroupsTemplate: PropTypes.func,
   placeholder: PropTypes.string,
   portal: PropTypes.bool,
-  readOnly: PropTypes.bool,
   required: PropTypes.bool,
   resetSelectionOnOptionsChange: PropTypes.bool,
   search: PropTypes.oneOfType([
@@ -597,13 +600,11 @@ CAutocomplete.propTypes = {
   ]),
   showHints: PropTypes.bool,
   size: PropTypes.oneOf(['sm', 'lg']),
-  text: PropTypes.node,
-  tooltipFeedback: PropTypes.bool,
-  valid: PropTypes.bool,
   value: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   virtualScroller: PropTypes.bool,
   visible: PropTypes.bool,
   visibleItems: PropTypes.number,
+  ...CFormControlWrapper.propTypes,
 }
 
 CAutocomplete.displayName = 'CAutocomplete'

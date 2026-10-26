@@ -1,4 +1,4 @@
-import React from 'react'
+import { Fragment } from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
 import {
@@ -13,7 +13,7 @@ const escapeHtmlMap = {
   '<': '&lt;',
   '>': '&gt;',
   '"': '&quot;',
-  "'": '&#27;',
+  "'": '&#x27;',
 }
 const escapeHtml = (str) =>
   String(str).replaceAll(/[&<>"']/g, (match) => escapeHtmlMap[match])
@@ -33,7 +33,7 @@ export const highlightMatch = (text, search) => {
 }
 
 export const isOptionDisabled = (opt) =>
-  typeof opt !== 'string' && Boolean(opt.disabled)
+  typeof opt !== 'string' && opt.disabled
 
 export const getOptionLabel = (opt) =>
   typeof opt === 'string' ? opt : opt.label
@@ -69,12 +69,9 @@ export const CAutocompleteOptions = ({
   ref,
 }) => {
   const handleKeyDown = (event, opt) => {
-    if (
-      (event.code === 'Space' || event.key === 'Enter') &&
-      (!isOptionDisabled(opt) && onOptionClick)
-    ) {
+    if (event.code === 'Space' || event.key === 'Enter') {
       event.preventDefault()
-      onOptionClick(opt)
+      if (!isOptionDisabled(opt)) onOptionClick?.(opt)
     }
 
     if (event.key === 'Down' || event.key === 'ArrowDown') {
@@ -164,7 +161,7 @@ export const CAutocompleteOptions = ({
     return items.map((item, index) => {
       if (typeof item !== 'string' && 'options' in item) {
         return (
-          <React.Fragment key={index}>
+          <Fragment key={index}>
             <div
               className={classNames('autocomplete-optgroup-label', {
                 disabled: item.disabled,
@@ -177,7 +174,7 @@ export const CAutocompleteOptions = ({
             {item.options?.map((subOpt, subIdx) =>
               renderOption(subOpt, subIdx)
             )}
-          </React.Fragment>
+          </Fragment>
         )
       }
       return renderOption(item, index)
@@ -185,7 +182,7 @@ export const CAutocompleteOptions = ({
   }
 
   return (
-    <React.Fragment>
+    <Fragment>
       {virtualScroller ? (
         <CVirtualScroller
           className="autocomplete-options"
@@ -206,12 +203,11 @@ export const CAutocompleteOptions = ({
         </div>
       )}
       {loading && <CElementCover />}
-    </React.Fragment>
+    </Fragment>
   )
 }
 
 CAutocompleteOptions.propTypes = {
-  highlightOptionsOnSearch: PropTypes.bool,
   loading: PropTypes.bool,
   onOptionClick: PropTypes.func,
   options: PropTypes.array.isRequired,
@@ -222,8 +218,6 @@ CAutocompleteOptions.propTypes = {
     PropTypes.string,
     PropTypes.node,
   ]),
-  searchValue: PropTypes.string,
-  selected: PropTypes.any,
   virtualScroller: PropTypes.bool,
   visibleItems: PropTypes.number,
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { classNames } from '@/coreui/utils/classNames.js'
 import { isRTL } from '../utils/isRTL.js'
@@ -25,16 +25,14 @@ export const CPicker = ({
   toggler,
   visible = false,
   ref,
-  ...rest
 }) => {
   const rootRef = useRef(null)
   const forkedRef = useForkedRef(ref, rootRef)
   const dropdownRef = useRef(null)
-  const togglerRef = useRef(null)
   const { initPopper, destroyPopper } = usePopper()
   const [isOpen, setIsOpen] = useState(visible)
   const portalContainer = typeof container === 'string' ? undefined : container
-  const usePortal = portal || Boolean(portalContainer)
+  const isPortal = portal || Boolean(portalContainer)
 
   const onShowRef = useRef(onShow)
   const onHideRef = useRef(onHide)
@@ -70,8 +68,10 @@ export const CPicker = ({
       window.addEventListener('mouseup', handleMouseUp)
       window.addEventListener('keyup', handleKeyUp)
 
-      if (togglerRef.current && dropdownRef.current) {
-        initPopper(togglerRef.current, dropdownRef.current, {
+      // dist 以 cloneElement 將 ref 注入 toggler（Legacy API，禁用）；改以 toggler 的 DOM 根節點（root 第一個子元素）作為 popper 參考元素
+      const togglerElement = toggler ? rootRef.current?.firstElementChild : null
+      if (togglerElement && dropdownRef.current) {
+        initPopper(togglerElement, dropdownRef.current, {
           placement: isRTL(rootRef.current) ? 'bottom-end' : 'bottom-start',
           modifiers: [
             { name: 'preventOverflow', options: { boundary: 'clippingParents' } },
@@ -93,9 +93,8 @@ export const CPicker = ({
     case 'inline':
       return (
         <div
-          className={classNames('picker', { disabled }, className)}
+          className={classNames('picker', className)}
           ref={forkedRef}
-          {...rest}
         >
           {children}
         </div>
@@ -105,21 +104,18 @@ export const CPicker = ({
         <CFocusTrap
           active={isOpen}
           ref={rootRef}
-          {...(usePortal && { additionalContainer: dropdownRef })}
+          {...(isPortal && { additionalContainer: dropdownRef })}
         >
           <div
-            className={classNames(className, { show: isOpen, disabled })}
+            className={classNames(className, { show: isOpen })}
             onClick={() => !disabled && setIsOpen(true)}
             ref={forkedRef}
-            {...rest}
           >
-            {toggler &&
-              React.isValidElement(toggler) &&
-              React.cloneElement(toggler, { ref: togglerRef })}
-            <CConditionalPortal container={portalContainer} portal={usePortal}>
+            {toggler}
+            <CConditionalPortal container={portalContainer} portal={isPortal}>
               <div
                 className={classNames(dropdownClassNames, {
-                  show: usePortal && isOpen,
+                  show: isPortal && isOpen,
                 })}
                 ref={dropdownRef}
               >

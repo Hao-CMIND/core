@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useId,
   useMemo,
@@ -29,43 +29,28 @@ const renderNativeOptions = (options) =>
     )
   )
 
-const CMultiSelectNativeSelect = ({
-  id,
-  multiple,
-  name,
-  onChange,
-  onKeyDown,
-  options,
-  required,
-  value,
-  ref,
-}) => (
+const CMultiSelectNativeSelect = ({ id, name, options, ref, ...rest }) => (
   <select
     className="form-multi-select"
     id={id}
-    multiple={multiple}
     name={name}
-    required={required}
     tabIndex={-1}
-    aria-hidden="true"
-    value={value}
-    onChange={onChange}
-    onKeyDown={onKeyDown}
+    {...rest}
     ref={ref}
   >
-    {renderNativeOptions(options)}
+    {options && renderNativeOptions(options)}
   </select>
 )
 
 CMultiSelectNativeSelect.propTypes = {
   id: PropTypes.string,
-  multiple: PropTypes.bool,
   name: PropTypes.string,
-  onChange: PropTypes.func,
-  onKeyDown: PropTypes.func,
   options: PropTypes.array,
-  required: PropTypes.bool,
-  value: PropTypes.any,
+  value: PropTypes.oneOfType([
+    PropTypes.number,
+    PropTypes.string,
+    PropTypes.arrayOf(PropTypes.string.isRequired),
+  ]),
 }
 
 CMultiSelectNativeSelect.displayName = 'CMultiSelectNativeSelect'
@@ -191,7 +176,7 @@ export const CMultiSelect = ({
   onHide,
   onSelectionLimit,
   onShow,
-  options = [],
+  options,
   optionsMaxHeight = 'auto',
   optionsStyle = 'checkbox',
   optionsTemplate,
@@ -402,7 +387,7 @@ export const CMultiSelect = ({
         labelEl.removeAttribute('id')
       }
     }
-  }, [id, generatedId, rest])
+  }, [id, generatedId, rest['aria-label'], rest['aria-labelledby']])
 
   useEffect(() => {
     if (!isInitialMount.current && resetSelectionOnOptionsChange) {
@@ -422,14 +407,14 @@ export const CMultiSelect = ({
     if (!isInitialMount.current) {
       onFilterChange?.(searchQuery)
     }
-  }, [searchQuery, onFilterChange])
+  }, [searchQuery])
 
   useEffect(() => {
     if (!isInitialMount.current && nativeSelectRef.current) {
       nativeSelectRef.current.dispatchEvent(new Event('change', { bubbles: true }))
     }
     popper?.update()
-  }, [selectedItems, popper])
+  }, [JSON.stringify(selectedItems)])
 
   useEffect(() => {
     if (visible) {
@@ -536,7 +521,7 @@ export const CMultiSelect = ({
         searchInputRef.current.value = ''
       }
     }
-  }, [isOpen, portal, onShow, onHide, search])
+  }, [isOpen])
 
   useEffect(() => {
     isInitialMount.current = false
@@ -589,9 +574,7 @@ export const CMultiSelect = ({
           (opt) =>
             String(opt.label).toLowerCase() === searchQuery.toLowerCase()
         )
-        if (found) {
-          setSelectedItems([...selectedItems, found])
-        }
+        setSelectedItems([...selectedItems, found])
       }
       setSearchQuery('')
       if (searchInputRef.current) {
@@ -972,14 +955,8 @@ CMultiSelect.propTypes = {
     PropTypes.node,
   ]),
   disabled: PropTypes.bool,
-  feedback: PropTypes.node,
-  feedbackInvalid: PropTypes.node,
-  feedbackValid: PropTypes.node,
   headerTemplate: PropTypes.func,
   hideSelectAllOnSearchNoResults: PropTypes.bool,
-  id: PropTypes.string,
-  invalid: PropTypes.bool,
-  label: PropTypes.node,
   loading: PropTypes.bool,
   multiple: PropTypes.bool,
   name: PropTypes.string,
@@ -1023,9 +1000,6 @@ CMultiSelect.propTypes = {
   selectionType: PropTypes.oneOf(['counter', 'tags', 'text']),
   selectionTypeCounterText: PropTypes.string,
   size: PropTypes.oneOf(['sm', 'lg']),
-  text: PropTypes.node,
-  tooltipFeedback: PropTypes.bool,
-  valid: PropTypes.bool,
   value: PropTypes.oneOfType([
     PropTypes.number,
     PropTypes.string,
@@ -1035,6 +1009,7 @@ CMultiSelect.propTypes = {
   virtualScroller: PropTypes.bool,
   visible: PropTypes.bool,
   visibleItems: PropTypes.number,
+  ...CFormControlWrapper.propTypes,
 }
 
 CMultiSelect.displayName = 'CMultiSelect'
