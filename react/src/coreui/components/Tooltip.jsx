@@ -158,17 +158,9 @@ export const CTooltip = ({
 
   return (
     <>
-      {typeof children === 'function' ? (
-        children({ ref: triggerRef, ...triggerHandlers })
-      ) : (
-        <span
-          ref={triggerRef}
-          className="d-inline-block"
-          {...triggerHandlers}
-        >
-          {children}
-        </span>
-      )}
+      <span ref={triggerRef} className="d-inline-block" {...triggerHandlers}>
+        {children}
+      </span>
       <CConditionalPortal container={container} portal>
         {mounted && (
           <div
@@ -197,7 +189,7 @@ export const CTooltip = ({
 
 CTooltip.propTypes = {
   animation: PropTypes.bool,
-  children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
+  children: PropTypes.node,
   container: PropTypes.any,
   content: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   delay: PropTypes.oneOfType([
