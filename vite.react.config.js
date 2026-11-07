@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   root: fileURLToPath(new URL('./react', import.meta.url)),
   plugins: [react()],
+  base: '/test/core/react/',
   css: {
     devSourcemap: true
   },
