@@ -595,3 +595,6 @@ CTimePicker.propTypes = {
 }
 
 CTimePicker.displayName = 'CTimePicker'
+
+export { CTimePicker as TimePicker }
+export default CTimePicker

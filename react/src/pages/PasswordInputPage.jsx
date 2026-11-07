@@ -5,8 +5,8 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CPasswordInput } from '@/coreui/components/PasswordInput.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { PasswordInput } from '@/coreui/components/PasswordInput.jsx'
 
 const sizeItems = [
   ['Large', 'lg'],
@@ -20,8 +20,8 @@ const disabledItems = [
 ]
 
 const c = [
-  'CForm',
-  'CPasswordInput',
+  'Form',
+  'PasswordInput',
   ['Password', 'Password with value', 'Password with controlled state'],
   'Enter your password',
   'Top secret',
@@ -212,33 +212,33 @@ export function PasswordInputPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CForm onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Form onSubmit={(e) => e.preventDefault()}>
           <div className="mb-3">
-            <CPasswordInput label={c[2][0]} placeholder={c[3]} />
+            <PasswordInput label={c[2][0]} placeholder={c[3]} />
           </div>
           <div className="mb-3">
-            <CPasswordInput
+            <PasswordInput
               label={c[2][1]}
               placeholder={c[3]}
               value={c[4]}
             />
           </div>
           <div>
-            <CPasswordInput
+            <PasswordInput
               label={c[2][2]}
               placeholder={c[3]}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {sizeItems.map((item) => (
-          <CPasswordInput
+          <PasswordInput
             key={item[0]}
             size={item[1]}
             placeholder={c[7](item[0])}
@@ -248,9 +248,9 @@ export function PasswordInputPage() {
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {disabledItems.map((item) => (
-          <CPasswordInput
+          <PasswordInput
             key={item[0]}
             placeholder={c[8](item[0])}
             aria-label={c[9](item[0])}
@@ -261,8 +261,8 @@ export function PasswordInputPage() {
       </TestDocCard>
 
       <h2 id="readonly">Readonly</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CPasswordInput
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <PasswordInput
           placeholder={c[8](c[5])}
           aria-label={c[9](c[5])}
           value={c[6]}

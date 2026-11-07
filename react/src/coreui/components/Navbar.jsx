@@ -58,3 +58,6 @@ CNavbar.propTypes = {
 }
 
 CNavbar.displayName = 'CNavbar'
+
+export { CNavbar as Navbar }
+export default CNavbar

@@ -5,11 +5,11 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTabs } from '@/coreui/components/Tabs.jsx'
-import { CTabList } from '@/coreui/components/TabList.jsx'
-import { CTab } from '@/coreui/components/Tab.jsx'
-import { CTabContent } from '@/coreui/components/TabContent.jsx'
-import { CTabPanel } from '@/coreui/components/TabPanel.jsx'
+import { Tabs } from '@/coreui/components/Tabs.jsx'
+import { TabList } from '@/coreui/components/TabList.jsx'
+import { Tab } from '@/coreui/components/Tab.jsx'
+import { TabContent } from '@/coreui/components/TabContent.jsx'
+import { TabPanel } from '@/coreui/components/TabPanel.jsx'
 
 const tabs = [
   { id: 'home', num: 1, label: 'Home' },
@@ -31,11 +31,11 @@ const sections = [
 ]
 
 const c = [
-  'CTabs',
-  'CTabList',
-  'CTab',
-  'CTabContent',
-  'CTabPanel',
+  'Tabs',
+  'TabList',
+  'Tab',
+  'TabContent',
+  'TabPanel',
   'Profile tab with longer content',
   (id) => `${id}-tab-pane`,
   (label) => `${label} tab content`,
@@ -206,33 +206,33 @@ const apiItems = [
 ]
 
 const renderTabCard = (sec, idx) => (
-  <TestDocCard key={idx} code={ex[idx][0]} jsxCode={ex[idx][0]} pugCode={ex[idx][1]}>
-    <CTabs activeItemKey={sec.active}>
-      <CTabList variant={sec.variant} layout={sec.layout}>
+  <TestDocCard key={idx} htm={ex[idx][0]} pug={ex[idx][1]}>
+    <Tabs activeItemKey={sec.active}>
+      <TabList variant={sec.variant} layout={sec.layout}>
         {tabs.map((tab) => (
-          <CTab
+          <Tab
             key={tab.id}
             aria-controls={sec.strKey ? undefined : c[6](tab.id)}
             disabled={tab.disabled}
             itemKey={sec.strKey ? tab.id : tab.num}
           >
             {sec.longProfile && tab.num === 2 ? c[5] : tab.label}
-          </CTab>
+          </Tab>
         ))}
-      </CTabList>
-      <CTabContent>
+      </TabList>
+      <TabContent>
         {tabs.map((tab) => (
-          <CTabPanel
+          <TabPanel
             key={tab.id}
             className={sec.pad}
             aria-labelledby={sec.strKey ? undefined : c[6](tab.id)}
             itemKey={sec.strKey ? tab.id : tab.num}
           >
             {c[7](tab.label)}
-          </CTabPanel>
+          </TabPanel>
         ))}
-      </CTabContent>
-    </CTabs>
+      </TabContent>
+    </Tabs>
   </TestDocCard>
 )
 

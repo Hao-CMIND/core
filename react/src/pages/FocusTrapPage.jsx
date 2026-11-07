@@ -5,64 +5,64 @@
 import React, { useRef, useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFocusTrap } from '@/coreui/components/FocusTrap.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CModal } from '@/coreui/components/Modal.jsx'
-import { CModalHeader } from '@/coreui/components/ModalHeader.jsx'
-import { CModalTitle } from '@/coreui/components/ModalTitle.jsx'
-import { CModalBody } from '@/coreui/components/ModalBody.jsx'
-import { CModalFooter } from '@/coreui/components/ModalFooter.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownHeader } from '@/coreui/components/DropdownHeader.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { COffcanvas } from '@/coreui/components/Offcanvas.jsx'
-import { COffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
-import { COffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
-import { COffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
-import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
-import { CNav } from '@/coreui/components/Nav.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavLink } from '@/coreui/components/NavLink.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
+import { FocusTrap } from '@/coreui/components/FocusTrap.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Modal } from '@/coreui/components/Modal.jsx'
+import { ModalHeader } from '@/coreui/components/ModalHeader.jsx'
+import { ModalTitle } from '@/coreui/components/ModalTitle.jsx'
+import { ModalBody } from '@/coreui/components/ModalBody.jsx'
+import { ModalFooter } from '@/coreui/components/ModalFooter.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownHeader } from '@/coreui/components/DropdownHeader.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { Offcanvas } from '@/coreui/components/Offcanvas.jsx'
+import { OffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
+import { OffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
+import { OffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
+import { CloseButton } from '@/coreui/components/CloseButton.jsx'
+import { Nav } from '@/coreui/components/Nav.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavLink } from '@/coreui/components/NavLink.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
 
 const c = [
-  'CFocusTrap',
-  'CButton',
-  'CModal',
-  'CModalHeader',
-  'CModalTitle',
-  'CModalBody',
-  'CModalFooter',
-  'CForm',
-  'CFormLabel',
-  'CFormInput',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownHeader',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'COffcanvasBody',
-  'CCloseButton',
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CFormTextarea',
-  'CFormCheck',
-  'CFormSelect',
-  'CBadge',
+  'FocusTrap',
+  'Button',
+  'Modal',
+  'ModalHeader',
+  'ModalTitle',
+  'ModalBody',
+  'ModalFooter',
+  'Form',
+  'FormLabel',
+  'FormInput',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownHeader',
+  'DropdownItem',
+  'DropdownDivider',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'OffcanvasBody',
+  'CloseButton',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'FormTextarea',
+  'FormCheck',
+  'FormSelect',
+  'Badge',
   'Focus Trap',
   'Focus Trapped Area',
   'Tab and Shift+Tab will cycle within this area when active.',
@@ -281,31 +281,31 @@ export function FocusTrapPage() {
   return (
     <>
       <h2 id="basic-usage">Basic Usage</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div>
-          <CButton color="primary" onClick={() => setTrapActive1(!trapActive1)}>
+          <Button color="primary" onClick={() => setTrapActive1(!trapActive1)}>
             {trapActive1 ? 'Deactivate' : 'Activate'} {c[28]}
-          </CButton>
+          </Button>
 
           <div className="mt-3 p-3 border rounded">
-            <CFocusTrap active={trapActive1} ref={trap1Ref}>
+            <FocusTrap active={trapActive1} ref={trap1Ref}>
               <div ref={trap1Ref} className="p-3 bg-light border rounded">
                 <h5>{c[29]}</h5>
                 <p>{c[30]}</p>
                 <div className="d-flex gap-2">
                   <input type="text" className="form-control" placeholder="First input" />
                   <input type="text" className="form-control" placeholder="Second input" />
-                  <CButton color="secondary">Button</CButton>
+                  <Button color="secondary">Button</Button>
                 </div>
               </div>
-            </CFocusTrap>
+            </FocusTrap>
           </div>
 
           <div className="mt-3 p-3 border rounded">
             <h5>{c[31]}</h5>
             <p>{c[32]}</p>
             <input type="text" className="form-control mb-2" placeholder="Outside input" />
-            <CButton color="warning">Outside Button</CButton>
+            <Button color="warning">Outside Button</Button>
           </div>
         </div>
       </TestDocCard>
@@ -315,140 +315,140 @@ export function FocusTrapPage() {
       </h2>
 
       <h3 id="modal-dialog-with-cmodal">Modal Dialog with CModal</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div>
-          <CButton color="primary" onClick={() => setModalVisible(true)}>
+          <Button color="primary" onClick={() => setModalVisible(true)}>
             {c[33]}
-          </CButton>
+          </Button>
 
-          <CModal
+          <Modal
             visible={modalVisible}
             onClose={() => setModalVisible(false)}
             aria-labelledby="modal-title"
             aria-describedby="modal-description"
           >
-            <CModalHeader>
-              <CModalTitle id="modal-title">{c[34]}</CModalTitle>
-            </CModalHeader>
-            <CModalBody>
+            <ModalHeader>
+              <ModalTitle id="modal-title">{c[34]}</ModalTitle>
+            </ModalHeader>
+            <ModalBody>
               <p id="modal-description">
                 {c[35]} {c[36]}
               </p>
-              <CForm onSubmit={(e) => e.preventDefault()}>
+              <Form onSubmit={(e) => e.preventDefault()}>
                 <div className="mb-3">
-                  <CFormLabel htmlFor="modal-input-1">First Field</CFormLabel>
-                  <CFormInput id="modal-input-1" placeholder="Enter text here" />
+                  <FormLabel htmlFor="modal-input-1">First Field</FormLabel>
+                  <FormInput id="modal-input-1" placeholder="Enter text here" />
                 </div>
                 <div className="mb-3">
-                  <CFormLabel htmlFor="modal-input-2">Second Field</CFormLabel>
-                  <CFormInput id="modal-input-2" placeholder="Enter more text" />
+                  <FormLabel htmlFor="modal-input-2">Second Field</FormLabel>
+                  <FormInput id="modal-input-2" placeholder="Enter more text" />
                 </div>
-              </CForm>
-            </CModalBody>
-            <CModalFooter>
-              <CButton color="secondary" onClick={() => setModalVisible(false)}>
+              </Form>
+            </ModalBody>
+            <ModalFooter>
+              <Button color="secondary" onClick={() => setModalVisible(false)}>
                 Close
-              </CButton>
-              <CButton color="primary">Save Changes</CButton>
-            </CModalFooter>
-          </CModal>
+              </Button>
+              <Button color="primary">Save Changes</Button>
+            </ModalFooter>
+          </Modal>
         </div>
       </TestDocCard>
 
       <h3 id="enhanced-dropdown-menu">Enhanced Dropdown Menu</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div>
-          <CDropdown visible={dropdownOpen} onToggle={(open) => setDropdownOpen(open)}>
-            <CDropdownToggle color="primary">Enhanced Dropdown with Focus Trap</CDropdownToggle>
-            <CDropdownMenu>
-              <CFocusTrap active={dropdownOpen} ref={dropdownTrapRef}>
+          <Dropdown visible={dropdownOpen} onToggle={(open) => setDropdownOpen(open)}>
+            <DropdownToggle color="primary">Enhanced Dropdown with Focus Trap</DropdownToggle>
+            <DropdownMenu>
+              <FocusTrap active={dropdownOpen} ref={dropdownTrapRef}>
                 <div ref={dropdownTrapRef}>
-                  <CDropdownHeader>Search Options</CDropdownHeader>
+                  <DropdownHeader>Search Options</DropdownHeader>
                   <div className="px-3 py-2">
-                    <CFormInput size="sm" placeholder="Search items..." />
+                    <FormInput size="sm" placeholder="Search items..." />
                   </div>
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">Action 1</CDropdownItem>
-                  <CDropdownItem href="#">Action 2</CDropdownItem>
-                  <CDropdownItem href="#">Action 3</CDropdownItem>
-                  <CDropdownDivider />
+                  <DropdownDivider />
+                  <DropdownItem href="#">Action 1</DropdownItem>
+                  <DropdownItem href="#">Action 2</DropdownItem>
+                  <DropdownItem href="#">Action 3</DropdownItem>
+                  <DropdownDivider />
                   <div className="px-3 py-2">
-                    <CButton size="sm" color="primary" className="me-2">
+                    <Button size="sm" color="primary" className="me-2">
                       Apply
-                    </CButton>
-                    <CButton size="sm" color="secondary" onClick={() => setDropdownOpen(false)}>
+                    </Button>
+                    <Button size="sm" color="secondary" onClick={() => setDropdownOpen(false)}>
                       Cancel
-                    </CButton>
+                    </Button>
                   </div>
                 </div>
-              </CFocusTrap>
-            </CDropdownMenu>
-          </CDropdown>
+              </FocusTrap>
+            </DropdownMenu>
+          </Dropdown>
         </div>
       </TestDocCard>
 
       <h3 id="sidebar-navigation-with-coffcanvas">Sidebar Navigation with COffcanvas</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div>
-          <CButton color="primary" onClick={() => setOffcanvasVisible(true)}>
+          <Button color="primary" onClick={() => setOffcanvasVisible(true)}>
             Open Sidebar with Focus Trap
-          </CButton>
+          </Button>
 
-          <COffcanvas
+          <Offcanvas
             placement="start"
             visible={offcanvasVisible}
             onHide={() => setOffcanvasVisible(false)}
           >
-            <COffcanvasHeader>
-              <COffcanvasTitle>Navigation Sidebar</COffcanvasTitle>
-              <CCloseButton className="text-reset" onClick={() => setOffcanvasVisible(false)} />
-            </COffcanvasHeader>
-            <COffcanvasBody>
+            <OffcanvasHeader>
+              <OffcanvasTitle>Navigation Sidebar</OffcanvasTitle>
+              <CloseButton className="text-reset" onClick={() => setOffcanvasVisible(false)} />
+            </OffcanvasHeader>
+            <OffcanvasBody>
               <p>
                 {c[37]} {c[38]}
               </p>
 
               <div className="mb-3">
-                <CFormInput placeholder="Search navigation..." />
+                <FormInput placeholder="Search navigation..." />
               </div>
 
-              <CNav variant="pills" orientation="vertical">
-                <CNavItem>
-                  <CNavLink href="#" active>
+              <Nav variant="pills" orientation="vertical">
+                <NavItem>
+                  <NavLink href="#" active>
                     Dashboard
-                  </CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Users</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Products</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Settings</CNavLink>
-                </CNavItem>
-              </CNav>
+                  </NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink href="#">Users</NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink href="#">Products</NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink href="#">Settings</NavLink>
+                </NavItem>
+              </Nav>
 
               <div className="mt-4">
-                <CButton color="primary" size="sm" className="me-2">
+                <Button color="primary" size="sm" className="me-2">
                   Quick Action
-                </CButton>
-                <CButton color="secondary" variant="outline" size="sm">
+                </Button>
+                <Button color="secondary" variant="outline" size="sm">
                   Help
-                </CButton>
+                </Button>
               </div>
-            </COffcanvasBody>
-          </COffcanvas>
+            </OffcanvasBody>
+          </Offcanvas>
         </div>
       </TestDocCard>
 
       <h2 id="focus-control-options">Focus Control Options</h2>
 
       <h3 id="focus-first-element-vs-container">Focus First Element vs Container</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <div>
           <div className="mb-3">
-            <CButton
+            <Button
               color="primary"
               className="me-2"
               onClick={() => {
@@ -457,8 +457,8 @@ export function FocusTrapPage() {
               }}
             >
               Focus First Element
-            </CButton>
-            <CButton
+            </Button>
+            <Button
               color="secondary"
               className="me-2"
               onClick={() => {
@@ -467,10 +467,10 @@ export function FocusTrapPage() {
               }}
             >
               Focus Container
-            </CButton>
-            <CButton color="danger" onClick={() => setTrapActive5(false)}>
+            </Button>
+            <Button color="danger" onClick={() => setTrapActive5(false)}>
               Deactivate
-            </CButton>
+            </Button>
           </div>
 
           <div className="alert alert-info">
@@ -486,7 +486,7 @@ export function FocusTrapPage() {
                   </strong>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap
+                  <FocusTrap
                     active={trapActive5 && focusFirstEnabled}
                     focusFirstElement={true}
                     ref={trap5aRef}
@@ -494,14 +494,14 @@ export function FocusTrapPage() {
                     <div ref={trap5aRef} className="border p-3" tabIndex={-1}>
                       <p>Container with tabindex=&quot;-1&quot;</p>
                       <div className="mb-2">
-                        <CFormInput placeholder="First tabbable element" />
+                        <FormInput placeholder="First tabbable element" />
                       </div>
                       <div className="mb-2">
-                        <CFormTextarea rows={2} placeholder="Textarea" />
+                        <FormTextarea rows={2} placeholder="Textarea" />
                       </div>
-                      <CButton color="success">Submit</CButton>
+                      <Button color="success">Submit</Button>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -514,7 +514,7 @@ export function FocusTrapPage() {
                   </strong>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap
+                  <FocusTrap
                     active={trapActive5 && !focusFirstEnabled}
                     focusFirstElement={false}
                     ref={trap5bRef}
@@ -522,14 +522,14 @@ export function FocusTrapPage() {
                     <div ref={trap5bRef} className="border p-3" tabIndex={-1}>
                       <p>Container receives focus first</p>
                       <div className="mb-2">
-                        <CFormInput placeholder="Input field" />
+                        <FormInput placeholder="Input field" />
                       </div>
                       <div className="mb-2">
-                        <CFormTextarea rows={2} placeholder="Textarea" />
+                        <FormTextarea rows={2} placeholder="Textarea" />
                       </div>
-                      <CButton color="success">Submit</CButton>
+                      <Button color="success">Submit</Button>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -538,7 +538,7 @@ export function FocusTrapPage() {
       </TestDocCard>
 
       <h3 id="focus-restoration">Focus Restoration</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div>
           <div className="mb-3">
             <p>
@@ -548,25 +548,25 @@ export function FocusTrapPage() {
 
           <div className="row mb-4">
             <div className="col">
-              <CButton
+              <Button
                 id="trigger-btn-1"
                 color="primary"
                 className="me-2"
                 onClick={() => activateTrap6(true)}
               >
                 Activate with Restore Focus
-              </CButton>
-              <CButton
+              </Button>
+              <Button
                 id="trigger-btn-2"
                 color="secondary"
                 className="me-2"
                 onClick={() => activateTrap6(false)}
               >
                 Activate without Restore Focus
-              </CButton>
-              <CButton id="trigger-btn-3" color="info">
+              </Button>
+              <Button id="trigger-btn-3" color="info">
                 Another Focusable Button
-              </CButton>
+              </Button>
             </div>
           </div>
 
@@ -577,7 +577,7 @@ export function FocusTrapPage() {
                   <strong>With Restore Focus</strong>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap
+                  <FocusTrap
                     active={trapActive6 && restoreFocusEnabled}
                     restoreFocus={true}
                     onDeactivate={onDeactivate6}
@@ -586,18 +586,18 @@ export function FocusTrapPage() {
                     <div ref={trap6aRef} className="border p-3">
                       <p>Focus will return to the triggering button when deactivated.</p>
                       <div className="mb-2">
-                        <CFormInput placeholder="Type here..." />
+                        <FormInput placeholder="Type here..." />
                       </div>
                       <div className="d-flex gap-2">
-                        <CButton color="success" size="sm">
+                        <Button color="success" size="sm">
                           Save
-                        </CButton>
-                        <CButton color="danger" size="sm" onClick={deactivateTrap6}>
+                        </Button>
+                        <Button color="danger" size="sm" onClick={deactivateTrap6}>
                           Close
-                        </CButton>
+                        </Button>
                       </div>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -608,7 +608,7 @@ export function FocusTrapPage() {
                   <strong>Without Restore Focus</strong>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap
+                  <FocusTrap
                     active={trapActive6 && !restoreFocusEnabled}
                     restoreFocus={false}
                     onDeactivate={onDeactivate6}
@@ -617,18 +617,18 @@ export function FocusTrapPage() {
                     <div ref={trap6bRef} className="border p-3">
                       <p>Focus will not automatically return when deactivated.</p>
                       <div className="mb-2">
-                        <CFormInput placeholder="Type here..." />
+                        <FormInput placeholder="Type here..." />
                       </div>
                       <div className="d-flex gap-2">
-                        <CButton color="success" size="sm">
+                        <Button color="success" size="sm">
                           Save
-                        </CButton>
-                        <CButton color="danger" size="sm" onClick={deactivateTrap6}>
+                        </Button>
+                        <Button color="danger" size="sm" onClick={deactivateTrap6}>
                           Close
-                        </CButton>
+                        </Button>
                       </div>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -643,19 +643,19 @@ export function FocusTrapPage() {
       </TestDocCard>
 
       <h2 id="event-handling">Event Handling</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div>
           <div className="mb-3">
-            <CButton
+            <Button
               color="primary"
               className="me-2"
               onClick={() => setTrapActive7(!trapActive7)}
             >
               {trapActive7 ? 'Deactivate' : 'Activate'} {c[28]}
-            </CButton>
-            <CButton color="secondary" onClick={clearLog}>
+            </Button>
+            <Button color="secondary" onClick={clearLog}>
               Clear Log
-            </CButton>
+            </Button>
           </div>
 
           <div className="row">
@@ -665,14 +665,14 @@ export function FocusTrapPage() {
                   <strong>Focus Trap with Event Handling</strong>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap
+                  <FocusTrap
                     active={trapActive7}
                     restoreFocus={true}
                     onActivate={onActivate}
                     onDeactivate={onDeactivate7}
                     ref={trap7Ref}
                   >
-                    <CForm
+                    <Form
                       ref={trap7Ref}
                       onSubmit={(e) => {
                         e.preventDefault()
@@ -684,8 +684,8 @@ export function FocusTrapPage() {
                       <p>This area demonstrates focus trap event handling.</p>
 
                       <div className="mb-3">
-                        <CFormLabel htmlFor="event-username">Username</CFormLabel>
-                        <CFormInput
+                        <FormLabel htmlFor="event-username">Username</FormLabel>
+                        <FormInput
                           id="event-username"
                           placeholder="Enter username"
                           value={formData.username}
@@ -697,8 +697,8 @@ export function FocusTrapPage() {
                       </div>
 
                       <div className="mb-3">
-                        <CFormLabel htmlFor="event-email">Email</CFormLabel>
-                        <CFormInput
+                        <FormLabel htmlFor="event-email">Email</FormLabel>
+                        <FormInput
                           id="event-email"
                           type="email"
                           placeholder="Enter email"
@@ -711,7 +711,7 @@ export function FocusTrapPage() {
                       </div>
 
                       <div className="mb-3">
-                        <CFormCheck
+                        <FormCheck
                           id="event-subscribe"
                           label="Subscribe to newsletter"
                           checked={formData.subscribe}
@@ -724,15 +724,15 @@ export function FocusTrapPage() {
                       </div>
 
                       <div className="d-flex gap-2">
-                        <CButton color="success" type="submit">
+                        <Button color="success" type="submit">
                           Submit
-                        </CButton>
-                        <CButton color="secondary" type="button" onClick={handleCancel}>
+                        </Button>
+                        <Button color="secondary" type="button" onClick={handleCancel}>
                           Cancel
-                        </CButton>
+                        </Button>
                       </div>
-                    </CForm>
-                  </CFocusTrap>
+                    </Form>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -760,7 +760,7 @@ export function FocusTrapPage() {
       </TestDocCard>
 
       <h2 id="conditional-focus-trapping">Conditional Focus Trapping</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         <div>
           <div className="mb-4">
             <h5>Conditional Focus Trap Demo</h5>
@@ -777,8 +777,8 @@ export function FocusTrapPage() {
                 </div>
                 <div className="card-body">
                   <div className="mb-3">
-                    <CFormLabel htmlFor="cond-role">User Role</CFormLabel>
-                    <CFormSelect
+                    <FormLabel htmlFor="cond-role">User Role</FormLabel>
+                    <FormSelect
                       id="cond-role"
                       value={userRole}
                       onChange={(e) => setUserRole(e.target.value)}
@@ -786,11 +786,11 @@ export function FocusTrapPage() {
                       <option value="guest">Guest</option>
                       <option value="user">Authenticated User</option>
                       <option value="admin">Administrator</option>
-                    </CFormSelect>
+                    </FormSelect>
                   </div>
 
                   <div className="mb-3">
-                    <CFormCheck
+                    <FormCheck
                       id="cond-editing"
                       checked={isEditingMode}
                       onChange={(e) => setIsEditingMode(e.target.checked)}
@@ -799,7 +799,7 @@ export function FocusTrapPage() {
                   </div>
 
                   <div className="mb-3">
-                    <CFormCheck
+                    <FormCheck
                       id="cond-mobile"
                       checked={isMobileView}
                       onChange={(e) => setIsMobileView(e.target.checked)}
@@ -808,7 +808,7 @@ export function FocusTrapPage() {
                   </div>
 
                   <div className="mb-3">
-                    <CFormCheck
+                    <FormCheck
                       id="cond-contrast"
                       checked={isHighContrastMode}
                       onChange={(e) => setIsHighContrastMode(e.target.checked)}
@@ -826,19 +826,19 @@ export function FocusTrapPage() {
                 </div>
                 <div className="card-body">
                   <div className="mb-2">
-                    <CBadge color={mainPanelTrapActive ? 'success' : 'secondary'}>
+                    <Badge color={mainPanelTrapActive ? 'success' : 'secondary'}>
                       Main Panel: {mainPanelTrapActive ? 'Active' : 'Inactive'}
-                    </CBadge>
+                    </Badge>
                   </div>
                   <div className="mb-2">
-                    <CBadge color={sidebarTrapActive ? 'success' : 'secondary'}>
+                    <Badge color={sidebarTrapActive ? 'success' : 'secondary'}>
                       Sidebar: {sidebarTrapActive ? 'Active' : 'Inactive'}
-                    </CBadge>
+                    </Badge>
                   </div>
                   <div className="mb-2">
-                    <CBadge color={toolbarTrapActive ? 'success' : 'secondary'}>
+                    <Badge color={toolbarTrapActive ? 'success' : 'secondary'}>
                       Toolbar: {toolbarTrapActive ? 'Active' : 'Inactive'}
-                    </CBadge>
+                    </Badge>
                   </div>
                 </div>
               </div>
@@ -855,35 +855,35 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={mainPanelTrapActive} ref={mainPanelRef}>
+                  <FocusTrap active={mainPanelTrapActive} ref={mainPanelRef}>
                     <div
                       ref={mainPanelRef}
                       className={`border p-3 ${mainPanelTrapActive ? 'border-success' : ''}`}
                     >
                       <h6>Content Editor</h6>
                       <div className="mb-3">
-                        <CFormInput
+                        <FormInput
                           placeholder="Document title..."
                           disabled={!isEditingMode}
                         />
                       </div>
                       <div className="mb-3">
-                        <CFormTextarea
+                        <FormTextarea
                           rows={4}
                           placeholder="Document content..."
                           disabled={!isEditingMode}
                         />
                       </div>
                       <div className="d-flex gap-2">
-                        <CButton color="primary" size="sm" disabled={!isEditingMode}>
+                        <Button color="primary" size="sm" disabled={!isEditingMode}>
                           Save
-                        </CButton>
-                        <CButton color="secondary" size="sm" disabled={!isEditingMode}>
+                        </Button>
+                        <Button color="secondary" size="sm" disabled={!isEditingMode}>
                           Preview
-                        </CButton>
+                        </Button>
                       </div>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>
@@ -897,33 +897,33 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={sidebarTrapActive} ref={sidebarRef}>
+                  <FocusTrap active={sidebarTrapActive} ref={sidebarRef}>
                     <div
                       ref={sidebarRef}
                       className={`border p-2 ${sidebarTrapActive ? 'border-success' : ''}`}
                     >
-                      <CNav variant="pills" orientation="vertical">
-                        <CNavItem>
-                          <CNavLink href="#" active>
+                      <Nav variant="pills" orientation="vertical">
+                        <NavItem>
+                          <NavLink href="#" active>
                             Dashboard
-                          </CNavLink>
-                        </CNavItem>
-                        <CNavItem>
-                          <CNavLink href="#" disabled={userRole === 'guest'}>
+                          </NavLink>
+                        </NavItem>
+                        <NavItem>
+                          <NavLink href="#" disabled={userRole === 'guest'}>
                             My Documents
-                          </CNavLink>
-                        </CNavItem>
-                        <CNavItem>
-                          <CNavLink href="#" disabled={userRole !== 'admin'}>
+                          </NavLink>
+                        </NavItem>
+                        <NavItem>
+                          <NavLink href="#" disabled={userRole !== 'admin'}>
                             Admin Panel
-                          </CNavLink>
-                        </CNavItem>
-                        <CNavItem>
-                          <CNavLink href="#">Settings</CNavLink>
-                        </CNavItem>
-                      </CNav>
+                          </NavLink>
+                        </NavItem>
+                        <NavItem>
+                          <NavLink href="#">Settings</NavLink>
+                        </NavItem>
+                      </Nav>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
 
@@ -935,34 +935,34 @@ export function FocusTrapPage() {
                   </small>
                 </div>
                 <div className="card-body">
-                  <CFocusTrap active={toolbarTrapActive} ref={toolbarRef}>
+                  <FocusTrap active={toolbarTrapActive} ref={toolbarRef}>
                     <div
                       ref={toolbarRef}
                       className={`border p-2 ${toolbarTrapActive ? 'border-success' : ''}`}
                     >
                       <div className="d-grid gap-2">
-                        <CButton
+                        <Button
                           color="primary"
                           variant="outline"
                           size="sm"
                           disabled={userRole === 'guest'}
                         >
                           New Document
-                        </CButton>
-                        <CButton color="secondary" variant="outline" size="sm">
+                        </Button>
+                        <Button color="secondary" variant="outline" size="sm">
                           Help
-                        </CButton>
-                        <CButton
+                        </Button>
+                        <Button
                           color="info"
                           variant="outline"
                           size="sm"
                           disabled={userRole === 'guest'}
                         >
                           Keyboard Shortcuts
-                        </CButton>
+                        </Button>
                       </div>
                     </div>
-                  </CFocusTrap>
+                  </FocusTrap>
                 </div>
               </div>
             </div>

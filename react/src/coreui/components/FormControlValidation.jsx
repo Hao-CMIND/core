@@ -51,3 +51,6 @@ CFormControlValidation.propTypes = {
 }
 
 CFormControlValidation.displayName = 'CFormControlValidation'
+
+export { CFormControlValidation as FormControlValidation }
+export default CFormControlValidation

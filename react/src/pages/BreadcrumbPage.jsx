@@ -5,14 +5,14 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CBreadcrumb } from '@/coreui/components/Breadcrumb.jsx'
-import { CBreadcrumbItem } from '@/coreui/components/BreadcrumbItem.jsx'
+import { Breadcrumb } from '@/coreui/components/Breadcrumb.jsx'
+import { BreadcrumbItem } from '@/coreui/components/BreadcrumbItem.jsx'
 
 const labels = ['Home', 'Library', 'Data']
 
 const c = [
-  'CBreadcrumb',
-  'CBreadcrumbItem',
+  'Breadcrumb',
+  'BreadcrumbItem',
   '--breadcrumb-divider',
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E")`,
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
@@ -103,41 +103,41 @@ export function BreadcrumbPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CBreadcrumb>
-          <CBreadcrumbItem active>Home</CBreadcrumbItem>
-        </CBreadcrumb>
-        <CBreadcrumb>
-          <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
-          <CBreadcrumbItem active>Library</CBreadcrumbItem>
-        </CBreadcrumb>
-        <CBreadcrumb>
-          <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
-          <CBreadcrumbItem href="#">Library</CBreadcrumbItem>
-          <CBreadcrumbItem active>Data</CBreadcrumbItem>
-        </CBreadcrumb>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Breadcrumb>
+          <BreadcrumbItem active>Home</BreadcrumbItem>
+        </Breadcrumb>
+        <Breadcrumb>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem active>Library</BreadcrumbItem>
+        </Breadcrumb>
+        <Breadcrumb>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem href="#">Library</BreadcrumbItem>
+          <BreadcrumbItem active>Data</BreadcrumbItem>
+        </Breadcrumb>
       </TestDocCard>
 
       <h2 id="dividers">Dividers</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CBreadcrumb style={{ '--breadcrumb-divider': "'>'" }}>
-          <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
-          <CBreadcrumbItem active>Library</CBreadcrumbItem>
-        </CBreadcrumb>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Breadcrumb style={{ '--breadcrumb-divider': "'>'" }}>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem active>Library</BreadcrumbItem>
+        </Breadcrumb>
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CBreadcrumb style={{ '--breadcrumb-divider': c[3] }}>
-          <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
-          <CBreadcrumbItem active>Library</CBreadcrumbItem>
-        </CBreadcrumb>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Breadcrumb style={{ '--breadcrumb-divider': c[3] }}>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem active>Library</BreadcrumbItem>
+        </Breadcrumb>
       </TestDocCard>
 
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CBreadcrumb style={{ '--breadcrumb-divider': "''" }}>
-          <CBreadcrumbItem href="#">Home</CBreadcrumbItem>
-          <CBreadcrumbItem active>Library</CBreadcrumbItem>
-        </CBreadcrumb>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Breadcrumb style={{ '--breadcrumb-divider': "''" }}>
+          <BreadcrumbItem href="#">Home</BreadcrumbItem>
+          <BreadcrumbItem active>Library</BreadcrumbItem>
+        </Breadcrumb>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

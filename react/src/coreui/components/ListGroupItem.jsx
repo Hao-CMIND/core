@@ -52,3 +52,6 @@ CListGroupItem.propTypes = {
 }
 
 CListGroupItem.displayName = 'CListGroupItem'
+
+export { CListGroupItem as ListGroupItem }
+export default CListGroupItem

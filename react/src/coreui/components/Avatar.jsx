@@ -52,3 +52,6 @@ CAvatar.propTypes = {
 }
 
 CAvatar.displayName = 'CAvatar'
+
+export { CAvatar as Avatar }
+export default CAvatar

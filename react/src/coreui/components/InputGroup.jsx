@@ -30,3 +30,6 @@ CInputGroup.propTypes = {
 }
 
 CInputGroup.displayName = 'CInputGroup'
+
+export { CInputGroup as InputGroup }
+export default CInputGroup

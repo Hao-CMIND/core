@@ -6,26 +6,26 @@ import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
 import vueImg from '../assets/vue.jpg'
-import { CCard } from '@/coreui/components/Card.jsx'
-import { CCardImage } from '@/coreui/components/CardImage.jsx'
-import { CCardBody } from '@/coreui/components/CardBody.jsx'
-import { CCardTitle } from '@/coreui/components/CardTitle.jsx'
-import { CCardText } from '@/coreui/components/CardText.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CCardSubtitle } from '@/coreui/components/CardSubtitle.jsx'
-import { CCardLink } from '@/coreui/components/CardLink.jsx'
-import { CListGroup } from '@/coreui/components/ListGroup.jsx'
-import { CListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
-import { CCardHeader } from '@/coreui/components/CardHeader.jsx'
-import { CCardFooter } from '@/coreui/components/CardFooter.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CNav } from '@/coreui/components/Nav.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavLink } from '@/coreui/components/NavLink.jsx'
-import { CCardImageOverlay } from '@/coreui/components/CardImageOverlay.jsx'
-import { CImage } from '@/coreui/components/Image.jsx'
-import { CCardGroup } from '@/coreui/components/CardGroup.jsx'
+import { Card } from '@/coreui/components/Card.jsx'
+import { CardImage } from '@/coreui/components/CardImage.jsx'
+import { CardBody } from '@/coreui/components/CardBody.jsx'
+import { CardTitle } from '@/coreui/components/CardTitle.jsx'
+import { CardText } from '@/coreui/components/CardText.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { CardSubtitle } from '@/coreui/components/CardSubtitle.jsx'
+import { CardLink } from '@/coreui/components/CardLink.jsx'
+import { ListGroup } from '@/coreui/components/ListGroup.jsx'
+import { ListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
+import { CardHeader } from '@/coreui/components/CardHeader.jsx'
+import { CardFooter } from '@/coreui/components/CardFooter.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { Nav } from '@/coreui/components/Nav.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavLink } from '@/coreui/components/NavLink.jsx'
+import { CardImageOverlay } from '@/coreui/components/CardImageOverlay.jsx'
+import { Image } from '@/coreui/components/Image.jsx'
+import { CardGroup } from '@/coreui/components/CardGroup.jsx'
 
 const listItems = ['Cras justo odio', 'Dapibus ac facilisis in', 'Vestibulum at eros']
 const headerExamples = [
@@ -57,26 +57,26 @@ const gridExamples = [
 
 const c = [
   'template',
-  'CCard',
-  'CCardImage',
-  'CCardBody',
-  'CCardTitle',
-  'CCardText',
-  'CButton',
-  'CCardSubtitle',
-  'CCardLink',
-  'CListGroup',
-  'CListGroupItem',
-  'CCardHeader',
-  'CCardFooter',
-  'CRow',
-  'CCol',
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CCardImageOverlay',
-  'CImage',
-  'CCardGroup',
+  'Card',
+  'CardImage',
+  'CardBody',
+  'CardTitle',
+  'CardText',
+  'Button',
+  'CardSubtitle',
+  'CardLink',
+  'ListGroup',
+  'ListGroupItem',
+  'CardHeader',
+  'CardFooter',
+  'Row',
+  'Col',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'CardImageOverlay',
+  'Image',
+  'CardGroup',
   'Card title',
   'Card subtitle',
   'Special title treatment',
@@ -416,110 +416,110 @@ export default function CardPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
-        <CCard style={{ width: '18rem' }}>
-          <CCardImage orientation="top" src={vueImg} />
-          <CCardBody>
-            <CCardTitle>{c[21]}</CCardTitle>
-            <CCardText>{c[24]}</CCardText>
-            <CButton color="primary" href="#">
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Card style={{ width: '18rem' }}>
+          <CardImage orientation="top" src={vueImg} />
+          <CardBody>
+            <CardTitle>{c[21]}</CardTitle>
+            <CardText>{c[24]}</CardText>
+            <Button color="primary" href="#">
               {c[28]}
-            </CButton>
-          </CCardBody>
-        </CCard>
+            </Button>
+          </CardBody>
+        </Card>
       </TestDocCard>
 
       <h2 id="content-types">Content types</h2>
       <h3 id="body">Body</h3>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
-        <CCard>
-          <CCardBody>{c[26]}</CCardBody>
-        </CCard>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Card>
+          <CardBody>{c[26]}</CardBody>
+        </Card>
       </TestDocCard>
 
       <h3 id="titles-text-and-links">Titles, text, and links</h3>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
-        <CCard style={{ width: '18rem' }}>
-          <CCardBody>
-            <CCardTitle>{c[21]}</CCardTitle>
-            <CCardSubtitle className="mb-2 text-body-secondary">{c[22]}</CCardSubtitle>
-            <CCardText>{c[24]}</CCardText>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Card style={{ width: '18rem' }}>
+          <CardBody>
+            <CardTitle>{c[21]}</CardTitle>
+            <CardSubtitle className="mb-2 text-body-secondary">{c[22]}</CardSubtitle>
+            <CardText>{c[24]}</CardText>
             {[c[29], c[30]].map((link) => (
-              <CCardLink key={link} href="#">
+              <CardLink key={link} href="#">
                 {link}
-              </CCardLink>
+              </CardLink>
             ))}
-          </CCardBody>
-        </CCard>
+          </CardBody>
+        </Card>
       </TestDocCard>
 
       <h3 id="images">Images</h3>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
-        <CCard style={{ width: '18rem' }}>
-          <CCardImage orientation="top" src={vueImg} />
-          <CCardBody>
-            <CCardText>{c[24]}</CCardText>
-          </CCardBody>
-        </CCard>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Card style={{ width: '18rem' }}>
+          <CardImage orientation="top" src={vueImg} />
+          <CardBody>
+            <CardText>{c[24]}</CardText>
+          </CardBody>
+        </Card>
       </TestDocCard>
 
       <h3 id="list-groups">List groups</h3>
       {[4, 5, 6].map((idx) => (
-        <TestDocCard key={idx} code={ex[idx][0]} pugCode={ex[idx][1]}>
-          <CCard style={{ width: '18rem' }}>
-            {idx === 5 && <CCardHeader>{c[31]}</CCardHeader>}
-            <CListGroup flush>
+        <TestDocCard key={idx} htm={ex[idx][0]} pug={ex[idx][1]}>
+          <Card style={{ width: '18rem' }}>
+            {idx === 5 && <CardHeader>{c[31]}</CardHeader>}
+            <ListGroup flush>
               {listItems.map((item) => (
-                <CListGroupItem key={item}>{item}</CListGroupItem>
+                <ListGroupItem key={item}>{item}</ListGroupItem>
               ))}
-            </CListGroup>
-            {idx === 6 && <CCardFooter>{c[32]}</CCardFooter>}
-          </CCard>
+            </ListGroup>
+            {idx === 6 && <CardFooter>{c[32]}</CardFooter>}
+          </Card>
         </TestDocCard>
       ))}
 
       <h3 id="kitchen-sink">Kitchen sink</h3>
-      <TestDocCard code={ex[7][0]} pugCode={ex[7][1]}>
-        <CCard style={{ width: '18rem' }}>
-          <CCardImage orientation="top" src={vueImg} />
-          <CCardBody>
-            <CCardTitle>{c[21]}</CCardTitle>
-            <CCardText>{c[24]}</CCardText>
-          </CCardBody>
-          <CListGroup flush>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Card style={{ width: '18rem' }}>
+          <CardImage orientation="top" src={vueImg} />
+          <CardBody>
+            <CardTitle>{c[21]}</CardTitle>
+            <CardText>{c[24]}</CardText>
+          </CardBody>
+          <ListGroup flush>
             {listItems.map((item) => (
-              <CListGroupItem key={item}>{item}</CListGroupItem>
+              <ListGroupItem key={item}>{item}</ListGroupItem>
             ))}
-          </CListGroup>
-          <CCardBody>
+          </ListGroup>
+          <CardBody>
             {[c[29], c[30]].map((link) => (
-              <CCardLink key={link} href="#">
+              <CardLink key={link} href="#">
                 {link}
-              </CCardLink>
+              </CardLink>
             ))}
-          </CCardBody>
-        </CCard>
+          </CardBody>
+        </Card>
       </TestDocCard>
 
       <h3 id="header-and-footer">Header and footer</h3>
       {headerExamples.map((item) => (
-        <TestDocCard key={item.idx} code={ex[item.idx][0]} pugCode={ex[item.idx][1]}>
-          <CCard>
-            <CCardHeader as={item.as}>{c[31]}</CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[23]}</CCardTitle>
-              <CCardText>{c[25]}</CCardText>
-              <CButton color="primary" href="#">
+        <TestDocCard key={item.idx} htm={ex[item.idx][0]} pug={ex[item.idx][1]}>
+          <Card>
+            <CardHeader as={item.as}>{c[31]}</CardHeader>
+            <CardBody>
+              <CardTitle>{c[23]}</CardTitle>
+              <CardText>{c[25]}</CardText>
+              <Button color="primary" href="#">
                 {c[28]}
-              </CButton>
-            </CCardBody>
-          </CCard>
+              </Button>
+            </CardBody>
+          </Card>
         </TestDocCard>
       ))}
-      <TestDocCard code={ex[10][0]} pugCode={ex[10][1]}>
-        <CCard>
-          <CCardHeader>{c[33]}</CCardHeader>
-          <CCardBody>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <Card>
+          <CardHeader>{c[33]}</CardHeader>
+          <CardBody>
             <blockquote className="blockquote mb-0">
               <p>{c[34]}</p>
               <footer className="blockquote-footer">
@@ -527,258 +527,258 @@ export default function CardPage() {
                 <cite title={c[36]}>{c[36]}</cite>
               </footer>
             </blockquote>
-          </CCardBody>
-        </CCard>
+          </CardBody>
+        </Card>
       </TestDocCard>
-      <TestDocCard code={ex[11][0]} pugCode={ex[11][1]}>
-        <CCard className="text-center">
-          <CCardHeader>{c[31]}</CCardHeader>
-          <CCardBody>
-            <CCardTitle>{c[23]}</CCardTitle>
-            <CCardText>{c[25]}</CCardText>
-            <CButton color="primary" href="#">
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <Card className="text-center">
+          <CardHeader>{c[31]}</CardHeader>
+          <CardBody>
+            <CardTitle>{c[23]}</CardTitle>
+            <CardText>{c[25]}</CardText>
+            <Button color="primary" href="#">
               {c[28]}
-            </CButton>
-          </CCardBody>
-          <CCardFooter className="text-body-secondary">{c[37]}</CCardFooter>
-        </CCard>
+            </Button>
+          </CardBody>
+          <CardFooter className="text-body-secondary">{c[37]}</CardFooter>
+        </Card>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
       <h3 id="using-grid-markup">Using grid markup</h3>
-      <TestDocCard code={ex[12][0]} pugCode={ex[12][1]}>
-        <CRow>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <Row>
           {[1, 2].map((n) => (
-            <CCol key={n} sm={6}>
-              <CCard>
-                <CCardBody>
-                  <CCardTitle>{c[23]}</CCardTitle>
-                  <CCardText>{c[25]}</CCardText>
-                  <CButton color="primary" href="#">
+            <Col key={n} sm={6}>
+              <Card>
+                <CardBody>
+                  <CardTitle>{c[23]}</CardTitle>
+                  <CardText>{c[25]}</CardText>
+                  <Button color="primary" href="#">
                     {c[28]}
-                  </CButton>
-                </CCardBody>
-              </CCard>
-            </CCol>
+                  </Button>
+                </CardBody>
+              </Card>
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
 
       <h3 id="using-utilities">Using utilities</h3>
-      <TestDocCard code={ex[13][0]} pugCode={ex[13][1]}>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
         {['w-75 mb-3', 'w-50'].map((w) => (
-          <CCard key={w} className={w}>
-            <CCardBody>
-              <CCardTitle>{c[21]}</CCardTitle>
-              <CCardText>{c[25]}</CCardText>
-              <CButton color="primary" href="#">
+          <Card key={w} className={w}>
+            <CardBody>
+              <CardTitle>{c[21]}</CardTitle>
+              <CardText>{c[25]}</CardText>
+              <Button color="primary" href="#">
                 {c[28]}
-              </CButton>
-            </CCardBody>
-          </CCard>
+              </Button>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
 
       <h3 id="using-custom-css">Using custom CSS</h3>
-      <TestDocCard code={ex[14][0]} pugCode={ex[14][1]}>
-        <CCard style={{ width: '18rem' }}>
-          <CCardBody>
-            <CCardTitle>{c[23]}</CCardTitle>
-            <CCardText>{c[25]}</CCardText>
-            <CButton color="primary" href="#">
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <Card style={{ width: '18rem' }}>
+          <CardBody>
+            <CardTitle>{c[23]}</CardTitle>
+            <CardText>{c[25]}</CardText>
+            <Button color="primary" href="#">
               {c[28]}
-            </CButton>
-          </CCardBody>
-        </CCard>
+            </Button>
+          </CardBody>
+        </Card>
       </TestDocCard>
 
       <h2 id="text-alignment">Text alignment</h2>
-      <TestDocCard code={ex[15][0]} pugCode={ex[15][1]}>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
         {[undefined, 'text-center my-3', 'text-end'].map((cls, idx) => (
-          <CCard key={idx} className={cls} style={{ width: '18rem' }}>
-            <CCardBody>
-              <CCardTitle>{c[23]}</CCardTitle>
-              <CCardText>{c[25]}</CCardText>
-              <CButton color="primary" href="#">
+          <Card key={idx} className={cls} style={{ width: '18rem' }}>
+            <CardBody>
+              <CardTitle>{c[23]}</CardTitle>
+              <CardText>{c[25]}</CardText>
+              <Button color="primary" href="#">
                 {c[28]}
-              </CButton>
-            </CCardBody>
-          </CCard>
+              </Button>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
 
       <h2 id="navigation">Navigation</h2>
       {navVariants.map((nav) => (
-        <TestDocCard key={nav.variant} code={ex[nav.idx][0]} pugCode={ex[nav.idx][1]}>
-          <CCard className="text-center">
-            <CCardHeader>
-              <CNav variant={nav.variant} className={`card-header-${nav.variant}`}>
+        <TestDocCard key={nav.variant} htm={ex[nav.idx][0]} pug={ex[nav.idx][1]}>
+          <Card className="text-center">
+            <CardHeader>
+              <Nav variant={nav.variant} className={`card-header-${nav.variant}`}>
                 {navItems.map((item) => (
-                  <CNavItem key={item.text}>
-                    <CNavLink href="#" active={item.active} disabled={item.disabled}>
+                  <NavItem key={item.text}>
+                    <NavLink href="#" active={item.active} disabled={item.disabled}>
                       {item.text}
-                    </CNavLink>
-                  </CNavItem>
+                    </NavLink>
+                  </NavItem>
                 ))}
-              </CNav>
-            </CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[23]}</CCardTitle>
-              <CCardText>{c[25]}</CCardText>
-              <CButton color="primary" href="#">
+              </Nav>
+            </CardHeader>
+            <CardBody>
+              <CardTitle>{c[23]}</CardTitle>
+              <CardText>{c[25]}</CardText>
+              <Button color="primary" href="#">
                 {c[28]}
-              </CButton>
-            </CCardBody>
-          </CCard>
+              </Button>
+            </CardBody>
+          </Card>
         </TestDocCard>
       ))}
 
       <h2 id="images-1">Images</h2>
       <h3 id="image-caps">Image caps</h3>
-      <TestDocCard code={ex[18][0]} pugCode={ex[18][1]}>
+      <TestDocCard htm={ex[18][0]} pug={ex[18][1]}>
         {['top', 'bottom'].map((pos) => (
-          <CCard key={pos} className="mb-3">
-            {pos === 'top' && <CCardImage orientation="top" src={vueImg} />}
-            <CCardBody>
-              <CCardTitle>{c[21]}</CCardTitle>
-              <CCardText>{c[27][0]}</CCardText>
-              <CCardText>
+          <Card key={pos} className="mb-3">
+            {pos === 'top' && <CardImage orientation="top" src={vueImg} />}
+            <CardBody>
+              <CardTitle>{c[21]}</CardTitle>
+              <CardText>{c[27][0]}</CardText>
+              <CardText>
                 <small className="text-body-secondary">{c[38]}</small>
-              </CCardText>
-            </CCardBody>
-            {pos === 'bottom' && <CCardImage orientation="bottom" src={vueImg} />}
-          </CCard>
+              </CardText>
+            </CardBody>
+            {pos === 'bottom' && <CardImage orientation="bottom" src={vueImg} />}
+          </Card>
         ))}
       </TestDocCard>
 
       <h3 id="image-overlays">Image overlays</h3>
-      <TestDocCard code={ex[19][0]} pugCode={ex[19][1]}>
-        <CCard className="mb-3 bg-dark text-white">
-          <CCardImage src={vueImg} />
-          <CCardImageOverlay>
-            <CCardTitle>{c[21]}</CCardTitle>
-            <CCardText>{c[27][0]}</CCardText>
-            <CCardText>{c[38]}</CCardText>
-          </CCardImageOverlay>
-        </CCard>
+      <TestDocCard htm={ex[19][0]} pug={ex[19][1]}>
+        <Card className="mb-3 bg-dark text-white">
+          <CardImage src={vueImg} />
+          <CardImageOverlay>
+            <CardTitle>{c[21]}</CardTitle>
+            <CardText>{c[27][0]}</CardText>
+            <CardText>{c[38]}</CardText>
+          </CardImageOverlay>
+        </Card>
       </TestDocCard>
 
       <h2 id="horizontal">Horizontal</h2>
-      <TestDocCard code={ex[20][0]} pugCode={ex[20][1]}>
-        <CCard className="mb-3" style={{ maxWidth: '540px' }}>
-          <CRow className="g-0">
-            <CCol md={4}>
-              <CImage className="rounded-start" fluid src={vueImg} />
-            </CCol>
-            <CCol md={8}>
-              <CCardBody>
-                <CCardTitle>{c[21]}</CCardTitle>
-                <CCardText>{c[27][0]}</CCardText>
-                <CCardText>
+      <TestDocCard htm={ex[20][0]} pug={ex[20][1]}>
+        <Card className="mb-3" style={{ maxWidth: '540px' }}>
+          <Row className="g-0">
+            <Col md={4}>
+              <Image className="rounded-start" fluid src={vueImg} />
+            </Col>
+            <Col md={8}>
+              <CardBody>
+                <CardTitle>{c[21]}</CardTitle>
+                <CardText>{c[27][0]}</CardText>
+                <CardText>
                   <small className="text-body-secondary">{c[38]}</small>
-                </CCardText>
-              </CCardBody>
-            </CCol>
-          </CRow>
-        </CCard>
+                </CardText>
+              </CardBody>
+            </Col>
+          </Row>
+        </Card>
       </TestDocCard>
 
       <h2 id="card-styles">Card styles</h2>
       <h3 id="background-and-color">Background and color</h3>
-      <TestDocCard code={ex[21][0]} pugCode={ex[21][1]}>
+      <TestDocCard htm={ex[21][0]} pug={ex[21][1]}>
         {bgColors.map((item) => (
-          <CCard
+          <Card
             key={item.color}
             color={item.color}
             textColor={item.textColor}
             className="mb-3"
             style={{ maxWidth: '18rem' }}
           >
-            <CCardHeader>{c[31]}</CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[40](item.color)}</CCardTitle>
-              <CCardText>{c[24]}</CCardText>
-            </CCardBody>
-          </CCard>
+            <CardHeader>{c[31]}</CardHeader>
+            <CardBody>
+              <CardTitle>{c[40](item.color)}</CardTitle>
+              <CardText>{c[24]}</CardText>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
-      <TestDocCard code={ex[22][0]} pugCode={ex[22][1]}>
+      <TestDocCard htm={ex[22][0]} pug={ex[22][1]}>
         {colors.map((color) => (
-          <CCard
+          <Card
             key={color}
             textBgColor={color}
             className="mb-3"
             style={{ maxWidth: '18rem' }}
           >
-            <CCardHeader>{c[31]}</CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[40](color)}</CCardTitle>
-              <CCardText>{c[24]}</CCardText>
-            </CCardBody>
-          </CCard>
+            <CardHeader>{c[31]}</CardHeader>
+            <CardBody>
+              <CardTitle>{c[40](color)}</CardTitle>
+              <CardText>{c[24]}</CardText>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
 
       <h3 id="border">Border</h3>
-      <TestDocCard code={ex[23][0]} pugCode={ex[23][1]}>
+      <TestDocCard htm={ex[23][0]} pug={ex[23][1]}>
         {borderColors.map((item) => (
-          <CCard
+          <Card
             key={item.color}
             textColor={item.textColor}
             className={`mb-3 border-${item.color}`}
             style={{ maxWidth: '18rem' }}
           >
-            <CCardHeader>{c[31]}</CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[40](item.color)}</CCardTitle>
-              <CCardText>{c[24]}</CCardText>
-            </CCardBody>
-          </CCard>
+            <CardHeader>{c[31]}</CardHeader>
+            <CardBody>
+              <CardTitle>{c[40](item.color)}</CardTitle>
+              <CardText>{c[24]}</CardText>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
       <h3 id="top-border">Top border</h3>
-      <TestDocCard code={ex[24][0]} pugCode={ex[24][1]}>
+      <TestDocCard htm={ex[24][0]} pug={ex[24][1]}>
         {borderColors.map((item) => (
-          <CCard
+          <Card
             key={item.color}
             textColor={item.textColor}
             className={`mb-3 border-top-3 border-top-${item.color}`}
             style={{ maxWidth: '18rem' }}
           >
-            <CCardHeader>{c[31]}</CCardHeader>
-            <CCardBody>
-              <CCardTitle>{c[40](item.color)}</CCardTitle>
-              <CCardText>{c[24]}</CCardText>
-            </CCardBody>
-          </CCard>
+            <CardHeader>{c[31]}</CardHeader>
+            <CardBody>
+              <CardTitle>{c[40](item.color)}</CardTitle>
+              <CardText>{c[24]}</CardText>
+            </CardBody>
+          </Card>
         ))}
       </TestDocCard>
 
       <h2 id="card-layout">Card layout</h2>
       <h3 id="card-groups">Card groups</h3>
       {[25, 26].map((idx) => (
-        <TestDocCard key={idx} code={ex[idx][0]} pugCode={ex[idx][1]}>
-          <CCardGroup>
+        <TestDocCard key={idx} htm={ex[idx][0]} pug={ex[idx][1]}>
+          <CardGroup>
             {c[27].map((txt, i) => (
-              <CCard key={i}>
-                <CCardImage orientation="top" src={vueImg} />
-                <CCardBody>
-                  <CCardTitle>{c[21]}</CCardTitle>
-                  <CCardText>{txt}</CCardText>
+              <Card key={i}>
+                <CardImage orientation="top" src={vueImg} />
+                <CardBody>
+                  <CardTitle>{c[21]}</CardTitle>
+                  <CardText>{txt}</CardText>
                   {idx === 25 && (
-                    <CCardText>
+                    <CardText>
                       <small className="text-body-secondary">{c[38]}</small>
-                    </CCardText>
+                    </CardText>
                   )}
-                </CCardBody>
+                </CardBody>
                 {idx === 26 && (
-                  <CCardFooter>
+                  <CardFooter>
                     <small className="text-body-secondary">{c[38]}</small>
-                  </CCardFooter>
+                  </CardFooter>
                 )}
-              </CCard>
+              </Card>
             ))}
-          </CCardGroup>
+          </CardGroup>
         </TestDocCard>
       ))}
 
@@ -786,27 +786,27 @@ export default function CardPage() {
       {gridExamples.map((g) => (
         <TestDocCard
           key={g.idx}
-          code={ex[g.idx][0]}
-          pugCode={ex[g.idx][1]}
+          htm={ex[g.idx][0]}
+          pug={ex[g.idx][1]}
         >
-          <CRow xs={{ cols: 1, gutter: 4 }} md={{ cols: g.cols }}>
+          <Row xs={{ cols: 1, gutter: 4 }} md={{ cols: g.cols }}>
             {g.texts.map((tIdx, i) => (
-              <CCol key={i} xs>
-                <CCard className={g.cardClass}>
-                  <CCardImage orientation="top" src={vueImg} />
-                  <CCardBody>
-                    <CCardTitle>{c[21]}</CCardTitle>
-                    <CCardText>{c[27][tIdx]}</CCardText>
-                  </CCardBody>
+              <Col key={i} xs>
+                <Card className={g.cardClass}>
+                  <CardImage orientation="top" src={vueImg} />
+                  <CardBody>
+                    <CardTitle>{c[21]}</CardTitle>
+                    <CardText>{c[27][tIdx]}</CardText>
+                  </CardBody>
                   {g.footer && (
-                    <CCardFooter>
+                    <CardFooter>
                       <small className="text-body-secondary">{c[38]}</small>
-                    </CCardFooter>
+                    </CardFooter>
                   )}
-                </CCard>
-              </CCol>
+                </Card>
+              </Col>
             ))}
-          </CRow>
+          </Row>
         </TestDocCard>
       ))}
 

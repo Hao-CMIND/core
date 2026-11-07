@@ -145,3 +145,5 @@ CIcon.displayName = 'CIcon'
 
 export { CIconSvg }
 export default CIcon
+
+export { CIcon as Icon }

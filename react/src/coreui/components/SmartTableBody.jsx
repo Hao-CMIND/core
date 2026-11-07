@@ -167,3 +167,6 @@ CSmartTableBody.propTypes = {
 }
 
 CSmartTableBody.displayName = 'CSmartTableBody'
+
+export { CSmartTableBody as SmartTableBody }
+export default CSmartTableBody

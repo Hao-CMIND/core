@@ -31,3 +31,6 @@ CTableHead.propTypes = {
 }
 
 CTableHead.displayName = 'CTableHead'
+
+export { CTableHead as TableHead }
+export default CTableHead

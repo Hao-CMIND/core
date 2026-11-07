@@ -331,3 +331,6 @@ CChipInput.propTypes = {
 }
 
 CChipInput.displayName = 'CChipInput'
+
+export { CChipInput as ChipInput }
+export default CChipInput

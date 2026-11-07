@@ -210,3 +210,6 @@ CTooltip.propTypes = {
 }
 
 CTooltip.displayName = 'CTooltip'
+
+export { CTooltip as Tooltip }
+export default CTooltip

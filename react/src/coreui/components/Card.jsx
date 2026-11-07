@@ -43,3 +43,6 @@ CCard.propTypes = {
 }
 
 CCard.displayName = 'CCard'
+
+export { CCard as Card }
+export default CCard

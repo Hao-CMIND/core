@@ -5,8 +5,8 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CPopover } from '@/coreui/components/Popover.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Popover } from '@/coreui/components/Popover.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const directions = ['top', 'right', 'bottom', 'left']
 
@@ -22,8 +22,8 @@ const customPopoverStyle = {
 const customPopoverStyleStr = `const customPopoverStyle = {\n  '--popover-max-width': '200px',\n  '--popover-border-color': 'var(--primary)',\n  '--popover-header-bg': 'var(--primary)',\n  '--popover-header-color': 'var(--white)',\n  '--popover-body-padding-x': '1rem',\n  '--popover-body-padding-y': '.5rem',\n}`
 
 const c = [
-  'CPopover',
-  'CButton',
+  'Popover',
+  'Button',
   'Popover title',
   "And here's some amazing content. It's very engaging. Right?",
   'Click to toggle popover',
@@ -176,67 +176,67 @@ export function PopoverPage() {
     <>
       <h2 id="example">Example</h2>
       <h3 id="component">Component</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CPopover
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Popover
           title={c[2]}
           content={c[3]}
           placement="right"
         >
-          <CButton color="danger" size="lg">
+          <Button color="danger" size="lg">
             {c[4]}
-          </CButton>
-        </CPopover>
+          </Button>
+        </Popover>
       </TestDocCard>
 
       <h3 id="directive">Directive</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <p className="text-body-secondary mb-3">
           React 中無 Vue 的 <code>v-c-popover</code> 指令語法，一律使用 <code>&lt;CPopover&gt;</code> 組件直接包裹目標元件達到相同效果。
         </p>
-        <CPopover
+        <Popover
           title={c[2]}
           content={c[3]}
           placement="right"
         >
-          <CButton color="danger" size="lg">
+          <Button color="danger" size="lg">
             {c[4]}
-          </CButton>
-        </CPopover>
+          </Button>
+        </Popover>
       </TestDocCard>
 
       <h3 id="four-directions">Four directions</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div className="d-flex flex-wrap gap-2">
           {directions.map((dir) => (
-            <CPopover key={dir} content={c[5]} placement={dir}>
-              <CButton color="secondary">{c[10](dir)}</CButton>
-            </CPopover>
+            <Popover key={dir} content={c[5]} placement={dir}>
+              <Button color="secondary">{c[10](dir)}</Button>
+            </Popover>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="custom-popovers">Custom popovers</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CPopover
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Popover
           content={c[7]}
           placement="right"
           title={c[6]}
           style={customPopoverStyle}
         >
-          <CButton color="secondary">{c[6]}</CButton>
-        </CPopover>
+          <Button color="secondary">{c[6]}</Button>
+        </Popover>
       </TestDocCard>
 
       <h2 id="usage">Usage</h2>
       <h3 id="disabled-elements">Disabled elements</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CPopover content={c[8]} placement="right" trigger={['hover', 'focus']}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Popover content={c[8]} placement="right" trigger={['hover', 'focus']}>
           <span className="d-inline-block" tabIndex={0}>
-            <CButton color="primary" disabled>
+            <Button color="primary" disabled>
               {c[9]}
-            </CButton>
+            </Button>
           </span>
-        </CPopover>
+        </Popover>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

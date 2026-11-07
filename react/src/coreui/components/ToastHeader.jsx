@@ -34,3 +34,6 @@ CToastHeader.propTypes = {
 }
 
 CToastHeader.displayName = 'CToastHeader'
+
+export { CToastHeader as ToastHeader }
+export default CToastHeader

@@ -5,31 +5,31 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
-import { CFormFeedback } from '@/coreui/components/FormFeedback.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { FormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { FormFeedback } from '@/coreui/components/FormFeedback.jsx'
 
 const c = [
-  'CForm',
-  'CCol',
-  'CFormInput',
-  'CFormLabel',
-  'CInputGroup',
-  'CInputGroupText',
-  'CFormSelect',
-  'CFormCheck',
-  'CButton',
-  'CFormTextarea',
-  'CFormFeedback',
-  'CFormControlValidation',
+  'Form',
+  'Col',
+  'FormInput',
+  'FormLabel',
+  'InputGroup',
+  'InputGroupText',
+  'FormSelect',
+  'FormCheck',
+  'Button',
+  'FormTextarea',
+  'FormFeedback',
+  'FormControlValidation',
   'Looks good!',
   'First name',
   'Mark',
@@ -492,46 +492,46 @@ export function ValidationPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CForm
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Form
           className={c[44]}
           noValidate
           validated={validatedCustom01}
           onSubmit={handleSubmitCustom01}
         >
           {topInputs[0].map((item) => (
-            <CCol key={item.id} md={4}>
-              <CFormInput
+            <Col key={item.id} md={4}>
+              <FormInput
                 id={item.id}
                 feedbackValid={c[12]}
                 label={item.label}
                 required
                 defaultValue={item.value}
               />
-            </CCol>
+            </Col>
           ))}
-          <CCol md={4}>
-            <CFormLabel htmlFor="validationCustomUsername">{c[17]}</CFormLabel>
-            <CInputGroup className={c[45]}>
-              <CInputGroupText id={c[46]}>@</CInputGroupText>
-              <CFormInput
+          <Col md={4}>
+            <FormLabel htmlFor="validationCustomUsername">{c[17]}</FormLabel>
+            <InputGroup className={c[45]}>
+              <InputGroupText id={c[46]}>@</InputGroupText>
+              <FormInput
                 id="validationCustomUsername"
                 aria-describedby={c[46]}
                 feedbackInvalid={c[18]}
                 required
               />
-            </CInputGroup>
-          </CCol>
-          <CCol md={6}>
-            <CFormInput
+            </InputGroup>
+          </Col>
+          <Col md={6}>
+            <FormInput
               id="validationCustom03"
               feedbackInvalid={c[19]}
               label={c[20]}
               required
             />
-          </CCol>
-          <CCol md={3}>
-            <CFormSelect
+          </Col>
+          <Col md={3}>
+            <FormSelect
               id="validationCustom04"
               aria-describedby="validationCustom04Feedback"
               feedbackInvalid={c[21]}
@@ -540,67 +540,67 @@ export function ValidationPage() {
             >
               <option disabled value="">{c[23]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={3}>
-            <CFormInput
+            </FormSelect>
+          </Col>
+          <Col md={3}>
+            <FormInput
               id="validationCustom05"
               feedbackInvalid={c[24]}
               label={c[25]}
               required
             />
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck
+          </Col>
+          <Col xs={12}>
+            <FormCheck
               id="invalidCheck"
               feedbackInvalid={c[26]}
               label={c[27]}
               required
               type="checkbox"
             />
-          </CCol>
-          <CCol xs={12}>
-            <CButton color="primary" type="submit">{c[28]}</CButton>
-          </CCol>
-        </CForm>
+          </Col>
+          <Col xs={12}>
+            <Button color="primary" type="submit">{c[28]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <h2 id="browser-defaults">Browser defaults</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CForm className="row g-3" onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Form className="row g-3" onSubmit={(e) => e.preventDefault()}>
           {topInputs[1].map((item) => (
-            <CCol key={item.id} md={4}>
-              <CFormInput
+            <Col key={item.id} md={4}>
+              <FormInput
                 id={item.id}
                 feedbackValid={c[12]}
                 label={item.label}
                 required
                 defaultValue={item.value}
               />
-            </CCol>
+            </Col>
           ))}
-          <CCol md={4}>
-            <CFormLabel htmlFor="validationDefaultUsername">{c[17]}</CFormLabel>
-            <CInputGroup className={c[45]}>
-              <CInputGroupText id={c[46]}>@</CInputGroupText>
-              <CFormInput
+          <Col md={4}>
+            <FormLabel htmlFor="validationDefaultUsername">{c[17]}</FormLabel>
+            <InputGroup className={c[45]}>
+              <InputGroupText id={c[46]}>@</InputGroupText>
+              <FormInput
                 id="validationDefaultUsername"
                 aria-describedby={c[46]}
                 feedbackInvalid={c[18]}
                 required
               />
-            </CInputGroup>
-          </CCol>
-          <CCol md={6}>
-            <CFormInput
+            </InputGroup>
+          </Col>
+          <Col md={6}>
+            <FormInput
               id="validationDefault03"
               feedbackInvalid={c[19]}
               label={c[20]}
               required
             />
-          </CCol>
-          <CCol md={3}>
-            <CFormSelect
+          </Col>
+          <Col md={3}>
+            <FormSelect
               id="validationDefault04"
               aria-describedby="validationDefault04Feedback"
               feedbackInvalid={c[21]}
@@ -609,37 +609,37 @@ export function ValidationPage() {
             >
               <option disabled value="">{c[23]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={3}>
-            <CFormInput
+            </FormSelect>
+          </Col>
+          <Col md={3}>
+            <FormInput
               id="validationDefault05"
               feedbackInvalid={c[24]}
               label={c[25]}
               required
             />
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck
+          </Col>
+          <Col xs={12}>
+            <FormCheck
               id="invalidCheckDefault"
               feedbackInvalid={c[26]}
               label={c[27]}
               required
               type="checkbox"
             />
-          </CCol>
-          <CCol xs={12}>
-            <CButton color="primary" type="submit">{c[28]}</CButton>
-          </CCol>
-        </CForm>
+          </Col>
+          <Col xs={12}>
+            <Button color="primary" type="submit">{c[28]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <h2 id="custom-validation">Custom validation</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CForm className={c[44]} onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Form className={c[44]} onSubmit={(e) => e.preventDefault()}>
           {topInputs[2].map((item) => (
-            <CCol key={item.id} md={4}>
-              <CFormInput
+            <Col key={item.id} md={4}>
+              <FormInput
                 id={item.id}
                 feedback={c[12]}
                 label={item.label}
@@ -647,32 +647,32 @@ export function ValidationPage() {
                 valid
                 defaultValue={item.value}
               />
-            </CCol>
+            </Col>
           ))}
-          <CCol md={4}>
-            <CFormLabel htmlFor="validationServerUsername">{c[17]}</CFormLabel>
-            <CInputGroup className={c[45]}>
-              <CInputGroupText id="inputGroupPrepend03">@</CInputGroupText>
-              <CFormInput
+          <Col md={4}>
+            <FormLabel htmlFor="validationServerUsername">{c[17]}</FormLabel>
+            <InputGroup className={c[45]}>
+              <InputGroupText id="inputGroupPrepend03">@</InputGroupText>
+              <FormInput
                 id="validationServerUsername"
                 aria-describedby="inputGroupPrepend03"
                 feedback={c[18]}
                 invalid
                 required
               />
-            </CInputGroup>
-          </CCol>
-          <CCol md={6}>
-            <CFormInput
+            </InputGroup>
+          </Col>
+          <Col md={6}>
+            <FormInput
               id="validationServer03"
               feedback={c[19]}
               invalid
               label={c[20]}
               required
             />
-          </CCol>
-          <CCol md={3}>
-            <CFormSelect
+          </Col>
+          <Col md={3}>
+            <FormSelect
               id="validationServer04"
               feedback={c[19]}
               invalid
@@ -680,19 +680,19 @@ export function ValidationPage() {
             >
               <option disabled>{c[23]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={3}>
-            <CFormInput
+            </FormSelect>
+          </Col>
+          <Col md={3}>
+            <FormInput
               id="validationServer05"
               feedback={c[24]}
               invalid
               label="zip"
               required
             />
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck
+          </Col>
+          <Col xs={12}>
+            <FormCheck
               id="invalidCheckServer"
               feedbackInvalid={c[26]}
               invalid
@@ -700,19 +700,19 @@ export function ValidationPage() {
               required
               type="checkbox"
             />
-            <CFormFeedback invalid>{c[26]}</CFormFeedback>
-          </CCol>
-          <CCol xs={12}>
-            <CButton color="primary" type="submit">{c[28]}</CButton>
-          </CCol>
-        </CForm>
+            <FormFeedback invalid>{c[26]}</FormFeedback>
+          </Col>
+          <Col xs={12}>
+            <Button color="primary" type="submit">{c[28]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <h2 id="supported-elements">Supported elements</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CForm validated={true} onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Form validated={true} onSubmit={(e) => e.preventDefault()}>
           <div className="mb-3">
-            <CFormTextarea
+            <FormTextarea
               id="validationTextarea"
               feedbackInvalid={c[32]}
               label={c[33]}
@@ -721,7 +721,7 @@ export function ValidationPage() {
             />
           </div>
           {checkItems.map((chk) => (
-            <CFormCheck
+            <FormCheck
               key={chk.id}
               id={chk.id}
               className={chk.cls}
@@ -733,7 +733,7 @@ export function ValidationPage() {
             />
           ))}
           <div className="mb-3">
-            <CFormSelect
+            <FormSelect
               feedbackInvalid={c[39]}
               aria-label={c[40]}
               required
@@ -744,10 +744,10 @@ export function ValidationPage() {
                   {opt.label}
                 </option>
               ))}
-            </CFormSelect>
+            </FormSelect>
           </div>
           <div className="mb-3">
-            <CFormInput
+            <FormInput
               id="validationFile"
               type="file"
               feedbackInvalid={c[42]}
@@ -756,22 +756,22 @@ export function ValidationPage() {
             />
           </div>
           <div className="mb-3">
-            <CButton type="submit" color="primary" disabled>{c[28]}</CButton>
+            <Button type="submit" color="primary" disabled>{c[28]}</Button>
           </div>
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="tooltips">Tooltips</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CForm
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Form
           className={c[44]}
           noValidate
           validated={validatedTooltip01}
           onSubmit={handleSubmitTooltip01}
         >
           {topInputs[3].map((item) => (
-            <CCol key={item.id} md={4} className={c[47]}>
-              <CFormInput
+            <Col key={item.id} md={4} className={c[47]}>
+              <FormInput
                 id={item.id}
                 feedbackValid={c[12]}
                 label={item.label}
@@ -779,23 +779,23 @@ export function ValidationPage() {
                 tooltipFeedback
                 defaultValue={item.value}
               />
-            </CCol>
+            </Col>
           ))}
-          <CCol md={4} className={c[47]}>
-            <CFormLabel htmlFor="validationTooltipUsername">{c[17]}</CFormLabel>
-            <CInputGroup className={c[45]}>
-              <CInputGroupText id={c[46]}>@</CInputGroupText>
-              <CFormInput
+          <Col md={4} className={c[47]}>
+            <FormLabel htmlFor="validationTooltipUsername">{c[17]}</FormLabel>
+            <InputGroup className={c[45]}>
+              <InputGroupText id={c[46]}>@</InputGroupText>
+              <FormInput
                 id="validationTooltipUsername"
                 aria-describedby="inputGroupPrependFeedback"
                 feedbackInvalid={c[18]}
                 required
                 tooltipFeedback
               />
-            </CInputGroup>
-          </CCol>
-          <CCol md={6} className={c[47]}>
-            <CFormInput
+            </InputGroup>
+          </Col>
+          <Col md={6} className={c[47]}>
+            <FormInput
               id="validationTooltip03"
               aria-describedby="validationTooltip03Feedback"
               feedbackInvalid={c[19]}
@@ -803,9 +803,9 @@ export function ValidationPage() {
               required
               tooltipFeedback
             />
-          </CCol>
-          <CCol md={3} className={c[47]}>
-            <CFormSelect
+          </Col>
+          <Col md={3} className={c[47]}>
+            <FormSelect
               id="validationTooltip04"
               aria-describedby="validationTooltip04Feedback"
               feedbackInvalid={c[21]}
@@ -815,10 +815,10 @@ export function ValidationPage() {
             >
               <option disabled value="">{c[23]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={3} className={c[47]}>
-            <CFormInput
+            </FormSelect>
+          </Col>
+          <Col md={3} className={c[47]}>
+            <FormInput
               id="validationTooltip05"
               aria-describedby="validationTooltip05Feedback"
               feedbackInvalid={c[24]}
@@ -826,11 +826,11 @@ export function ValidationPage() {
               required
               tooltipFeedback
             />
-          </CCol>
-          <CCol xs={12} className={c[47]}>
-            <CButton color="primary" type="submit">{c[28]}</CButton>
-          </CCol>
-        </CForm>
+          </Col>
+          <Col xs={12} className={c[47]}>
+            <Button color="primary" type="submit">{c[28]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

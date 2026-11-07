@@ -39,3 +39,6 @@ CPagination.propTypes = {
 }
 
 CPagination.displayName = 'CPagination'
+
+export { CPagination as Pagination }
+export default CPagination

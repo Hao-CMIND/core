@@ -136,3 +136,6 @@ CSmartPagination.propTypes = {
 }
 
 CSmartPagination.displayName = 'CSmartPagination'
+
+export { CSmartPagination as SmartPagination }
+export default CSmartPagination

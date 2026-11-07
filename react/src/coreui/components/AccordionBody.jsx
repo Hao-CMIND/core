@@ -26,3 +26,6 @@ CAccordionBody.propTypes = {
 }
 
 CAccordionBody.displayName = 'CAccordionBody'
+
+export { CAccordionBody as AccordionBody }
+export default CAccordionBody

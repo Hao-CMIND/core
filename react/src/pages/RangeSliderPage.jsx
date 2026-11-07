@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRangeSlider } from '@/coreui/components/RangeSlider.jsx'
+import { RangeSlider } from '@/coreui/components/RangeSlider.jsx'
 
 const multiVals = [
   [20, 40],
@@ -25,7 +25,7 @@ const tempLabels = [
 ]
 
 const c = [
-  'CRangeSlider',
+  'RangeSlider',
   ['Low', 'Medium', 'High'],
   'Selected value: ',
   ['Start', 'Middle', 'End'],
@@ -242,13 +242,13 @@ export function RangeSliderPage() {
       `}</style>
 
       <h2 id="overview">Overview</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CRangeSlider value={[25, 75]} labels={c[1]} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <RangeSlider value={[25, 75]} labels={c[1]} />
       </TestDocCard>
 
       <h3 id="vmodel">vModel</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CRangeSlider value={selected} onChange={setSelected} labels={c[1]} />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <RangeSlider value={selected} onChange={setSelected} labels={c[1]} />
         <div className="mt-3">
           {c[2]}
           {Array.isArray(selected) ? `[${selected.join(', ')}]` : selected}
@@ -256,22 +256,22 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h2 id="basic-react-range-slider">Basic React Range Slider</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CRangeSlider value={50} />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <RangeSlider value={50} />
       </TestDocCard>
 
       <h2 id="multiple-handles">Multiple handles</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {multiVals.map((v, i) => (
-          <CRangeSlider key={i} className="mb-3" value={v} />
+          <RangeSlider key={i} className="mb-3" value={v} />
         ))}
       </TestDocCard>
 
       <h2 id="vertical-range-slider">Vertical Range Slider</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <div className="d-flex">
           {vertVals.map((v, i) => (
-            <CRangeSlider
+            <RangeSlider
               key={i}
               className={i < 2 ? 'me-3' : undefined}
               value={v}
@@ -282,9 +282,9 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {pairVals.map((v, i) => (
-          <CRangeSlider
+          <RangeSlider
             key={i}
             className={i === 0 ? 'mb-3' : undefined}
             value={v}
@@ -294,9 +294,9 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h2 id="min-and-max">Min and max</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {pairVals.map((v, i) => (
-          <CRangeSlider
+          <RangeSlider
             key={i}
             className={i === 0 ? 'mb-3' : undefined}
             min={-50}
@@ -307,9 +307,9 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h2 id="steps">Steps</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {pairVals.map((v, i) => (
-          <CRangeSlider
+          <RangeSlider
             key={i}
             className={i === 0 ? 'mb-3' : undefined}
             step={0.25}
@@ -319,18 +319,18 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h2 id="distance">Distance</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CRangeSlider distance={10} value={[50, 75]} />
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <RangeSlider distance={10} value={[50, 75]} />
       </TestDocCard>
 
       <h2 id="labels">Labels</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CRangeSlider labels={c[3]} value={[30, 70]} />
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <RangeSlider labels={c[3]} value={[30, 70]} />
       </TestDocCard>
 
       <h3 id="labels-customization">Labels customization</h3>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CRangeSlider
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <RangeSlider
           min={-50}
           max={100}
           labels={tempLabels}
@@ -340,18 +340,18 @@ export function RangeSliderPage() {
       </TestDocCard>
 
       <h3 id="clickable-labels">Clickable labels</h3>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CRangeSlider clickableLabels={false} labels={c[1]} value={[20, 80]} />
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <RangeSlider clickableLabels={false} labels={c[1]} value={[20, 80]} />
       </TestDocCard>
 
       <h2 id="tooltips">Tooltips</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CRangeSlider tooltips={false} value={[40, 60]} />
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <RangeSlider tooltips={false} value={[40, 60]} />
       </TestDocCard>
 
       <h3 id="tooltips-formatting">Tooltips formatting</h3>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
-        <CRangeSlider
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <RangeSlider
           max={1000}
           labels={priceLabels}
           tooltipsFormat={(value) => `$${value}`}
@@ -361,9 +361,9 @@ export function RangeSliderPage() {
 
       <h2 id="track">Track</h2>
       <h3 id="disable-filling">Disable filling</h3>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
         {trackVals.map((v, i) => (
-          <CRangeSlider
+          <RangeSlider
             key={i}
             className={i < 2 ? 'mb-3' : undefined}
             track={false}

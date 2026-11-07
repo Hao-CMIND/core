@@ -51,3 +51,6 @@ CHeader.propTypes = {
 }
 
 CHeader.displayName = 'CHeader'
+
+export { CHeader as Header }
+export default CHeader

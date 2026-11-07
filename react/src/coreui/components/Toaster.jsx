@@ -98,3 +98,6 @@ CToaster.propTypes = {
 }
 
 CToaster.displayName = 'CToaster'
+
+export { CToaster as Toaster }
+export default CToaster

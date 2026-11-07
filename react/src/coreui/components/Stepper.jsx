@@ -341,3 +341,6 @@ CStepper.propTypes = {
 }
 
 CStepper.displayName = 'CStepper'
+
+export { CStepper as Stepper }
+export default CStepper

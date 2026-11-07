@@ -161,3 +161,6 @@ CTimePickerRollCol.propTypes = {
 }
 
 CTimePickerRollCol.displayName = 'CTimePickerRollCol'
+
+export { CTimePickerRollCol as TimePickerRollCol }
+export default CTimePickerRollCol

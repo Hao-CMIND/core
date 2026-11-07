@@ -50,3 +50,6 @@ CTabPane.propTypes = {
 }
 
 CTabPane.displayName = 'CTabPane'
+
+export { CTabPane as TabPane }
+export default CTabPane

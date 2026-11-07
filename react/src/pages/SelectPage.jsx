@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
 
 const opts = [
   { label: 'One', value: '1' },
@@ -19,10 +19,10 @@ const sizes = [
 ]
 
 const c = [
-  'CFormSelect',
-  'CFormLabel',
-  'CFormText',
-  'CFormFeedback',
+  'FormSelect',
+  'FormLabel',
+  'FormText',
+  'FormFeedback',
   'Open this select menu',
   (prefix) => `${prefix} select example`,
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
@@ -192,14 +192,14 @@ export function SelectPage() {
   return (
     <>
       <h2 id="default">Default</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CFormSelect aria-label={c[5]('Default')} options={defaultOptions} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <FormSelect aria-label={c[5]('Default')} options={defaultOptions} />
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {sizes.map((item) => (
-          <CFormSelect
+          <FormSelect
             key={item.size}
             size={item.size}
             className="mb-3"
@@ -211,42 +211,42 @@ export function SelectPage() {
                 {opt.label}
               </option>
             ))}
-          </CFormSelect>
+          </FormSelect>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CFormSelect size="lg" multiple aria-label={c[5]('Multiple')}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <FormSelect size="lg" multiple aria-label={c[5]('Multiple')}>
           <option>{c[4]}</option>
           {opts.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </CFormSelect>
+        </FormSelect>
       </TestDocCard>
 
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CFormSelect htmlSize={3} multiple aria-label={c[5]('size 3')}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <FormSelect htmlSize={3} multiple aria-label={c[5]('size 3')}>
           <option>{c[4]}</option>
           {opts.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </CFormSelect>
+        </FormSelect>
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CFormSelect aria-label={c[5]('Disabled')} disabled>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <FormSelect aria-label={c[5]('Disabled')} disabled>
           <option>{c[4]}</option>
           {opts.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </CFormSelect>
+        </FormSelect>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

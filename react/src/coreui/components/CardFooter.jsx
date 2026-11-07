@@ -19,3 +19,6 @@ CCardFooter.propTypes = {
 }
 
 CCardFooter.displayName = 'CCardFooter'
+
+export { CCardFooter as CardFooter }
+export default CCardFooter

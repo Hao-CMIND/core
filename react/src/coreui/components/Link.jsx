@@ -43,3 +43,6 @@ CLink.propTypes = {
 }
 
 CLink.displayName = 'CLink'
+
+export { CLink as Link }
+export default CLink

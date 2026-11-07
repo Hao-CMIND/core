@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormRange } from '@/coreui/components/FormRange.jsx'
+import { FormRange } from '@/coreui/components/FormRange.jsx'
 
 const c = [
-  'CFormRange',
+  'FormRange',
   'Example range',
   'Disabled range',
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
@@ -59,23 +59,23 @@ export function RangePage() {
   return (
     <>
       <h2 id="overview">Overview</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CFormRange id="customRange1" label={c[1]} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <FormRange id="customRange1" label={c[1]} />
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CFormRange id="disabledRange" label={c[2]} disabled />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <FormRange id="disabledRange" label={c[2]} disabled />
       </TestDocCard>
 
       <h2 id="min-and-max">Min and max</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CFormRange min={0} max={5} defaultValue="3" id="customRange2" label={c[1]} />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <FormRange min={0} max={5} defaultValue="3" id="customRange2" label={c[1]} />
       </TestDocCard>
 
       <h2 id="steps">Steps</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CFormRange min={0} max={5} step={0.5} defaultValue="3" id="customRange3" label={c[1]} />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <FormRange min={0} max={5} step={0.5} defaultValue="3" id="customRange3" label={c[1]} />
       </TestDocCard>
 
       <ApiTable items={apiItems} />

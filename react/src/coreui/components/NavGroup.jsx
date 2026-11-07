@@ -181,3 +181,6 @@ CNavGroup.propTypes = {
 }
 
 CNavGroup.displayName = 'CNavGroup'
+
+export { CNavGroup as NavGroup }
+export default CNavGroup

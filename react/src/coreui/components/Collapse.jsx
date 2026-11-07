@@ -125,3 +125,6 @@ CCollapse.propTypes = {
 }
 
 CCollapse.displayName = 'CCollapse'
+
+export { CCollapse as Collapse }
+export default CCollapse

@@ -30,3 +30,6 @@ CInputGroupText.propTypes = {
 }
 
 CInputGroupText.displayName = 'CInputGroupText'
+
+export { CInputGroupText as InputGroupText }
+export default CInputGroupText

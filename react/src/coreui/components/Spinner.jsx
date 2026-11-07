@@ -46,3 +46,6 @@ CSpinner.propTypes = {
 }
 
 CSpinner.displayName = 'CSpinner'
+
+export { CSpinner as Spinner }
+export default CSpinner

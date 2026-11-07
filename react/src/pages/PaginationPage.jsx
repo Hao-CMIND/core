@@ -5,13 +5,13 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CPagination } from '@/coreui/components/Pagination.jsx'
-import { CPaginationItem } from '@/coreui/components/PaginationItem.jsx'
+import { Pagination } from '@/coreui/components/Pagination.jsx'
+import { PaginationItem } from '@/coreui/components/PaginationItem.jsx'
 
 
 const c = [
-  'CPagination',
-  'CPaginationItem',
+  'Pagination',
+  'PaginationItem',
   'Page navigation example',
   'Previous',
   'Next',
@@ -131,84 +131,84 @@ export function PaginationPage() {
   return (
     <>
       <h2 id="overview">Overview</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CPagination aria-label="Page navigation example">
-          <CPaginationItem>Previous</CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem>Next</CPaginationItem>
-        </CPagination>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Pagination aria-label="Page navigation example">
+          <PaginationItem>Previous</PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem>Next</PaginationItem>
+        </Pagination>
       </TestDocCard>
 
       <h2 id="working-with-icons">Working with icons</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CPagination aria-label="Page navigation example">
-          <CPaginationItem aria-label="Previous">
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Pagination aria-label="Page navigation example">
+          <PaginationItem aria-label="Previous">
             <span aria-hidden="true">&laquo;</span>
-          </CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem aria-label="Next">
+          </PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem aria-label="Next">
             <span aria-hidden="true">&raquo;</span>
-          </CPaginationItem>
-        </CPagination>
+          </PaginationItem>
+        </Pagination>
       </TestDocCard>
 
       <h2 id="disabled-and-active-states">Disabled and active states</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CPagination aria-label="Page navigation example">
-          <CPaginationItem aria-label="Previous" disabled>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Pagination aria-label="Page navigation example">
+          <PaginationItem aria-label="Previous" disabled>
             <span aria-hidden="true">&laquo;</span>
-          </CPaginationItem>
-          <CPaginationItem active>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem aria-label="Next">
+          </PaginationItem>
+          <PaginationItem active>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem aria-label="Next">
             <span aria-hidden="true">&raquo;</span>
-          </CPaginationItem>
-        </CPagination>
+          </PaginationItem>
+        </Pagination>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CPagination size="lg" aria-label="Page navigation example">
-          <CPaginationItem>Previous</CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem>Next</CPaginationItem>
-        </CPagination>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Pagination size="lg" aria-label="Page navigation example">
+          <PaginationItem>Previous</PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem>Next</PaginationItem>
+        </Pagination>
       </TestDocCard>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CPagination size="sm" aria-label="Page navigation example">
-          <CPaginationItem>Previous</CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem>Next</CPaginationItem>
-        </CPagination>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Pagination size="sm" aria-label="Page navigation example">
+          <PaginationItem>Previous</PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem>Next</PaginationItem>
+        </Pagination>
       </TestDocCard>
 
       <h2 id="alignment">Alignment</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CPagination align="center" aria-label="Page navigation example">
-          <CPaginationItem disabled>Previous</CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem>Next</CPaginationItem>
-        </CPagination>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Pagination align="center" aria-label="Page navigation example">
+          <PaginationItem disabled>Previous</PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem>Next</PaginationItem>
+        </Pagination>
       </TestDocCard>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CPagination align="end" aria-label="Page navigation example">
-          <CPaginationItem disabled>Previous</CPaginationItem>
-          <CPaginationItem>1</CPaginationItem>
-          <CPaginationItem>2</CPaginationItem>
-          <CPaginationItem>3</CPaginationItem>
-          <CPaginationItem>Next</CPaginationItem>
-        </CPagination>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Pagination align="end" aria-label="Page navigation example">
+          <PaginationItem disabled>Previous</PaginationItem>
+          <PaginationItem>1</PaginationItem>
+          <PaginationItem>2</PaginationItem>
+          <PaginationItem>3</PaginationItem>
+          <PaginationItem>Next</PaginationItem>
+        </Pagination>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

@@ -8,7 +8,7 @@ import ApiTable from '@/components/ApiTable.jsx'
 import avatar1 from '../assets/1.jpg'
 import avatar2 from '../assets/2.jpg'
 import avatar3 from '../assets/3.jpg'
-import { CAvatar } from '@/coreui/components/Avatar.jsx'
+import { Avatar } from '@/coreui/components/Avatar.jsx'
 
 const avatars = [avatar1, avatar2, avatar3]
 
@@ -28,7 +28,7 @@ const svgPaths = [
 ]
 
 const c = [
-  'CAvatar',
+  'Avatar',
   'CUI',
   'white',
   (i) => `/assets/img/avatars/${i}.jpg`,
@@ -131,67 +131,67 @@ export default function AvatarPage() {
   return (
     <>
       <h2 id="image-avatars">Image avatars</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {avatars.map((src, i) => (
-          <CAvatar key={i} src={src} />
+          <Avatar key={i} src={src} />
         ))}
       </TestDocCard>
 
       <h2 id="letter-avatars">Letter avatars</h2>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {letterAvatars.map((item) => (
-          <CAvatar key={item.color} color={item.color} textColor={item.textColor}>
+          <Avatar key={item.color} color={item.color} textColor={item.textColor}>
             {c[1]}
-          </CAvatar>
+          </Avatar>
         ))}
       </TestDocCard>
 
       <h2 id="icons-avatars">Icons avatars</h2>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {iconColors.map((color) => (
-          <CAvatar key={color} color={color} textColor={c[2]}>
+          <Avatar key={color} color={color} textColor={c[2]}>
             <svg className="icon" id="cib-c" viewBox="0 0 32 32">
               {svgPaths.map((d, i) => (
                 <path key={i} d={d} />
               ))}
             </svg>
-          </CAvatar>
+          </Avatar>
         ))}
       </TestDocCard>
 
       <h2 id="rounded-avatars">Rounded avatars</h2>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {letterAvatars.map((item) => (
-          <CAvatar key={item.color} color={item.color} textColor={item.textColor} shape="rounded">
+          <Avatar key={item.color} color={item.color} textColor={item.textColor} shape="rounded">
             {c[1]}
-          </CAvatar>
+          </Avatar>
         ))}
       </TestDocCard>
 
       <h2 id="square-avatars">Square avatars</h2>
-      <TestDocCard code={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {letterAvatars.map((item) => (
-          <CAvatar key={item.color} color={item.color} textColor={item.textColor} shape="rounded-0">
+          <Avatar key={item.color} color={item.color} textColor={item.textColor} shape="rounded-0">
             {c[1]}
-          </CAvatar>
+          </Avatar>
         ))}
       </TestDocCard>
 
       <h2 id="sizes">Sizes</h2>
-      <TestDocCard code={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {sizes.map((size, i) => (
-          <CAvatar key={i} color="secondary" size={size}>
+          <Avatar key={i} color="secondary" size={size}>
             {c[1]}
-          </CAvatar>
+          </Avatar>
         ))}
       </TestDocCard>
 
       <h2 id="avatars-with-status">Avatars with status</h2>
-      <TestDocCard code={ex[6][0]} pugCode={ex[6][1]}>
-        <CAvatar src={avatar1} status="success" />
-        <CAvatar color="secondary" status="danger">
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Avatar src={avatar1} status="success" />
+        <Avatar color="secondary" status="danger">
           {c[1]}
-        </CAvatar>
+        </Avatar>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

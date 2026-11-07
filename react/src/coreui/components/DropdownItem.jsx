@@ -32,3 +32,6 @@ CDropdownItem.propTypes = {
 }
 
 CDropdownItem.displayName = 'CDropdownItem'
+
+export { CDropdownItem as DropdownItem }
+export default CDropdownItem

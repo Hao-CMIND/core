@@ -216,3 +216,6 @@ CModal.propTypes = {
 }
 
 CModal.displayName = 'CModal'
+
+export { CModal as Modal }
+export default CModal

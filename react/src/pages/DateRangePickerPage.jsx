@@ -7,10 +7,10 @@ import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CDateRangePicker } from '@/coreui/components/DateRangePicker.jsx'
+import { DateRangePicker } from '@/coreui/components/DateRangePicker.jsx'
 
 const c = [
-  'CDateRangePicker',
+  'DateRangePicker',
   'Date range',
   'en-US',
   'Rango de fechas',
@@ -441,22 +441,22 @@ export function DateRangePickerPage() {
     <>
       <h2 id="example">Example</h2>
       <h3 id="days">Days</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className="row">
           <div className={c[10]}>
-            <CDateRangePicker label={c[1]} locale={c[2]} />
+            <DateRangePicker label={c[1]} locale={c[2]} />
           </div>
           <div className={c[11]}>
-            <CDateRangePicker startDate={c[6]} endDate={c[7]} label={c[1]} locale={c[2]} />
+            <DateRangePicker startDate={c[6]} endDate={c[7]} label={c[1]} locale={c[2]} />
           </div>
         </div>
       </TestDocCard>
 
       <h4 id="vmodel">vModel</h4>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className="row mb-3">
           <div className={c[13]}>
-            <CDateRangePicker
+            <DateRangePicker
               startDate={vStartDate}
               endDate={vEndDate}
               onStartDateChange={setVStartDate}
@@ -473,25 +473,25 @@ export function DateRangePickerPage() {
       </TestDocCard>
 
       <h4 id="with-timepicker">With timepicker</h4>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div className="row">
           <div className="col-lg-7 mb-3">
-            <CDateRangePicker locale={c[2]} timepicker />
+            <DateRangePicker locale={c[2]} timepicker />
           </div>
           <div className="col-lg-7">
-            <CDateRangePicker startDate={c[8]} endDate={c[9]} locale={c[2]} timepicker />
+            <DateRangePicker startDate={c[8]} endDate={c[9]} locale={c[2]} timepicker />
           </div>
         </div>
       </TestDocCard>
 
       <h4 id="with-footer">With footer</h4>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div className="row">
           <div className={c[10]}>
-            <CDateRangePicker footer locale={c[2]} />
+            <DateRangePicker footer locale={c[2]} />
           </div>
           <div className={c[11]}>
-            <CDateRangePicker startDate={c[6]} endDate={c[7]} footer locale={c[2]} />
+            <DateRangePicker startDate={c[6]} endDate={c[7]} footer locale={c[2]} />
           </div>
         </div>
       </TestDocCard>
@@ -499,10 +499,10 @@ export function DateRangePickerPage() {
       {selectionItems.map((item) => (
         <React.Fragment key={item.id}>
           <h3 id={item.id}>{item.title}</h3>
-          <TestDocCard code={ex[item.idx][0]} jsxCode={ex[item.idx][0]} pugCode={ex[item.idx][1]}>
+          <TestDocCard htm={ex[item.idx][0]} pug={ex[item.idx][1]}>
             <div className="row">
               <div className={c[10]}>
-                <CDateRangePicker
+                <DateRangePicker
                   label={c[1]}
                   locale={c[2]}
                   selectionType={item.type}
@@ -510,7 +510,7 @@ export function DateRangePickerPage() {
                 />
               </div>
               <div className={c[11]}>
-                <CDateRangePicker
+                <DateRangePicker
                   startDate={item.start}
                   endDate={item.end}
                   label={c[1]}
@@ -525,11 +525,11 @@ export function DateRangePickerPage() {
       ))}
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {sizingItems.map((item) => (
           <div key={item.size} className={`row${item.rowCls}`}>
             <div className={item.colCls}>
-              <CDateRangePicker locale={c[2]} size={item.size} />
+              <DateRangePicker locale={c[2]} size={item.size} />
             </div>
           </div>
         ))}
@@ -538,10 +538,10 @@ export function DateRangePickerPage() {
       {stateItems.map((item) => (
         <React.Fragment key={item.id}>
           <h2 id={item.id}>{item.title}</h2>
-          <TestDocCard code={ex[item.idx][0]} jsxCode={ex[item.idx][0]} pugCode={ex[item.idx][1]}>
+          <TestDocCard htm={ex[item.idx][0]} pug={ex[item.idx][1]}>
             <div className="row">
               <div className={c[12]}>
-                <CDateRangePicker
+                <DateRangePicker
                   disabled={item.disabled}
                   inputReadOnly={item.readOnly}
                   locale={c[2]}
@@ -553,22 +553,22 @@ export function DateRangePickerPage() {
       ))}
 
       <h2 id="preview-date-on-hover">Preview date on hover</h2>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
         <div className="row">
           <div className={c[10]}>
-            <CDateRangePicker label={c[14]} locale={c[2]} />
+            <DateRangePicker label={c[14]} locale={c[2]} />
           </div>
           <div className={c[11]}>
-            <CDateRangePicker label={c[15]} locale={c[2]} previewDateOnHover={false} />
+            <DateRangePicker label={c[15]} locale={c[2]} previewDateOnHover={false} />
           </div>
         </div>
       </TestDocCard>
 
       <h2 id="disabled-dates">Disabled dates</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         <div className="row">
           <div className={c[12]}>
-            <CDateRangePicker
+            <DateRangePicker
               calendarDate={calendarDate}
               disabledDates={disabledDates}
               locale={c[2]}
@@ -580,19 +580,19 @@ export function DateRangePickerPage() {
       </TestDocCard>
 
       <h3 id="disabling-weekends">Disabling weekends</h3>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
         <div className="row">
           <div className={c[12]}>
-            <CDateRangePicker disabledDates={disableWeekends} locale={c[2]} />
+            <DateRangePicker disabledDates={disableWeekends} locale={c[2]} />
           </div>
         </div>
       </TestDocCard>
 
       <h2 id="custom-ranges">Custom ranges</h2>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
         <div className="row">
           <div className={c[12]}>
-            <CDateRangePicker ranges={customRanges} />
+            <DateRangePicker ranges={customRanges} />
           </div>
         </div>
       </TestDocCard>
@@ -603,10 +603,10 @@ export function DateRangePickerPage() {
           {group.items.map((item) => (
             <React.Fragment key={item.id}>
               <h3 id={item.id}>{item.title}</h3>
-              <TestDocCard code={ex[item.idx][0]} jsxCode={ex[item.idx][0]} pugCode={ex[item.idx][1]}>
+              <TestDocCard htm={ex[item.idx][0]} pug={ex[item.idx][1]}>
                 <div className="row" dir={group.dir}>
                   <div className={c[12]}>
-                    <CDateRangePicker locale={item.locale} placeholder={item.placeholder} />
+                    <DateRangePicker locale={item.locale} placeholder={item.placeholder} />
                   </div>
                 </div>
               </TestDocCard>
@@ -619,10 +619,10 @@ export function DateRangePickerPage() {
       {customFormatItems.map((item) => (
         <React.Fragment key={item.idx}>
           {item.id && <h3 id={item.id}>{item.title}</h3>}
-          <TestDocCard code={ex[item.idx][0]} jsxCode={ex[item.idx][0]} pugCode={ex[item.idx][1]}>
+          <TestDocCard htm={ex[item.idx][0]} pug={ex[item.idx][1]}>
             <div className="row">
               <div className={item.col1}>
-                <CDateRangePicker
+                <DateRangePicker
                   startDate={item.start}
                   endDate={item.end}
                   label={c[1]}
@@ -635,7 +635,7 @@ export function DateRangePickerPage() {
                 />
               </div>
               <div className={item.col2}>
-                <CDateRangePicker
+                <DateRangePicker
                   startDate={item.start}
                   endDate={item.end}
                   label={c[3]}

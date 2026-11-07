@@ -43,3 +43,6 @@ CModalHeader.propTypes = {
 }
 
 CModalHeader.displayName = 'CModalHeader'
+
+export { CModalHeader as ModalHeader }
+export default CModalHeader

@@ -167,3 +167,6 @@ export const COneTimePasswordInput = ({
 }
 
 COneTimePasswordInput.displayName = 'COneTimePasswordInput'
+
+export { COneTimePasswordInput as OneTimePasswordInput }
+export default COneTimePasswordInput

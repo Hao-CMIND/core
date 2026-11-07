@@ -1013,3 +1013,6 @@ CMultiSelect.propTypes = {
 }
 
 CMultiSelect.displayName = 'CMultiSelect'
+
+export { CMultiSelect as MultiSelect }
+export default CMultiSelect

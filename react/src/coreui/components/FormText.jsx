@@ -30,3 +30,6 @@ CFormText.propTypes = {
 }
 
 CFormText.displayName = 'CFormText'
+
+export { CFormText as FormText }
+export default CFormText

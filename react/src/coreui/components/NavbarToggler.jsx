@@ -29,3 +29,6 @@ CNavbarToggler.propTypes = {
 }
 
 CNavbarToggler.displayName = 'CNavbarToggler'
+
+export { CNavbarToggler as NavbarToggler }
+export default CNavbarToggler

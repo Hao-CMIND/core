@@ -5,15 +5,15 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSpinner } from '@/coreui/components/Spinner.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Spinner } from '@/coreui/components/Spinner.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const variants = [undefined, 'grow']
 
 const c = [
-  'CSpinner',
-  'CButton',
+  'Spinner',
+  'Button',
   'Loading...',
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
   (body, script, isFragment = false) =>
@@ -103,31 +103,31 @@ export function SpinnerPage() {
   return (
     <>
       <h2 id="basic-usage">Basic usage</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CSpinner />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Spinner />
       </TestDocCard>
 
       <h3 id="colors">Colors</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {colors.map((color) => (
-          <CSpinner key={color} color={color} />
+          <Spinner key={color} color={color} />
         ))}
       </TestDocCard>
 
       <h2 id="growing-spinner">Growing spinner</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CSpinner variant="grow" />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Spinner variant="grow" />
       </TestDocCard>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {colors.map((color) => (
-          <CSpinner key={color} color={color} variant="grow" />
+          <Spinner key={color} color={color} variant="grow" />
         ))}
       </TestDocCard>
 
       <h2 id="size">Size</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {variants.map((v, idx) => (
-          <CSpinner key={idx} size="sm" variant={v} />
+          <Spinner key={idx} size="sm" variant={v} />
         ))}
       </TestDocCard>
 
@@ -135,15 +135,14 @@ export function SpinnerPage() {
       {variants.map((v, vIdx) => (
         <TestDocCard
           key={vIdx}
-          code={ex[5 + vIdx][0]}
-          jsxCode={ex[5 + vIdx][0]}
-          pugCode={ex[5 + vIdx][1]}
+          htm={ex[5 + vIdx][0]}
+          pug={ex[5 + vIdx][1]}
         >
           {[false, true].map((withText) => (
-            <CButton key={String(withText)} color="primary" disabled className="me-2">
-              <CSpinner as="span" size="sm" variant={v} aria-hidden="true" className={withText ? 'me-2' : undefined} />
+            <Button key={String(withText)} color="primary" disabled className="me-2">
+              <Spinner as="span" size="sm" variant={v} aria-hidden="true" className={withText ? 'me-2' : undefined} />
               {withText ? c[2] : null}
-            </CButton>
+            </Button>
           ))}
         </TestDocCard>
       ))}

@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createHashRouter, Navigate } from 'react-router'
 import App from '@/App.jsx'
 import PagePlaceholder from '@/components/PagePlaceholder.jsx'
 
@@ -48,624 +48,337 @@ export const docRoutes = [
   {
     path: '/accordion',
     name: 'AccordionPage',
-    lazy: page('AccordionPage'),
-    meta: {
-      title: 'Accordion',
-      doc: 'accordion.md'
-    }
+    lazy: page('AccordionPage')
   },
   {
     path: '/alert',
     name: 'AlertPage',
-    lazy: page('AlertPage'),
-    meta: {
-      title: 'Alert',
-      doc: 'alert.md'
-    }
+    lazy: page('AlertPage')
   },
   {
     path: '/autocomplete',
     name: 'AutocompletePage',
-    lazy: page('AutocompletePage'),
-    meta: {
-      title: 'Autocomplete',
-      doc: 'autocomplete.md',
-      kw: 'forms'
-    }
+    lazy: page('AutocompletePage')
   },
   {
     path: '/avatar',
     name: 'AvatarPage',
-    lazy: page('AvatarPage'),
-    meta: {
-      title: 'Avatar',
-      doc: 'avatar.md'
-    }
+    lazy: page('AvatarPage')
   },
   {
     path: '/badge',
     name: 'BadgePage',
-    lazy: page('BadgePage'),
-    meta: {
-      title: 'Badge',
-      doc: 'badge.md'
-    }
+    lazy: page('BadgePage')
   },
   {
     path: '/breadcrumb',
     name: 'BreadcrumbPage',
-    lazy: page('BreadcrumbPage'),
-    meta: {
-      title: 'Breadcrumb',
-      doc: 'breadcrumb.md'
-    }
+    lazy: page('BreadcrumbPage')
   },
   {
     path: '/button',
     name: 'ButtonPage',
-    lazy: page('ButtonPage'),
-    meta: {
-      title: 'Buttons',
-      doc: 'button.md'
-    }
+    lazy: page('ButtonPage')
   },
   {
     path: '/button-group',
     name: 'ButtonGroupPage',
-    lazy: page('ButtonGroupPage'),
-    meta: {
-      title: 'Button Group',
-      doc: 'button-group.md'
-    }
+    lazy: page('ButtonGroupPage')
   },
   {
     path: '/calendar',
     name: 'CalendarPage',
-    lazy: page('CalendarPage'),
-    meta: {
-      title: 'Calendar',
-      doc: 'calendar.md'
-    }
+    lazy: page('CalendarPage')
   },
   {
     path: '/callout',
     name: 'CalloutPage',
-    lazy: page('CalloutPage'),
-    meta: {
-      title: 'Callout',
-      doc: 'callout.md'
-    }
+    lazy: page('CalloutPage')
   },
   {
     path: '/card',
     name: 'CardPage',
-    lazy: page('CardPage'),
-    meta: {
-      title: 'Card',
-      doc: 'card.md'
-    }
+    lazy: page('CardPage')
   },
   {
     path: '/carousel',
     name: 'CarouselPage',
-    lazy: page('CarouselPage'),
-    meta: {
-      title: 'Carousel',
-      doc: 'carousel.md'
-    }
+    lazy: page('CarouselPage')
   },
   {
     path: '/checkbox',
     name: 'CheckboxPage',
-    lazy: page('CheckboxPage'),
-    meta: {
-      title: 'Checkbox',
-      doc: 'checkbox.md',
-      kw: 'forms'
-    }
+    lazy: page('CheckboxPage')
   },
   {
     path: '/chip',
     name: 'ChipPage',
-    lazy: page('ChipPage'),
-    meta: {
-      title: 'Chip',
-      doc: 'chip.md'
-    }
+    lazy: page('ChipPage')
   },
   {
     path: '/chip-input',
     name: 'ChipInputPage',
-    lazy: page('ChipInputPage'),
-    meta: {
-      title: 'Chip Input',
-      doc: 'chip-input.md',
-      kw: 'forms'
-    }
+    lazy: page('ChipInputPage')
   },
   {
     path: '/chip-set',
     name: 'ChipSetPage',
-    lazy: page('ChipSetPage'),
-    meta: {
-      title: 'Chip Set',
-      doc: 'chip-set.md'
-    }
+    lazy: page('ChipSetPage')
   },
   {
     path: '/close-button',
     name: 'CloseButtonPage',
-    lazy: page('CloseButtonPage'),
-    meta: {
-      title: 'Close Button',
-      doc: 'close-button.md'
-    }
+    lazy: page('CloseButtonPage')
   },
   {
     path: '/collapse',
     name: 'CollapsePage',
-    lazy: page('CollapsePage'),
-    meta: {
-      title: 'Collapse',
-      doc: 'collapse.md'
-    }
+    lazy: page('CollapsePage')
   },
   {
     path: '/columns',
     name: 'ColumnsPage',
-    lazy: page('ColumnsPage'),
-    meta: {
-      title: 'Columns',
-      doc: 'columns.md'
-    }
+    lazy: page('ColumnsPage')
   },
   {
     path: '/date-picker',
     name: 'DatePickerPage',
-    lazy: page('DatePickerPage'),
-    meta: {
-      title: 'Date Picker',
-      doc: 'date-picker.md',
-      kw: 'forms'
-    }
+    lazy: page('DatePickerPage')
   },
   {
     path: '/date-range-picker',
     name: 'DateRangePickerPage',
-    lazy: page('DateRangePickerPage'),
-    meta: {
-      title: 'Date Range Picker',
-      doc: 'date-range-picker.md',
-      kw: 'forms'
-    }
+    lazy: page('DateRangePickerPage')
   },
   {
     path: '/dropdown',
     name: 'DropdownPage',
-    lazy: page('DropdownPage'),
-    meta: {
-      title: 'Dropdown',
-      doc: 'dropdown.md'
-    }
+    lazy: page('DropdownPage')
   },
   {
     path: '/floating-labels',
     name: 'FloatingLabelsPage',
-    lazy: page('FloatingLabelsPage'),
-    meta: {
-      title: 'Floating Labels',
-      doc: 'floating-labels.md',
-      kw: 'forms'
-    }
+    lazy: page('FloatingLabelsPage')
   },
   {
     path: '/focus-trap',
     name: 'FocusTrapPage',
-    lazy: page('FocusTrapPage'),
-    meta: {
-      title: 'Focus Trap',
-      doc: 'focus-trap.md'
-    }
+    lazy: page('FocusTrapPage')
   },
   {
     path: '/footer',
     name: 'FooterPage',
-    lazy: page('FooterPage'),
-    meta: {
-      title: 'Footer',
-      doc: 'footer.md'
-    }
+    lazy: page('FooterPage')
   },
   {
     path: '/grid',
     name: 'GridPage',
-    lazy: page('GridPage'),
-    meta: {
-      title: 'Grid',
-      doc: 'grid.md'
-    }
+    lazy: page('GridPage')
   },
   {
     path: '/gutters',
     name: 'GuttersPage',
-    lazy: page('GuttersPage'),
-    meta: {
-      title: 'Gutters',
-      doc: 'gutters.md'
-    }
+    lazy: page('GuttersPage')
   },
   {
     path: '/header',
     name: 'HeaderPage',
-    lazy: page('HeaderPage'),
-    meta: {
-      title: 'Header',
-      doc: 'header.md'
-    }
+    lazy: page('HeaderPage')
   },
   {
     path: '/icon',
     name: 'IconPage',
-    lazy: page('IconPage'),
-    meta: {
-      title: 'Icon',
-      doc: 'icon.md'
-    }
+    lazy: page('IconPage')
   },
   {
     path: '/image',
     name: 'ImagePage',
-    lazy: page('ImagePage'),
-    meta: {
-      title: 'Image',
-      doc: 'image.md'
-    }
+    lazy: page('ImagePage')
   },
   {
     path: '/input',
     name: 'InputPage',
-    lazy: page('InputPage'),
-    meta: {
-      title: 'Input',
-      doc: 'input.md',
-      kw: 'forms'
-    }
+    lazy: page('InputPage')
   },
   {
     path: '/input-group',
     name: 'InputGroupPage',
-    lazy: page('InputGroupPage'),
-    meta: {
-      title: 'Input Group',
-      doc: 'input-group.md',
-      kw: 'forms'
-    }
+    lazy: page('InputGroupPage')
   },
   {
     path: '/layout',
     name: 'LayoutPage',
-    lazy: page('LayoutPage'),
-    meta: {
-      title: 'Layout',
-      doc: 'layout.md',
-      kw: 'forms'
-    }
+    lazy: page('LayoutPage')
   },
   {
     path: '/list-group',
     name: 'ListGroupPage',
-    lazy: page('ListGroupPage'),
-    meta: {
-      title: 'List Group',
-      doc: 'list-group.md'
-    }
+    lazy: page('ListGroupPage')
   },
   {
     path: '/loading-button',
     name: 'LoadingButtonPage',
-    lazy: page('LoadingButtonPage'),
-    meta: {
-      title: 'Loading Button',
-      doc: 'loading-button.md'
-    }
+    lazy: page('LoadingButtonPage')
   },
   {
     path: '/modal',
     name: 'ModalPage',
-    lazy: page('ModalPage'),
-    meta: {
-      title: 'Modal',
-      doc: 'modal.md'
-    }
+    lazy: page('ModalPage')
   },
   {
     path: '/multi-select',
     name: 'MultiSelectPage',
-    lazy: page('MultiSelectPage'),
-    meta: {
-      title: 'Multi Select',
-      doc: 'multi-select.md',
-      kw: 'forms'
-    }
+    lazy: page('MultiSelectPage')
   },
   {
     path: '/navbar',
     name: 'NavbarPage',
-    lazy: page('NavbarPage'),
-    meta: {
-      title: 'Navbar',
-      doc: 'navbar.md'
-    }
+    lazy: page('NavbarPage')
   },
   {
     path: '/navs-tabs',
     name: 'NavsTabsPage',
-    lazy: page('NavsTabsPage'),
-    meta: {
-      title: 'Navs & Tabs',
-      doc: 'navs-tabs.md'
-    }
+    lazy: page('NavsTabsPage')
   },
   {
     path: '/offcanvas',
     name: 'OffcanvasPage',
-    lazy: page('OffcanvasPage'),
-    meta: {
-      title: 'Offcanvas',
-      doc: 'offcanvas.md'
-    }
+    lazy: page('OffcanvasPage')
   },
   {
     path: '/one-time-password-input',
     name: 'OneTimePasswordInputPage',
-    lazy: page('OneTimePasswordInputPage'),
-    meta: {
-      title: 'OTP Input',
-      doc: 'one-time-password-input.md',
-      kw: 'forms'
-    }
+    lazy: page('OneTimePasswordInputPage')
   },
   {
     path: '/pagination',
     name: 'PaginationPage',
-    lazy: page('PaginationPage'),
-    meta: {
-      title: 'Pagination',
-      doc: 'pagination.md'
-    }
+    lazy: page('PaginationPage')
   },
   {
     path: '/password-input',
     name: 'PasswordInputPage',
-    lazy: page('PasswordInputPage'),
-    meta: {
-      title: 'Password Input',
-      doc: 'password-input.md',
-      kw: 'forms'
-    }
+    lazy: page('PasswordInputPage')
   },
   {
     path: '/placeholder',
     name: 'PlaceholderPage',
-    lazy: page('PlaceholderPage'),
-    meta: {
-      title: 'Placeholder',
-      doc: 'placeholder.md'
-    }
+    lazy: page('PlaceholderPage')
   },
   {
     path: '/popover',
     name: 'PopoverPage',
-    lazy: page('PopoverPage'),
-    meta: {
-      title: 'Popover',
-      doc: 'popover.md'
-    }
+    lazy: page('PopoverPage')
   },
   {
     path: '/progress',
     name: 'ProgressPage',
-    lazy: page('ProgressPage'),
-    meta: {
-      title: 'Progress',
-      doc: 'progress.md'
-    }
+    lazy: page('ProgressPage')
   },
   {
     path: '/radio',
     name: 'RadioPage',
-    lazy: page('RadioPage'),
-    meta: {
-      title: 'Radio',
-      doc: 'radio.md',
-      kw: 'forms'
-    }
+    lazy: page('RadioPage')
   },
   {
     path: '/range',
     name: 'RangePage',
-    lazy: page('RangePage'),
-    meta: {
-      title: 'Range',
-      doc: 'range.md',
-      kw: 'forms'
-    }
+    lazy: page('RangePage')
   },
   {
     path: '/range-slider',
     name: 'RangeSliderPage',
-    lazy: page('RangeSliderPage'),
-    meta: {
-      title: 'Range Slider',
-      doc: 'range-slider.md',
-      kw: 'forms'
-    }
+    lazy: page('RangeSliderPage')
   },
   {
     path: '/rating',
     name: 'RatingPage',
-    lazy: page('RatingPage'),
-    meta: {
-      title: 'Rating',
-      doc: 'rating.md',
-      kw: 'forms'
-    }
+    lazy: page('RatingPage')
   },
   {
     path: '/search-button',
     name: 'SearchButtonPage',
-    lazy: page('SearchButtonPage'),
-    meta: {
-      title: 'Search Button',
-      doc: 'search-button.md'
-    }
+    lazy: page('SearchButtonPage')
   },
   {
     path: '/select',
     name: 'SelectPage',
-    lazy: page('SelectPage'),
-    meta: {
-      title: 'Select',
-      doc: 'select.md',
-      kw: 'forms'
-    }
+    lazy: page('SelectPage')
   },
   {
     path: '/sidebar',
     name: 'SidebarPage',
-    lazy: page('SidebarPage'),
-    meta: {
-      title: 'Sidebar',
-      doc: 'sidebar.md'
-    }
+    lazy: page('SidebarPage')
   },
   {
     path: '/smart-pagination',
     name: 'SmartPaginationPage',
-    lazy: page('SmartPaginationPage'),
-    meta: {
-      title: 'Smart Pagination',
-      doc: 'smart-pagination.md'
-    }
+    lazy: page('SmartPaginationPage')
   },
   {
     path: '/smart-table',
     name: 'SmartTablePage',
-    lazy: page('SmartTablePage'),
-    meta: {
-      title: 'Smart Table',
-      doc: 'smart-table.md'
-    }
+    lazy: page('SmartTablePage')
   },
   {
     path: '/spinner',
     name: 'SpinnerPage',
-    lazy: page('SpinnerPage'),
-    meta: {
-      title: 'Spinner',
-      doc: 'spinner.md'
-    }
+    lazy: page('SpinnerPage')
   },
   {
     path: '/stepper',
     name: 'StepperPage',
-    lazy: page('StepperPage'),
-    meta: {
-      title: 'Stepper',
-      doc: 'stepper.md',
-      kw: 'forms'
-    }
+    lazy: page('StepperPage')
   },
   {
     path: '/switch',
     name: 'SwitchPage',
-    lazy: page('SwitchPage'),
-    meta: {
-      title: 'Switch',
-      doc: 'switch.md',
-      kw: 'forms'
-    }
+    lazy: page('SwitchPage')
   },
   {
     path: '/table',
     name: 'TablePage',
-    lazy: page('TablePage'),
-    meta: {
-      title: 'Table',
-      doc: 'table.md'
-    }
+    lazy: page('TablePage')
   },
   {
     path: '/tabs',
     name: 'TabsPage',
-    lazy: page('TabsPage'),
-    meta: {
-      title: 'Tabs',
-      doc: 'tabs.md'
-    }
+    lazy: page('TabsPage')
   },
   {
     path: '/textarea',
     name: 'TextareaPage',
-    lazy: page('TextareaPage'),
-    meta: {
-      title: 'Textarea',
-      doc: 'textarea.md',
-      kw: 'forms'
-    }
+    lazy: page('TextareaPage')
   },
   {
     path: '/time-picker',
     name: 'TimePickerPage',
-    lazy: page('TimePickerPage'),
-    meta: {
-      title: 'Time Picker',
-      doc: 'time-picker.md',
-      kw: 'forms'
-    }
+    lazy: page('TimePickerPage')
   },
   {
     path: '/toast',
     name: 'ToastPage',
-    lazy: page('ToastPage'),
-    meta: {
-      title: 'Toast',
-      doc: 'toast.md'
-    }
+    lazy: page('ToastPage')
   },
   {
     path: '/tooltip',
     name: 'TooltipPage',
-    lazy: page('TooltipPage'),
-    meta: {
-      title: 'Tooltip',
-      doc: 'tooltip.md'
-    }
+    lazy: page('TooltipPage')
   },
   {
     path: '/validation',
     name: 'ValidationPage',
-    lazy: page('ValidationPage'),
-    meta: {
-      title: 'Validation',
-      doc: 'validation.md',
-      kw: 'forms'
-    }
+    lazy: page('ValidationPage')
   },
   {
     path: '/virtual-scroller',
     name: 'VirtualScrollerPage',
-    lazy: page('VirtualScrollerPage'),
-    meta: {
-      title: 'Virtual Scroller',
-      doc: 'virtual-scroller.md'
-    }
+    lazy: page('VirtualScrollerPage')
   }
 ]
 
 /**
- * 完整路由表配置
- * 以 App 為根佈局 (Root Layout Route)，其子路由透過 <Outlet /> 在 App 內渲染
+ * 根路由與子路由設定
  */
 export const routes = [
   {
@@ -707,8 +420,8 @@ export const routes = [
 ]
 
 /**
- * 建立全域 BrowserRouter 實例
+ * 建立全域 HashRouter 實例
  */
-export const router = createBrowserRouter(routes)
+export const router = createHashRouter(routes)
 
 export default router

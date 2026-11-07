@@ -85,3 +85,5 @@ CIconSvg.propTypes = {
 CIconSvg.displayName = 'CIconSvg'
 
 export default CIconSvg
+
+export { CIconSvg as IconSvg }

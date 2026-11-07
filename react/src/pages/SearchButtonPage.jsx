@@ -5,21 +5,21 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSearchButton } from '@/coreui/components/SearchButton.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CListGroup } from '@/coreui/components/ListGroup.jsx'
-import { CListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
-import { CModal } from '@/coreui/components/Modal.jsx'
-import { CModalBody } from '@/coreui/components/ModalBody.jsx'
-import { CModalHeader } from '@/coreui/components/ModalHeader.jsx'
-import { CModalTitle } from '@/coreui/components/ModalTitle.jsx'
-import { CAlert } from '@/coreui/components/Alert.jsx'
-import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
-import { COffcanvas } from '@/coreui/components/Offcanvas.jsx'
-import { COffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
-import { COffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
-import { COffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
+import { SearchButton } from '@/coreui/components/SearchButton.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { ListGroup } from '@/coreui/components/ListGroup.jsx'
+import { ListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
+import { Modal } from '@/coreui/components/Modal.jsx'
+import { ModalBody } from '@/coreui/components/ModalBody.jsx'
+import { ModalHeader } from '@/coreui/components/ModalHeader.jsx'
+import { ModalTitle } from '@/coreui/components/ModalTitle.jsx'
+import { Alert } from '@/coreui/components/Alert.jsx'
+import { CloseButton } from '@/coreui/components/CloseButton.jsx'
+import { Offcanvas } from '@/coreui/components/Offcanvas.jsx'
+import { OffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
+import { OffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
+import { OffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
 
 const recentItems = [
   'CoreUI components overview',
@@ -28,21 +28,21 @@ const recentItems = [
 ]
 
 const c = [
-  'CSearchButton',
-  'CBadge',
-  'CFormInput',
-  'CListGroup',
-  'CListGroupItem',
-  'CModal',
-  'CModalBody',
-  'CModalHeader',
-  'CModalTitle',
-  'CAlert',
-  'CCloseButton',
-  'COffcanvas',
-  'COffcanvasBody',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
+  'SearchButton',
+  'Badge',
+  'FormInput',
+  'ListGroup',
+  'ListGroupItem',
+  'Modal',
+  'ModalBody',
+  'ModalHeader',
+  'ModalTitle',
+  'Alert',
+  'CloseButton',
+  'Offcanvas',
+  'OffcanvasBody',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
   'Open search dialog',
   'Search',
   'Recent searches',
@@ -171,87 +171,87 @@ export function SearchButtonPage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CSearchButton
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <SearchButton
           aria-label={c[15]}
           aria-controls="search-button-modal"
           shortcut="meta+/,ctrl+/"
           onTrigger={() => setVisible1(true)}
         />
-        <CModal
+        <Modal
           visible={visible1}
           onClose={() => setVisible1(false)}
           aria-labelledby="search-button-modal-title"
         >
-          <CModalHeader>
-            <CModalTitle id="search-button-modal-title" className="w-100">
-              <CFormInput type="search" placeholder={c[16]} aria-label={c[16]} />
-            </CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="search-button-modal-title" className="w-100">
+              <FormInput type="search" placeholder={c[16]} aria-label={c[16]} />
+            </ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             <p className="text-body-secondary small mb-2">{c[17]}</p>
-            <CListGroup flush>
+            <ListGroup flush>
               {recentItems.map((item) => (
-                <CListGroupItem
+                <ListGroupItem
                   key={item}
                   as="button"
                   type="button"
                   className={c[19]}
                 >
                   {item}
-                  <CBadge color="secondary" shape="rounded-pill">
+                  <Badge color="secondary" shape="rounded-pill">
                     {c[18]}
-                  </CBadge>
-                </CListGroupItem>
+                  </Badge>
+                </ListGroupItem>
               ))}
-            </CListGroup>
-          </CModalBody>
-        </CModal>
+            </ListGroup>
+          </ModalBody>
+        </Modal>
       </TestDocCard>
 
       <h2 id="custom-shortcut">Custom shortcut</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div>
-          <CSearchButton
+          <SearchButton
             aria-label={c[20]}
             placeholder={c[21]}
             shortcut="meta+i,ctrl+i"
             onTrigger={() => setCount((prev) => prev + 1)}
           />
-          <CAlert color="info" className="mt-3 mb-0">
+          <Alert color="info" className="mt-3 mb-0">
             Triggered {count} {count === 1 ? 'time' : 'times'}{c[22]}
-          </CAlert>
+          </Alert>
         </div>
       </TestDocCard>
 
       <h2 id="launch-an-offcanvas">Launch an offcanvas</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CSearchButton
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <SearchButton
           aria-label={c[23]}
           aria-controls="search-button-offcanvas"
           shortcut="meta+shift+o,ctrl+shift+o"
           onTrigger={() => setVisible3(true)}
         />
-        <COffcanvas
+        <Offcanvas
           id="search-button-offcanvas"
           placement="end"
           visible={visible3}
           onHide={() => setVisible3(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[24]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisible3(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>
-            <CFormInput
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[24]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisible3(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>
+            <FormInput
               type="search"
               className="mb-3"
               placeholder="Search..."
               aria-label={c[25]}
             />
             <p className="mb-0">{c[26]}</p>
-          </COffcanvasBody>
-        </COffcanvas>
+          </OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

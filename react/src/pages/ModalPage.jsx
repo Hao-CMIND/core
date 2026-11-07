@@ -5,26 +5,26 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CModal } from '@/coreui/components/Modal.jsx'
-import { CModalHeader } from '@/coreui/components/ModalHeader.jsx'
-import { CModalTitle } from '@/coreui/components/ModalTitle.jsx'
-import { CModalBody } from '@/coreui/components/ModalBody.jsx'
-import { CModalFooter } from '@/coreui/components/ModalFooter.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CLink } from '@/coreui/components/Link.jsx'
-import { CPopover } from '@/coreui/components/Popover.jsx'
-import { CTooltip } from '@/coreui/components/Tooltip.jsx'
+import { Modal } from '@/coreui/components/Modal.jsx'
+import { ModalHeader } from '@/coreui/components/ModalHeader.jsx'
+import { ModalTitle } from '@/coreui/components/ModalTitle.jsx'
+import { ModalBody } from '@/coreui/components/ModalBody.jsx'
+import { ModalFooter } from '@/coreui/components/ModalFooter.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Link } from '@/coreui/components/Link.jsx'
+import { Popover } from '@/coreui/components/Popover.jsx'
+import { Tooltip } from '@/coreui/components/Tooltip.jsx'
 
 const c = [
-  'CModal',
-  'CModalHeader',
-  'CModalTitle',
-  'CModalBody',
-  'CModalFooter',
-  'CButton',
-  'CLink',
-  'CPopover',
-  'CTooltip',
+  'Modal',
+  'ModalHeader',
+  'ModalTitle',
+  'ModalBody',
+  'ModalFooter',
+  'Button',
+  'Link',
+  'Popover',
+  'Tooltip',
   'Modal title',
   'Modal body text goes here.',
   'Close',
@@ -360,8 +360,8 @@ export function ModalPage() {
       <h2 id="examples">Examples</h2>
 
       <h3 id="modal-components">Modal components</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CModal
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Modal
           className="show d-block position-static"
           backdrop={false}
           keyboard={false}
@@ -369,228 +369,228 @@ export function ModalPage() {
           focus={false}
           visible
         >
-          <CModalHeader closeButton={false}>
-            <CModalTitle>{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>{c[10]}</CModalBody>
-          <CModalFooter>
-            <CButton color="secondary">{c[11]}</CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+          <ModalHeader closeButton={false}>
+            <ModalTitle>{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>{c[10]}</ModalBody>
+          <ModalFooter>
+            <Button color="secondary">{c[11]}</Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="live-demo">Live demo</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton color="primary" onClick={() => setVisibleLive(true)}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button color="primary" onClick={() => setVisibleLive(true)}>
           {c[13]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           visible={visibleLive}
           onClose={() => setVisibleLive(false)}
           aria-labelledby="LiveDemoExampleLabel"
         >
-          <CModalHeader>
-            <CModalTitle id="LiveDemoExampleLabel">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>{c[14]}</CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleLive(false)}>
+          <ModalHeader>
+            <ModalTitle id="LiveDemoExampleLabel">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>{c[14]}</ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleLive(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="static-backdrop">Static backdrop</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CButton color="primary" onClick={() => setVisibleStatic(true)}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Button color="primary" onClick={() => setVisibleStatic(true)}>
           {c[15]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           backdrop="static"
           visible={visibleStatic}
           onClose={() => setVisibleStatic(false)}
           aria-labelledby="StaticBackdropExampleLabel"
         >
-          <CModalHeader>
-            <CModalTitle id="StaticBackdropExampleLabel">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>{c[14]}</CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleStatic(false)}>
+          <ModalHeader>
+            <ModalTitle id="StaticBackdropExampleLabel">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>{c[14]}</ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleStatic(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="scrolling-long-content">Scrolling long content</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CButton color="primary" onClick={() => setVisibleScroll1(true)}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Button color="primary" onClick={() => setVisibleScroll1(true)}>
           {c[15]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           visible={visibleScroll1}
           onClose={() => setVisibleScroll1(false)}
           aria-labelledby="ScrollingLongContentExampleLabel"
         >
-          <CModalHeader>
-            <CModalTitle id="ScrollingLongContentExampleLabel">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="ScrollingLongContentExampleLabel">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             {Array.from({ length: 18 }).map((_, i) => (
               <p key={i}>{c[16][i % 3]}</p>
             ))}
-          </CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleScroll1(false)}>
+          </ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleScroll1(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CButton color="primary" onClick={() => setVisibleScroll2(true)}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Button color="primary" onClick={() => setVisibleScroll2(true)}>
           {c[15]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           scrollable
           visible={visibleScroll2}
           onClose={() => setVisibleScroll2(false)}
           aria-labelledby="ScrollingLongContentExampleLabel2"
         >
-          <CModalHeader>
-            <CModalTitle id="ScrollingLongContentExampleLabel2">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="ScrollingLongContentExampleLabel2">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             {Array.from({ length: 18 }).map((_, i) => (
               <p key={i}>{c[16][i % 3]}</p>
             ))}
-          </CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleScroll2(false)}>
+          </ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleScroll2(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="vertically-centered">Vertically centered</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CButton color="primary" onClick={() => setVisibleCenter1(true)}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Button color="primary" onClick={() => setVisibleCenter1(true)}>
           {c[17]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           alignment="center"
           visible={visibleCenter1}
           onClose={() => setVisibleCenter1(false)}
           aria-labelledby="VerticallyCenteredExample"
         >
-          <CModalHeader>
-            <CModalTitle id="VerticallyCenteredExample">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>{c[16][0]}</CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleCenter1(false)}>
+          <ModalHeader>
+            <ModalTitle id="VerticallyCenteredExample">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>{c[16][0]}</ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleCenter1(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CButton color="primary" onClick={() => setVisibleCenter2(true)}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Button color="primary" onClick={() => setVisibleCenter2(true)}>
           {c[18]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           alignment="center"
           scrollable
           visible={visibleCenter2}
           onClose={() => setVisibleCenter2(false)}
           aria-labelledby="VerticallyCenteredExample2"
         >
-          <CModalHeader>
-            <CModalTitle id="VerticallyCenteredExample2">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>{c[16][0]}</CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleCenter2(false)}>
+          <ModalHeader>
+            <ModalTitle id="VerticallyCenteredExample2">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>{c[16][0]}</ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleCenter2(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="tooltips-and-popovers">Tooltips and popovers</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CButton color="primary" onClick={() => setVisibleTooltips(true)}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Button color="primary" onClick={() => setVisibleTooltips(true)}>
           {c[13]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           visible={visibleTooltips}
           onClose={() => setVisibleTooltips(false)}
           aria-labelledby="TooltipsAndPopoverExample"
         >
-          <CModalHeader>
-            <CModalTitle id="TooltipsAndPopoverExample">{c[9]}</CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="TooltipsAndPopoverExample">{c[9]}</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             <h5>{c[19][0]}</h5>
             <p>
               {c[19][1]}{' '}
-              <CPopover title={c[19][2]} content={c[19][3]}>
-                <CButton color="secondary">{c[19][4]}</CButton>
-              </CPopover>{' '}
+              <Popover title={c[19][2]} content={c[19][3]}>
+                <Button color="secondary">{c[19][4]}</Button>
+              </Popover>{' '}
               triggers a popover on click.
             </p>
             <hr />
             <h5>{c[19][5]}</h5>
             <p>
-              <CTooltip content={c[19][6]}>
-                <CLink href="#">{c[19][7]}</CLink>
-              </CTooltip>{' '}
+              <Tooltip content={c[19][6]}>
+                <Link href="#">{c[19][7]}</Link>
+              </Tooltip>{' '}
               and{' '}
-              <CTooltip content={c[19][6]}>
-                <CLink href="#">{c[19][8]}</CLink>
-              </CTooltip>{' '}
+              <Tooltip content={c[19][6]}>
+                <Link href="#">{c[19][8]}</Link>
+              </Tooltip>{' '}
               {c[19][9]}
             </p>
-          </CModalBody>
-          <CModalFooter>
-            <CButton color="secondary" onClick={() => setVisibleTooltips(false)}>
+          </ModalBody>
+          <ModalFooter>
+            <Button color="secondary" onClick={() => setVisibleTooltips(false)}>
               {c[11]}
-            </CButton>
-            <CButton color="primary">{c[12]}</CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+            <Button color="primary">{c[12]}</Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h3 id="toggle-between-modals">Toggle between modals</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CButton color="primary" onClick={() => setVisibleToggle1(true)}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Button color="primary" onClick={() => setVisibleToggle1(true)}>
           {c[20]}
-        </CButton>
-        <CModal
+        </Button>
+        <Modal
           visible={visibleToggle1}
           onClose={() => setVisibleToggle1(false)}
           aria-labelledby="ToggleBetweenModalsExample1"
         >
-          <CModalHeader>
-            <CModalTitle id="ToggleBetweenModalsExample1">Modal 1 title</CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="ToggleBetweenModalsExample1">Modal 1 title</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             <p>Show a second modal and hide this one with the button below.</p>
-          </CModalBody>
-          <CModalFooter>
-            <CButton
+          </ModalBody>
+          <ModalFooter>
+            <Button
               color="primary"
               onClick={() => {
                 setVisibleToggle1(false)
@@ -598,22 +598,22 @@ export function ModalPage() {
               }}
             >
               Open second modal
-            </CButton>
-          </CModalFooter>
-        </CModal>
-        <CModal
+            </Button>
+          </ModalFooter>
+        </Modal>
+        <Modal
           visible={visibleToggle2}
           onClose={() => setVisibleToggle2(false)}
           aria-labelledby="ToggleBetweenModalsExample2"
         >
-          <CModalHeader>
-            <CModalTitle id="ToggleBetweenModalsExample2">Modal 2 title</CModalTitle>
-          </CModalHeader>
-          <CModalBody>
+          <ModalHeader>
+            <ModalTitle id="ToggleBetweenModalsExample2">Modal 2 title</ModalTitle>
+          </ModalHeader>
+          <ModalBody>
             <p>Hide this modal and show the first with the button below.</p>
-          </CModalBody>
-          <CModalFooter>
-            <CButton
+          </ModalBody>
+          <ModalFooter>
+            <Button
               color="primary"
               onClick={() => {
                 setVisibleToggle1(true)
@@ -621,64 +621,64 @@ export function ModalPage() {
               }}
             >
               Back to first
-            </CButton>
-          </CModalFooter>
-        </CModal>
+            </Button>
+          </ModalFooter>
+        </Modal>
       </TestDocCard>
 
       <h2 id="optional-sizes">Optional sizes</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         {sizeModals.map((item) => (
-          <CButton
+          <Button
             key={item.size}
             color="primary"
             className="me-2 mb-2"
             onClick={() => setVisibleSizes((prev) => ({ ...prev, [item.size]: true }))}
           >
             {item.label}
-          </CButton>
+          </Button>
         ))}
         {sizeModals.map((item) => (
-          <CModal
+          <Modal
             key={item.id}
             size={item.size}
             visible={visibleSizes[item.size]}
             onClose={() => setVisibleSizes((prev) => ({ ...prev, [item.size]: false }))}
             aria-labelledby={item.id}
           >
-            <CModalHeader>
-              <CModalTitle id={item.id}>{item.label}</CModalTitle>
-            </CModalHeader>
-            <CModalBody>{c[21]}</CModalBody>
-          </CModal>
+            <ModalHeader>
+              <ModalTitle id={item.id}>{item.label}</ModalTitle>
+            </ModalHeader>
+            <ModalBody>{c[21]}</ModalBody>
+          </Modal>
         ))}
       </TestDocCard>
 
       <h2 id="fullscreen-modal">Fullscreen Modal</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         {fullModals.map((item) => (
-          <CButton
+          <Button
             key={item.id}
             color="primary"
             className="me-2 mb-2"
             onClick={() => setVisibleFulls((prev) => ({ ...prev, [String(item.bp)]: true }))}
           >
             {item.label}
-          </CButton>
+          </Button>
         ))}
         {fullModals.map((item) => (
-          <CModal
+          <Modal
             key={item.id}
             fullscreen={item.bp}
             visible={visibleFulls[String(item.bp)]}
             onClose={() => setVisibleFulls((prev) => ({ ...prev, [String(item.bp)]: false }))}
             aria-labelledby={item.id}
           >
-            <CModalHeader>
-              <CModalTitle id={item.id}>{item.label}</CModalTitle>
-            </CModalHeader>
-            <CModalBody>{c[21]}</CModalBody>
-          </CModal>
+            <ModalHeader>
+              <ModalTitle id={item.id}>{item.label}</ModalTitle>
+            </ModalHeader>
+            <ModalBody>{c[21]}</ModalBody>
+          </Modal>
         ))}
       </TestDocCard>
 

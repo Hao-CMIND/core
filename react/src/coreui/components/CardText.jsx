@@ -26,3 +26,6 @@ CCardText.propTypes = {
 }
 
 CCardText.displayName = 'CCardText'
+
+export { CCardText as CardText }
+export default CCardText

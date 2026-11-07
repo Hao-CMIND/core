@@ -30,3 +30,6 @@ COffcanvasTitle.propTypes = {
 }
 
 COffcanvasTitle.displayName = 'COffcanvasTitle'
+
+export { COffcanvasTitle as OffcanvasTitle }
+export default COffcanvasTitle

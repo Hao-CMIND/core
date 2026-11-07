@@ -1540,3 +1540,6 @@ CCalendar.propTypes = {
 }
 
 CCalendar.displayName = 'CCalendar'
+
+export { CCalendar as Calendar }
+export default CCalendar

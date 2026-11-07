@@ -5,10 +5,10 @@
 import React, { useState, useEffect, useRef } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCalendar } from '@/coreui/components/Calendar.jsx'
+import { Calendar } from '@/coreui/components/Calendar.jsx'
 
 const c = [
-  'CCalendar',
+  'Calendar',
   'd-flex justify-content-center',
   'border rounded',
   'en-US',
@@ -265,7 +265,7 @@ const ex = [
     />
   </div>`,
     `  div.d-flex.justify-content-center
-    CCalendar.border.rounded(
+    Calendar.border.rounded(
       calendarDate=calendarDate
       calendars=2
       locale="${c[3]}"
@@ -425,9 +425,9 @@ export function CalendarPage() {
         <React.Fragment key={i}>
           {item.h2 && <h2 id={item.h2[0]}>{item.h2[1]}</h2>}
           {item.h3 && <h3 id={item.h3[0]}>{item.h3[1]}</h3>}
-          <TestDocCard code={ex[i][0]} jsxCode={ex[i][0]} pugCode={ex[i][1]}>
+          <TestDocCard htm={ex[i][0]} pug={ex[i][1]}>
             <div className={c[1]} dir={item.dir}>
-              <CCalendar className={c[2]} {...item.props} />
+              <Calendar className={c[2]} {...item.props} />
             </div>
           </TestDocCard>
         </React.Fragment>
@@ -435,9 +435,9 @@ export function CalendarPage() {
 
       <h2 id="custom-cell-rendering">Custom cell rendering</h2>
       <h3 id="pricing-calendar-with-custom-cells">Pricing calendar with custom cells</h3>
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
         <div className={c[1]}>
-          <CCalendar
+          <Calendar
             calendarDate={calendarDate17}
             calendars={2}
             className={c[2]}

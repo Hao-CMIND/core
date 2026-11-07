@@ -32,3 +32,6 @@ CCardImage.propTypes = {
 }
 
 CCardImage.displayName = 'CCardImage'
+
+export { CCardImage as CardImage }
+export default CCardImage

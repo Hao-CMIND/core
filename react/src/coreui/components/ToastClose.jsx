@@ -42,3 +42,6 @@ CToastClose.propTypes = {
 }
 
 CToastClose.displayName = 'CToastClose'
+
+export { CToastClose as ToastClose }
+export default CToastClose

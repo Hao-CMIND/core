@@ -143,3 +143,6 @@ CFormCheck.propTypes = {
 }
 
 CFormCheck.displayName = 'CFormCheck'
+
+export { CFormCheck as FormCheck }
+export default CFormCheck

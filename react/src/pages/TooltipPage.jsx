@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTooltip } from '@/coreui/components/Tooltip.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CLink } from '@/coreui/components/Link.jsx'
+import { Tooltip } from '@/coreui/components/Tooltip.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Link } from '@/coreui/components/Link.jsx'
 
 const placements = ['top', 'right', 'bottom', 'left']
 
@@ -29,9 +29,9 @@ const customTooltipStyle = {
 }
 
 const c = [
-  'CTooltip',
-  'CButton',
-  'CLink',
+  'Tooltip',
+  'Button',
+  'Link',
   'Tooltip on ',
   'Vivamus sagittis lacus vel augue laoreet rutrum faucibus.',
   'Tooltip text',
@@ -191,14 +191,14 @@ export function TooltipPage() {
     <>
       <h2 id="examples">Examples</h2>
       <h3 id="tooltips-on-links">Tooltips on links</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <p className="text-body-secondary">
           {linkItems.map(([text, link], idx) => (
             <React.Fragment key={idx}>
               {text}{' '}
-              <CTooltip content={c[5]}>
-                <CLink href="#">{link}</CLink>
-              </CTooltip>{' '}
+              <Tooltip content={c[5]}>
+                <Link href="#">{link}</Link>
+              </Tooltip>{' '}
             </React.Fragment>
           ))}
           {c[6]}
@@ -206,51 +206,51 @@ export function TooltipPage() {
       </TestDocCard>
 
       <h3 id="component">Component</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className="d-flex flex-wrap gap-2">
           {placements.map((p) => (
-            <CTooltip key={p} content={c[4]} placement={p}>
-              <CButton color="secondary">{c[12](p)}</CButton>
-            </CTooltip>
+            <Tooltip key={p} content={c[4]} placement={p}>
+              <Button color="secondary">{c[12](p)}</Button>
+            </Tooltip>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="directive">Directive</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <p className="text-body-secondary mb-3">
           React 中無 Vue 的 <code>v-c-tooltip</code> 指令語法，一律使用 <code>&lt;CTooltip&gt;</code> 組件直接包裹目標元件達到相同效果。
         </p>
         <div className="d-flex flex-wrap gap-2">
           {placements.map((p) => (
-            <CTooltip key={p} content={`${c[7]}.`} placement={p}>
-              <CButton color="secondary">{c[12](p)}</CButton>
-            </CTooltip>
+            <Tooltip key={p} content={`${c[7]}.`} placement={p}>
+              <Button color="secondary">{c[12](p)}</Button>
+            </Tooltip>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="custom-tooltips">Custom tooltips</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CTooltip
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Tooltip
           content={c[8]}
           placement="top"
           style={customTooltipStyle}
         >
-          <CButton color="secondary">{c[9]}</CButton>
-        </CTooltip>
+          <Button color="secondary">{c[9]}</Button>
+        </Tooltip>
       </TestDocCard>
 
       <h2 id="usage">Usage</h2>
       <h3 id="disabled-elements">Disabled elements</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CTooltip content={c[10]} trigger={['hover', 'focus']}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Tooltip content={c[10]} trigger={['hover', 'focus']}>
           <span className="d-inline-block" tabIndex={0}>
-            <CButton color="primary" disabled>
+            <Button color="primary" disabled>
               {c[11]}
-            </CButton>
+            </Button>
           </span>
-        </CTooltip>
+        </Tooltip>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

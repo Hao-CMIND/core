@@ -5,15 +5,15 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormTextarea } from '@/coreui/components/FormTextarea.jsx'
 
 const c = [
-  'CFormTextarea',
-  'CForm',
-  'CFormLabel',
-  'CFormText',
-  'CFormFeedback',
+  'FormTextarea',
+  'Form',
+  'FormLabel',
+  'FormText',
+  'FormFeedback',
   'exampleFormControlTextarea1',
   'Example textarea',
   'Must be 8-20 words long.',
@@ -134,20 +134,20 @@ export function TextareaPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CForm>
-          <CFormTextarea
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Form>
+          <FormTextarea
             id={c[5]}
             label={c[6]}
             rows={3}
             text={c[7]}
           />
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CFormTextarea
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <FormTextarea
           className="mb-3"
           placeholder={c[8]}
           aria-label={c[9]}
@@ -156,8 +156,8 @@ export function TextareaPage() {
       </TestDocCard>
 
       <h2 id="readonly">Readonly</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CFormTextarea
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <FormTextarea
           placeholder={c[10]}
           aria-label={c[11]}
           disabled

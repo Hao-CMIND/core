@@ -40,3 +40,6 @@ CConditionalPortal.propTypes = {
 }
 
 CConditionalPortal.displayName = 'CConditionalPortal'
+
+export { CConditionalPortal as ConditionalPortal }
+export default CConditionalPortal

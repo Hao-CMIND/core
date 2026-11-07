@@ -244,3 +244,6 @@ CSearchButton.propTypes = {
 }
 
 CSearchButton.displayName = 'CSearchButton'
+
+export { CSearchButton as SearchButton }
+export default CSearchButton

@@ -210,3 +210,6 @@ export {
   CTableFoot,
   CTableCaption,
 }
+
+export { CTable as Table }
+export default CTable

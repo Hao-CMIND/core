@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormSwitch } from '@/coreui/components/FormSwitch.jsx'
+import { FormSwitch } from '@/coreui/components/FormSwitch.jsx'
 
 const c = [
-  'CFormSwitch',
+  'FormSwitch',
   'switch checkbox input',
   'reverse switch',
   (prefix) => `${prefix} ${c[1]}`,
@@ -131,9 +131,9 @@ export function SwitchPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {exampleItems.map((item) => (
-          <CFormSwitch
+          <FormSwitch
             key={item.id}
             id={item.id}
             label={item.label}
@@ -144,9 +144,9 @@ export function SwitchPage() {
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {sizingItems.map((item) => (
-          <CFormSwitch
+          <FormSwitch
             key={item.id}
             id={item.id}
             size={item.size}
@@ -156,9 +156,9 @@ export function SwitchPage() {
       </TestDocCard>
 
       <h2 id="reverse">Reverse</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {reverseItems.map((item) => (
-          <CFormSwitch
+          <FormSwitch
             key={item.id}
             id={item.id}
             reverse={item.reverse}

@@ -31,3 +31,6 @@ CTableBody.propTypes = {
 }
 
 CTableBody.displayName = 'CTableBody'
+
+export { CTableBody as TableBody }
+export default CTableBody

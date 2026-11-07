@@ -29,3 +29,6 @@ CHeaderToggler.propTypes = {
 }
 
 CHeaderToggler.displayName = 'CHeaderToggler'
+
+export { CHeaderToggler as HeaderToggler }
+export default CHeaderToggler

@@ -301,3 +301,6 @@ COneTimePassword.propTypes = {
 }
 
 COneTimePassword.displayName = 'COneTimePassword'
+
+export { COneTimePassword as OneTimePassword }
+export default COneTimePassword

@@ -28,3 +28,6 @@ COffcanvasBody.propTypes = {
 }
 
 COffcanvasBody.displayName = 'COffcanvasBody'
+
+export { COffcanvasBody as OffcanvasBody }
+export default COffcanvasBody

@@ -68,3 +68,6 @@ CRow.propTypes = {
 }
 
 CRow.displayName = 'CRow'
+
+export { CRow as Row }
+export default CRow

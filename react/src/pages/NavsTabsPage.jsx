@@ -5,26 +5,26 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CNav } from '@/coreui/components/Nav.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavLink } from '@/coreui/components/NavLink.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CTabContent } from '@/coreui/components/TabContent.jsx'
-import { CTabPane } from '@/coreui/components/TabPane.jsx'
+import { Nav } from '@/coreui/components/Nav.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavLink } from '@/coreui/components/NavLink.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { TabContent } from '@/coreui/components/TabContent.jsx'
+import { TabPane } from '@/coreui/components/TabPane.jsx'
 
 const c = [
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CTabContent',
-  'CTabPane',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'TabContent',
+  'TabPane',
   'Active',
   'Link',
   'Disabled',
@@ -259,244 +259,244 @@ export function NavsTabsPage() {
   return (
     <>
       <h2 id="base-nav">Base nav</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CNav>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Nav>
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CNav as="nav">
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Nav as="nav">
           {navItems.map((item, idx) => (
-            <CNavLink key={idx} href="#" active={item.active} disabled={item.disabled}>
+            <NavLink key={idx} href="#" active={item.active} disabled={item.disabled}>
               {item.text}
-            </CNavLink>
+            </NavLink>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h2 id="available-styles">Available styles</h2>
       <h3 id="horizontal-alignment">Horizontal alignment</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CNav className="justify-content-center">
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Nav className="justify-content-center">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CNav className="justify-content-end">
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Nav className="justify-content-end">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="vertical">Vertical</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CNav className="flex-column">
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Nav className="flex-column">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="tabs">Tabs</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CNav variant="tabs">
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Nav variant="tabs">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="pills">Pills</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CNav variant="pills">
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Nav variant="pills">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="underline">Underline</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CNav variant="underline">
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Nav variant="underline">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="underline-border">Underline border</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CNav variant="underline-border">
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Nav variant="underline-border">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="enclosed">Enclosed</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CNav variant="enclosed">
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <Nav variant="enclosed">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="enclosed-pills">Enclosed pills</h3>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CNav variant="enclosed-pills">
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <Nav variant="enclosed-pills">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="fill-and-justify">Fill and justify</h3>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CNav variant="pills" layout="fill">
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <Nav variant="pills" layout="fill">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CNav variant="pills" layout="justified">
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <Nav variant="pills" layout="justified">
           {navItems.map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" active={item.active} disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" active={item.active} disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h2 id="working-with-flex-utilities">Working with flex utilities</h2>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
-        <CNav as="nav" variant="pills" className="flex-column flex-sm-row">
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <Nav as="nav" variant="pills" className="flex-column flex-sm-row">
           {navItems.map((item, idx) => (
-            <CNavLink key={idx} href="#" active={item.active} disabled={item.disabled}>
+            <NavLink key={idx} href="#" active={item.active} disabled={item.disabled}>
               {item.text}
-            </CNavLink>
+            </NavLink>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h2 id="using-dropdowns">Using dropdowns</h2>
       <h3 id="tabs-with-dropdowns">Tabs with dropdowns</h3>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
-        <CNav>
-          <CNavItem>
-            <CNavLink href="#" active>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <Nav>
+          <NavItem>
+            <NavLink href="#" active>
               {c[9]}
-            </CNavLink>
-          </CNavItem>
-          <CDropdown variant="nav-item">
-            <CDropdownToggle color="secondary">{c[12]}</CDropdownToggle>
-            <CDropdownMenu>
+            </NavLink>
+          </NavItem>
+          <Dropdown variant="nav-item">
+            <DropdownToggle color="secondary">{c[12]}</DropdownToggle>
+            <DropdownMenu>
               {c[13].map((action) => (
-                <CDropdownItem key={action} href="#">
+                <DropdownItem key={action} href="#">
                   {action}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
+            </DropdownMenu>
+          </Dropdown>
           {navItems.slice(2).map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h3 id="pills-with-dropdowns">Pills with dropdowns</h3>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
-        <CNav variant="pills">
-          <CNavItem>
-            <CNavLink href="#" active>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
+        <Nav variant="pills">
+          <NavItem>
+            <NavLink href="#" active>
               {c[9]}
-            </CNavLink>
-          </CNavItem>
-          <CDropdown variant="nav-item">
-            <CDropdownToggle color="secondary">{c[12]}</CDropdownToggle>
-            <CDropdownMenu>
+            </NavLink>
+          </NavItem>
+          <Dropdown variant="nav-item">
+            <DropdownToggle color="secondary">{c[12]}</DropdownToggle>
+            <DropdownMenu>
               {c[13].map((action) => (
-                <CDropdownItem key={action} href="#">
+                <DropdownItem key={action} href="#">
                   {action}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
+            </DropdownMenu>
+          </Dropdown>
           {navItems.slice(2).map((item, idx) => (
-            <CNavItem key={idx}>
-              <CNavLink href="#" disabled={item.disabled}>
+            <NavItem key={idx}>
+              <NavLink href="#" disabled={item.disabled}>
                 {item.text}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
+        </Nav>
       </TestDocCard>
 
       <h2 id="tab-panes">Tab panes</h2>
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
-        <CNav variant="tabs" role="tablist">
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
+        <Nav variant="tabs" role="tablist">
           {tabs.map((tab) => (
-            <CNavItem key={tab.key}>
-              <CNavLink
+            <NavItem key={tab.key}>
+              <NavLink
                 href={c[14]}
                 active={tabPaneActiveKey === tab.key}
                 onClick={(e) => {
@@ -505,29 +505,29 @@ export function NavsTabsPage() {
                 }}
               >
                 {tab.label}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
-        <CTabContent>
+        </Nav>
+        <TabContent>
           {tabs.map((tab) => (
-            <CTabPane
+            <TabPane
               key={tab.key}
               role="tabpanel"
               aria-labelledby={tab.aria}
               visible={tabPaneActiveKey === tab.key}
             >
               {tab.text}
-            </CTabPane>
+            </TabPane>
           ))}
-        </CTabContent>
+        </TabContent>
       </TestDocCard>
 
-      <TestDocCard code={ex[17][0]} jsxCode={ex[17][0]} pugCode={ex[17][1]}>
-        <CNav variant="pills" role="tablist">
+      <TestDocCard htm={ex[17][0]} pug={ex[17][1]}>
+        <Nav variant="pills" role="tablist">
           {tabs.map((tab) => (
-            <CNavItem key={tab.key}>
-              <CNavLink
+            <NavItem key={tab.key}>
+              <NavLink
                 href={c[14]}
                 active={tabPanePillsActiveKey === tab.key}
                 onClick={(e) => {
@@ -536,22 +536,22 @@ export function NavsTabsPage() {
                 }}
               >
                 {tab.label}
-              </CNavLink>
-            </CNavItem>
+              </NavLink>
+            </NavItem>
           ))}
-        </CNav>
-        <CTabContent>
+        </Nav>
+        <TabContent>
           {tabs.map((tab) => (
-            <CTabPane
+            <TabPane
               key={tab.key}
               role="tabpanel"
               aria-labelledby={tab.aria}
               visible={tabPanePillsActiveKey === tab.key}
             >
               {tab.text}
-            </CTabPane>
+            </TabPane>
           ))}
-        </CTabContent>
+        </TabContent>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

@@ -38,3 +38,6 @@ CDatePicker.propTypes = {
 }
 
 CDatePicker.displayName = 'CDatePicker'
+
+export { CDatePicker as DatePicker }
+export default CDatePicker

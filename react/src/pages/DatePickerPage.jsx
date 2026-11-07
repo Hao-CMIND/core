@@ -7,10 +7,10 @@ import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CDatePicker } from '@/coreui/components/DatePicker.jsx'
+import { DatePicker } from '@/coreui/components/DatePicker.jsx'
 
 const c = [
-  'CDatePicker',
+  'DatePicker',
   'row',
   ['col-sm-6 col-lg-5 mb-3 mb-sm-0', 'col-sm-6 col-lg-5'],
   'en-US',
@@ -413,21 +413,21 @@ export function DatePickerPage() {
     <>
       <h2 id="example">Example</h2>
       <h3 id="days">Days</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className={c[1]}>
           {[undefined, c[6]].map((d, i) => (
             <div key={i} className={c[2][i]}>
-              <CDatePicker date={d} label={c[5]} locale={c[3]} />
+              <DatePicker date={d} label={c[5]} locale={c[3]} />
             </div>
           ))}
         </div>
       </TestDocCard>
 
       <h4 id="vmodel">vModel</h4>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className="row mb-3">
           <div className={c[7]}>
-            <CDatePicker date={vDate} onDateChange={setVDate} label={c[5]} locale={c[3]} />
+            <DatePicker date={vDate} onDateChange={setVDate} label={c[5]} locale={c[3]} />
           </div>
         </div>
         <div>{vDate && (vDate instanceof Date ? vDate.toLocaleDateString([], options) : String(vDate))}</div>
@@ -436,11 +436,11 @@ export function DatePickerPage() {
       {withPickers.map((item) => (
         <React.Fragment key={item.id}>
           <h4 id={item.id}>{item.title}</h4>
-          <TestDocCard code={ex[item.ex][0]} jsxCode={ex[item.ex][0]} pugCode={ex[item.ex][1]}>
+          <TestDocCard htm={ex[item.ex][0]} pug={ex[item.ex][1]}>
             <div className={c[1]}>
               {[undefined, item.date].map((d, i) => (
                 <div key={i} className={c[2][i]}>
-                  <CDatePicker date={d} footer={item.footer} locale={c[3]} timepicker={item.timepicker} />
+                  <DatePicker date={d} footer={item.footer} locale={c[3]} timepicker={item.timepicker} />
                 </div>
               ))}
             </div>
@@ -451,11 +451,11 @@ export function DatePickerPage() {
       {unitPickers.map((item) => (
         <React.Fragment key={item.id}>
           <h3 id={item.id}>{item.title}</h3>
-          <TestDocCard code={ex[item.ex][0]} jsxCode={ex[item.ex][0]} pugCode={ex[item.ex][1]}>
+          <TestDocCard htm={ex[item.ex][0]} pug={ex[item.ex][1]}>
             <div className={c[1]}>
               {[undefined, item.date].map((d, i) => (
                 <div key={i} className={c[2][i]}>
-                  <CDatePicker
+                  <DatePicker
                     date={d}
                     label={item.label}
                     locale={c[3]}
@@ -470,50 +470,50 @@ export function DatePickerPage() {
       ))}
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {sizes.map((item) => (
           <div key={item.size} className={item.row}>
             <div className={item.col}>
-              <CDatePicker locale={c[3]} size={item.size} />
+              <DatePicker locale={c[3]} size={item.size} />
             </div>
           </div>
         ))}
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         <div className={c[1]}>
           <div className={c[4]}>
-            <CDatePicker disabled locale={c[3]} />
+            <DatePicker disabled locale={c[3]} />
           </div>
         </div>
       </TestDocCard>
 
       <h2 id="readonly">Readonly</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         <div className={c[1]}>
           <div className={c[4]}>
-            <CDatePicker inputReadOnly locale={c[3]} />
+            <DatePicker inputReadOnly locale={c[3]} />
           </div>
         </div>
       </TestDocCard>
 
       <h2 id="preview-date-on-hover">Preview date on hover</h2>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
         <div className={c[1]}>
           {previews.map((item, i) => (
             <div key={i} className={item.col}>
-              <CDatePicker label={item.label} locale={c[3]} previewDateOnHover={item.preview} />
+              <DatePicker label={item.label} locale={c[3]} previewDateOnHover={item.preview} />
             </div>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="disabled-dates">Disabled dates</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         <div className={c[1]}>
           <div className={c[4]}>
-            <CDatePicker
+            <DatePicker
               calendarDate={calendarDate}
               disabledDates={disabledDates}
               locale={c[3]}
@@ -525,10 +525,10 @@ export function DatePickerPage() {
       </TestDocCard>
 
       <h3 id="disabling-weekends">Disabling weekends</h3>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
         <div className={c[1]}>
           <div className={c[8]}>
-            <CDatePicker disabledDates={disableWeekends} locale={c[3]} />
+            <DatePicker disabledDates={disableWeekends} locale={c[3]} />
           </div>
         </div>
       </TestDocCard>
@@ -537,10 +537,10 @@ export function DatePickerPage() {
       {localePickers.map((item) => (
         <React.Fragment key={item.id}>
           <h3 id={item.id}>{item.title}</h3>
-          <TestDocCard code={ex[item.ex][0]} jsxCode={ex[item.ex][0]} pugCode={ex[item.ex][1]}>
+          <TestDocCard htm={ex[item.ex][0]} pug={ex[item.ex][1]}>
             <div className={c[1]}>
               <div className={c[4]}>
-                <CDatePicker placeholder={item.placeholder} locale={item.locale} />
+                <DatePicker placeholder={item.placeholder} locale={item.locale} />
               </div>
             </div>
           </TestDocCard>
@@ -551,10 +551,10 @@ export function DatePickerPage() {
       {rtlPickers.map((item) => (
         <React.Fragment key={item.id}>
           <h3 id={item.id}>{item.title}</h3>
-          <TestDocCard code={ex[item.ex][0]} jsxCode={ex[item.ex][0]} pugCode={ex[item.ex][1]}>
+          <TestDocCard htm={ex[item.ex][0]} pug={ex[item.ex][1]}>
             <div className={c[1]} dir="rtl">
               <div className={c[4]}>
-                <CDatePicker placeholder={item.placeholder} locale={item.locale} />
+                <DatePicker placeholder={item.placeholder} locale={item.locale} />
               </div>
             </div>
           </TestDocCard>
@@ -562,9 +562,9 @@ export function DatePickerPage() {
       ))}
 
       <h2 id="custom-container">Custom container</h2>
-      <TestDocCard code={ex[20][0]} jsxCode={ex[20][0]} pugCode={ex[20][1]}>
+      <TestDocCard htm={ex[20][0]} pug={ex[20][1]}>
         <div ref={containerRef}>
-          <CDatePicker container={containerRef.current} locale={c[3]} />
+          <DatePicker container={containerRef.current} locale={c[3]} />
         </div>
       </TestDocCard>
 
@@ -572,11 +572,11 @@ export function DatePickerPage() {
       {customFormats.map((item) => (
         <React.Fragment key={item.ex}>
           {item.id && <h3 id={item.id}>{item.title}</h3>}
-          <TestDocCard code={ex[item.ex][0]} jsxCode={ex[item.ex][0]} pugCode={ex[item.ex][1]}>
+          <TestDocCard htm={ex[item.ex][0]} pug={ex[item.ex][1]}>
             <div className={c[1]}>
               {item.cols.map((col, i) => (
                 <div key={i} className={item.colClass}>
-                  <CDatePicker
+                  <DatePicker
                     date={item.date}
                     label={col.label}
                     locale={col.locale}

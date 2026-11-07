@@ -6,56 +6,56 @@ import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
 import signetImg from '@/assets/coreui-signet.svg'
-import { CNavbar } from '@/coreui/components/Navbar.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CNavbarBrand } from '@/coreui/components/NavbarBrand.jsx'
-import { CNavbarToggler } from '@/coreui/components/NavbarToggler.jsx'
-import { CCollapse } from '@/coreui/components/Collapse.jsx'
-import { CNavbarNav } from '@/coreui/components/NavbarNav.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavLink } from '@/coreui/components/NavLink.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
-import { CNavbarText } from '@/coreui/components/NavbarText.jsx'
-import { COffcanvas } from '@/coreui/components/Offcanvas.jsx'
-import { COffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
-import { COffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
-import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
-import { COffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
+import { Navbar } from '@/coreui/components/Navbar.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { NavbarBrand } from '@/coreui/components/NavbarBrand.jsx'
+import { NavbarToggler } from '@/coreui/components/NavbarToggler.jsx'
+import { Collapse } from '@/coreui/components/Collapse.jsx'
+import { NavbarNav } from '@/coreui/components/NavbarNav.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavLink } from '@/coreui/components/NavLink.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { NavbarText } from '@/coreui/components/NavbarText.jsx'
+import { Offcanvas } from '@/coreui/components/Offcanvas.jsx'
+import { OffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
+import { OffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
+import { CloseButton } from '@/coreui/components/CloseButton.jsx'
+import { OffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
 
 const c = [
-  'CNavbar',
-  'CContainer',
-  'CNavbarBrand',
-  'CNavbarToggler',
-  'CCollapse',
-  'CNavbarNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CForm',
-  'CFormInput',
-  'CButton',
-  'CInputGroup',
-  'CInputGroupText',
-  'CNavbarText',
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'CCloseButton',
-  'COffcanvasBody',
+  'Navbar',
+  'Container',
+  'NavbarBrand',
+  'NavbarToggler',
+  'Collapse',
+  'NavbarNav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Form',
+  'FormInput',
+  'Button',
+  'InputGroup',
+  'InputGroupText',
+  'NavbarText',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'CloseButton',
+  'OffcanvasBody',
   'Navbar',
   'Home',
   'Link',
@@ -110,8 +110,8 @@ const c = [
     `${pad}${c[8]}(variant="nav-item" popper={false})\n${pad}  ${c[9]}${togglePugAttr} ${label}\n${pad}  ${c[10]}\n${pad}    ${c[11]}(href="#") ${c[28]}\n${pad}    ${c[11]}(href="#") ${c[29]}\n${pad}    ${c[12]}\n${pad}    ${c[11]}(href="#") ${c[30]}`
   ],
   [
-    `      <CNavbarToggler\n        aria-label="Toggle navigation"\n        aria-expanded={visible}\n        onClick={() => setVisible(!visible)}\n      />`,
-    `      CNavbarToggler(\n        aria-label="Toggle navigation"\n        aria-expanded={visible}\n        onClick=() => setVisible(!visible)\n      )`
+    `      <NavbarToggler\n        aria-label="Toggle navigation"\n        aria-expanded={visible}\n        onClick={() => setVisible(!visible)}\n      />`,
+    `      NavbarToggler(\n        aria-label="Toggle navigation"\n        aria-expanded={visible}\n        onClick=() => setVisible(!visible)\n      )`
   ],
   (hPlacement = '', pPlacement = '', brand = c[24], hCont = 'fluid', pCont = 'fluid') => [
     `  <${c[0]} colorScheme="light" className="bg-light"${hPlacement}>\n    <${c[1]} ${hCont}>\n      <${c[2]} href="#">${brand}</${c[2]}>\n    </${c[1]}>\n  </${c[0]}>`,
@@ -397,318 +397,317 @@ export function NavbarPage() {
   return (
     <>
       <h2 id="basic-usage">Basic usage</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CNavbar expand="lg" colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-            <CNavbarToggler onClick={() => toggleVis(0)} />
-            <CCollapse className="navbar-collapse" visible={vis[0]}>
-              <CNavbarNav>
-                <CNavItem>
-                  <CNavLink href="#" active>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Navbar expand="lg" colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+            <NavbarToggler onClick={() => toggleVis(0)} />
+            <Collapse className="navbar-collapse" visible={vis[0]}>
+              <NavbarNav>
+                <NavItem>
+                  <NavLink href="#" active>
                     {' '}
                     {c[25]}{' '}
-                  </CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">{c[26]}</CNavLink>
-                </CNavItem>
-                <CDropdown variant="nav-item" popper={false}>
-                  <CDropdownToggle color="secondary">{c[27]}</CDropdownToggle>
-                  <CDropdownMenu>
+                  </NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink href="#">{c[26]}</NavLink>
+                </NavItem>
+                <Dropdown variant="nav-item" popper={false}>
+                  <DropdownToggle color="secondary">{c[27]}</DropdownToggle>
+                  <DropdownMenu>
                     {dropdownItems.map((t) => (
-                      <CDropdownItem key={t} href="#">
+                      <DropdownItem key={t} href="#">
                         {t}
-                      </CDropdownItem>
+                      </DropdownItem>
                     ))}
-                    <CDropdownDivider />
-                    <CDropdownItem href="#">{c[30]}</CDropdownItem>
-                  </CDropdownMenu>
-                </CDropdown>
-                <CNavItem>
-                  <CNavLink href="#" disabled>
+                    <DropdownDivider />
+                    <DropdownItem href="#">{c[30]}</DropdownItem>
+                  </DropdownMenu>
+                </Dropdown>
+                <NavItem>
+                  <NavLink href="#" disabled>
                     {' '}
                     {c[31]}{' '}
-                  </CNavLink>
-                </CNavItem>
-              </CNavbarNav>
-              <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                <CFormInput type="search" className="me-2" placeholder={c[32]} />
-                <CButton type="submit" color="success" variant="outline">
+                  </NavLink>
+                </NavItem>
+              </NavbarNav>
+              <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                <FormInput type="search" className="me-2" placeholder={c[32]} />
+                <Button type="submit" color="success" variant="outline">
                   {c[32]}
-                </CButton>
-              </CForm>
-            </CCollapse>
-          </CContainer>
-        </CNavbar>
+                </Button>
+              </Form>
+            </Collapse>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h3 id="brand">Brand</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CNavbar colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-          </CContainer>
-        </CNavbar>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Navbar colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+          </Container>
+        </Navbar>
         <br />
-        <CNavbar colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand className="mb-0 h1">{c[24]}</CNavbarBrand>
-          </CContainer>
-        </CNavbar>
+        <Navbar colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand className="mb-0 h1">{c[24]}</NavbarBrand>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       {brandImgs.map((b) => (
-        <TestDocCard key={b.exIdx} code={ex[b.exIdx][0]} jsxCode={ex[b.exIdx][0]} pugCode={ex[b.exIdx][1]}>
-          <CNavbar colorScheme="light" className="bg-light">
-            <CContainer fluid>
-              <CNavbarBrand href="#">
+        <TestDocCard key={b.exIdx} htm={ex[b.exIdx][0]} pug={ex[b.exIdx][1]}>
+          <Navbar colorScheme="light" className="bg-light">
+            <Container fluid>
+              <NavbarBrand href="#">
                 <img src={signetImg} alt="" width="22" height="24" className={b.cls} />
                 {b.text}
-              </CNavbarBrand>
-            </CContainer>
-          </CNavbar>
+              </NavbarBrand>
+            </Container>
+          </Navbar>
         </TestDocCard>
       ))}
 
       <h3 id="nav">Nav</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CNavbar expand="lg" colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-            <CNavbarToggler
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Navbar expand="lg" colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+            <NavbarToggler
               aria-label={c[34]}
               aria-expanded={vis[1]}
               onClick={() => toggleVis(1)}
             />
-            <CCollapse className="navbar-collapse" visible={vis[1]}>
-              <CNavbarNav>
+            <Collapse className="navbar-collapse" visible={vis[1]}>
+              <NavbarNav>
                 {navLinks.map((item) => (
-                  <CNavItem key={item.text}>
-                    <CNavLink href="#" active={item.active} disabled={item.disabled}>
+                  <NavItem key={item.text}>
+                    <NavLink href="#" active={item.active} disabled={item.disabled}>
                       {item.hText}
-                    </CNavLink>
-                  </CNavItem>
+                    </NavLink>
+                  </NavItem>
                 ))}
-              </CNavbarNav>
-            </CCollapse>
-          </CContainer>
-        </CNavbar>
+              </NavbarNav>
+            </Collapse>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CNavbar expand="lg" colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-            <CNavbarToggler
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Navbar expand="lg" colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+            <NavbarToggler
               aria-label={c[34]}
               aria-expanded={vis[2]}
               onClick={() => toggleVis(2)}
             />
-            <CCollapse className="navbar-collapse" visible={vis[2]}>
-              <CNavbarNav as="nav">
+            <Collapse className="navbar-collapse" visible={vis[2]}>
+              <NavbarNav as="nav">
                 {navLinks.map((item) => (
-                  <CNavLink
+                  <NavLink
                     key={item.text}
                     href="#"
                     active={item.active}
                     disabled={item.disabled}
                   >
                     {item.hText}
-                  </CNavLink>
+                  </NavLink>
                 ))}
-              </CNavbarNav>
-            </CCollapse>
-          </CContainer>
-        </CNavbar>
+              </NavbarNav>
+            </Collapse>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CNavbar expand="lg" colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-            <CNavbarToggler
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Navbar expand="lg" colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+            <NavbarToggler
               aria-label={c[34]}
               aria-expanded={vis[3]}
               onClick={() => toggleVis(3)}
             />
-            <CCollapse className="navbar-collapse" visible={vis[3]}>
-              <CNavbarNav>
+            <Collapse className="navbar-collapse" visible={vis[3]}>
+              <NavbarNav>
                 {navLinks.slice(0, 3).map((item) => (
-                  <CNavItem key={item.text}>
-                    <CNavLink href="#" active={item.active}>
+                  <NavItem key={item.text}>
+                    <NavLink href="#" active={item.active}>
                       {item.hText}
-                    </CNavLink>
-                  </CNavItem>
+                    </NavLink>
+                  </NavItem>
                 ))}
-                <CDropdown variant="nav-item" popper={false}>
-                  <CDropdownToggle>{c[37]}</CDropdownToggle>
-                  <CDropdownMenu>
+                <Dropdown variant="nav-item" popper={false}>
+                  <DropdownToggle>{c[37]}</DropdownToggle>
+                  <DropdownMenu>
                     {dropdownItems.map((t) => (
-                      <CDropdownItem key={t} href="#">
+                      <DropdownItem key={t} href="#">
                         {t}
-                      </CDropdownItem>
+                      </DropdownItem>
                     ))}
-                    <CDropdownDivider />
-                    <CDropdownItem href="#">{c[30]}</CDropdownItem>
-                  </CDropdownMenu>
-                </CDropdown>
-              </CNavbarNav>
-            </CCollapse>
-          </CContainer>
-        </CNavbar>
+                    <DropdownDivider />
+                    <DropdownItem href="#">{c[30]}</DropdownItem>
+                  </DropdownMenu>
+                </Dropdown>
+              </NavbarNav>
+            </Collapse>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h3 id="forms">Forms</h3>
       {[7, 8].map((f) => (
-        <TestDocCard key={f} code={ex[f][0]} jsxCode={ex[f][0]} pugCode={ex[f][1]}>
-          <CNavbar colorScheme="light" className="bg-light">
-            <CContainer fluid>
-              {f === 8 && <CNavbarBrand href="#">{c[24]}</CNavbarBrand>}
-              <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                <CFormInput type="search" className="me-2" placeholder={c[32]} />
-                <CButton type="submit" color="success" variant="outline">
+        <TestDocCard key={f} htm={ex[f][0]} pug={ex[f][1]}>
+          <Navbar colorScheme="light" className="bg-light">
+            <Container fluid>
+              {f === 8 && <NavbarBrand href="#">{c[24]}</NavbarBrand>}
+              <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                <FormInput type="search" className="me-2" placeholder={c[32]} />
+                <Button type="submit" color="success" variant="outline">
                   {c[32]}
-                </CButton>
-              </CForm>
-            </CContainer>
-          </CNavbar>
+                </Button>
+              </Form>
+            </Container>
+          </Navbar>
         </TestDocCard>
       ))}
 
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CNavbar colorScheme="light" className="bg-light">
-          <CForm className="container-fluid" onSubmit={(e) => e.preventDefault()}>
-            <CInputGroup>
-              <CInputGroupText id="basic-addon1">@</CInputGroupText>
-              <CFormInput placeholder={c[38]} aria-label={c[38]} aria-describedby="basic-addon1" />
-            </CInputGroup>
-          </CForm>
-        </CNavbar>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <Navbar colorScheme="light" className="bg-light">
+          <Form className="container-fluid" onSubmit={(e) => e.preventDefault()}>
+            <InputGroup>
+              <InputGroupText id="basic-addon1">@</InputGroupText>
+              <FormInput placeholder={c[38]} aria-label={c[38]} aria-describedby="basic-addon1" />
+            </InputGroup>
+          </Form>
+        </Navbar>
       </TestDocCard>
 
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CNavbar colorScheme="light" className="bg-light">
-          <CForm className="container-fluid justify-content-start" onSubmit={(e) => e.preventDefault()}>
-            <CButton type="button" color="success" variant="outline" className="me-2">
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <Navbar colorScheme="light" className="bg-light">
+          <Form className="container-fluid justify-content-start" onSubmit={(e) => e.preventDefault()}>
+            <Button type="button" color="success" variant="outline" className="me-2">
               {c[39]}
-            </CButton>
-            <CButton type="button" color="secondary" variant="outline" size="sm">
+            </Button>
+            <Button type="button" color="secondary" variant="outline" size="sm">
               {c[40]}
-            </CButton>
-          </CForm>
-        </CNavbar>
+            </Button>
+          </Form>
+        </Navbar>
       </TestDocCard>
 
       <h3 id="text">Text</h3>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CNavbar colorScheme="light" className="bg-light">
-          <CContainer fluid>
-            <CNavbarText>{c[41]}</CNavbarText>
-          </CContainer>
-        </CNavbar>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <Navbar colorScheme="light" className="bg-light">
+          <Container fluid>
+            <NavbarText>{c[41]}</NavbarText>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h2 id="color-schemes">Color schemes</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         {colorSchemes.map((cs, idx) => (
           <React.Fragment key={cs.cls || idx}>
             {idx > 0 && <br />}
-            <CNavbar expand="lg" colorScheme={cs.scheme} className={cs.cls} style={cs.style}>
-              <CContainer fluid>
-                <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-                <CNavbarToggler
+            <Navbar expand="lg" colorScheme={cs.scheme} className={cs.cls} style={cs.style}>
+              <Container fluid>
+                <NavbarBrand href="#">{c[24]}</NavbarBrand>
+                <NavbarToggler
                   aria-label={c[34]}
                   aria-expanded={vis[4]}
                   onClick={() => toggleVis(4)}
                 />
-                <CCollapse className="navbar-collapse" visible={vis[4]}>
-                  <CNavbarNav>
-                    <CNavItem>
-                      <CNavLink href="#" active>
+                <Collapse className="navbar-collapse" visible={vis[4]}>
+                  <NavbarNav>
+                    <NavItem>
+                      <NavLink href="#" active>
                         {' '}
                         {c[25]}{' '}
-                      </CNavLink>
-                    </CNavItem>
-                    <CNavItem>
-                      <CNavLink href="#">{c[26]}</CNavLink>
-                    </CNavItem>
-                    <CDropdown variant="nav-item" popper={false}>
-                      <CDropdownToggle color="secondary">{c[27]}</CDropdownToggle>
-                      <CDropdownMenu>
+                      </NavLink>
+                    </NavItem>
+                    <NavItem>
+                      <NavLink href="#">{c[26]}</NavLink>
+                    </NavItem>
+                    <Dropdown variant="nav-item" popper={false}>
+                      <DropdownToggle color="secondary">{c[27]}</DropdownToggle>
+                      <DropdownMenu>
                         {dropdownItems.map((t) => (
-                          <CDropdownItem key={t} href="#">
+                          <DropdownItem key={t} href="#">
                             {t}
-                          </CDropdownItem>
+                          </DropdownItem>
                         ))}
-                        <CDropdownDivider />
-                        <CDropdownItem href="#">{c[30]}</CDropdownItem>
-                      </CDropdownMenu>
-                    </CDropdown>
-                    <CNavItem>
-                      <CNavLink href="#" disabled>
+                        <DropdownDivider />
+                        <DropdownItem href="#">{c[30]}</DropdownItem>
+                      </DropdownMenu>
+                    </Dropdown>
+                    <NavItem>
+                      <NavLink href="#" disabled>
                         {' '}
                         {c[31]}{' '}
-                      </CNavLink>
-                    </CNavItem>
-                  </CNavbarNav>
-                  <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                    <CFormInput type="search" className="me-2" placeholder={c[32]} />
-                    <CButton type="submit" color={cs.btn} variant="outline">
+                      </NavLink>
+                    </NavItem>
+                  </NavbarNav>
+                  <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                    <FormInput type="search" className="me-2" placeholder={c[32]} />
+                    <Button type="submit" color={cs.btn} variant="outline">
                       {c[32]}
-                    </CButton>
-                  </CForm>
-                </CCollapse>
-              </CContainer>
-            </CNavbar>
+                    </Button>
+                  </Form>
+                </Collapse>
+              </Container>
+            </Navbar>
           </React.Fragment>
         ))}
       </TestDocCard>
 
       <h2 id="containers">Containers</h2>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
-        <CContainer>
-          <CNavbar colorScheme="light" className="bg-light">
-            <CContainer fluid>
-              <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-            </CContainer>
-          </CNavbar>
-        </CContainer>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <Container>
+          <Navbar colorScheme="light" className="bg-light">
+            <Container fluid>
+              <NavbarBrand href="#">{c[24]}</NavbarBrand>
+            </Container>
+          </Navbar>
+        </Container>
       </TestDocCard>
 
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
-        <CNavbar colorScheme="light" className="bg-light">
-          <CContainer breakpoint="md">
-            <CNavbarBrand href="#">{c[24]}</CNavbarBrand>
-          </CContainer>
-        </CNavbar>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <Navbar colorScheme="light" className="bg-light">
+          <Container breakpoint="md">
+            <NavbarBrand href="#">{c[24]}</NavbarBrand>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h2 id="placement">Placement</h2>
       {placements.map((p) => (
         <TestDocCard
           key={p.exIdx}
-          code={ex[p.exIdx][0]}
-          jsxCode={ex[p.exIdx][0]}
-          pugCode={ex[p.exIdx][1]}
+          htm={ex[p.exIdx][0]}
+          pug={ex[p.exIdx][1]}
         >
           {p.wrap ? (
             <div
               className="position-relative overflow-hidden"
               style={{ height: '60px', transform: 'translate(0)' }}
             >
-              <CNavbar colorScheme="light" className="bg-light" placement={p.placement}>
-                <CContainer fluid>
-                  <CNavbarBrand href="#">{p.text}</CNavbarBrand>
-                </CContainer>
-              </CNavbar>
+              <Navbar colorScheme="light" className="bg-light" placement={p.placement}>
+                <Container fluid>
+                  <NavbarBrand href="#">{p.text}</NavbarBrand>
+                </Container>
+              </Navbar>
             </div>
           ) : (
-            <CNavbar colorScheme="light" className="bg-light" placement={p.placement}>
-              <CContainer fluid>
-                <CNavbarBrand href="#">{p.text}</CNavbarBrand>
-              </CContainer>
-            </CNavbar>
+            <Navbar colorScheme="light" className="bg-light" placement={p.placement}>
+              <Container fluid>
+                <NavbarBrand href="#">{p.text}</NavbarBrand>
+              </Container>
+            </Navbar>
           )}
         </TestDocCard>
       ))}
@@ -718,128 +717,126 @@ export function NavbarPage() {
       {togglers.map((t) => (
         <TestDocCard
           key={t.exIdx}
-          code={ex[t.exIdx][0]}
-          jsxCode={ex[t.exIdx][0]}
-          pugCode={ex[t.exIdx][1]}
+          htm={ex[t.exIdx][0]}
+          pug={ex[t.exIdx][1]}
         >
-          <CNavbar expand="lg" colorScheme="light" className="bg-light">
-            <CContainer fluid>
-              {t.pos === 1 && <CNavbarBrand href="#">{c[24]}</CNavbarBrand>}
-              <CNavbarToggler
+          <Navbar expand="lg" colorScheme="light" className="bg-light">
+            <Container fluid>
+              {t.pos === 1 && <NavbarBrand href="#">{c[24]}</NavbarBrand>}
+              <NavbarToggler
                 aria-label={c[34]}
                 aria-expanded={vis[t.visIdx]}
                 onClick={() => toggleVis(t.visIdx)}
               />
-              {t.pos === 2 && <CNavbarBrand href="#">{c[24]}</CNavbarBrand>}
-              <CCollapse className="navbar-collapse" visible={vis[t.visIdx]}>
-                {t.pos === 0 && <CNavbarBrand href="#">{c[46]}</CNavbarBrand>}
-                <CNavbarNav className="me-auto mb-2 mb-lg-0">
+              {t.pos === 2 && <NavbarBrand href="#">{c[24]}</NavbarBrand>}
+              <Collapse className="navbar-collapse" visible={vis[t.visIdx]}>
+                {t.pos === 0 && <NavbarBrand href="#">{c[46]}</NavbarBrand>}
+                <NavbarNav className="me-auto mb-2 mb-lg-0">
                   {basicNavLinks.map((item) => (
-                    <CNavItem key={item.text}>
-                      <CNavLink href="#" active={item.active} disabled={item.disabled}>
+                    <NavItem key={item.text}>
+                      <NavLink href="#" active={item.active} disabled={item.disabled}>
                         {item.hText}
-                      </CNavLink>
-                    </CNavItem>
+                      </NavLink>
+                    </NavItem>
                   ))}
-                </CNavbarNav>
-                <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                  <CFormInput type="search" className="me-2" placeholder={c[32]} />
-                  <CButton type="submit" color="success" variant="outline">
+                </NavbarNav>
+                <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                  <FormInput type="search" className="me-2" placeholder={c[32]} />
+                  <Button type="submit" color="success" variant="outline">
                     {c[32]}
-                  </CButton>
-                </CForm>
-              </CCollapse>
-            </CContainer>
-          </CNavbar>
+                  </Button>
+                </Form>
+              </Collapse>
+            </Container>
+          </Navbar>
         </TestDocCard>
       ))}
 
       <h3 id="external-content">External content</h3>
-      <TestDocCard code={ex[22][0]} jsxCode={ex[22][0]} pugCode={ex[22][1]}>
-        <CCollapse id="navbarToggleExternalContent" visible={vis[8]} data-theme="dark">
+      <TestDocCard htm={ex[22][0]} pug={ex[22][1]}>
+        <Collapse id="navbarToggleExternalContent" visible={vis[8]} data-theme="dark">
           <div className="bg-dark p-4">
             <h5 className="text-body-emphasis h4">{c[47]}</h5>
             <span className="text-body-secondary">{c[48]}</span>
           </div>
-        </CCollapse>
-        <CNavbar colorScheme="dark" className="bg-dark">
-          <CContainer fluid>
-            <CNavbarToggler
+        </Collapse>
+        <Navbar colorScheme="dark" className="bg-dark">
+          <Container fluid>
+            <NavbarToggler
               aria-controls="navbarToggleExternalContent"
               aria-label={c[34]}
               onClick={() => toggleVis(8)}
             />
-          </CContainer>
-        </CNavbar>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h3 id="offcanvas">Offcanvas</h3>
       {offcanvases.map((o) => (
         <TestDocCard
           key={o.exIdx}
-          code={ex[o.exIdx][0]}
-          jsxCode={ex[o.exIdx][0]}
-          pugCode={ex[o.exIdx][1]}
+          htm={ex[o.exIdx][0]}
+          pug={ex[o.exIdx][1]}
         >
-          <CNavbar colorScheme="light" className="bg-light" expand={o.expand}>
-            <CContainer fluid>
-              <CNavbarBrand>{c[49]}</CNavbarBrand>
-              <CNavbarToggler
+          <Navbar colorScheme="light" className="bg-light" expand={o.expand}>
+            <Container fluid>
+              <NavbarBrand>{c[49]}</NavbarBrand>
+              <NavbarToggler
                 aria-controls={o.id}
                 aria-label={c[34]}
                 onClick={() => toggleVis(o.visIdx)}
               />
-              <COffcanvas
+              <Offcanvas
                 id={o.id}
                 placement="end"
                 visible={vis[o.visIdx]}
                 onHide={() => setVisVal(o.visIdx, false)}
               >
-                <COffcanvasHeader>
-                  <COffcanvasTitle>{c[50]}</COffcanvasTitle>
-                  <CCloseButton className="text-reset" onClick={() => setVisVal(o.visIdx, false)} />
-                </COffcanvasHeader>
-                <COffcanvasBody>
-                  <CNavbarNav>
-                    <CNavItem>
-                      <CNavLink href="#" active>
+                <OffcanvasHeader>
+                  <OffcanvasTitle>{c[50]}</OffcanvasTitle>
+                  <CloseButton className="text-reset" onClick={() => setVisVal(o.visIdx, false)} />
+                </OffcanvasHeader>
+                <OffcanvasBody>
+                  <NavbarNav>
+                    <NavItem>
+                      <NavLink href="#" active>
                         {' '}
                         {c[25]}{' '}
-                      </CNavLink>
-                    </CNavItem>
-                    <CNavItem>
-                      <CNavLink href="#">{c[26]}</CNavLink>
-                    </CNavItem>
-                    <CDropdown variant="nav-item" popper={false}>
-                      <CDropdownToggle color="secondary">{c[27]}</CDropdownToggle>
-                      <CDropdownMenu>
+                      </NavLink>
+                    </NavItem>
+                    <NavItem>
+                      <NavLink href="#">{c[26]}</NavLink>
+                    </NavItem>
+                    <Dropdown variant="nav-item" popper={false}>
+                      <DropdownToggle color="secondary">{c[27]}</DropdownToggle>
+                      <DropdownMenu>
                         {dropdownItems.map((t) => (
-                          <CDropdownItem key={t} href="#">
+                          <DropdownItem key={t} href="#">
                             {t}
-                          </CDropdownItem>
+                          </DropdownItem>
                         ))}
-                        <CDropdownDivider />
-                        <CDropdownItem href="#">{c[30]}</CDropdownItem>
-                      </CDropdownMenu>
-                    </CDropdown>
-                    <CNavItem>
-                      <CNavLink href="#" disabled>
+                        <DropdownDivider />
+                        <DropdownItem href="#">{c[30]}</DropdownItem>
+                      </DropdownMenu>
+                    </Dropdown>
+                    <NavItem>
+                      <NavLink href="#" disabled>
                         {' '}
                         {c[31]}{' '}
-                      </CNavLink>
-                    </CNavItem>
-                  </CNavbarNav>
-                  <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                    <CFormInput type="search" className="me-2" placeholder={c[32]} />
-                    <CButton type="submit" color="success" variant="outline">
+                      </NavLink>
+                    </NavItem>
+                  </NavbarNav>
+                  <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                    <FormInput type="search" className="me-2" placeholder={c[32]} />
+                    <Button type="submit" color="success" variant="outline">
                       {' '}
                       {c[32]}{' '}
-                    </CButton>
-                  </CForm>
-                </COffcanvasBody>
-              </COffcanvas>
-            </CContainer>
-          </CNavbar>
+                    </Button>
+                  </Form>
+                </OffcanvasBody>
+              </Offcanvas>
+            </Container>
+          </Navbar>
         </TestDocCard>
       ))}
 

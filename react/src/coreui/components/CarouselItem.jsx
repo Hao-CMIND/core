@@ -115,3 +115,6 @@ CCarouselItem.propTypes = {
 }
 
 CCarouselItem.displayName = 'CCarouselItem'
+
+export { CCarouselItem as CarouselItem }
+export default CCarouselItem

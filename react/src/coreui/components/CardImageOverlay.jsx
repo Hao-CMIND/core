@@ -19,3 +19,6 @@ CCardImageOverlay.propTypes = {
 }
 
 CCardImageOverlay.displayName = 'CCardImageOverlay'
+
+export { CCardImageOverlay as CardImageOverlay }
+export default CCardImageOverlay

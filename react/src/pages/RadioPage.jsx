@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const c = [
-  'CFormCheck',
+  'FormCheck',
   'radio',
   'Default radio',
   'Checked radio',
@@ -218,9 +218,9 @@ export function RadioPage() {
   return (
     <>
       <h2 id="radios">Radios</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {defaultRadios.map(({ id, label, checked }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             type="radio"
             name="flexRadioDefault"
@@ -232,9 +232,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h3 id="vmodel">vModel</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {vModelRadios.map((val, idx) => (
-          <CFormCheck
+          <FormCheck
             key={val}
             id={`flexRadioVModel${idx + 1}`}
             type="radio"
@@ -250,9 +250,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h3 id="disabled">Disabled</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {disabledRadios.map(({ id, label, checked }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             type="radio"
             name="flexRadioDisabled"
@@ -265,9 +265,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h2 id="default-stacked">Default (stacked)</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {stackedRadios.map(({ id, value, label, checked, disabled }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             type="radio"
             name="exampleRadios"
@@ -281,9 +281,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h2 id="inline">Inline</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {inlineRadios.map(({ id, value, label, disabled }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             inline
             type="radio"
@@ -297,9 +297,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h2 id="reverse">Reverse</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {reverseRadios.map(({ id, value, label, disabled }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             reverse
             type="radio"
@@ -313,8 +313,8 @@ export function RadioPage() {
       </TestDocCard>
 
       <h2 id="without-labels">Without labels</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CFormCheck
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <FormCheck
           type="radio"
           name="radioNoLabel"
           id="radioNoLabel"
@@ -324,9 +324,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h2 id="toggle-buttons">Toggle buttons</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {toggleRadios.map(({ id, label, checked, disabled }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             type="radio"
             button={{ color: 'secondary' }}
@@ -341,9 +341,9 @@ export function RadioPage() {
       </TestDocCard>
 
       <h3 id="outlined-styles">Outlined styles</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {outlinedRadios.map(({ id, color, checked }) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             type="radio"
             button={{ color, variant: 'outline' }}

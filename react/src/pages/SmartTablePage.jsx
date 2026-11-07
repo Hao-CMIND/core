@@ -5,25 +5,25 @@
 import React, { useState, useEffect, useRef } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSmartTable } from '@/coreui/components/SmartTable.jsx'
-import { CAvatar } from '@/coreui/components/Avatar.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CCollapse } from '@/coreui/components/Collapse.jsx'
-import { CDateRangePicker } from '@/coreui/components/DateRangePicker.jsx'
-import { CMultiSelect } from '@/coreui/components/MultiSelect.jsx'
+import { SmartTable } from '@/coreui/components/SmartTable.jsx'
+import { Avatar } from '@/coreui/components/Avatar.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Collapse } from '@/coreui/components/Collapse.jsx'
+import { DateRangePicker } from '@/coreui/components/DateRangePicker.jsx'
+import { MultiSelect } from '@/coreui/components/MultiSelect.jsx'
 import avatar1 from '@/assets/1.jpg'
 import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
 
 const c = [
-  'CSmartTable',
-  'CAvatar',
-  'CBadge',
-  'CButton',
-  'CCollapse',
-  'CDateRangePicker',
-  'CMultiSelect',
+  'SmartTable',
+  'Avatar',
+  'Badge',
+  'Button',
+  'Collapse',
+  'DateRangePicker',
+  'MultiSelect',
   'align-middle',
   'User since: ',
   'User Settings',
@@ -481,7 +481,7 @@ export function SmartTablePage() {
       filter: (valuesOrOnChange, maybeOnChange) => {
         const onChange = typeof valuesOrOnChange === 'function' ? valuesOrOnChange : maybeOnChange
         return (
-          <CDateRangePicker
+          <DateRangePicker
             size="sm"
             startDate={startDate}
             endDate={endDate}
@@ -521,7 +521,7 @@ export function SmartTablePage() {
       filter: (values, onChange) => {
         const unique = [...new Set(values)].sort()
         return (
-          <CMultiSelect
+          <MultiSelect
             size="sm"
             options={unique.map((element) => ({
               value: element.toLowerCase(),
@@ -596,8 +596,8 @@ export function SmartTablePage() {
   return (
     <>
       <h2 id="basic-usage">Basic usage</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <SmartTable
           activePage={2}
           cleaner
           clickableRows
@@ -617,18 +617,18 @@ export function SmartTablePage() {
           scopedColumns={{
             avatar: (item) => (
               <td>
-                <CAvatar src={avatarUrl(item.avatar)} />
+                <Avatar src={avatarUrl(item.avatar)} />
               </td>
             ),
             registered: (item) => <td>{formatDate(item.registered)}</td>,
             status: (item) => (
               <td>
-                <CBadge color={getBadge(item.status)}>{item.status}</CBadge>
+                <Badge color={getBadge(item.status)}>{item.status}</Badge>
               </td>
             ),
             show_details: (item) => (
               <td className="py-2">
-                <CButton
+                <Button
                   color="primary"
                   variant="outline"
                   shape="square"
@@ -636,34 +636,34 @@ export function SmartTablePage() {
                   onClick={() => toggleDetails(item.id)}
                 >
                   {details.includes(item.id) ? c[11] : c[12]}
-                </CButton>
+                </Button>
               </td>
             ),
             details: (item) => (
-              <CCollapse visible={details.includes(item.id)}>
+              <Collapse visible={details.includes(item.id)}>
                 <div className="p-3">
                   <h4>{item.name}</h4>
                   <p className="text-body-secondary">{c[8]}{item.registered}</p>
                   {detailButtons.map((btn) => (
-                    <CButton
+                    <Button
                       key={btn.color}
                       size="sm"
                       color={btn.color}
                       className={btn.className}
                     >
                       {btn.text}
-                    </CButton>
+                    </Button>
                   ))}
                 </div>
-              </CCollapse>
+              </Collapse>
             )
           }}
         />
       </TestDocCard>
 
       <h2 id="column-names">Column names</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <SmartTable
           items={items2}
           columnFilter
           columnSorter
@@ -673,8 +673,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h2 id="column-groups">Column groups</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <SmartTable
           columns={columns3}
           columnSorter
           footer
@@ -685,8 +685,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h3 id="table-with-headers-spanning-multiple-rows-or-columns">Table with headers spanning multiple rows or columns</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <SmartTable
           columns={columnsColumnGroupsExample2}
           items={itemsColumnGroupsExample2}
           tableHeadProps={{ color: c[13] }}
@@ -700,8 +700,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h2 id="column-sorter">Column sorter</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <SmartTable
           columns={columns5}
           columnSorter={{ multiple: true, resetable: true }}
           items={items1}
@@ -716,7 +716,7 @@ export function SmartTablePage() {
           scopedColumns={{
             avatar: (item) => (
               <td>
-                <CAvatar src={avatarUrl(item.avatar)} />
+                <Avatar src={avatarUrl(item.avatar)} />
               </td>
             ),
             registered: (item) => <td>{formatDate(item.registered)}</td>
@@ -725,8 +725,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h2 id="column-filter">Column filter</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <SmartTable
           columns={columns6}
           columnFilter
           items={items1}
@@ -737,7 +737,7 @@ export function SmartTablePage() {
           scopedColumns={{
             avatar: (item) => (
               <td>
-                <CAvatar src={avatarUrl(item.avatar)} />
+                <Avatar src={avatarUrl(item.avatar)} />
               </td>
             )
           }}
@@ -746,8 +746,8 @@ export function SmartTablePage() {
 
       <h3 id="custom-filters">Custom filters</h3>
       <h4 id="date-range-picker">Date Range Picker</h4>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <SmartTable
           cleaner
           clickableRows
           columns={columns7}
@@ -770,8 +770,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h4 id="multi-select">Multi Select</h4>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <SmartTable
           cleaner
           clickableRows
           columns={columns8}
@@ -788,8 +788,8 @@ export function SmartTablePage() {
 
       <h2 id="data-sources">Data sources</h2>
       <h3 id="external-data-10000-records">External Data (10.000+ records)</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <SmartTable
           columns={columns9}
           columnFilter={{ external: true }}
           columnSorter={{ external: true }}
@@ -817,8 +817,8 @@ export function SmartTablePage() {
       </TestDocCard>
 
       <h3 id="json-10000-records">JSON (10.000+ records)</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CSmartTable
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <SmartTable
           columns={columns9}
           columnFilter
           columnSorter

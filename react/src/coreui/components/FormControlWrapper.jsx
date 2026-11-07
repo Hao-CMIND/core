@@ -66,3 +66,6 @@ CFormControlWrapper.propTypes = {
 }
 
 CFormControlWrapper.displayName = 'CFormControlWrapper'
+
+export { CFormControlWrapper as FormControlWrapper }
+export default CFormControlWrapper

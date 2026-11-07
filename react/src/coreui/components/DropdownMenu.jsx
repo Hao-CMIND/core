@@ -114,3 +114,6 @@ CDropdownMenu.propTypes = {
 }
 
 CDropdownMenu.displayName = 'CDropdownMenu'
+
+export { CDropdownMenu as DropdownMenu }
+export default CDropdownMenu

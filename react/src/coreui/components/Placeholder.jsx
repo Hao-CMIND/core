@@ -61,3 +61,6 @@ CPlaceholder.propTypes = {
 }
 
 CPlaceholder.displayName = 'CPlaceholder'
+
+export { CPlaceholder as Placeholder }
+export default CPlaceholder

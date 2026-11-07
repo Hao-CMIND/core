@@ -29,3 +29,6 @@ CAlertLink.propTypes = {
 }
 
 CAlertLink.displayName = 'CAlertLink'
+
+export { CAlertLink as AlertLink }
+export default CAlertLink

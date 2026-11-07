@@ -608,3 +608,6 @@ CAutocomplete.propTypes = {
 }
 
 CAutocomplete.displayName = 'CAutocomplete'
+
+export { CAutocomplete as Autocomplete }
+export default CAutocomplete

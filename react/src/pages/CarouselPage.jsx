@@ -8,9 +8,9 @@ import ApiTable from '@/components/ApiTable.jsx'
 import vueImg from '../assets/vue.jpg'
 import reactImg from '../assets/react.jpg'
 import angularImg from '../assets/angular.jpg'
-import { CCarousel } from '@/coreui/components/Carousel.jsx'
-import { CCarouselItem } from '@/coreui/components/CarouselItem.jsx'
-import { CCarouselCaption } from '@/coreui/components/CarouselCaption.jsx'
+import { Carousel } from '@/coreui/components/Carousel.jsx'
+import { CarouselItem } from '@/coreui/components/CarouselItem.jsx'
+import { CarouselCaption } from '@/coreui/components/CarouselCaption.jsx'
 
 const slides = [
   { id: 1, name: 'vue', img: vueImg, order: 'First' },
@@ -19,9 +19,9 @@ const slides = [
 ]
 
 const c = [
-  'CCarousel',
-  'CCarouselItem',
-  'CCarouselCaption',
+  'Carousel',
+  'CarouselItem',
+  'CarouselCaption',
   'd-block w-100',
   'd-none d-md-block',
   (id) => `slide ${id}`,
@@ -141,77 +141,77 @@ export function CarouselPage() {
     <>
       <h2 id="example">Example</h2>
       <h3 id="slides-only">Slides only</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CCarousel>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Carousel>
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-            </CCarouselItem>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <h3 id="with-controls">With controls</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CCarousel controls>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Carousel controls>
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-            </CCarouselItem>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <h3 id="with-indicators">With indicators</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CCarousel controls indicators>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Carousel controls indicators>
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-            </CCarouselItem>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <h3 id="with-captions">With captions</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CCarousel controls indicators>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Carousel controls indicators>
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-              <CCarouselCaption className={c[4]}>
+              <CarouselCaption className={c[4]}>
                 <h5>{c[7](item.order)}</h5>
                 <p>{c[8](item.order.toLowerCase())}</p>
-              </CCarouselCaption>
-            </CCarouselItem>
+              </CarouselCaption>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <h3 id="crossfade">Crossfade</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CCarousel controls indicators transition="crossfade">
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Carousel controls indicators transition="crossfade">
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-            </CCarouselItem>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <h2 id="dark-variant">Dark variant</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CCarousel controls indicators dark>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Carousel controls indicators dark>
           {slides.map((item) => (
-            <CCarouselItem key={item.id}>
+            <CarouselItem key={item.id}>
               <img className={c[3]} src={item.img} alt={c[5](item.id)} />
-              <CCarouselCaption className={c[4]}>
+              <CarouselCaption className={c[4]}>
                 <h5>{c[7](item.order)}</h5>
                 <p>{c[8](item.order.toLowerCase())}</p>
-              </CCarouselCaption>
-            </CCarouselItem>
+              </CarouselCaption>
+            </CarouselItem>
           ))}
-        </CCarousel>
+        </Carousel>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

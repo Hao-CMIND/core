@@ -30,3 +30,6 @@ CFormLabel.propTypes = {
 }
 
 CFormLabel.displayName = 'CFormLabel'
+
+export { CFormLabel as FormLabel }
+export default CFormLabel

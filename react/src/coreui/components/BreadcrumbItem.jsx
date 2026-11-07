@@ -40,3 +40,6 @@ CBreadcrumbItem.propTypes = {
 }
 
 CBreadcrumbItem.displayName = 'CBreadcrumbItem'
+
+export { CBreadcrumbItem as BreadcrumbItem }
+export default CBreadcrumbItem

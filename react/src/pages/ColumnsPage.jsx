@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
 
 const aligns = ['start', 'center', 'end']
 const justifies = ['start', 'center', 'end', 'around', 'between', 'evenly']
@@ -86,9 +86,9 @@ const standalones = [
 ]
 
 const c = [
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   'One of three columns',
   'One of two columns',
   'docs-example-row',
@@ -250,67 +250,67 @@ export function ColumnsPage() {
     <>
       <h2 id="alignment">Alignment</h2>
       <h3 id="vertical-alignment">Vertical alignment</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className={c[6]}>
-          <CContainer>
+          <Container>
             {aligns.map((a) => (
-              <CRow key={a} className={`align-items-${a}`}>
+              <Row key={a} className={`align-items-${a}`}>
                 {[1, 2, 3].map((n) => (
-                  <CCol key={n}>{c[3]}</CCol>
+                  <Col key={n}>{c[3]}</Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className={c[6]}>
-          <CContainer>
-            <CRow>
+          <Container>
+            <Row>
               {aligns.map((a) => (
-                <CCol key={a} className={`align-self-${a}`}>
+                <Col key={a} className={`align-self-${a}`}>
                   {c[3]}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="horizontal-alignment">Horizontal alignment</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div className={c[5]}>
-          <CContainer>
+          <Container>
             {justifies.map((j) => (
-              <CRow key={j} className={`justify-content-${j}`}>
+              <Row key={j} className={`justify-content-${j}`}>
                 {[1, 2].map((n) => (
-                  <CCol key={n} xs={4}>
+                  <Col key={n} xs={4}>
                     {c[4]}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="column-wrapping">Column wrapping</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div className={c[5]}>
-          <CContainer>
-            <CRow>
-              <CCol xs={9}>.col-9</CCol>
-              <CCol xs={4}>
+          <Container>
+            <Row>
+              <Col xs={9}>.col-9</Col>
+              <Col xs={4}>
                 .col-4<br />
                 {c[8]} {c[9]}
-              </CCol>
-              <CCol xs={6}>
+              </Col>
+              <Col xs={6}>
                 .col-6<br />
                 {c[10]}
-              </CCol>
-            </CRow>
-          </CContainer>
+              </Col>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
@@ -318,26 +318,25 @@ export function ColumnsPage() {
       {breaks.map((b, idx) => (
         <TestDocCard
           key={b.sm}
-          code={ex[4 + idx][0]}
-          jsxCode={ex[4 + idx][0]}
-          pugCode={ex[4 + idx][1]}
+          htm={ex[4 + idx][0]}
+          pug={ex[4 + idx][1]}
         >
           <div className={c[5]}>
-            <CContainer>
-              <CRow>
+            <Container>
+              <Row>
                 {[1, 2].map((n) => (
-                  <CCol key={`a-${n}`} xs={6} sm={b.sm}>
+                  <Col key={`a-${n}`} xs={6} sm={b.sm}>
                     {c[11](b.sm)}
-                  </CCol>
+                  </Col>
                 ))}
                 <div className={b.cls}></div>
                 {[1, 2].map((n) => (
-                  <CCol key={`b-${n}`} xs={6} sm={b.sm}>
+                  <Col key={`b-${n}`} xs={6} sm={b.sm}>
                     {c[11](b.sm)}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
-            </CContainer>
+              </Row>
+            </Container>
           </div>
         </TestDocCard>
       ))}
@@ -347,96 +346,95 @@ export function ColumnsPage() {
       {orders.map((list, idx) => (
         <TestDocCard
           key={idx}
-          code={ex[6 + idx][0]}
-          jsxCode={ex[6 + idx][0]}
-          pugCode={ex[6 + idx][1]}
+          htm={ex[6 + idx][0]}
+          pug={ex[6 + idx][1]}
         >
           <div className={c[5]}>
-            <CContainer>
-              <CRow>
+            <Container>
+              <Row>
                 {list.map((col, cIdx) => (
-                  <CCol key={cIdx} xs={col.xs}>
+                  <Col key={cIdx} xs={col.xs}>
                     {col.text}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
-            </CContainer>
+              </Row>
+            </Container>
           </div>
         </TestDocCard>
       ))}
 
       <h3 id="offsetting-columns">Offsetting columns</h3>
       <h4 id="offset-prop">Offset prop</h4>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         <div className={c[5]}>
-          <CContainer>
+          <Container>
             {offsets1.map((row, rIdx) => (
-              <CRow key={rIdx}>
+              <Row key={rIdx}>
                 {row.map((col, cIdx) => (
-                  <CCol key={cIdx} md={col.md}>
+                  <Col key={cIdx} md={col.md}>
                     {col.text}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         <div className={c[5]}>
-          <CContainer>
+          <Container>
             {offsets2.map((row, rIdx) => (
-              <CRow key={rIdx}>
+              <Row key={rIdx}>
                 {row.map((col, cIdx) => (
-                  <CCol
+                  <Col
                     key={cIdx}
                     sm={col.sm}
                     md={col.md}
                     lg={col.lg}
                   >
                     {col.text}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
       <h4 id="margin-utilities">Margin utilities</h4>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         <div className={c[5]}>
-          <CContainer>
+          <Container>
             {margins.map((row, rIdx) => (
-              <CRow key={rIdx}>
+              <Row key={rIdx}>
                 {row.map((col, cIdx) => (
-                  <CCol
+                  <Col
                     key={cIdx}
                     xs={col.xs}
                     md={col.md}
                     className={col.cls}
                   >
                     {col.text}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
       <h2 id="standalone-column-component">Standalone column component</h2>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
         {standalones.map((col, idx) => (
-          <CCol
+          <Col
             key={idx}
             xs={col.xs}
             sm={col.sm}
             className={c[7]}
           >
             {col.text}
-          </CCol>
+          </Col>
         ))}
       </TestDocCard>
 

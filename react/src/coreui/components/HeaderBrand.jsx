@@ -30,3 +30,6 @@ CHeaderBrand.propTypes = {
 }
 
 CHeaderBrand.displayName = 'CHeaderBrand'
+
+export { CHeaderBrand as HeaderBrand }
+export default CHeaderBrand

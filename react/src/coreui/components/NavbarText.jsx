@@ -27,3 +27,6 @@ CNavbarText.propTypes = {
 }
 
 CNavbarText.displayName = 'CNavbarText'
+
+export { CNavbarText as NavbarText }
+export default CNavbarText

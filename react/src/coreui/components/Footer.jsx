@@ -30,3 +30,6 @@ CFooter.propTypes = {
 }
 
 CFooter.displayName = 'CFooter'
+
+export { CFooter as Footer }
+export default CFooter

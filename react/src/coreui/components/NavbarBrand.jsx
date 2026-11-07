@@ -31,3 +31,6 @@ CNavbarBrand.propTypes = {
 }
 
 CNavbarBrand.displayName = 'CNavbarBrand'
+
+export { CNavbarBrand as NavbarBrand }
+export default CNavbarBrand

@@ -42,3 +42,6 @@ CImage.propTypes = {
 }
 
 CImage.displayName = 'CImage'
+
+export { CImage as Image }
+export default CImage

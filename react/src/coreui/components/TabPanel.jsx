@@ -76,3 +76,6 @@ CTabPanel.propTypes = {
 }
 
 CTabPanel.displayName = 'CTabPanel'
+
+export { CTabPanel as TabPanel }
+export default CTabPanel

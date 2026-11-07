@@ -6,11 +6,11 @@ import React, { useState } from 'react'
 import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAlert } from '@/coreui/components/Alert.jsx'
-import { CAlertHeading } from '@/coreui/components/AlertHeading.jsx'
-import { CAlertLink } from '@/coreui/components/AlertLink.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { Alert } from '@/coreui/components/Alert.jsx'
+import { AlertHeading } from '@/coreui/components/AlertHeading.jsx'
+import { AlertLink } from '@/coreui/components/AlertLink.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
@@ -27,11 +27,11 @@ const iconAlerts = [
 ]
 
 const c = [
-  'CAlert',
-  'CButton',
-  'CAlertLink',
-  'CAlertHeading',
-  'CIcon',
+  'Alert',
+  'Button',
+  'AlertLink',
+  'AlertHeading',
+  'Icon',
   'Show live alert',
   'an example link',
   '. Give it a click if you like.',
@@ -241,53 +241,53 @@ export function AlertPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {colors.map((color) => (
-          <CAlert key={color} color={color}>
+          <Alert key={color} color={color}>
             {c[14](color)}
-          </CAlert>
+          </Alert>
         ))}
       </TestDocCard>
 
       <h3 id="live-example">Live example</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CAlert
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Alert
           color="primary"
           dismissible
           visible={liveExampleVisible}
           onClose={() => setLiveExampleVisible(false)}
         >
           {c[14](colors[0])}
-        </CAlert>
-        <CButton color="primary" onClick={() => setLiveExampleVisible(true)}>
+        </Alert>
+        <Button color="primary" onClick={() => setLiveExampleVisible(true)}>
           {c[5]}
-        </CButton>
+        </Button>
       </TestDocCard>
 
       <h3 id="link-color">Link color</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {colors.map((color) => (
-          <CAlert key={color} color={color}>
+          <Alert key={color} color={color}>
             {c[16](color)}
-            <CAlertLink href="#">{c[6]}</CAlertLink>
+            <AlertLink href="#">{c[6]}</AlertLink>
             {c[7]}
-          </CAlert>
+          </Alert>
         ))}
       </TestDocCard>
 
       <h3 id="additional-content">Additional content</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CAlert color="success">
-          <CAlertHeading as="h4">{c[8]}</CAlertHeading>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Alert color="success">
+          <AlertHeading as="h4">{c[8]}</AlertHeading>
           <p>{c[9]}</p>
           <hr />
           <p className="mb-0">{c[10]}</p>
-        </CAlert>
+        </Alert>
       </TestDocCard>
 
       <h3 id="icons">Icons</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CAlert color="primary" className="d-flex align-items-center">
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Alert color="primary" className="d-flex align-items-center">
           <svg className="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 512 512">
             {svgRects.map((r, idx) => (
               <rect
@@ -303,41 +303,41 @@ export function AlertPage() {
             <path fill={c[11]} d={c[12]} className="ci-primary" />
           </svg>
           <div>{c[17]('')}</div>
-        </CAlert>
+        </Alert>
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {iconAlerts.map((item) => (
-          <CAlert
+          <Alert
             key={item.color}
             color={item.color}
             className="d-flex align-items-center"
           >
-            <CIcon icon={item.icon} className="flex-shrink-0 me-2" width={24} height={24} />
+            <Icon icon={item.icon} className="flex-shrink-0 me-2" width={24} height={24} />
             <div>{c[17](item.label)}</div>
-          </CAlert>
+          </Alert>
         ))}
       </TestDocCard>
 
       <h3 id="solid">Solid</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {colors.map((color) => (
-          <CAlert
+          <Alert
             key={color}
             color={color}
             variant="solid"
             className={color === 'light' ? 'text-high-emphasis' : undefined}
           >
             {c[15](color)}
-          </CAlert>
+          </Alert>
         ))}
       </TestDocCard>
 
       <h3 id="dismissing">Dismissing</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CAlert color="warning" dismissible onClose={message}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Alert color="warning" dismissible onClose={message}>
           <strong>{c[13][0]}</strong> {c[13][1]}
-        </CAlert>
+        </Alert>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

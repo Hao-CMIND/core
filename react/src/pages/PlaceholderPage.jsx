@@ -6,13 +6,13 @@ import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
 import vueImg from '../assets/vue.jpg'
-import { CCard } from '@/coreui/components/Card.jsx'
-import { CCardImage } from '@/coreui/components/CardImage.jsx'
-import { CCardBody } from '@/coreui/components/CardBody.jsx'
-import { CCardTitle } from '@/coreui/components/CardTitle.jsx'
-import { CCardText } from '@/coreui/components/CardText.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CPlaceholder } from '@/coreui/components/Placeholder.jsx'
+import { Card } from '@/coreui/components/Card.jsx'
+import { CardImage } from '@/coreui/components/CardImage.jsx'
+import { CardBody } from '@/coreui/components/CardBody.jsx'
+import { CardTitle } from '@/coreui/components/CardTitle.jsx'
+import { CardText } from '@/coreui/components/CardText.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Placeholder } from '@/coreui/components/Placeholder.jsx'
 
 const cardXs = [7, 4, 4, 6, 8]
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
@@ -20,13 +20,13 @@ const sizes = ['lg', undefined, 'sm', 'xs']
 const anims = ['glow', 'wave']
 
 const c = [
-  'CCard',
-  'CCardImage',
-  'CCardBody',
-  'CCardTitle',
-  'CCardText',
-  'CButton',
-  'CPlaceholder',
+  'Card',
+  'CardImage',
+  'CardBody',
+  'CardTitle',
+  'CardText',
+  'Button',
+  'Placeholder',
   'width: 18rem',
   'Card title',
   "Some quick example text to build on the card title and make up the bulk of the card's content.",
@@ -223,20 +223,20 @@ export default function PlaceholderPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className="d-flex justify-content-around">
-          <CCard style={{ width: '18rem' }}>
-            <CCardImage orientation="top" src={vueImg} />
-            <CCardBody>
-              <CCardTitle>{c[8]}</CCardTitle>
-              <CCardText>{c[9]}</CCardText>
-              <CButton color="primary" href="#">
+          <Card style={{ width: '18rem' }}>
+            <CardImage orientation="top" src={vueImg} />
+            <CardBody>
+              <CardTitle>{c[8]}</CardTitle>
+              <CardText>{c[9]}</CardText>
+              <Button color="primary" href="#">
                 {c[10]}
-              </CButton>
-            </CCardBody>
-          </CCard>
-          <CCard style={{ width: '18rem' }}>
-            <CCardImage
+              </Button>
+            </CardBody>
+          </Card>
+          <Card style={{ width: '18rem' }}>
+            <CardImage
               as="svg"
               orientation="top"
               width="100%"
@@ -248,20 +248,20 @@ export default function PlaceholderPage() {
             >
               <title>{c[11]}</title>
               <rect width="100%" height="100%" fill="#868e96" />
-            </CCardImage>
-            <CCardBody>
-              <CPlaceholder as="h5" animation="glow">
-                <CPlaceholder xs={6} />
-              </CPlaceholder>
-              <CPlaceholder as="p" animation="glow">
+            </CardImage>
+            <CardBody>
+              <Placeholder as="h5" animation="glow">
+                <Placeholder xs={6} />
+              </Placeholder>
+              <Placeholder as="p" animation="glow">
                 {cardXs.map((x, i) => (
                   <React.Fragment key={i}>
-                    <CPlaceholder xs={x} />{' '}
+                    <Placeholder xs={x} />{' '}
                   </React.Fragment>
                 ))}
-              </CPlaceholder>
-              <CPlaceholder
-                as={CButton}
+              </Placeholder>
+              <Placeholder
+                as={Button}
                 color="primary"
                 aria-hidden="true"
                 disabled
@@ -269,18 +269,18 @@ export default function PlaceholderPage() {
                 tabIndex={-1}
                 xs={6}
               />
-            </CCardBody>
-          </CCard>
+            </CardBody>
+          </Card>
         </div>
       </TestDocCard>
 
       <h2 id="how-it-works">How it works</h2>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <p aria-hidden="true">
-          <CPlaceholder xs={6} />
+          <Placeholder xs={6} />
         </p>
-        <CPlaceholder
-          as={CButton}
+        <Placeholder
+          as={Button}
           color="primary"
           aria-hidden="true"
           disabled
@@ -291,33 +291,33 @@ export default function PlaceholderPage() {
       </TestDocCard>
 
       <h3 id="width">Width</h3>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
-        <CPlaceholder xs={6} />
-        <CPlaceholder className="w-75" />
-        <CPlaceholder style={{ width: '30%' }} />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Placeholder xs={6} />
+        <Placeholder className="w-75" />
+        <Placeholder style={{ width: '30%' }} />
       </TestDocCard>
 
       <h3 id="color">Color</h3>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
-        <CPlaceholder xs={12} />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Placeholder xs={12} />
         {colors.map((color) => (
-          <CPlaceholder key={color} color={color} xs={12} />
+          <Placeholder key={color} color={color} xs={12} />
         ))}
       </TestDocCard>
 
       <h3 id="sizing">Sizing</h3>
-      <TestDocCard code={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {sizes.map((sz, i) => (
-          <CPlaceholder key={i} xs={12} size={sz} />
+          <Placeholder key={i} xs={12} size={sz} />
         ))}
       </TestDocCard>
 
       <h3 id="animation">Animation</h3>
-      <TestDocCard code={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {anims.map((anim) => (
-          <CPlaceholder key={anim} as="p" animation={anim}>
-            <CPlaceholder xs={12} />
-          </CPlaceholder>
+          <Placeholder key={anim} as="p" animation={anim}>
+            <Placeholder xs={12} />
+          </Placeholder>
         ))}
       </TestDocCard>
 

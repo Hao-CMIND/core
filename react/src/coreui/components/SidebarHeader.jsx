@@ -28,3 +28,6 @@ CSidebarHeader.propTypes = {
 }
 
 CSidebarHeader.displayName = 'CSidebarHeader'
+
+export { CSidebarHeader as SidebarHeader }
+export default CSidebarHeader

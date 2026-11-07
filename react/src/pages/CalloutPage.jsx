@@ -5,12 +5,12 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCallout } from '@/coreui/components/Callout.jsx'
+import { Callout } from '@/coreui/components/Callout.jsx'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
 const c = [
-  'CCallout',
+  'Callout',
   'New to or unfamiliar with flexbox? Read this CSS Tricks flexbox guide for background,',
   'terminology, guidelines, and code snippets.',
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
@@ -49,11 +49,11 @@ export default function CalloutPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {colors.map((color) => (
-          <CCallout key={color} color={color}>
+          <Callout key={color} color={color}>
             {c[1]} {c[2]}
-          </CCallout>
+          </Callout>
         ))}
       </TestDocCard>
       <ApiTable items={apiItems} />

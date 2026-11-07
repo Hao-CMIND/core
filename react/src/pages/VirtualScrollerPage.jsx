@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CVirtualScroller } from '@/coreui/components/VirtualScroller.jsx'
+import { VirtualScroller } from '@/coreui/components/VirtualScroller.jsx'
 
 const c = [
-  'CVirtualScroller',
+  'VirtualScroller',
   'border p-3 rounded',
   'visibleItems={20}',
   'Option',
@@ -55,12 +55,12 @@ export function VirtualScrollerPage() {
   return (
     <>
       <h2 id="virtual-scroll-10000-items">Virtual scroll (10000 Items)</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CVirtualScroller className="border p-3 rounded" visibleItems={20}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <VirtualScroller className="border p-3 rounded" visibleItems={20}>
           {Array.from({ length: 10000 }, (_, i) => (
             <div key={i}>Option {i + 1}</div>
           ))}
-        </CVirtualScroller>
+        </VirtualScroller>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

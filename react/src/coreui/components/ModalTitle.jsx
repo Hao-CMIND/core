@@ -30,3 +30,6 @@ CModalTitle.propTypes = {
 }
 
 CModalTitle.displayName = 'CModalTitle'
+
+export { CModalTitle as ModalTitle }
+export default CModalTitle

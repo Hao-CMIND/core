@@ -120,3 +120,6 @@ CPasswordInput.propTypes = {
 }
 
 CPasswordInput.displayName = 'CPasswordInput'
+
+export { CPasswordInput as PasswordInput }
+export default CPasswordInput

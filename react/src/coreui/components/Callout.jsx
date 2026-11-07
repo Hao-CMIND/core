@@ -25,3 +25,6 @@ CCallout.propTypes = {
 }
 
 CCallout.displayName = 'CCallout'
+
+export { CCallout as Callout }
+export default CCallout

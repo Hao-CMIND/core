@@ -5,9 +5,9 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { COneTimePassword } from '@/coreui/components/OneTimePassword.jsx'
-import { COneTimePasswordInput } from '@/coreui/components/OneTimePasswordInput.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { OneTimePassword } from '@/coreui/components/OneTimePassword.jsx'
+import { OneTimePasswordInput } from '@/coreui/components/OneTimePasswordInput.jsx'
 
 const typeItems = [
   ['Numeric OTP (default)', 'number', false, ' type="number"'],
@@ -33,9 +33,9 @@ const sizeItems = [
 ]
 
 const c = [
-  'CForm',
-  'COneTimePassword',
-  'COneTimePasswordInput',
+  'Form',
+  'OneTimePassword',
+  'OneTimePasswordInput',
   'Enter OTP Code',
   'Current value: ',
   'OTP with pre-filled value (controlled)',
@@ -322,125 +322,125 @@ export function OneTimePasswordInputPage() {
   return (
     <>
       <h2 id="basic-example">Basic Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CForm onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Form onSubmit={(e) => e.preventDefault()}>
           <div className="mb-3">
-            <COneTimePassword id="basicOTP" label={c[3]} name="otp" onChange={setValue1}>
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+            <OneTimePassword id="basicOTP" label={c[3]} name="otp" onChange={setValue1}>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
           {value1 && <div className="text-body-secondary small">{c[4]}{value1}</div>}
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="one-time-password-types">One-time password types</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {typeItems.map((item, i) => (
           <div key={i} className={i < 2 ? 'mb-3' : undefined}>
-            <COneTimePassword label={item[0]} type={item[1]} masked={item[2]}>
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+            <OneTimePassword label={item[0]} type={item[1]} masked={item[2]}>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
         ))}
       </TestDocCard>
 
       <h2 id="placeholders">Placeholders</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {placeholderItems.map((item, i) => (
           <div key={i} className={i < 2 ? 'mb-3' : undefined}>
-            <COneTimePassword label={item[0]} placeholder={item[1]} type={item[2]}>
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+            <OneTimePassword label={item[0]} placeholder={item[1]} type={item[2]}>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
         ))}
       </TestDocCard>
 
       <h2 id="pre-filled-values">Pre-filled values</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CForm onSubmit={(e) => e.preventDefault()}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Form onSubmit={(e) => e.preventDefault()}>
           <div className="mb-3">
-            <COneTimePassword
+            <OneTimePassword
               id="prefilledOTPModel"
               label={c[5]}
               name="otp1"
               value={value4}
               onChange={setValue4}
             >
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
           <div className="mb-3">
-            <COneTimePassword
+            <OneTimePassword
               id="prefilledOTPValue"
               label={c[6]}
               name="otp2"
               value={valueWithProp}
               onChange={setValueWithProp}
             >
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="input-modes">Input modes</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {modeItems.map((item, i) => (
           <div key={i} className={i === 0 ? 'mb-3' : undefined}>
-            <COneTimePassword label={item[0]} linear={item[1]}>
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+            <OneTimePassword label={item[0]} linear={item[1]}>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
         ))}
       </TestDocCard>
 
       <h2 id="auto-submit">Auto-submit</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CForm onSubmit={handleSubmit}>
-          <COneTimePassword
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Form onSubmit={handleSubmit}>
+          <OneTimePassword
             label={c[7]}
             autoSubmit
             value={otpValue}
             onChange={setOtpValue}
             onComplete={onComplete}
           >
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-          </COneTimePassword>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+          </OneTimePassword>
           <div className="mt-2">
             {submitted ? (
               <small className="text-success">{c[8]}{otpValue}</small>
@@ -448,83 +448,83 @@ export function OneTimePasswordInputPage() {
               <small className="text-muted">{c[9]}</small>
             )}
           </div>
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="custom-layouts">Custom layouts</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div className="mb-3">
-          <COneTimePassword label={c[10][0]}>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
+          <OneTimePassword label={c[10][0]}>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
             <div className={c[11]}>-</div>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-          </COneTimePassword>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+          </OneTimePassword>
         </div>
         <div className="mb-3">
-          <COneTimePassword label={c[10][1]}>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
+          <OneTimePassword label={c[10][1]}>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
             <div className={c[11]}>•</div>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
             <div className={c[11]}>•</div>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-          </COneTimePassword>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+          </OneTimePassword>
         </div>
         <div>
-          <COneTimePassword label={c[10][2]} masked>
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-            <COneTimePasswordInput />
-          </COneTimePassword>
+          <OneTimePassword label={c[10][2]} masked>
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+            <OneTimePasswordInput />
+          </OneTimePassword>
         </div>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {sizeItems.map((item, i) => (
           <div key={i} className={i < 2 ? 'mb-3' : undefined}>
-            <COneTimePassword label={item[0]} size={item[1]}>
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-              <COneTimePasswordInput />
-            </COneTimePassword>
+            <OneTimePassword label={item[0]} size={item[1]}>
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+              <OneTimePasswordInput />
+            </OneTimePassword>
           </div>
         ))}
       </TestDocCard>
 
       <h2 id="disabled-state">Disabled state</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <COneTimePassword label={c[12]} value="123456" disabled>
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-        </COneTimePassword>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <OneTimePassword label={c[12]} value="123456" disabled>
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+        </OneTimePassword>
       </TestDocCard>
 
       <h2 id="read-only-state">Read-only state</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <COneTimePassword value={value10} readOnly>
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-        </COneTimePassword>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <OneTimePassword value={value10} readOnly>
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+        </OneTimePassword>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

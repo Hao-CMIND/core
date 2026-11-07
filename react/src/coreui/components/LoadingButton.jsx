@@ -60,3 +60,6 @@ CLoadingButton.propTypes = {
 }
 
 CLoadingButton.displayName = 'CLoadingButton'
+
+export { CLoadingButton as LoadingButton }
+export default CLoadingButton

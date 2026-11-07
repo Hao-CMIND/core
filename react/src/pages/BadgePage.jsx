@@ -5,15 +5,15 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const positions = ['top-start', 'top-end', 'bottom-start', 'bottom-end']
 const colors = ['primary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
 const c = [
-  'CBadge',
-  'CButton',
+  'Badge',
+  'Button',
   'Example heading ',
   'New',
   'Notifications',
@@ -137,91 +137,91 @@ export default function BadgePage() {
     <>
       <h2 id="example">Example</h2>
       <h3 id="basic-usage">Basic usage</h3>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {[1, 2, 3, 4, 5, 6].map((n) => {
           const Tag = `h${n}`
           return (
             <Tag key={n}>
-              {c[2]}<CBadge color="secondary">{c[3]}</CBadge>
+              {c[2]}<Badge color="secondary">{c[3]}</Badge>
             </Tag>
           )
         })}
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton color="primary">
-          {c[4]} <CBadge color="secondary">4</CBadge>
-        </CButton>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button color="primary">
+          {c[4]} <Badge color="secondary">4</Badge>
+        </Button>
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
-        <CButton color="primary">
-          {c[5]} <CBadge color="secondary">9</CBadge>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Button color="primary">
+          {c[5]} <Badge color="secondary">9</Badge>
           <span className="visually-hidden">{c[6]}</span>
-        </CButton>
+        </Button>
       </TestDocCard>
 
       <h3 id="positioned">Positioned</h3>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {positions.map((pos, i) => (
           <React.Fragment key={pos}>
             {i === 2 && <br />}
-            <CButton color="primary" className={`position-relative${i % 2 ? ' ms-1' : ''}`}>
+            <Button color="primary" className={`position-relative${i % 2 ? ' ms-1' : ''}`}>
               {c[5]}
-              <CBadge color="danger" position={pos} shape="rounded-pill">
+              <Badge color="danger" position={pos} shape="rounded-pill">
                 99+ <span className="visually-hidden">{c[6]}</span>
-              </CBadge>
-            </CButton>
+              </Badge>
+            </Button>
           </React.Fragment>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[4][0]} pugCode={ex[4][1]}>
-        <CButton color="primary" className="position-relative">
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Button color="primary" className="position-relative">
           {c[5]}
-          <CBadge
+          <Badge
             className="border border-light p-2"
             color="danger"
             position="top-end"
             shape="rounded-circle"
           >
             <span className="visually-hidden">{c[7]}</span>
-          </CBadge>
-        </CButton>
+          </Badge>
+        </Button>
       </TestDocCard>
 
       <h2 id="contextual-variations">Contextual variations</h2>
-      <TestDocCard code={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {colors.map((color) => (
-          <CBadge
+          <Badge
             key={color}
             color={color === 'light' ? undefined : color}
             textBgColor={color === 'light' ? color : undefined}
           >
             {color}
-          </CBadge>
+          </Badge>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {colors.map((color) => (
-          <CBadge key={color} textBgColor={color}>
+          <Badge key={color} textBgColor={color}>
             {color}
-          </CBadge>
+          </Badge>
         ))}
       </TestDocCard>
 
       <h2 id="pill-badges">Pill badges</h2>
-      <TestDocCard code={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {colors.map((color) => (
-          <CBadge
+          <Badge
             key={color}
             color={color === 'light' ? undefined : color}
             textBgColor={color === 'light' ? color : undefined}
             shape="rounded-pill"
           >
             {color}
-          </CBadge>
+          </Badge>
         ))}
       </TestDocCard>
 

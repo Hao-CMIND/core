@@ -42,3 +42,6 @@ CFormFeedback.propTypes = {
 }
 
 CFormFeedback.displayName = 'CFormFeedback'
+
+export { CFormFeedback as FormFeedback }
+export default CFormFeedback

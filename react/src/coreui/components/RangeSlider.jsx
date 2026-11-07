@@ -459,3 +459,6 @@ CRangeSlider.propTypes = {
 }
 
 CRangeSlider.displayName = 'CRangeSlider'
+
+export { CRangeSlider as RangeSlider }
+export default CRangeSlider

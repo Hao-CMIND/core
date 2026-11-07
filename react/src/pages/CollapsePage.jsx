@@ -5,20 +5,20 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCollapse } from '@/coreui/components/Collapse.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CCard } from '@/coreui/components/Card.jsx'
-import { CCardBody } from '@/coreui/components/CardBody.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
+import { Collapse } from '@/coreui/components/Collapse.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Card } from '@/coreui/components/Card.jsx'
+import { CardBody } from '@/coreui/components/CardBody.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
 
 const c = [
-  'CCollapse',
-  'CButton',
-  'CCard',
-  'CCardBody',
-  'CRow',
-  'CCol',
+  'Collapse',
+  'Button',
+  'Card',
+  'CardBody',
+  'Row',
+  'Col',
   'Link',
   'Button',
   'Toggle both elements',
@@ -110,8 +110,8 @@ export function CollapsePage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CButton
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Button
           color="primary"
           href="#"
           className="me-2"
@@ -121,20 +121,20 @@ export function CollapsePage() {
           }}
         >
           {c[6]}
-        </CButton>
-        <CButton color="primary" onClick={() => setVisible(!visible)}>
+        </Button>
+        <Button color="primary" onClick={() => setVisible(!visible)}>
           {c[7]}
-        </CButton>
-        <CCollapse visible={visible}>
-          <CCard className="mt-3">
-            <CCardBody>{cardText}</CCardBody>
-          </CCard>
-        </CCollapse>
+        </Button>
+        <Collapse visible={visible}>
+          <Card className="mt-3">
+            <CardBody>{cardText}</CardBody>
+          </Card>
+        </Collapse>
       </TestDocCard>
 
       <h2 id="horizontal">Horizontal</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button
           className="mb-3"
           color="primary"
           aria-expanded={visibleHorizontal}
@@ -142,33 +142,33 @@ export function CollapsePage() {
           onClick={() => setVisibleHorizontal(!visibleHorizontal)}
         >
           {c[7]}
-        </CButton>
+        </Button>
         <div style={{ minHeight: '120px' }}>
-          <CCollapse id="collapseWidthExample" horizontal visible={visibleHorizontal}>
-            <CCard style={{ width: '300px' }}>
-              <CCardBody>{horizontalText}</CCardBody>
-            </CCard>
-          </CCollapse>
+          <Collapse id="collapseWidthExample" horizontal visible={visibleHorizontal}>
+            <Card style={{ width: '300px' }}>
+              <CardBody>{horizontalText}</CardBody>
+            </Card>
+          </Collapse>
         </div>
       </TestDocCard>
 
       <h2 id="multiple-targets">Multiple targets</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CButton
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Button
           color="primary"
           className="me-2"
           onClick={() => setVisibleA(!visibleA)}
         >
           {c[11]}
-        </CButton>
-        <CButton
+        </Button>
+        <Button
           color="primary"
           className="me-2"
           onClick={() => setVisibleB(!visibleB)}
         >
           {c[12]}
-        </CButton>
-        <CButton
+        </Button>
+        <Button
           color="primary"
           onClick={() => {
             setVisibleA((prev) => !prev)
@@ -176,23 +176,23 @@ export function CollapsePage() {
           }}
         >
           {c[8]}
-        </CButton>
-        <CRow>
-          <CCol xs={6}>
-            <CCollapse visible={visibleA}>
-              <CCard className="mt-3">
-                <CCardBody>{cardText}</CCardBody>
-              </CCard>
-            </CCollapse>
-          </CCol>
-          <CCol xs={6}>
-            <CCollapse visible={visibleB}>
-              <CCard className="mt-3">
-                <CCardBody>{cardText}</CCardBody>
-              </CCard>
-            </CCollapse>
-          </CCol>
-        </CRow>
+        </Button>
+        <Row>
+          <Col xs={6}>
+            <Collapse visible={visibleA}>
+              <Card className="mt-3">
+                <CardBody>{cardText}</CardBody>
+              </Card>
+            </Collapse>
+          </Col>
+          <Col xs={6}>
+            <Collapse visible={visibleB}>
+              <Card className="mt-3">
+                <CardBody>{cardText}</CardBody>
+              </Card>
+            </Collapse>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

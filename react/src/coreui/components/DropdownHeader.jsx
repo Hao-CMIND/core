@@ -30,3 +30,6 @@ CDropdownHeader.propTypes = {
 }
 
 CDropdownHeader.displayName = 'CDropdownHeader'
+
+export { CDropdownHeader as DropdownHeader }
+export default CDropdownHeader

@@ -66,3 +66,6 @@ CNavLink.propTypes = {
 }
 
 CNavLink.displayName = 'CNavLink'
+
+export { CNavLink as NavLink }
+export default CNavLink

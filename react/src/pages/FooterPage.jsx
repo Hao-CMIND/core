@@ -5,12 +5,12 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFooter } from '@/coreui/components/Footer.jsx'
-import { CLink } from '@/coreui/components/Link.jsx'
+import { Footer } from '@/coreui/components/Footer.jsx'
+import { Link } from '@/coreui/components/Link.jsx'
 
 const c = [
-  'CFooter',
-  'CLink',
+  'Footer',
+  'Link',
   'https://coreui.io',
   'CoreUI',
   ' 2026 creativeLabs.',
@@ -49,17 +49,17 @@ export function FooterPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CFooter>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Footer>
           <div>
-            <CLink href={c[2]}>{c[3]}</CLink>
+            <Link href={c[2]}>{c[3]}</Link>
             <span>&copy;{c[4]}</span>
           </div>
           <div>
             <span>{c[5]} </span>
-            <CLink href={c[2]}>{c[3]}</CLink>
+            <Link href={c[2]}>{c[3]}</Link>
           </div>
-        </CFooter>
+        </Footer>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

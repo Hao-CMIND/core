@@ -95,3 +95,6 @@ CFormInput.propTypes = {
 }
 
 CFormInput.displayName = 'CFormInput'
+
+export { CFormInput as FormInput }
+export default CFormInput

@@ -30,3 +30,6 @@ CSidebarBrand.propTypes = {
 }
 
 CSidebarBrand.displayName = 'CSidebarBrand'
+
+export { CSidebarBrand as SidebarBrand }
+export default CSidebarBrand

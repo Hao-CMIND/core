@@ -86,3 +86,6 @@ CMultiSelectSelection.propTypes = {
 }
 
 CMultiSelectSelection.displayName = 'CMultiSelectSelection'
+
+export { CMultiSelectSelection as MultiSelectSelection }
+export default CMultiSelectSelection

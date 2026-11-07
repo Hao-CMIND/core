@@ -5,24 +5,24 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTable } from '@/coreui/components/Table.jsx'
-import { CTableHead } from '@/coreui/components/TableHead.jsx'
-import { CTableRow } from '@/coreui/components/TableRow.jsx'
-import { CTableHeaderCell } from '@/coreui/components/TableHeaderCell.jsx'
-import { CTableBody } from '@/coreui/components/TableBody.jsx'
-import { CTableDataCell } from '@/coreui/components/TableDataCell.jsx'
-import { CTableCaption } from '@/coreui/components/TableCaption.jsx'
-import { CTableFoot } from '@/coreui/components/TableFoot.jsx'
+import { Table } from '@/coreui/components/Table.jsx'
+import { TableHead } from '@/coreui/components/TableHead.jsx'
+import { TableRow } from '@/coreui/components/TableRow.jsx'
+import { TableHeaderCell } from '@/coreui/components/TableHeaderCell.jsx'
+import { TableBody } from '@/coreui/components/TableBody.jsx'
+import { TableDataCell } from '@/coreui/components/TableDataCell.jsx'
+import { TableCaption } from '@/coreui/components/TableCaption.jsx'
+import { TableFoot } from '@/coreui/components/TableFoot.jsx'
 
 const c = [
-  'CTable',
-  'CTableHead',
-  'CTableRow',
-  'CTableHeaderCell',
-  'CTableBody',
-  'CTableDataCell',
-  'CTableCaption',
-  'CTableFoot',
+  'Table',
+  'TableHead',
+  'TableRow',
+  'TableHeaderCell',
+  'TableBody',
+  'TableDataCell',
+  'TableCaption',
+  'TableFoot',
   'Class',
   'Heading',
   'Cell',
@@ -507,78 +507,77 @@ export function TablePage() {
   return (
     <>
       <h2 id="how-to-use-react-table-component">How to use React Table Component</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CTable columns={columns1} items={items1} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Table columns={columns1} items={items1} />
       </TestDocCard>
 
       <h2 id="variants">Variants</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CTable columns={columnsVariantExample} items={itemsVariantExample} />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Table columns={columnsVariantExample} items={itemsVariantExample} />
       </TestDocCard>
 
       <h2 id="accented-tables">Accented tables</h2>
       <h3 id="striped-rows">Striped rows</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CTable striped>
-          <CTableHead>
-            <CTableRow>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Table striped>
+          <TableHead>
+            <TableRow>
               {defaultHeadCols.map((col, i) => (
-                <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {defaultRows.map((r) => (
-              <CTableRow key={r.id}>
-                <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
+              <TableRow key={r.id}>
+                <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
                 {r.span ? (
-                  <CTableDataCell colSpan={r.span}>{r.c1}</CTableDataCell>
+                  <TableDataCell colSpan={r.span}>{r.c1}</TableDataCell>
                 ) : (
                   <>
-                    <CTableDataCell>{r.c1}</CTableDataCell>
-                    <CTableDataCell>{r.c2}</CTableDataCell>
+                    <TableDataCell>{r.c1}</TableDataCell>
+                    <TableDataCell>{r.c2}</TableDataCell>
                   </>
                 )}
-                <CTableDataCell>{r.c3}</CTableDataCell>
-              </CTableRow>
+                <TableDataCell>{r.c3}</TableDataCell>
+              </TableRow>
             ))}
-          </CTableBody>
-        </CTable>
+          </TableBody>
+        </Table>
       </TestDocCard>
 
       <h3 id="striped-columns">Striped columns</h3>
       {stripedCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props}>
-            <CTableHead>
-              <CTableRow>
+          <Table {...card.props}>
+            <TableHead>
+              <TableRow>
                 {defaultHeadCols.map((col, i) => (
-                  <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                  <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
                 ))}
-              </CTableRow>
-            </CTableHead>
-            <CTableBody>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {defaultRows.map((r) => (
-                <CTableRow key={r.id}>
-                  <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
+                <TableRow key={r.id}>
+                  <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
                   {r.span ? (
-                    <CTableDataCell colSpan={r.span}>{r.c1}</CTableDataCell>
+                    <TableDataCell colSpan={r.span}>{r.c1}</TableDataCell>
                   ) : (
                     <>
-                      <CTableDataCell>{r.c1}</CTableDataCell>
-                      <CTableDataCell>{r.c2}</CTableDataCell>
+                      <TableDataCell>{r.c1}</TableDataCell>
+                      <TableDataCell>{r.c2}</TableDataCell>
                     </>
                   )}
-                  <CTableDataCell>{r.c3}</CTableDataCell>
-                </CTableRow>
+                  <TableDataCell>{r.c3}</TableDataCell>
+                </TableRow>
               ))}
-            </CTableBody>
-          </CTable>
+            </TableBody>
+          </Table>
         </TestDocCard>
       ))}
 
@@ -586,35 +585,34 @@ export function TablePage() {
       {hoverCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props}>
-            <CTableHead>
-              <CTableRow>
+          <Table {...card.props}>
+            <TableHead>
+              <TableRow>
                 {defaultHeadCols.map((col, i) => (
-                  <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                  <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
                 ))}
-              </CTableRow>
-            </CTableHead>
-            <CTableBody>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {defaultRows.map((r) => (
-                <CTableRow key={r.id}>
-                  <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
+                <TableRow key={r.id}>
+                  <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
                   {r.span ? (
-                    <CTableDataCell colSpan={r.span}>{r.c1}</CTableDataCell>
+                    <TableDataCell colSpan={r.span}>{r.c1}</TableDataCell>
                   ) : (
                     <>
-                      <CTableDataCell>{r.c1}</CTableDataCell>
-                      <CTableDataCell>{r.c2}</CTableDataCell>
+                      <TableDataCell>{r.c1}</TableDataCell>
+                      <TableDataCell>{r.c2}</TableDataCell>
                     </>
                   )}
-                  <CTableDataCell>{r.c3}</CTableDataCell>
-                </CTableRow>
+                  <TableDataCell>{r.c3}</TableDataCell>
+                </TableRow>
               ))}
-            </CTableBody>
-          </CTable>
+            </TableBody>
+          </Table>
         </TestDocCard>
       ))}
 
@@ -622,11 +620,10 @@ export function TablePage() {
       {activeCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props} columns={columns1} items={itemsActiveTableExample} />
+          <Table {...card.props} columns={columns1} items={itemsActiveTableExample} />
         </TestDocCard>
       ))}
 
@@ -635,11 +632,10 @@ export function TablePage() {
       {borderCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props} columns={columns1} items={items1} />
+          <Table {...card.props} columns={columns1} items={items1} />
         </TestDocCard>
       ))}
 
@@ -647,223 +643,221 @@ export function TablePage() {
       {borderlessCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props} columns={columns1} items={items1} />
+          <Table {...card.props} columns={columns1} items={items1} />
         </TestDocCard>
       ))}
 
       <h2 id="small-tables">Small tables</h2>
-      <TestDocCard code={ex[17][0]} jsxCode={ex[17][0]} pugCode={ex[17][1]}>
-        <CTable small columns={columns1} items={items1} />
+      <TestDocCard htm={ex[17][0]} pug={ex[17][1]}>
+        <Table small columns={columns1} items={items1} />
       </TestDocCard>
 
       <h2 id="vertical-alignment">Vertical alignment</h2>
-      <TestDocCard code={ex[18][0]} jsxCode={ex[18][0]} pugCode={ex[18][1]}>
-        <CTable align="middle" responsive>
-          <CTableHead>
-            <CTableRow>
+      <TestDocCard htm={ex[18][0]} pug={ex[18][1]}>
+        <Table align="middle" responsive>
+          <TableHead>
+            <TableRow>
               {[1, 2, 3, 4].map((i) => (
-                <CTableHeaderCell key={i} scope="col" className="w-25">Heading {i}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col" className="w-25">Heading {i}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
-            <CTableRow>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
               {[1, 2, 3].map((n) => (
-                <CTableDataCell key={n}>
+                <TableDataCell key={n}>
                   This cell inherits <code>vertical-align: middle;</code> from the table
-                </CTableDataCell>
+                </TableDataCell>
               ))}
-              <CTableDataCell>{vaPlaceholder}</CTableDataCell>
-            </CTableRow>
-            <CTableRow align="bottom">
+              <TableDataCell>{vaPlaceholder}</TableDataCell>
+            </TableRow>
+            <TableRow align="bottom">
               {[1, 2, 3].map((n) => (
-                <CTableDataCell key={n}>
+                <TableDataCell key={n}>
                   This cell inherits <code>vertical-align: bottom;</code> from the table row
-                </CTableDataCell>
+                </TableDataCell>
               ))}
-              <CTableDataCell>{vaPlaceholder}</CTableDataCell>
-            </CTableRow>
-            <CTableRow>
+              <TableDataCell>{vaPlaceholder}</TableDataCell>
+            </TableRow>
+            <TableRow>
               {[1, 2].map((n) => (
-                <CTableDataCell key={n}>
+                <TableDataCell key={n}>
                   This cell inherits <code>vertical-align: middle;</code> from the table
-                </CTableDataCell>
+                </TableDataCell>
               ))}
-              <CTableDataCell align="top">This cell is aligned to the top.</CTableDataCell>
-              <CTableDataCell>{vaPlaceholder}</CTableDataCell>
-            </CTableRow>
-          </CTableBody>
-        </CTable>
+              <TableDataCell align="top">This cell is aligned to the top.</TableDataCell>
+              <TableDataCell>{vaPlaceholder}</TableDataCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </TestDocCard>
 
       <h2 id="nesting">Nesting</h2>
-      <TestDocCard code={ex[19][0]} jsxCode={ex[19][0]} pugCode={ex[19][1]}>
-        <CTable striped>
-          <CTableHead>
-            <CTableRow>
+      <TestDocCard htm={ex[19][0]} pug={ex[19][1]}>
+        <Table striped>
+          <TableHead>
+            <TableRow>
               {defaultHeadCols.map((col, i) => (
-                <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
-            <CTableRow>
-              <CTableHeaderCell scope="row">1</CTableHeaderCell>
-              <CTableDataCell>Mark</CTableDataCell>
-              <CTableDataCell>Otto</CTableDataCell>
-              <CTableDataCell>@mdo</CTableDataCell>
-            </CTableRow>
-            <CTableRow>
-              <CTableHeaderCell colSpan={4}>
-                <CTable>
-                  <CTableHead>
-                    <CTableRow>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableHeaderCell scope="row">1</TableHeaderCell>
+              <TableDataCell>Mark</TableDataCell>
+              <TableDataCell>Otto</TableDataCell>
+              <TableDataCell>@mdo</TableDataCell>
+            </TableRow>
+            <TableRow>
+              <TableHeaderCell colSpan={4}>
+                <Table>
+                  <TableHead>
+                    <TableRow>
                       {[1, 2, 3].map((n) => (
-                        <CTableHeaderCell key={n} scope="col">Header</CTableHeaderCell>
+                        <TableHeaderCell key={n} scope="col">Header</TableHeaderCell>
                       ))}
-                    </CTableRow>
-                  </CTableHead>
-                  <CTableBody>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
                     {['A', 'B', 'C'].map((letter) => (
-                      <CTableRow key={letter}>
-                        <CTableHeaderCell scope="row">{letter}</CTableHeaderCell>
-                        <CTableDataCell>First</CTableDataCell>
-                        <CTableDataCell>Last</CTableDataCell>
-                      </CTableRow>
+                      <TableRow key={letter}>
+                        <TableHeaderCell scope="row">{letter}</TableHeaderCell>
+                        <TableDataCell>First</TableDataCell>
+                        <TableDataCell>Last</TableDataCell>
+                      </TableRow>
                     ))}
-                  </CTableBody>
-                </CTable>
-              </CTableHeaderCell>
-            </CTableRow>
-            <CTableRow>
-              <CTableHeaderCell scope="row">3</CTableHeaderCell>
-              <CTableDataCell colSpan={2}>{c[12]}</CTableDataCell>
-              <CTableDataCell>@twitter</CTableDataCell>
-            </CTableRow>
-          </CTableBody>
-        </CTable>
+                  </TableBody>
+                </Table>
+              </TableHeaderCell>
+            </TableRow>
+            <TableRow>
+              <TableHeaderCell scope="row">3</TableHeaderCell>
+              <TableDataCell colSpan={2}>{c[12]}</TableDataCell>
+              <TableDataCell>@twitter</TableDataCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </TestDocCard>
 
       <h2 id="anatomy">Anatomy</h2>
       <h3 id="table-head">Table head</h3>
-      <TestDocCard code={ex[20][0]} jsxCode={ex[20][0]} pugCode={ex[20][1]}>
-        <CTable>
-          <CTableHead color="light">
-            <CTableRow>
+      <TestDocCard htm={ex[20][0]} pug={ex[20][1]}>
+        <Table>
+          <TableHead color="light">
+            <TableRow>
               {defaultHeadCols.map((col, i) => (
-                <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {anatomyRows.map((r) => (
-              <CTableRow key={r.id}>
-                <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
-                <CTableDataCell>{r.c1}</CTableDataCell>
-                <CTableDataCell>{r.c2}</CTableDataCell>
-                <CTableDataCell>{r.c3}</CTableDataCell>
-              </CTableRow>
+              <TableRow key={r.id}>
+                <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
+                <TableDataCell>{r.c1}</TableDataCell>
+                <TableDataCell>{r.c2}</TableDataCell>
+                <TableDataCell>{r.c3}</TableDataCell>
+              </TableRow>
             ))}
-          </CTableBody>
-        </CTable>
+          </TableBody>
+        </Table>
       </TestDocCard>
-      <TestDocCard code={ex[21][0]} jsxCode={ex[21][0]} pugCode={ex[21][1]}>
-        <CTable>
-          <CTableHead color="dark">
-            <CTableRow>
+      <TestDocCard htm={ex[21][0]} pug={ex[21][1]}>
+        <Table>
+          <TableHead color="dark">
+            <TableRow>
               {defaultHeadCols.map((col, i) => (
-                <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {defaultRows.map((r) => (
-              <CTableRow key={r.id}>
-                <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
+              <TableRow key={r.id}>
+                <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
                 {r.span ? (
-                  <CTableDataCell colSpan={r.span}>{r.c1}</CTableDataCell>
+                  <TableDataCell colSpan={r.span}>{r.c1}</TableDataCell>
                 ) : (
                   <>
-                    <CTableDataCell>{r.c1}</CTableDataCell>
-                    <CTableDataCell>{r.c2}</CTableDataCell>
+                    <TableDataCell>{r.c1}</TableDataCell>
+                    <TableDataCell>{r.c2}</TableDataCell>
                   </>
                 )}
-                <CTableDataCell>{r.c3}</CTableDataCell>
-              </CTableRow>
+                <TableDataCell>{r.c3}</TableDataCell>
+              </TableRow>
             ))}
-          </CTableBody>
-        </CTable>
+          </TableBody>
+        </Table>
       </TestDocCard>
 
       <h3 id="table-foot">Table foot</h3>
-      <TestDocCard code={ex[22][0]} jsxCode={ex[22][0]} pugCode={ex[22][1]}>
-        <CTable>
-          <CTableHead color="light">
-            <CTableRow>
+      <TestDocCard htm={ex[22][0]} pug={ex[22][1]}>
+        <Table>
+          <TableHead color="light">
+            <TableRow>
               {defaultHeadCols.map((col, i) => (
-                <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
               ))}
-            </CTableRow>
-          </CTableHead>
-          <CTableBody>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {defaultRows.map((r) => (
-              <CTableRow key={r.id}>
-                <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
+              <TableRow key={r.id}>
+                <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
                 {r.span ? (
-                  <CTableDataCell colSpan={r.span}>{r.c1}</CTableDataCell>
+                  <TableDataCell colSpan={r.span}>{r.c1}</TableDataCell>
                 ) : (
                   <>
-                    <CTableDataCell>{r.c1}</CTableDataCell>
-                    <CTableDataCell>{r.c2}</CTableDataCell>
+                    <TableDataCell>{r.c1}</TableDataCell>
+                    <TableDataCell>{r.c2}</TableDataCell>
                   </>
                 )}
-                <CTableDataCell>{r.c3}</CTableDataCell>
-              </CTableRow>
+                <TableDataCell>{r.c3}</TableDataCell>
+              </TableRow>
             ))}
-          </CTableBody>
-          <CTableFoot>
-            <CTableRow>
-              <CTableDataCell>Footer</CTableDataCell>
-              <CTableDataCell>Footer</CTableDataCell>
-              <CTableDataCell>Footer</CTableDataCell>
-              <CTableDataCell>Footer</CTableDataCell>
-            </CTableRow>
-          </CTableFoot>
-        </CTable>
+          </TableBody>
+          <TableFoot>
+            <TableRow>
+              <TableDataCell>Footer</TableDataCell>
+              <TableDataCell>Footer</TableDataCell>
+              <TableDataCell>Footer</TableDataCell>
+              <TableDataCell>Footer</TableDataCell>
+            </TableRow>
+          </TableFoot>
+        </Table>
       </TestDocCard>
 
       <h3 id="captions">Captions</h3>
       {captionCards.map((card) => (
         <TestDocCard
           key={card.ex}
-          code={ex[card.ex][0]}
-          jsxCode={ex[card.ex][0]}
-          pugCode={ex[card.ex][1]}
+          htm={ex[card.ex][0]}
+          pug={ex[card.ex][1]}
         >
-          <CTable {...card.props}>
-            <CTableCaption>{c[11]}</CTableCaption>
-            <CTableHead>
-              <CTableRow>
+          <Table {...card.props}>
+            <TableCaption>{c[11]}</TableCaption>
+            <TableHead>
+              <TableRow>
                 {defaultHeadCols.map((col, i) => (
-                  <CTableHeaderCell key={i} scope="col">{col}</CTableHeaderCell>
+                  <TableHeaderCell key={i} scope="col">{col}</TableHeaderCell>
                 ))}
-              </CTableRow>
-            </CTableHead>
-            <CTableBody>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {anatomyRows.map((r) => (
-                <CTableRow key={r.id}>
-                  <CTableHeaderCell scope="row">{r.id}</CTableHeaderCell>
-                  <CTableDataCell>{r.c1}</CTableDataCell>
-                  <CTableDataCell>{r.c2}</CTableDataCell>
-                  <CTableDataCell>{r.c3}</CTableDataCell>
-                </CTableRow>
+                <TableRow key={r.id}>
+                  <TableHeaderCell scope="row">{r.id}</TableHeaderCell>
+                  <TableDataCell>{r.c1}</TableDataCell>
+                  <TableDataCell>{r.c2}</TableDataCell>
+                  <TableDataCell>{r.c3}</TableDataCell>
+                </TableRow>
               ))}
-            </CTableBody>
-          </CTable>
+            </TableBody>
+          </Table>
         </TestDocCard>
       ))}
 
@@ -871,30 +865,29 @@ export function TablePage() {
       {responsiveBreakpoints.map((r, idx) => (
         <TestDocCard
           key={idx}
-          code={ex[25 + idx][0]}
-          jsxCode={ex[25 + idx][0]}
-          pugCode={ex[25 + idx][1]}
+          htm={ex[25 + idx][0]}
+          pug={ex[25 + idx][1]}
         >
-          <CTable responsive={r}>
-            <CTableHead>
-              <CTableRow>
-                <CTableHeaderCell scope="col">#</CTableHeaderCell>
+          <Table responsive={r}>
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell scope="col">#</TableHeaderCell>
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                  <CTableHeaderCell key={n} scope="col">{c[9]}</CTableHeaderCell>
+                  <TableHeaderCell key={n} scope="col">{c[9]}</TableHeaderCell>
                 ))}
-              </CTableRow>
-            </CTableHead>
-            <CTableBody>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {[1, 2, 3].map((row) => (
-                <CTableRow key={row}>
-                  <CTableHeaderCell scope="row">{row}</CTableHeaderCell>
+                <TableRow key={row}>
+                  <TableHeaderCell scope="row">{row}</TableHeaderCell>
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
-                    <CTableDataCell key={cell}>{c[10]}</CTableDataCell>
+                    <TableDataCell key={cell}>{c[10]}</TableDataCell>
                   ))}
-                </CTableRow>
+                </TableRow>
               ))}
-            </CTableBody>
-          </CTable>
+            </TableBody>
+          </Table>
         </TestDocCard>
       ))}
 
