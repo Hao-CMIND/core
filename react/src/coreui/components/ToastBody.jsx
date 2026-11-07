@@ -28,3 +28,6 @@ CToastBody.propTypes = {
 }
 
 CToastBody.displayName = 'CToastBody'
+
+export { CToastBody as ToastBody }
+export default CToastBody

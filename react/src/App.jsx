@@ -4,7 +4,7 @@
  * 即時過濾搜尋 (Search)、動態目錄與滾動監聽 (TOC & ScrollSpy)、
  * 以及頂部功能列與主內容區 (Main Content with Outlet)
  */
-import React, { useState, useMemo, useRef, useEffect } from 'react'
+import React, { useState, useMemo, useRef } from 'react'
 import { useLocation, useNavigate, Link, Outlet } from 'react-router'
 import { docRoutes } from './router/index.jsx'
 import { tocData } from './data/tocData.js'
@@ -34,12 +34,14 @@ export function App() {
   const filteredRoutes = useMemo(() => {
     if (!searchQuery.trim()) return allRoutes
     const q = searchQuery.trim().toLowerCase()
-    return allRoutes.filter(
-      (r) =>
-        r.meta?.title?.toLowerCase().includes(q) ||
-        (r.meta?.kw || '').toLowerCase().includes(q)
-    )
-  }, [searchQuery, allRoutes])
+    return allRoutes.filter((r) => {
+      const info = tocData[r.path]
+      return (
+        (info?.title || '').toLowerCase().includes(q) ||
+        (info?.kw || '').toLowerCase().includes(q)
+      )
+    })
+  }, [searchQuery])
 
   // 取得動態註冊的 API TOC 與當前頁面靜態目錄
   const apiToc = useApiToc()
@@ -78,25 +80,10 @@ export function App() {
     const heading = currentToc?.heading || tocData[currentPath]?.heading
     if (heading) return heading
 
-    // 參考 Vue：若無直接命中 heading 則從 route meta.title 組成 "React component - {Title}"
-    const matchedRoute = allRoutes.find(
-      (r) =>
-        r.path === currentPath ||
-        r.path === `/react${currentPath}` ||
-        r.path === currentPath.replace(/^\/react/, '')
-    )
-    if (matchedRoute?.meta?.title) {
-      return `React component - ${matchedRoute.meta.title}`
-    }
+    // 參考 Vue：若無直接命中 heading 則從 tocData.title 組成 "React component - {Title}"
     return 'CoreUI React components'
-  }, [currentPath, currentToc, allRoutes])
-
-  // 路由切換時重設內容滾動區域至頂部
-  useEffect(() => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTop = 0
-    }
-  }, [currentPath])
+  }, [currentPath, currentToc])
+    // 參考 Vue：若無直接命中 heading 則從 tocData.title 組成 "React component - {Title}"
 
   // 檢查當前路由項目是否應展示目錄展開按鈕
   const showToc = (item) => {
@@ -191,7 +178,7 @@ export function App() {
                 <li
                   key={item.path}
                   className="nav-item"
-                  data-kw={item.meta?.kw}
+                  data-kw={tocData[item.path]?.kw}
                 >
                   <CButtonGroup className="w-100">
                     <Link
@@ -200,7 +187,7 @@ export function App() {
                         isItemActive ? 'active' : ''
                       }`}
                     >
-                      {item.meta?.title}
+                      {tocData[item.path]?.title || item.name.replace(/Page$/, '')}
                     </Link>
                     {hasToc && (
                       <button

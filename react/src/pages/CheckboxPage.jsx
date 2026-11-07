@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const c = [
-  'CFormCheck',
+  'FormCheck',
   'Default checkbox',
   'Checked checkbox',
   'Indeterminate checkbox',
@@ -241,15 +241,15 @@ export function CheckboxPage() {
   return (
     <>
       <h2 id="checks">Checks</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {ex1Items.map(([id, label, chk]) => (
-          <CFormCheck key={id} id={id} label={label} defaultChecked={chk} />
+          <FormCheck key={id} id={id} label={label} defaultChecked={chk} />
         ))}
       </TestDocCard>
 
       <h3 id="vmodel">vModel</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CFormCheck
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <FormCheck
           id="flexCheckDefaultVModel"
           checked={checked}
           onChange={(e) => setChecked(e.target.checked)}
@@ -260,9 +260,9 @@ export function CheckboxPage() {
         </div>
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {names.map((name) => (
-          <CFormCheck
+          <FormCheck
             key={name}
             id={name.toLowerCase()}
             checked={checkedNames.includes(name)}
@@ -278,28 +278,28 @@ export function CheckboxPage() {
       </TestDocCard>
 
       <h2 id="indeterminate">Indeterminate</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CFormCheck id="flexCheckIndeterminate" label={c[3]} indeterminate />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <FormCheck id="flexCheckIndeterminate" label={c[3]} indeterminate />
       </TestDocCard>
 
       <h3 id="disabled">Disabled</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {ex5Items.map(([label, chk]) => (
-          <CFormCheck key={label} label={label} defaultChecked={chk} disabled />
+          <FormCheck key={label} label={label} defaultChecked={chk} disabled />
         ))}
       </TestDocCard>
 
       <h2 id="default-stacked">Default (stacked)</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {ex6Items.map(([id, label, dis]) => (
-          <CFormCheck key={id} id={id} label={label} disabled={dis} />
+          <FormCheck key={id} id={id} label={label} disabled={dis} />
         ))}
       </TestDocCard>
 
       <h2 id="inline">Inline</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {ex7Items.map(([n, label, dis]) => (
-          <CFormCheck
+          <FormCheck
             key={n}
             id={`inlineCheckbox${n}`}
             inline
@@ -311,9 +311,9 @@ export function CheckboxPage() {
       </TestDocCard>
 
       <h2 id="reverse">Reverse</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {ex8Items.map(([n, label, dis]) => (
-          <CFormCheck
+          <FormCheck
             key={n}
             id={`reverseCheckbox${n}`}
             reverse
@@ -325,19 +325,18 @@ export function CheckboxPage() {
       </TestDocCard>
 
       <h2 id="without-labels">Without labels</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CFormCheck id="checkboxNoLabel" value="" aria-label="..." />
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <FormCheck id="checkboxNoLabel" value="" aria-label="..." />
       </TestDocCard>
 
       <h2 id="toggle-buttons">Toggle buttons</h2>
       {toggleCards.map(([id, label, chk, dis], idx) => (
         <TestDocCard
           key={id}
-          code={ex[9 + idx][0]}
-          jsxCode={ex[9 + idx][0]}
-          pugCode={ex[9 + idx][1]}
+          htm={ex[9 + idx][0]}
+          pug={ex[9 + idx][1]}
         >
-          <CFormCheck
+          <FormCheck
             id={id}
             button={{ color: 'primary' }}
             autoComplete="off"
@@ -349,9 +348,9 @@ export function CheckboxPage() {
       ))}
 
       <h3 id="outlined-styles">Outlined styles</h3>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         {outlinedItems.map(([id, color, label, chk]) => (
-          <CFormCheck
+          <FormCheck
             key={id}
             id={id}
             button={{ color, variant: 'outline' }}

@@ -82,3 +82,6 @@ CElementCover.propTypes = {
 }
 
 CElementCover.displayName = 'CElementCover'
+
+export { CElementCover as ElementCover }
+export default CElementCover

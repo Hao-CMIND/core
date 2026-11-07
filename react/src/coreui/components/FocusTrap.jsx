@@ -235,3 +235,6 @@ CFocusTrap.propTypes = {
 }
 
 CFocusTrap.displayName = 'CFocusTrap'
+
+export { CFocusTrap as FocusTrap }
+export default CFocusTrap

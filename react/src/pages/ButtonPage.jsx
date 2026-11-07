@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const colors = [
   'primary',
@@ -46,7 +46,7 @@ const toggleStates = [
 ]
 
 const c = [
-  'CButton',
+  'Button',
   'Link',
   'Button',
   (str) => str.charAt(0).toUpperCase() + str.slice(1),
@@ -241,24 +241,24 @@ export function ButtonPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {colors.map((color) => (
-          <CButton key={color} color={color}>
+          <Button key={color} color={color}>
             {c[3](color)}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h2 id="button-components">Button components</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton as="a" color="primary" href="#" role="button">
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button as="a" color="primary" href="#" role="button">
           {c[1]}
-        </CButton>
-        <CButton type="submit" color="primary">
+        </Button>
+        <Button type="submit" color="primary">
           {c[2]}
-        </CButton>
+        </Button>
         {inputTypes.map((t) => (
-          <CButton
+          <Button
             key={t}
             as="input"
             type={t}
@@ -270,93 +270,93 @@ export function ButtonPage() {
 
       <h2 id="outline-buttons">Outline buttons</h2>
       <h3 id="base-outline-style">Base outline style</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {baseStates.map((st, i) => (
-          <CButton
+          <Button
             key={i}
             variant="outline"
             active={st.active}
             disabled={st.disabled}
           >
             {st.label || c[4]('outline')}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h3 id="themed-outline-variants">Themed outline variants</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {themeColors.map((color) => (
-          <CButton key={color} color={color} variant="outline">
+          <Button key={color} color={color} variant="outline">
             {c[3](color)}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h2 id="ghost-buttons">Ghost buttons</h2>
       <h3 id="base-ghost-style">Base ghost style</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {baseStates.map((st, i) => (
-          <CButton
+          <Button
             key={i}
             variant="ghost"
             active={st.active}
             disabled={st.disabled}
           >
             {st.label || c[4]('ghost')}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {themeColors.map((color) => (
-          <CButton key={color} color={color} variant="ghost">
+          <Button key={color} color={color} variant="ghost">
             {c[3](color)}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h2 id="sizes">Sizes</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {colors.slice(0, 2).map((color) => (
-          <CButton key={color} color={color} size="lg">
+          <Button key={color} color={color} size="lg">
             {c[5]}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h2 id="shapes">Shapes</h2>
       <h3 id="pill-buttons">Pill buttons</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {colors.map((color) => (
-          <CButton key={color} color={color} shape="rounded-pill">
+          <Button key={color} color={color} shape="rounded-pill">
             {c[3](color)}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h3 id="square-buttons">Square buttons</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {colors.map((color) => (
-          <CButton key={color} color={color} shape="rounded-0">
+          <Button key={color} color={color} shape="rounded-0">
             {c[3](color)}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
       <h2 id="disabled-state">Disabled state</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         {colors.slice(0, 2).map((color, i) => (
-          <CButton key={color} color={color} size="lg" disabled>
+          <Button key={color} color={color} size="lg" disabled>
             {i ? c[2] : `${c[3](color)} ${c[2].toLowerCase()}`}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         {colors.slice(0, 2).map((color, i) => (
-          <CButton key={color} as="a" href="#" color={color} size="lg" disabled>
+          <Button key={color} as="a" href="#" color={color} size="lg" disabled>
             {i ? c[1] : `${c[3](color)} ${c[1].toLowerCase()}`}
-          </CButton>
+          </Button>
         ))}
       </TestDocCard>
 
@@ -364,25 +364,24 @@ export function ButtonPage() {
       {blockDefs.map((blk, idx) => (
         <TestDocCard
           key={idx}
-          code={ex[idx + 11][0]}
-          jsxCode={ex[idx + 11][0]}
-          pugCode={ex[idx + 11][1]}
+          htm={ex[idx + 11][0]}
+          pug={ex[idx + 11][1]}
         >
           <div className={blk.cls}>
-            <CButton color="primary" className={blk.firstCls}>
+            <Button color="primary" className={blk.firstCls}>
               {c[2]}
-            </CButton>
-            <CButton color="primary">{c[2]}</CButton>
+            </Button>
+            <Button color="primary">{c[2]}</Button>
           </div>
         </TestDocCard>
       ))}
 
       <h2 id="toggle-states">Toggle states</h2>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
         {toggleRows.map((row, rIdx) => (
           <div key={rIdx} className={row.cls}>
             {toggleStates.map((t, i) => (
-              <CButton
+              <Button
                 key={i}
                 color={row.color}
                 toggle
@@ -390,17 +389,17 @@ export function ButtonPage() {
                 disabled={t.disabled}
               >
                 {c[6](t.prefix, 'button')}
-              </CButton>
+              </Button>
             ))}
           </div>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
         {toggleRows.map((row, rIdx) => (
           <div key={rIdx} className={row.cls}>
             {toggleStates.map((t, i) => (
-              <CButton
+              <Button
                 key={i}
                 color={row.color}
                 as="a"
@@ -411,7 +410,7 @@ export function ButtonPage() {
                 disabled={t.disabled}
               >
                 {c[6](t.prefix, 'link')}
-              </CButton>
+              </Button>
             ))}
           </div>
         ))}

@@ -26,3 +26,6 @@ CCardHeader.propTypes = {
 }
 
 CCardHeader.displayName = 'CCardHeader'
+
+export { CCardHeader as CardHeader }
+export default CCardHeader

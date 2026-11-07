@@ -62,3 +62,6 @@ CBadge.propTypes = {
 }
 
 CBadge.displayName = 'CBadge'
+
+export { CBadge as Badge }
+export default CBadge

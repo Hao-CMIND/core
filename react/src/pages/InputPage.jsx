@@ -5,22 +5,22 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const c = [
-  'CFormInput',
-  'CForm',
-  'CRow',
-  'CCol',
-  'CFormLabel',
-  'CButton',
-  'CFormText',
-  'CFormFeedback',
+  'FormInput',
+  'Form',
+  'Row',
+  'Col',
+  'FormLabel',
+  'Button',
+  'FormText',
+  'FormFeedback',
   'exampleFormControlInput1',
   'Email address',
   'name@example.com',
@@ -208,9 +208,9 @@ export function InputPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CForm>
-          <CFormInput
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Form>
+          <FormInput
             type="email"
             id={c[8]}
             label={c[9]}
@@ -218,13 +218,13 @@ export function InputPage() {
             text={c[11]}
             aria-describedby={c[12]}
           />
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {sizingItems.map((item, idx) => (
-          <CFormInput
+          <FormInput
             key={item.label}
             type="text"
             size={item.size}
@@ -236,9 +236,9 @@ export function InputPage() {
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {disabledItems.map((item, idx) => (
-          <CFormInput
+          <FormInput
             key={item.placeholder}
             type="text"
             placeholder={item.placeholder}
@@ -251,38 +251,38 @@ export function InputPage() {
       </TestDocCard>
 
       <h2 id="readonly">Readonly</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CFormInput type="text" placeholder={c[14]} aria-label={c[15]} readOnly />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <FormInput type="text" placeholder={c[14]} aria-label={c[15]} readOnly />
       </TestDocCard>
 
       <h2 id="readonly-plain-text">Readonly plain text</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {plainTextItems.map((item) => (
-          <CRow key={item.id1} className="mb-3">
-            <CFormLabel htmlFor={item.id1} className="col-sm-2 col-form-label">
+          <Row key={item.id1} className="mb-3">
+            <FormLabel htmlFor={item.id1} className="col-sm-2 col-form-label">
               {item.label}
-            </CFormLabel>
-            <CCol sm={10}>
-              <CFormInput
+            </FormLabel>
+            <Col sm={10}>
+              <FormInput
                 type={item.type}
                 id={item.id1}
                 defaultValue={item.value}
                 readOnly={item.plain}
                 plainText={item.plain}
               />
-            </CCol>
-          </CRow>
+            </Col>
+          </Row>
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CForm className="row g-3">
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Form className="row g-3">
           {plainTextItems.map((item) => (
-            <CCol key={item.id2} xs="auto">
-              <CFormLabel htmlFor={item.id2} className="visually-hidden">
+            <Col key={item.id2} xs="auto">
+              <FormLabel htmlFor={item.id2} className="visually-hidden">
                 {item.label}
-              </CFormLabel>
-              <CFormInput
+              </FormLabel>
+              <FormInput
                 type={item.type}
                 id={item.id2}
                 defaultValue={item.value}
@@ -290,21 +290,21 @@ export function InputPage() {
                 readOnly={item.plain}
                 plainText={item.plain}
               />
-            </CCol>
+            </Col>
           ))}
-          <CCol xs="auto">
-            <CButton type="submit" color="primary" className="mb-3">
+          <Col xs="auto">
+            <Button type="submit" color="primary" className="mb-3">
               {c[19]}
-            </CButton>
-          </CCol>
-        </CForm>
+            </Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <h2 id="file-input">File input</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         {fileItems.map((item, idx) => (
           <div key={item.id} className={idx < fileItems.length - 1 ? 'mb-3' : undefined}>
-            <CFormInput
+            <FormInput
               type="file"
               id={item.id}
               label={c[26](item.label)}
@@ -317,8 +317,8 @@ export function InputPage() {
       </TestDocCard>
 
       <h2 id="color">Color</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CFormInput
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <FormInput
           type="color"
           id={c[20]}
           defaultValue={c[23]}

@@ -5,7 +5,7 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CLoadingButton } from '@/coreui/components/LoadingButton.jsx'
+import { LoadingButton } from '@/coreui/components/LoadingButton.jsx'
 
 const variants = [undefined, 'outline', 'ghost']
 
@@ -16,7 +16,7 @@ const spinnerItems = [
 ]
 
 const c = [
-  'CLoadingButton',
+  'LoadingButton',
   'primary',
   'Submit',
   'grow',
@@ -148,33 +148,33 @@ export function LoadingButtonPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {variants.map((v, i) => (
-          <CLoadingButton key={i} color={c[1]} timeout={2000} variant={v}>
+          <LoadingButton key={i} color={c[1]} timeout={2000} variant={v}>
             {c[2]}
-          </CLoadingButton>
+          </LoadingButton>
         ))}
       </TestDocCard>
 
       <h2 id="spinners">Spinners</h2>
       <h3 id="border-default">Border (Default)</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {spinnerItems.map((item) => (
-          <CLoadingButton
+          <LoadingButton
             key={item.color}
             color={item.color}
             variant={item.variant}
             timeout={2000}
           >
             {c[2]}
-          </CLoadingButton>
+          </LoadingButton>
         ))}
       </TestDocCard>
 
       <h3 id="grow">Grow</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {spinnerItems.map((item) => (
-          <CLoadingButton
+          <LoadingButton
             key={item.color}
             color={item.color}
             spinnerType={c[3]}
@@ -182,7 +182,7 @@ export function LoadingButtonPage() {
             timeout={2000}
           >
             {c[2]}
-          </CLoadingButton>
+          </LoadingButton>
         ))}
       </TestDocCard>
 

@@ -48,3 +48,6 @@ CListGroup.propTypes = {
 }
 
 CListGroup.displayName = 'CListGroup'
+
+export { CListGroup as ListGroup }
+export default CListGroup

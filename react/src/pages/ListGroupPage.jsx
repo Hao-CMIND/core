@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CListGroup } from '@/coreui/components/ListGroup.jsx'
-import { CListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
+import { ListGroup } from '@/coreui/components/ListGroup.jsx'
+import { ListGroupItem } from '@/coreui/components/ListGroupItem.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const items = [
   'Cras justo odio',
@@ -36,10 +36,10 @@ const checkItems = [
 ]
 
 const c = [
-  'CListGroup',
-  'CListGroupItem',
-  'CBadge',
-  'CFormCheck',
+  'ListGroup',
+  'ListGroupItem',
+  'Badge',
+  'FormCheck',
   'd-flex justify-content-between align-items-center',
   'd-flex w-100 justify-content-between',
   'List group item heading',
@@ -241,41 +241,41 @@ export default function ListGroupPage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <ListGroup>
           {items.map((t) => (
-            <CListGroupItem key={t}>{t}</CListGroupItem>
+            <ListGroupItem key={t}>{t}</ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="active-items">Active items</h2>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <ListGroup>
           {items.map((t, i) => (
-            <CListGroupItem key={t} active={i === 0}>
+            <ListGroupItem key={t} active={i === 0}>
               {t}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="disabled-items">Disabled items</h2>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <ListGroup>
           {items.map((t, i) => (
-            <CListGroupItem key={t} disabled={i === 0}>
+            <ListGroupItem key={t} disabled={i === 0}>
               {t}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="links-and-buttons">Links and buttons</h2>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <ListGroup>
           {items.map((t, i) => (
-            <CListGroupItem
+            <ListGroupItem
               key={t}
               as="a"
               href="#"
@@ -283,48 +283,48 @@ export default function ListGroupPage() {
               disabled={i === 4}
             >
               {t}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
-      <TestDocCard code={ex[4][0]} pugCode={ex[4][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <ListGroup>
           {items.map((t, i) => (
-            <CListGroupItem
+            <ListGroupItem
               key={t}
               as="button"
               active={i === 0}
               disabled={i === 4}
             >
               {t}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="flush">Flush</h2>
-      <TestDocCard code={ex[5][0]} pugCode={ex[5][1]}>
-        <CListGroup flush>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <ListGroup flush>
           {items.map((t) => (
-            <CListGroupItem key={t}>{t}</CListGroupItem>
+            <ListGroupItem key={t}>{t}</ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="numbered">Numbered</h2>
-      <TestDocCard code={ex[6][0]} pugCode={ex[6][1]}>
-        <CListGroup as="ol" className="list-group-numbered">
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <ListGroup as="ol" className="list-group-numbered">
           {items.slice(0, 3).map((t) => (
-            <CListGroupItem as="li" key={t}>
+            <ListGroupItem as="li" key={t}>
               {t}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
-      <TestDocCard code={ex[7][0]} pugCode={ex[7][1]}>
-        <CListGroup as="ol" className="list-group-numbered">
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <ListGroup as="ol" className="list-group-numbered">
           {badgeItems.map((b) => (
-            <CListGroupItem
+            <ListGroupItem
               as="li"
               key={b.text}
               className="d-flex justify-content-between align-items-start"
@@ -333,68 +333,68 @@ export default function ListGroupPage() {
                 <div className="fw-bold">Subheading</div>
                 {b.text}
               </div>
-              <CBadge color="primary" shape="rounded-pill">
+              <Badge color="primary" shape="rounded-pill">
                 {b.count}
-              </CBadge>
-            </CListGroupItem>
+              </Badge>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="horizontal">Horizontal</h2>
-      <TestDocCard code={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {layouts.map((item) => (
-          <CListGroup key={item} className="mb-2" layout={`horizontal${item}`}>
+          <ListGroup key={item} className="mb-2" layout={`horizontal${item}`}>
             {items.slice(0, 3).map((t) => (
-              <CListGroupItem key={t}>{t}</CListGroupItem>
+              <ListGroupItem key={t}>{t}</ListGroupItem>
             ))}
-          </CListGroup>
+          </ListGroup>
         ))}
       </TestDocCard>
 
       <h2 id="contextual-classes">Contextual classes</h2>
-      <TestDocCard code={ex[9][0]} pugCode={ex[9][1]}>
-        <CListGroup>
-          <CListGroupItem>{items[1]}</CListGroupItem>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <ListGroup>
+          <ListGroupItem>{items[1]}</ListGroupItem>
           {colors.map((item) => (
-            <CListGroupItem key={item} color={item}>
+            <ListGroupItem key={item} color={item}>
               {c[11](item)}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
-      <TestDocCard code={ex[10][0]} pugCode={ex[10][1]}>
-        <CListGroup>
-          <CListGroupItem as="a" href="#">
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <ListGroup>
+          <ListGroupItem as="a" href="#">
             {items[1]}
-          </CListGroupItem>
+          </ListGroupItem>
           {colors.map((item) => (
-            <CListGroupItem key={item} as="a" href="#" color={item}>
+            <ListGroupItem key={item} as="a" href="#" color={item}>
               {c[11](item)}
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="with-badges">With badges</h2>
-      <TestDocCard code={ex[11][0]} pugCode={ex[11][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <ListGroup>
           {badgeItems.map((b) => (
-            <CListGroupItem key={b.text} className={c[4]}>
+            <ListGroupItem key={b.text} className={c[4]}>
               {b.text}
-              <CBadge color="primary" shape="rounded-pill">
+              <Badge color="primary" shape="rounded-pill">
                 {b.count}
-              </CBadge>
-            </CListGroupItem>
+              </Badge>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="custom-content">Custom content</h2>
-      <TestDocCard code={ex[12][0]} pugCode={ex[12][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <ListGroup>
           {[true, false, false].map((act, i) => (
-            <CListGroupItem key={i} as="a" href="#" active={act}>
+            <ListGroupItem key={i} as="a" href="#" active={act}>
               <div className={c[5]}>
                 <h5 className="mb-1">{c[6]}</h5>
                 <small className={act ? undefined : c[10]}>{c[7]}</small>
@@ -403,29 +403,29 @@ export default function ListGroupPage() {
                 {c[8][0]} {c[8][1]}
               </p>
               <small className={act ? undefined : c[10]}>{c[9]}</small>
-            </CListGroupItem>
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <h2 id="checkboxes-and-radios">Checkboxes and radios</h2>
-      <TestDocCard code={ex[13][0]} pugCode={ex[13][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <ListGroup>
           {checkItems.map((chk) => (
-            <CListGroupItem key={chk.label}>
-              <CFormCheck label={chk.label} defaultChecked={chk.checked} />
-            </CListGroupItem>
+            <ListGroupItem key={chk.label}>
+              <FormCheck label={chk.label} defaultChecked={chk.checked} />
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
-      <TestDocCard code={ex[14][0]} pugCode={ex[14][1]}>
-        <CListGroup>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <ListGroup>
           {checkItems.map((chk) => (
-            <CListGroupItem key={chk.label}>
-              <CFormCheck hitArea="full" label={chk.label} defaultChecked={chk.checked} />
-            </CListGroupItem>
+            <ListGroupItem key={chk.label}>
+              <FormCheck hitArea="full" label={chk.label} defaultChecked={chk.checked} />
+            </ListGroupItem>
           ))}
-        </CListGroup>
+        </ListGroup>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

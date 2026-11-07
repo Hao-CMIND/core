@@ -20,3 +20,6 @@ CCardLink.propTypes = {
 }
 
 CCardLink.displayName = 'CCardLink'
+
+export { CCardLink as CardLink }
+export default CCardLink

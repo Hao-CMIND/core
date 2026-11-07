@@ -30,3 +30,6 @@ CForm.propTypes = {
 }
 
 CForm.displayName = 'CForm'
+
+export { CForm as Form }
+export default CForm

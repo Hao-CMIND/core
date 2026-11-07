@@ -26,3 +26,6 @@ CCardTitle.propTypes = {
 }
 
 CCardTitle.displayName = 'CCardTitle'
+
+export { CCardTitle as CardTitle }
+export default CCardTitle

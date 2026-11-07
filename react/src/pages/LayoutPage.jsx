@@ -5,30 +5,30 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
 
 const c = [
   'template',
-  'CContainer',
-  'CRow',
-  'CCol',
-  'CForm',
-  'CFormLabel',
-  'CFormInput',
-  'CFormSelect',
-  'CFormCheck',
-  'CButton',
-  'CInputGroup',
-  'CInputGroupText',
+  'Container',
+  'Row',
+  'Col',
+  'Form',
+  'FormLabel',
+  'FormInput',
+  'FormSelect',
+  'FormCheck',
+  'Button',
+  'InputGroup',
+  'InputGroupText',
   'Email',
   'Password',
   'Address',
@@ -350,70 +350,70 @@ export function LayoutPage() {
   return (
     <>
       <h2 id="form-grid">Form grid</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CRow>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Row>
           {nameFields.map((n) => (
-            <CCol key={n} xs>
-              <CFormInput placeholder={n} aria-label={n} />
-            </CCol>
+            <Col key={n} xs>
+              <FormInput placeholder={n} aria-label={n} />
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
 
       <h2 id="gutters">Gutters</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CRow className="g-3">
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Row className="g-3">
           {nameFields.map((n) => (
-            <CCol key={n} xs>
-              <CFormInput placeholder={n} aria-label={n} />
-            </CCol>
+            <Col key={n} xs>
+              <FormInput placeholder={n} aria-label={n} />
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CForm className="row g-3">
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Form className="row g-3">
           {gridInputs.map((g) => (
-            <CCol key={g.id} md={g.md} xs={g.xs}>
-              <CFormLabel htmlFor={g.id}>{g.label}</CFormLabel>
-              <CFormInput id={g.id} type={g.type} placeholder={g.placeholder} />
-            </CCol>
+            <Col key={g.id} md={g.md} xs={g.xs}>
+              <FormLabel htmlFor={g.id}>{g.label}</FormLabel>
+              <FormInput id={g.id} type={g.type} placeholder={g.placeholder} />
+            </Col>
           ))}
-          <CCol md={4}>
-            <CFormLabel htmlFor="inputState">{c[17]}</CFormLabel>
-            <CFormSelect id="inputState">
+          <Col md={4}>
+            <FormLabel htmlFor="inputState">{c[17]}</FormLabel>
+            <FormSelect id="inputState">
               <option>{c[19]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={2}>
-            <CFormLabel htmlFor="inputZip">{c[18]}</CFormLabel>
-            <CFormInput id="inputZip" />
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck id="gridCheck" type="checkbox" label="Check me out" />
-          </CCol>
-          <CCol xs={12}>
-            <CButton color="primary" type="submit">{c[20]}</CButton>
-          </CCol>
-        </CForm>
+            </FormSelect>
+          </Col>
+          <Col md={2}>
+            <FormLabel htmlFor="inputZip">{c[18]}</FormLabel>
+            <FormInput id="inputZip" />
+          </Col>
+          <Col xs={12}>
+            <FormCheck id="gridCheck" type="checkbox" label="Check me out" />
+          </Col>
+          <Col xs={12}>
+            <Button color="primary" type="submit">{c[20]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <h2 id="horizontal-form">Horizontal form</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CForm>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Form>
           {horizInputs.map((h) => (
-            <CRow key={h.id} className="mb-3">
-              <CFormLabel htmlFor={h.id} className={c[28]}>{h.label}</CFormLabel>
-              <CCol sm={10}>
-                <CFormInput id={h.id} type={h.type} />
-              </CCol>
-            </CRow>
+            <Row key={h.id} className="mb-3">
+              <FormLabel htmlFor={h.id} className={c[28]}>{h.label}</FormLabel>
+              <Col sm={10}>
+                <FormInput id={h.id} type={h.type} />
+              </Col>
+            </Row>
           ))}
           <fieldset className="row mb-3">
             <legend className="col-form-label col-sm-2 pt-0">Radios</legend>
-            <CCol sm={10}>
+            <Col sm={10}>
               {radios.map((r) => (
-                <CFormCheck
+                <FormCheck
                   key={r.id}
                   id={r.id}
                   type="radio"
@@ -424,109 +424,109 @@ export function LayoutPage() {
                   disabled={r.disabled}
                 />
               ))}
-            </CCol>
+            </Col>
           </fieldset>
-          <CRow className="mb-3">
+          <Row className="mb-3">
             <div className="col-sm-10 offset-sm-2">
-              <CFormCheck id="gridCheck1" type="checkbox" label="Example checkbox" />
+              <FormCheck id="gridCheck1" type="checkbox" label="Example checkbox" />
             </div>
-          </CRow>
-          <CButton color="primary" type="submit">{c[20]}</CButton>
-        </CForm>
+          </Row>
+          <Button color="primary" type="submit">{c[20]}</Button>
+        </Form>
       </TestDocCard>
 
       <h3 id="horizontal-form-label-sizing">Horizontal form label sizing</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {labelSizes.map((l) => (
-          <CRow key={l.id} className={l.mb ? 'mb-3' : undefined}>
-            <CFormLabel htmlFor={l.id} className={`${c[28]}${l.sz ? ` col-form-label${l.sz}` : ''}`}>
+          <Row key={l.id} className={l.mb ? 'mb-3' : undefined}>
+            <FormLabel htmlFor={l.id} className={`${c[28]}${l.sz ? ` col-form-label${l.sz}` : ''}`}>
               {c[12]}
-            </CFormLabel>
-            <CCol sm={10}>
-              <CFormInput
+            </FormLabel>
+            <Col sm={10}>
+              <FormInput
                 id={l.id}
                 type="email"
                 className={l.sz ? `form-control form-control${l.sz}` : undefined}
                 placeholder={`col-form-label${l.sz}`}
               />
-            </CCol>
-          </CRow>
+            </Col>
+          </Row>
         ))}
       </TestDocCard>
 
       <h2 id="column-sizing">Column sizing</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CRow className="g-3">
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Row className="g-3">
           {colSizes.map((col) => (
-            <CCol key={col.label} sm={col.sm}>
-              <CFormInput placeholder={col.label} aria-label={col.label} />
-            </CCol>
+            <Col key={col.label} sm={col.sm}>
+              <FormInput placeholder={col.label} aria-label={col.label} />
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
 
       <h2 id="auto-sizing">Auto-sizing</h2>
       {autoForms.slice(0, 2).map((f, idx) => (
-        <TestDocCard key={idx} code={ex[6 + idx][0]} jsxCode={ex[6 + idx][0]} pugCode={ex[6 + idx][1]}>
-          <CForm className={f.hClass}>
+        <TestDocCard key={idx} htm={ex[6 + idx][0]} pug={ex[6 + idx][1]}>
+          <Form className={f.hClass}>
             {f.nameId ? (
-              <CCol xs={f.xs1} sm={f.sm1}>
-                <CFormLabel className={c[27]} htmlFor={f.nameId}>{c[22]}</CFormLabel>
-                <CFormInput id={f.nameId} placeholder={c[23]} />
-              </CCol>
+              <Col xs={f.xs1} sm={f.sm1}>
+                <FormLabel className={c[27]} htmlFor={f.nameId}>{c[22]}</FormLabel>
+                <FormInput id={f.nameId} placeholder={c[23]} />
+              </Col>
             ) : null}
-            <CCol xs={f.xs1} sm={f.sm1}>
-              <CFormLabel className={c[27]} htmlFor={f.userId}>{c[24]}</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText>@</CInputGroupText>
-                <CFormInput id={f.userId} placeholder={c[24]} />
-              </CInputGroup>
-            </CCol>
-            <CCol xs={f.xs1} sm={f.sm1}>
-              <CFormLabel className={c[27]} htmlFor={f.selId}>{c[25]}</CFormLabel>
-              <CFormSelect id={f.selId}>
+            <Col xs={f.xs1} sm={f.sm1}>
+              <FormLabel className={c[27]} htmlFor={f.userId}>{c[24]}</FormLabel>
+              <InputGroup>
+                <InputGroupText>@</InputGroupText>
+                <FormInput id={f.userId} placeholder={c[24]} />
+              </InputGroup>
+            </Col>
+            <Col xs={f.xs1} sm={f.sm1}>
+              <FormLabel className={c[27]} htmlFor={f.selId}>{c[25]}</FormLabel>
+              <FormSelect id={f.selId}>
                 <option>{c[19]}</option>
                 {selectOpts.map((o) => (
                   <option key={o.val} value={o.val}>{o.text}</option>
                 ))}
-              </CFormSelect>
-            </CCol>
-            <CCol xs="auto">
-              <CFormCheck id={f.chkId} type="checkbox" label={c[26]} />
-            </CCol>
-            <CCol xs="auto">
-              <CButton color="primary" type="submit">{c[21]}</CButton>
-            </CCol>
-          </CForm>
+              </FormSelect>
+            </Col>
+            <Col xs="auto">
+              <FormCheck id={f.chkId} type="checkbox" label={c[26]} />
+            </Col>
+            <Col xs="auto">
+              <Button color="primary" type="submit">{c[21]}</Button>
+            </Col>
+          </Form>
         </TestDocCard>
       ))}
 
       <h2 id="inline-forms">Inline forms</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CForm className={autoForms[2].hClass}>
-          <CCol xs={12}>
-            <CFormLabel className={c[27]} htmlFor={autoForms[2].userId}>{c[24]}</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText>@</CInputGroupText>
-              <CFormInput id={autoForms[2].userId} placeholder={c[24]} />
-            </CInputGroup>
-          </CCol>
-          <CCol xs={12}>
-            <CFormLabel className={c[27]} htmlFor={autoForms[2].selId}>{c[25]}</CFormLabel>
-            <CFormSelect id={autoForms[2].selId}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Form className={autoForms[2].hClass}>
+          <Col xs={12}>
+            <FormLabel className={c[27]} htmlFor={autoForms[2].userId}>{c[24]}</FormLabel>
+            <InputGroup>
+              <InputGroupText>@</InputGroupText>
+              <FormInput id={autoForms[2].userId} placeholder={c[24]} />
+            </InputGroup>
+          </Col>
+          <Col xs={12}>
+            <FormLabel className={c[27]} htmlFor={autoForms[2].selId}>{c[25]}</FormLabel>
+            <FormSelect id={autoForms[2].selId}>
               <option>{c[19]}</option>
               {selectOpts.map((o) => (
                 <option key={o.val} value={o.val}>{o.text}</option>
               ))}
-            </CFormSelect>
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck id={autoForms[2].chkId} type="checkbox" label={c[26]} />
-          </CCol>
-          <CCol xs={12}>
-            <CButton color="primary" type="submit">{c[21]}</CButton>
-          </CCol>
-        </CForm>
+            </FormSelect>
+          </Col>
+          <Col xs={12}>
+            <FormCheck id={autoForms[2].chkId} type="checkbox" label={c[26]} />
+          </Col>
+          <Col xs={12}>
+            <Button color="primary" type="submit">{c[21]}</Button>
+          </Col>
+        </Form>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

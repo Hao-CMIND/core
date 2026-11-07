@@ -41,3 +41,6 @@ CAccordion.propTypes = {
 }
 
 CAccordion.displayName = 'CAccordion'
+
+export { CAccordion as Accordion }
+export default CAccordion

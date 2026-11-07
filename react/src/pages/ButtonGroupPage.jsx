@@ -5,18 +5,18 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CButtonGroup } from '@/coreui/components/ButtonGroup.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CButtonToolbar } from '@/coreui/components/ButtonToolbar.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { ButtonGroup } from '@/coreui/components/ButtonGroup.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { ButtonToolbar } from '@/coreui/components/ButtonToolbar.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
 
 const dirs = ['Left', 'Middle', 'Right']
 const mixedColors = ['danger', 'warning', 'success']
@@ -43,18 +43,18 @@ const ddItems = ['Action', 'Another action', 'Something else here']
 const verticalMix = [0, 0, 1, 0, 0, 1, 1, 1]
 
 const c = [
-  'CButtonGroup',
-  'CButton',
-  'CFormCheck',
-  'CButtonToolbar',
-  'CInputGroup',
-  'CInputGroupText',
-  'CFormInput',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
+  'ButtonGroup',
+  'Button',
+  'FormCheck',
+  'ButtonToolbar',
+  'InputGroup',
+  'InputGroupText',
+  'FormInput',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
   [
     'Basic example',
     'Basic mixed styles example',
@@ -228,54 +228,54 @@ export function ButtonGroupPage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CButtonGroup role="group" aria-label={c[12][0]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <ButtonGroup role="group" aria-label={c[12][0]}>
           {dirs.map((d) => (
-            <CButton key={d} color="primary">
+            <Button key={d} color="primary">
               {d}
-            </CButton>
+            </Button>
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <h5 id="ensure-the-correct-role-and-provide-a-label">Ensure the correct `role` and provide a label</h5>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButtonGroup>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <ButtonGroup>
           {links.map((lk, i) => (
-            <CButton key={i} href="#" color="primary" active={lk.active}>
+            <Button key={i} href="#" color="primary" active={lk.active}>
               {lk.label}
-            </CButton>
+            </Button>
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <h2 id="mixed-styles">Mixed styles</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CButtonGroup role="group" aria-label={c[12][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <ButtonGroup role="group" aria-label={c[12][1]}>
           {dirs.map((d, i) => (
-            <CButton key={d} color={mixedColors[i]}>
+            <Button key={d} color={mixedColors[i]}>
               {d}
-            </CButton>
+            </Button>
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <h2 id="outlined-styles">Outlined styles</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CButtonGroup role="group" aria-label={c[12][2]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <ButtonGroup role="group" aria-label={c[12][2]}>
           {dirs.map((d) => (
-            <CButton key={d} color="primary" variant="outline">
+            <Button key={d} color="primary" variant="outline">
               {d}
-            </CButton>
+            </Button>
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <h2 id="checkbox-and-radio-button-groups">Checkbox and radio button groups</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CButtonGroup role="group" aria-label={c[12][3]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <ButtonGroup role="group" aria-label={c[12][3]}>
           {[1, 2, 3].map((n) => (
-            <CFormCheck
+            <FormCheck
               key={n}
               id={`btncheck${n}`}
               button={{ color: 'primary', variant: 'outline' }}
@@ -283,13 +283,13 @@ export function ButtonGroupPage() {
               label={`Checkbox ${n}`}
             />
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CButtonGroup role="group" aria-label={c[12][3]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <ButtonGroup role="group" aria-label={c[12][3]}>
           {[1, 2, 3].map((n) => (
-            <CFormCheck
+            <FormCheck
               key={n}
               id={`btnradio${n}`}
               type="radio"
@@ -300,135 +300,135 @@ export function ButtonGroupPage() {
               defaultChecked={n === 1}
             />
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <h2 id="button-toolbar">Button toolbar</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CButtonToolbar role="toolbar" aria-label={c[12][4]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <ButtonToolbar role="toolbar" aria-label={c[12][4]}>
           {toolbarGroups.map((g) => (
-            <CButtonGroup
+            <ButtonGroup
               key={g.label}
               className="me-2"
               role="group"
               aria-label={g.label}
             >
               {g.items.map((n) => (
-                <CButton key={n} color={g.color}>
+                <Button key={n} color={g.color}>
                   {n}
-                </CButton>
+                </Button>
               ))}
-            </CButtonGroup>
+            </ButtonGroup>
           ))}
-        </CButtonToolbar>
+        </ButtonToolbar>
       </TestDocCard>
 
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {toolbarConfigs.map((tb) => (
-          <CButtonToolbar
+          <ButtonToolbar
             key={tb.cls}
             className={tb.cls}
             role={tb.role}
             aria-label={c[12][4]}
           >
-            <CButtonGroup className="me-2" role="group" aria-label={toolbarGroups[0].label}>
+            <ButtonGroup className="me-2" role="group" aria-label={toolbarGroups[0].label}>
               {[1, 2, 3, 4].map((n) => (
-                <CButton key={n} color="secondary" variant="outline">
+                <Button key={n} color="secondary" variant="outline">
                   {n}
-                </CButton>
+                </Button>
               ))}
-            </CButtonGroup>
-            <CInputGroup>
-              <CInputGroupText>@</CInputGroupText>
-              <CFormInput
+            </ButtonGroup>
+            <InputGroup>
+              <InputGroupText>@</InputGroupText>
+              <FormInput
                 placeholder={c[13]}
                 aria-label={c[13]}
                 aria-describedby="btnGroupAddon"
               />
-            </CInputGroup>
-          </CButtonToolbar>
+            </InputGroup>
+          </ButtonToolbar>
         ))}
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {sizeGroups.map((sg, idx) => (
           <React.Fragment key={sg.label}>
             {idx > 0 && <br />}
-            <CButtonGroup size={sg.size} role="group" aria-label={sg.label}>
+            <ButtonGroup size={sg.size} role="group" aria-label={sg.label}>
               {dirs.map((d) => (
-                <CButton key={d} color="primary" variant="outline">
+                <Button key={d} color="primary" variant="outline">
                   {d}
-                </CButton>
+                </Button>
               ))}
-            </CButtonGroup>
+            </ButtonGroup>
           </React.Fragment>
         ))}
       </TestDocCard>
 
       <h2 id="nesting">Nesting</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CButtonGroup role="group" aria-label={c[12][5]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <ButtonGroup role="group" aria-label={c[12][5]}>
           {[1, 2].map((n) => (
-            <CButton key={n} color="primary">
+            <Button key={n} color="primary">
               {n}
-            </CButton>
+            </Button>
           ))}
-          <CDropdown variant="btn-group">
-            <CDropdownToggle color="primary">{c[14]}</CDropdownToggle>
-            <CDropdownMenu>
+          <Dropdown variant="btn-group">
+            <DropdownToggle color="primary">{c[14]}</DropdownToggle>
+            <DropdownMenu>
               {ddItems.map((item) => (
-                <CDropdownItem key={item} href="#">
+                <DropdownItem key={item} href="#">
                   {item}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-              <CDropdownDivider />
-              <CDropdownItem href="#">{c[15]}</CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
-        </CButtonGroup>
+              <DropdownDivider />
+              <DropdownItem href="#">{c[15]}</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </ButtonGroup>
       </TestDocCard>
 
       <h2 id="vertical-variation">Vertical variation</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CButtonGroup vertical role="group" aria-label={c[12][6]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
           {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-            <CButton key={n} color="primary">
+            <Button key={n} color="primary">
               {c[16]}
-            </CButton>
+            </Button>
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CButtonGroup vertical role="group" aria-label={c[12][6]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
           {verticalMix.map((isDd, idx) =>
             isDd ? (
-              <CDropdown key={idx} variant="btn-group">
-                <CDropdownToggle color="primary">{c[14]}</CDropdownToggle>
-                <CDropdownMenu>
+              <Dropdown key={idx} variant="btn-group">
+                <DropdownToggle color="primary">{c[14]}</DropdownToggle>
+                <DropdownMenu>
                   {ddItems.map((item) => (
-                    <CDropdownItem key={item} href="#">
+                    <DropdownItem key={item} href="#">
                       {item}
-                    </CDropdownItem>
+                    </DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{c[15]}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[15]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
             ) : (
-              <CButton key={idx} color="primary">
+              <Button key={idx} color="primary">
                 {c[16]}
-              </CButton>
+              </Button>
             )
           )}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CButtonGroup vertical role="group" aria-label={c[12][6]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
           {[1, 2, 3].map((n) => (
-            <CFormCheck
+            <FormCheck
               key={n}
               id={`vbtnradio${n}`}
               type="radio"
@@ -439,7 +439,7 @@ export function ButtonGroupPage() {
               defaultChecked={n === 1}
             />
           ))}
-        </CButtonGroup>
+        </ButtonGroup>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

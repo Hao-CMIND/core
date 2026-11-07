@@ -5,22 +5,22 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { CDropdownHeader } from '@/coreui/components/DropdownHeader.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CNavbar } from '@/coreui/components/Navbar.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CNavbarBrand } from '@/coreui/components/NavbarBrand.jsx'
-import { CNavbarNav } from '@/coreui/components/NavbarNav.jsx'
-import { CButtonGroup } from '@/coreui/components/ButtonGroup.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { DropdownHeader } from '@/coreui/components/DropdownHeader.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Navbar } from '@/coreui/components/Navbar.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { NavbarBrand } from '@/coreui/components/NavbarBrand.jsx'
+import { NavbarNav } from '@/coreui/components/NavbarNav.jsx'
+import { ButtonGroup } from '@/coreui/components/ButtonGroup.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
 
 const items = ['Action', 'Another action', 'Something else here']
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'danger']
@@ -120,22 +120,22 @@ const autoCloseItems = [
 ]
 
 const c = [
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CButton',
-  'CNavbar',
-  'CContainer',
-  'CNavbarBrand',
-  'CNavbarNav',
-  'CButtonGroup',
-  'CDropdownHeader',
-  'CForm',
-  'CFormLabel',
-  'CFormInput',
-  'CFormCheck',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Button',
+  'Navbar',
+  'Container',
+  'NavbarBrand',
+  'NavbarNav',
+  'ButtonGroup',
+  'DropdownHeader',
+  'Form',
+  'FormLabel',
+  'FormInput',
+  'FormCheck',
   'Dropdown Button',
   'Separated link',
   'Dropdown header',
@@ -539,183 +539,183 @@ export default function DropdownPage() {
     <>
       <h2 id="examples">Examples</h2>
       <h3 id="single-button">Single button</h3>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
-        <CDropdown>
-          <CDropdownToggle color="primary">{c[16]}</CDropdownToggle>
-          <CDropdownMenu>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Dropdown>
+          <DropdownToggle color="primary">{c[16]}</DropdownToggle>
+          <DropdownMenu>
             {items.map((t) => (
-              <CDropdownItem key={t} href="#">
+              <DropdownItem key={t} href="#">
                 {t}
-              </CDropdownItem>
+              </DropdownItem>
             ))}
-          </CDropdownMenu>
-        </CDropdown>
+          </DropdownMenu>
+        </Dropdown>
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
-        <CDropdown color="secondary">
-          <CDropdownToggle as="a" color="primary">
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Dropdown color="secondary">
+          <DropdownToggle as="a" color="primary">
             {c[16]}
-          </CDropdownToggle>
-          <CDropdownMenu>
+          </DropdownToggle>
+          <DropdownMenu>
             {items.map((t) => (
-              <CDropdownItem key={t} href="#">
+              <DropdownItem key={t} href="#">
                 {t}
-              </CDropdownItem>
+              </DropdownItem>
             ))}
-          </CDropdownMenu>
-        </CDropdown>
+          </DropdownMenu>
+        </Dropdown>
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {colors.map((item) => (
-          <CDropdown key={item} color={item} variant="btn-group">
-            <CDropdownToggle color={item}>{item}</CDropdownToggle>
-            <CDropdownMenu>
+          <Dropdown key={item} color={item} variant="btn-group">
+            <DropdownToggle color={item}>{item}</DropdownToggle>
+            <DropdownMenu>
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
+            </DropdownMenu>
+          </Dropdown>
         ))}
       </TestDocCard>
 
       <h3 id="split-button">Split button</h3>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {colors.map((item) => (
-          <CDropdown key={item} color={item} variant="btn-group">
-            <CButton color={item}>{item}</CButton>
-            <CDropdownToggle color={item} split>
+          <Dropdown key={item} color={item} variant="btn-group">
+            <Button color={item}>{item}</Button>
+            <DropdownToggle color={item} split>
               {item}
-            </CDropdownToggle>
-            <CDropdownMenu>
+            </DropdownToggle>
+            <DropdownMenu>
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
+            </DropdownMenu>
+          </Dropdown>
         ))}
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
       {sizes.map((sz, i) => (
-        <TestDocCard key={sz.size} code={ex[4 + i][0]} pugCode={ex[4 + i][1]}>
+        <TestDocCard key={sz.size} htm={ex[4 + i][0]} pug={ex[4 + i][1]}>
           {[false, true].map((split) => (
-            <CDropdown key={String(split)} variant="btn-group">
+            <Dropdown key={String(split)} variant="btn-group">
               {split && (
-                <CButton color="secondary" size={sz.size}>
+                <Button color="secondary" size={sz.size}>
                   {sz.label} split button
-                </CButton>
+                </Button>
               )}
-              <CDropdownToggle color="secondary" size={sz.size} split={split}>
+              <DropdownToggle color="secondary" size={sz.size} split={split}>
                 {sz.label} button
-              </CDropdownToggle>
-              <CDropdownMenu>
+              </DropdownToggle>
+              <DropdownMenu>
                 {items.map((t) => (
-                  <CDropdownItem key={t} href="#">
+                  <DropdownItem key={t} href="#">
                     {t}
-                  </CDropdownItem>
+                  </DropdownItem>
                 ))}
-                <CDropdownDivider />
-                <CDropdownItem href="#">{c[17]}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
+                <DropdownDivider />
+                <DropdownItem href="#">{c[17]}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
           ))}
         </TestDocCard>
       ))}
 
       <h2 id="dark-dropdowns">Dark dropdowns</h2>
-      <TestDocCard code={ex[6][0]} pugCode={ex[6][1]}>
-        <CDropdown color="secondary" dark>
-          <CDropdownToggle color="primary">{c[16]}</CDropdownToggle>
-          <CDropdownMenu>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Dropdown color="secondary" dark>
+          <DropdownToggle color="primary">{c[16]}</DropdownToggle>
+          <DropdownMenu>
             {items.map((t) => (
-              <CDropdownItem key={t} href="#">
+              <DropdownItem key={t} href="#">
                 {t}
-              </CDropdownItem>
+              </DropdownItem>
             ))}
-            <CDropdownDivider />
-            <CDropdownItem href="#">{c[17]}</CDropdownItem>
-          </CDropdownMenu>
-        </CDropdown>
+            <DropdownDivider />
+            <DropdownItem href="#">{c[17]}</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
       </TestDocCard>
 
-      <TestDocCard code={ex[7][0]} pugCode={ex[7][1]}>
-        <CNavbar expand="lg" colorScheme="dark" className="bg-dark">
-          <CContainer fluid>
-            <CNavbarBrand href="#">Navbar</CNavbarBrand>
-            <CNavbarNav>
-              <CDropdown dark variant="nav-item">
-                <CDropdownToggle color="dark" navLink={false}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Navbar expand="lg" colorScheme="dark" className="bg-dark">
+          <Container fluid>
+            <NavbarBrand href="#">Navbar</NavbarBrand>
+            <NavbarNav>
+              <Dropdown dark variant="nav-item">
+                <DropdownToggle color="dark" navLink={false}>
                   {c[16]}
-                </CDropdownToggle>
-                <CDropdownMenu>
+                </DropdownToggle>
+                <DropdownMenu>
                   {items.map((t) => (
-                    <CDropdownItem key={t} href="#">
+                    <DropdownItem key={t} href="#">
                       {t}
-                    </CDropdownItem>
+                    </DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{c[17]}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
-            </CNavbarNav>
-          </CContainer>
-        </CNavbar>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[17]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+            </NavbarNav>
+          </Container>
+        </Navbar>
       </TestDocCard>
 
       <h2 id="directions">Directions</h2>
       {directions.map((d, i) => (
         <React.Fragment key={d.id}>
           <h3 id={d.id}>{d.title}</h3>
-          <TestDocCard code={ex[8 + i][0]} pugCode={ex[8 + i][1]}>
-            <CDropdown color="secondary" direction={d.dir}>
-              <CDropdownToggle color="secondary">{d.label}</CDropdownToggle>
-              <CDropdownMenu>
+          <TestDocCard htm={ex[8 + i][0]} pug={ex[8 + i][1]}>
+            <Dropdown color="secondary" direction={d.dir}>
+              <DropdownToggle color="secondary">{d.label}</DropdownToggle>
+              <DropdownMenu>
                 {items.map((t) => (
-                  <CDropdownItem key={t} href="#">
+                  <DropdownItem key={t} href="#">
                     {t}
-                  </CDropdownItem>
+                  </DropdownItem>
                 ))}
-                <CDropdownDivider />
-                <CDropdownItem href="#">{c[17]}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
+                <DropdownDivider />
+                <DropdownItem href="#">{c[17]}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
             {d.splitBtn && (
-              <CDropdown color="secondary" direction={d.dir}>
-                <CButton color="secondary">{d.splitBtn}</CButton>
-                <CDropdownToggle color="secondary" split splitLabel={d.splitLabel} />
-                <CDropdownMenu>
+              <Dropdown color="secondary" direction={d.dir}>
+                <Button color="secondary">{d.splitBtn}</Button>
+                <DropdownToggle color="secondary" split splitLabel={d.splitLabel} />
+                <DropdownMenu>
                   {items.map((t) => (
-                    <CDropdownItem key={t} href="#">
+                    <DropdownItem key={t} href="#">
                       {t}
-                    </CDropdownItem>
+                    </DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{c[17]}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[17]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
             )}
             {d.splitStart && (
-              <CButtonGroup>
-                <CDropdown color="secondary" direction={d.dir}>
-                  <CDropdownToggle color="secondary" split splitLabel={d.splitLabel} />
-                  <CDropdownMenu>
+              <ButtonGroup>
+                <Dropdown color="secondary" direction={d.dir}>
+                  <DropdownToggle color="secondary" split splitLabel={d.splitLabel} />
+                  <DropdownMenu>
                     {items.map((t) => (
-                      <CDropdownItem key={t} href="#">
+                      <DropdownItem key={t} href="#">
                         {t}
-                      </CDropdownItem>
+                      </DropdownItem>
                     ))}
-                    <CDropdownDivider />
-                    <CDropdownItem href="#">{c[17]}</CDropdownItem>
-                  </CDropdownMenu>
-                </CDropdown>
-                <CButton color="secondary">{d.splitStart}</CButton>
-              </CButtonGroup>
+                    <DropdownDivider />
+                    <DropdownItem href="#">{c[17]}</DropdownItem>
+                  </DropdownMenu>
+                </Dropdown>
+                <Button color="secondary">{d.splitStart}</Button>
+              </ButtonGroup>
             )}
           </TestDocCard>
         </React.Fragment>
@@ -723,50 +723,50 @@ export default function DropdownPage() {
 
       <h3 id="responsive-alignment">Responsive alignment</h3>
       {alignments.map((al, i) => (
-        <TestDocCard key={al.attr} code={ex[13 + i][0]} pugCode={ex[13 + i][1]}>
-          <CDropdown color="secondary" alignment={al.align}>
-            <CDropdownToggle color="secondary">{al.label}</CDropdownToggle>
-            <CDropdownMenu>
+        <TestDocCard key={al.attr} htm={ex[13 + i][0]} pug={ex[13 + i][1]}>
+          <Dropdown color="secondary" alignment={al.align}>
+            <DropdownToggle color="secondary">{al.label}</DropdownToggle>
+            <DropdownMenu>
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-              <CDropdownDivider />
-              <CDropdownItem href="#">{c[17]}</CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
+              <DropdownDivider />
+              <DropdownItem href="#">{c[17]}</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
         </TestDocCard>
       ))}
 
       <h2 id="menu-content">Menu content</h2>
       <h3 id="headers">Headers</h3>
-      <TestDocCard code={ex[15][0]} pugCode={ex[15][1]}>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
         <div className="dropdown-menu d-block position-static">
-          <CDropdownHeader>{c[18]}</CDropdownHeader>
+          <DropdownHeader>{c[18]}</DropdownHeader>
           {items.slice(0, 2).map((t) => (
-            <CDropdownItem key={t} href="#">
+            <DropdownItem key={t} href="#">
               {t}
-            </CDropdownItem>
+            </DropdownItem>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="dividers">Dividers</h3>
-      <TestDocCard code={ex[16][0]} pugCode={ex[16][1]}>
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
         <div className="dropdown-menu d-block position-static">
           {items.map((t) => (
-            <CDropdownItem key={t} href="#">
+            <DropdownItem key={t} href="#">
               {t}
-            </CDropdownItem>
+            </DropdownItem>
           ))}
-          <CDropdownDivider />
-          <CDropdownItem href="#">{c[17]}</CDropdownItem>
+          <DropdownDivider />
+          <DropdownItem href="#">{c[17]}</DropdownItem>
         </div>
       </TestDocCard>
 
       <h3 id="text">Text</h3>
-      <TestDocCard code={ex[17][0]} pugCode={ex[17][1]}>
+      <TestDocCard htm={ex[17][0]} pug={ex[17][1]}>
         <div className="border rounded p-4 text-body-secondary" style={{ maxWidth: '200px' }}>
           <p>{c[19]}</p>
           <p className="mb-0">{c[20]}</p>
@@ -774,87 +774,87 @@ export default function DropdownPage() {
       </TestDocCard>
 
       <h3 id="forms">Forms</h3>
-      <TestDocCard code={ex[18][0]} pugCode={ex[18][1]}>
+      <TestDocCard htm={ex[18][0]} pug={ex[18][1]}>
         <div className="dropdown-menu d-block position-static" style={{ maxWidth: '320px' }}>
-          <CForm className="px-4 py-4">
+          <Form className="px-4 py-4">
             {formFields.map((f) => (
               <div key={f.id} className="mb-3">
-                <CFormLabel htmlFor={f.id}>{f.label}</CFormLabel>
-                <CFormInput id={f.id} type={f.type} placeholder={f.placeholder} />
+                <FormLabel htmlFor={f.id}>{f.label}</FormLabel>
+                <FormInput id={f.id} type={f.type} placeholder={f.placeholder} />
               </div>
             ))}
             <div className="mb-3">
-              <CFormCheck id="dropdownCheck" label="Remember me" />
+              <FormCheck id="dropdownCheck" label="Remember me" />
             </div>
-            <CButton color="primary" type="submit">
+            <Button color="primary" type="submit">
               Sign in
-            </CButton>
-          </CForm>
-          <CDropdownDivider />
+            </Button>
+          </Form>
+          <DropdownDivider />
           {formLinks.map((l) => (
-            <CDropdownItem key={l} href="#">
+            <DropdownItem key={l} href="#">
               {l}
-            </CDropdownItem>
+            </DropdownItem>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="dropdown-options">Dropdown options</h2>
-      <TestDocCard code={ex[19][0]} pugCode={ex[19][1]}>
+      <TestDocCard htm={ex[19][0]} pug={ex[19][1]}>
         <div className="d-flex gap-1">
-          <CDropdown offset={[10, 20]}>
-            <CDropdownToggle color="secondary">Offset</CDropdownToggle>
-            <CDropdownMenu>
+          <Dropdown offset={[10, 20]}>
+            <DropdownToggle color="secondary">Offset</DropdownToggle>
+            <DropdownMenu>
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
-          <CDropdown portal>
-            <CDropdownToggle color="secondary" aria-controls="dropdownMenuInPortal">
+            </DropdownMenu>
+          </Dropdown>
+          <Dropdown portal>
+            <DropdownToggle color="secondary" aria-controls="dropdownMenuInPortal">
               Portal
-            </CDropdownToggle>
-            <CDropdownMenu id="dropdownMenuInPortal">
+            </DropdownToggle>
+            <DropdownMenu id="dropdownMenuInPortal">
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
-          <CDropdown reference="parent">
-            <CButton color="secondary">Reference</CButton>
-            <CDropdownToggle color="secondary" split />
-            <CDropdownMenu>
+            </DropdownMenu>
+          </Dropdown>
+          <Dropdown reference="parent">
+            <Button color="secondary">Reference</Button>
+            <DropdownToggle color="secondary" split />
+            <DropdownMenu>
               {items.map((t) => (
-                <CDropdownItem key={t} href="#">
+                <DropdownItem key={t} href="#">
                   {t}
-                </CDropdownItem>
+                </DropdownItem>
               ))}
-            </CDropdownMenu>
-          </CDropdown>
+            </DropdownMenu>
+          </Dropdown>
         </div>
       </TestDocCard>
 
       <h3 id="auto-close-behavior">Auto close behavior</h3>
-      <TestDocCard code={ex[20][0]} pugCode={ex[20][1]}>
+      <TestDocCard htm={ex[20][0]} pug={ex[20][1]}>
         <div className="d-flex gap-1">
           {autoCloseItems.map((ac) => (
-            <CDropdown
+            <Dropdown
               key={ac.label}
               {...(ac.val !== undefined ? { autoClose: ac.val } : {})}
             >
-              <CDropdownToggle color="secondary">{ac.label}</CDropdownToggle>
-              <CDropdownMenu>
+              <DropdownToggle color="secondary">{ac.label}</DropdownToggle>
+              <DropdownMenu>
                 {items.map((t) => (
-                  <CDropdownItem key={t} href="#">
+                  <DropdownItem key={t} href="#">
                     {t}
-                  </CDropdownItem>
+                  </DropdownItem>
                 ))}
-              </CDropdownMenu>
-            </CDropdown>
+              </DropdownMenu>
+            </Dropdown>
           ))}
         </div>
       </TestDocCard>

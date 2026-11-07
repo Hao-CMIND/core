@@ -189,3 +189,6 @@ CSidebar.propTypes = {
 }
 
 CSidebar.displayName = 'CSidebar'
+
+export { CSidebar as Sidebar }
+export default CSidebar

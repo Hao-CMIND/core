@@ -18,3 +18,6 @@ CAccordionHeader.propTypes = {
 }
 
 CAccordionHeader.displayName = 'CAccordionHeader'
+
+export { CAccordionHeader as AccordionHeader }
+export default CAccordionHeader

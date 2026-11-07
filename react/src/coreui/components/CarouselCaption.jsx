@@ -14,3 +14,6 @@ CCarouselCaption.propTypes = {
 }
 
 CCarouselCaption.displayName = 'CCarouselCaption'
+
+export { CCarouselCaption as CarouselCaption }
+export default CCarouselCaption

@@ -294,3 +294,6 @@ CDropdown.propTypes = {
 }
 
 CDropdown.displayName = 'CDropdown'
+
+export { CDropdown as Dropdown }
+export default CDropdown

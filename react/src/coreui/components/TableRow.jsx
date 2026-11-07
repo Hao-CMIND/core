@@ -44,3 +44,6 @@ CTableRow.propTypes = {
 }
 
 CTableRow.displayName = 'CTableRow'
+
+export { CTableRow as TableRow }
+export default CTableRow

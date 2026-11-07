@@ -223,3 +223,6 @@ CAutocompleteOptions.propTypes = {
 }
 
 CAutocompleteOptions.displayName = 'CAutocompleteOptions'
+
+export { CAutocompleteOptions as AutocompleteOptions }
+export default CAutocompleteOptions

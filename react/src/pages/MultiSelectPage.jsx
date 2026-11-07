@@ -6,20 +6,20 @@ import React, { useState } from 'react'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CMultiSelect } from '@/coreui/components/MultiSelect.jsx'
-import { CAlert } from '@/coreui/components/Alert.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { MultiSelect } from '@/coreui/components/MultiSelect.jsx'
+import { Alert } from '@/coreui/components/Alert.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 
 const c = [
-  'CMultiSelect',
-  'CAlert',
-  'CButton',
-  'CRow',
-  'CCol',
-  'CIcon',
+  'MultiSelect',
+  'Alert',
+  'Button',
+  'Row',
+  'Col',
+  'Icon',
   'Framework',
   'Please select your framework.',
   'global',
@@ -668,8 +668,8 @@ export function MultiSelectPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CMultiSelect
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <MultiSelect
           label={c[6]}
           options={options}
           text={c[7]}
@@ -680,73 +680,73 @@ export function MultiSelectPage() {
 
       <h2 id="search">Search</h2>
       <h3 id="disable-search">Disable search</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CMultiSelect options={options2} search={false} />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <MultiSelect options={options2} search={false} />
       </TestDocCard>
 
       <h3 id="global-search">Global search</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CMultiSelect options={options} search={c[8]} />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <MultiSelect options={options} search={c[8]} />
       </TestDocCard>
 
       <h2 id="modes">Modes</h2>
       <h3 id="allow-create-options">Allow create options</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CMultiSelect allowCreateOptions options={options} />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <MultiSelect allowCreateOptions options={options} />
       </TestDocCard>
 
       <h3 id="clear-search-on-select">Clear search on select</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CMultiSelect clearSearchOnSelect options={options} />
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <MultiSelect clearSearchOnSelect options={options} />
       </TestDocCard>
 
       <h2 id="selection-types">Selection types</h2>
       <h3 id="counter">Counter</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CMultiSelect options={options2} selectionType="counter" />
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <MultiSelect options={options2} selectionType="counter" />
       </TestDocCard>
 
       <h3 id="tags">Tags</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CMultiSelect options={options2} selectionType="tags" />
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <MultiSelect options={options2} selectionType="tags" />
       </TestDocCard>
 
       <h3 id="text">Text</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CMultiSelect options={options2} selectionType="text" />
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <MultiSelect options={options2} selectionType="text" />
       </TestDocCard>
 
       <h2 id="select-all">Select all</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CMultiSelect options={options} search />
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <MultiSelect options={options} search />
       </TestDocCard>
 
       <h3 id="acting-on-filtered-options">Acting on filtered options</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CMultiSelect options={options} search selectAllMode="filtered" />
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <MultiSelect options={options} search selectAllMode="filtered" />
       </TestDocCard>
 
       <h3 id="hiding-select-all-when-search-has-no-results">Hiding select all when search has no results</h3>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CMultiSelect options={options} search />
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <MultiSelect options={options} search />
       </TestDocCard>
 
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CMultiSelect options={options} search hideSelectAllOnSearchNoResults={false} />
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <MultiSelect options={options} search hideSelectAllOnSearchNoResults={false} />
       </TestDocCard>
 
       <h2 id="selection-limit">Selection limit</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         {limitReached && (
-          <CAlert
+          <Alert
             color="warning"
             dismissible
             onClose={() => setLimitReached(false)}
           >
             {c[9]}
-          </CAlert>
+          </Alert>
         )}
-        <CMultiSelect
+        <MultiSelect
           options={options}
           search
           selectionLimit={3}
@@ -755,20 +755,20 @@ export function MultiSelectPage() {
       </TestDocCard>
 
       <h2 id="selectable-groups">Selectable groups</h2>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
-        <CMultiSelect options={options14} search optionsGroupsSelectable />
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <MultiSelect options={options14} search optionsGroupsSelectable />
       </TestDocCard>
 
       <h2 id="custom-dropdown-header">Custom dropdown header</h2>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
-        <CMultiSelect
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <MultiSelect
           options={options15}
           placeholder={c[10]}
           search
           headerTemplate={(state, actions) => (
             <div className="d-flex flex-wrap gap-2">
               {headerBtns.map((btn, idx) => (
-                <CButton
+                <Button
                   key={idx}
                   size="sm"
                   color={btn.color}
@@ -777,7 +777,7 @@ export function MultiSelectPage() {
                   onClick={() => btn.action(actions)}
                 >
                   {btn.label(state)}
-                </CButton>
+                </Button>
               ))}
             </div>
           )}
@@ -785,44 +785,44 @@ export function MultiSelectPage() {
       </TestDocCard>
 
       <h2 id="single-selection">Single Selection</h2>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
-        <CMultiSelect multiple={false} options={options} />
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
+        <MultiSelect multiple={false} options={options} />
       </TestDocCard>
 
       <h2 id="custom-options-and-options-group-labels">Custom options and options group labels</h2>
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
-        <CRow>
-          <CCol md={6}>
-            <CMultiSelect
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
+        <Row>
+          <Col md={6}>
+            <MultiSelect
               label={c[11]}
               options={countries}
               optionsStyle="text"
               optionsTemplate={(option) => (
                 <div className="d-flex">
-                  <CIcon className="me-3" icon={flags[option.value]} size="xl" /> {option.label}
+                  <Icon className="me-3" icon={flags[option.value]} size="xl" /> {option.label}
                 </div>
               )}
             />
-          </CCol>
-          <CCol md={6}>
-            <CMultiSelect
+          </Col>
+          <Col md={6}>
+            <MultiSelect
               label={c[12]}
               options={cities}
               optionsGroupsTemplate={(option) => (
                 <div className="d-flex align-items-center">
-                  <CIcon className="me-3" icon={flags[option.code]} size="xl" /> {option.label}
+                  <Icon className="me-3" icon={flags[option.code]} size="xl" /> {option.label}
                 </div>
               )}
             />
-          </CCol>
-        </CRow>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <h2 id="coordinated-selection">Coordinated selection</h2>
-      <TestDocCard code={ex[17][0]} jsxCode={ex[17][0]} pugCode={ex[17][1]}>
-        <CRow>
-          <CCol md={6}>
-            <CMultiSelect
+      <TestDocCard htm={ex[17][0]} pug={ex[17][1]}>
+        <Row>
+          <Col md={6}>
+            <MultiSelect
               label={c[11]}
               multiple={false}
               options={countries2}
@@ -830,51 +830,51 @@ export function MultiSelectPage() {
               onChange={(country) => setAvailableCities(country.length ? country[0].cities : [])}
               optionsTemplate={(option) => (
                 <div className="d-flex">
-                  <CIcon className="me-3" icon={flags[option.value]} size="xl" /> {option.label}
+                  <Icon className="me-3" icon={flags[option.value]} size="xl" /> {option.label}
                 </div>
               )}
             />
-          </CCol>
-          <CCol md={6}>
-            <CMultiSelect
+          </Col>
+          <Col md={6}>
+            <MultiSelect
               label={c[12]}
               multiple={false}
               options={availableCities}
               optionsStyle="text"
               resetSelectionOnOptionsChange
             />
-          </CCol>
-        </CRow>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[18][0]} jsxCode={ex[18][0]} pugCode={ex[18][1]}>
-        <CMultiSelect options={options2} disabled />
+      <TestDocCard htm={ex[18][0]} pug={ex[18][1]}>
+        <MultiSelect options={options2} disabled />
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[19][0]} jsxCode={ex[19][0]} pugCode={ex[19][1]}>
-        <CRow>
+      <TestDocCard htm={ex[19][0]} pug={ex[19][1]}>
+        <Row>
           {sizingCols.map((item, idx) => (
-            <CCol
+            <Col
               key={idx}
               md={6}
               className={item.mb ? 'mb-3' : undefined}
             >
-              <CMultiSelect options={options} selectionType={item.type} size={item.size} />
-            </CCol>
+              <MultiSelect options={options} selectionType={item.type} size={item.size} />
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
 
       <h2 id="virtual-scroller-1000-records">Virtual Scroller (1000 records)</h2>
-      <TestDocCard code={ex[20][0]} jsxCode={ex[20][0]} pugCode={ex[20][1]}>
-        <CMultiSelect options={options} search={false} virtualScroller />
+      <TestDocCard htm={ex[20][0]} pug={ex[20][1]}>
+        <MultiSelect options={options} search={false} virtualScroller />
       </TestDocCard>
 
       <h2 id="external-data">External Data</h2>
-      <TestDocCard code={ex[21][0]} jsxCode={ex[21][0]} pugCode={ex[21][1]}>
-        <CMultiSelect
+      <TestDocCard htm={ex[21][0]} pug={ex[21][1]}>
+        <MultiSelect
           label={c[13]}
           loading={loading}
           options={users}

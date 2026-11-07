@@ -28,3 +28,6 @@ COffcanvasHeader.propTypes = {
 }
 
 COffcanvasHeader.displayName = 'COffcanvasHeader'
+
+export { COffcanvasHeader as OffcanvasHeader }
+export default COffcanvasHeader

@@ -56,3 +56,6 @@ CSidebarNav.propTypes = {
 }
 
 CSidebarNav.displayName = 'CSidebarNav'
+
+export { CSidebarNav as SidebarNav }
+export default CSidebarNav

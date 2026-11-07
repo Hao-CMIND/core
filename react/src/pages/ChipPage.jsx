@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CChip } from '@/coreui/components/Chip.jsx'
-import { CAvatar } from '@/coreui/components/Avatar.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { Chip } from '@/coreui/components/Chip.jsx'
+import { Avatar } from '@/coreui/components/Avatar.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 import avatar1 from '@/assets/1.jpg'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
 
@@ -55,10 +55,10 @@ const disabledChips = [
 ]
 
 const c = [
-  'CChip',
-  'CIcon',
-  'CAvatar',
-  'CButton',
+  'Chip',
+  'Icon',
+  'Avatar',
+  'Button',
   'd-flex gap-2 flex-wrap',
   'Default',
   'Reset Tags',
@@ -337,134 +337,134 @@ export function ChipPage() {
   return (
     <>
       <h2 id="basic-chips">Basic chips</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className={c[4]}>
           {basicColors.map((color) => (
-            <CChip key={color || 'default'} color={color}>
+            <Chip key={color || 'default'} color={color}>
               {color ? label(color) : c[5]}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="outline-chips">Outline chips</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className={c[4]}>
           {basicColors.map((color) => (
-            <CChip key={color || 'default'} variant="outline" color={color}>
+            <Chip key={color || 'default'} variant="outline" color={color}>
               {color ? label(color) : c[5]}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="chips-with-icons">Chips with icons</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div className={c[4]}>
           {iconChips.map((item) => (
-            <CChip key={item.color} color={item.color}>
+            <Chip key={item.color} color={item.color}>
               <span className="chip-icon">
-                <CIcon icon={item.icon} />
+                <Icon icon={item.icon} />
               </span>
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="chips-with-avatars">Chips with avatars</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div className={c[4]}>
           {avatarChips.map((item) => (
-            <CChip key={item.color} color={item.color}>
+            <Chip key={item.color} color={item.color}>
               {item.src ? (
-                <CAvatar src={item.src} />
+                <Avatar src={item.src} />
               ) : (
-                <CAvatar color={item.color} textColor="white">
+                <Avatar color={item.color} textColor="white">
                   {item.initial}
-                </CAvatar>
+                </Avatar>
               )}
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="variants">Variants</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <div className="d-flex flex-wrap gap-1">
           {colors.map((color) => (
             <React.Fragment key={color}>
-              <CChip color={color} clickable>
+              <Chip color={color} clickable>
                 {label(color)} chip
-              </CChip>
-              <CChip color={color} active>
+              </Chip>
+              <Chip color={color} active>
                 {label(color)} chip
-              </CChip>
+              </Chip>
             </React.Fragment>
           ))}
         </div>
       </TestDocCard>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div className="d-flex flex-wrap gap-1">
           {colors.map((color) => (
             <React.Fragment key={color}>
-              <CChip variant="outline" color={color} clickable>
+              <Chip variant="outline" color={color} clickable>
                 {label(color)} chip
-              </CChip>
-              <CChip variant="outline" color={color} active>
+              </Chip>
+              <Chip variant="outline" color={color} active>
                 {label(color)} chip
-              </CChip>
+              </Chip>
             </React.Fragment>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="sizes">Sizes</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div className="d-flex gap-2 align-items-center flex-wrap">
           {sizeChips.map((item) => (
-            <CChip key={item.text} size={item.size} color="primary">
+            <Chip key={item.text} size={item.size} color="primary">
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="active-state">Active state</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         <div className={c[4]}>
           {activeChips.map((item) => (
-            <CChip
+            <Chip
               key={item.text}
               variant={item.variant}
               color="primary"
               active={item.active}
             >
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h2 id="interactive-chips">Interactive chips</h2>
       <h3 id="clickable">Clickable</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         <div className={c[4]}>
           {clickableChips.map((item) => (
-            <CChip key={item.color} clickable color={item.color}>
+            <Chip key={item.color} clickable color={item.color}>
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="selectable">Selectable</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         <div>
           <div className="d-flex gap-2 flex-wrap mb-3">
             {chips.map((chip, index) => (
-              <CChip
+              <Chip
                 key={chip.label}
                 selectable
                 selected={chip.selected}
@@ -472,7 +472,7 @@ export function ChipPage() {
                 onSelectedChange={() => toggleChip(index)}
               >
                 {chip.label}
-              </CChip>
+              </Chip>
             ))}
           </div>
           <p className="text-muted small">
@@ -482,42 +482,42 @@ export function ChipPage() {
       </TestDocCard>
 
       <h2 id="remove-button">Remove button</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         <div>
           <div className={c[4]}>
             {tags.map((tag, index) => (
-              <CChip
+              <Chip
                 key={tag}
                 removable
                 color="primary"
                 onRemove={() => removeTag(index)}
               >
                 {tag}
-              </CChip>
+              </Chip>
             ))}
           </div>
           {tags.length === 0 && (
-            <CButton size="sm" color="secondary" className="mt-3" onClick={resetTags}>
+            <Button size="sm" color="secondary" className="mt-3" onClick={resetTags}>
               {c[6]}
-            </CButton>
+            </Button>
           )}
         </div>
       </TestDocCard>
 
       <h3 id="custom-remove-icon">Custom remove icon</h3>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
         <div className={c[4]}>
-          <CChip removable color="primary" removeIcon={<CIcon icon={cilTrash} />}>
+          <Chip removable color="primary" removeIcon={<Icon icon={cilTrash} />}>
             {c[7]}
-          </CChip>
+          </Chip>
         </div>
       </TestDocCard>
 
       <h2 id="disabled-state">Disabled state</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
         <div className={c[4]}>
           {disabledChips.map((item) => (
-            <CChip
+            <Chip
               key={item.text}
               disabled
               selectable={item.selectable}
@@ -525,7 +525,7 @@ export function ChipPage() {
               color={item.color}
             >
               {item.text}
-            </CChip>
+            </Chip>
           ))}
         </div>
       </TestDocCard>

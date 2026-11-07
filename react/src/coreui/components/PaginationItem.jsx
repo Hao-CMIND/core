@@ -49,3 +49,6 @@ CPaginationItem.propTypes = {
 }
 
 CPaginationItem.displayName = 'CPaginationItem'
+
+export { CPaginationItem as PaginationItem }
+export default CPaginationItem

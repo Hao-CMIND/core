@@ -39,3 +39,6 @@ CTab.propTypes = {
 }
 
 CTab.displayName = 'CTab'
+
+export { CTab as Tab }
+export default CTab

@@ -24,3 +24,6 @@ CDropdownDivider.propTypes = {
 }
 
 CDropdownDivider.displayName = 'CDropdownDivider'
+
+export { CDropdownDivider as DropdownDivider }
+export default CDropdownDivider

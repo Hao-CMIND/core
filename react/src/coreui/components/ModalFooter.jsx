@@ -28,3 +28,6 @@ CModalFooter.propTypes = {
 }
 
 CModalFooter.displayName = 'CModalFooter'
+
+export { CModalFooter as ModalFooter }
+export default CModalFooter

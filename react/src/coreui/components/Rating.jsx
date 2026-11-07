@@ -212,3 +212,6 @@ CRating.propTypes = {
 }
 
 CRating.displayName = 'CRating'
+
+export { CRating as Rating }
+export default CRating

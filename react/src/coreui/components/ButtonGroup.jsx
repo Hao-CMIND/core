@@ -37,3 +37,6 @@ CButtonGroup.propTypes = {
 }
 
 CButtonGroup.displayName = 'CButtonGroup'
+
+export { CButtonGroup as ButtonGroup }
+export default CButtonGroup

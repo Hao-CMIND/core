@@ -84,3 +84,6 @@ CButton.propTypes = {
 }
 
 CButton.displayName = 'CButton'
+
+export { CButton as Button }
+export default CButton

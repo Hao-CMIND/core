@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CProgress } from '@/coreui/components/Progress.jsx'
-import { CProgressBar } from '@/coreui/components/ProgressBar.jsx'
-import { CProgressStacked } from '@/coreui/components/ProgressStacked.jsx'
+import { Progress } from '@/coreui/components/Progress.jsx'
+import { ProgressBar } from '@/coreui/components/ProgressBar.jsx'
+import { ProgressStacked } from '@/coreui/components/ProgressStacked.jsx'
 
 const basicValues = [0, 25, 50, 75, 100]
 const heights = [1, 20]
@@ -24,9 +24,9 @@ const stackedItems = [
 ]
 
 const c = [
-  'CProgress',
-  'CProgressBar',
-  'CProgressStacked',
+  'Progress',
+  'ProgressBar',
+  'ProgressStacked',
   'Long label text for the progress bar, set to a dark color',
   'text-dark',
   'striped',
@@ -198,56 +198,56 @@ export function ProgressPage() {
   return (
     <>
       <h2 id="basic-usage">Basic usage</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {basicValues.map((v) => (
-          <CProgress key={v} value={v} />
+          <Progress key={v} value={v} />
         ))}
       </TestDocCard>
 
       <h2 id="labels">Labels</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CProgress value={25}>25%</CProgress>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Progress value={25}>25%</Progress>
       </TestDocCard>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CProgress value={10} color="success">
-          <CProgressBar className="overflow-visible text-dark px-2">{c[3]}</CProgressBar>
-        </CProgress>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Progress value={10} color="success">
+          <ProgressBar className="overflow-visible text-dark px-2">{c[3]}</ProgressBar>
+        </Progress>
       </TestDocCard>
 
       <h2 id="height">Height</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {heights.map((h) => (
-          <CProgress key={h} height={h} value={25} />
+          <Progress key={h} height={h} value={25} />
         ))}
       </TestDocCard>
 
       <h2 id="backgrounds">Backgrounds</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         {bgItems.map((item) => (
-          <CProgress key={item.color} color={item.color} value={item.value} />
+          <Progress key={item.color} color={item.color} value={item.value} />
         ))}
       </TestDocCard>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         {bgItems.map((item) => (
-          <CProgress key={item.color} color={item.color} value={item.value}>
-            <CProgressBar className={item.dark ? c[4] : undefined}>{item.value}%</CProgressBar>
-          </CProgress>
+          <Progress key={item.color} color={item.color} value={item.value}>
+            <ProgressBar className={item.dark ? c[4] : undefined}>{item.value}%</ProgressBar>
+          </Progress>
         ))}
       </TestDocCard>
 
       <h2 id="multiple-bars">Multiple bars</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CProgressStacked>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <ProgressStacked>
           {stackedItems.map((item, idx) => (
-            <CProgress key={idx} color={item.color} value={item.value} />
+            <Progress key={idx} color={item.color} value={item.value} />
           ))}
-        </CProgressStacked>
+        </ProgressStacked>
       </TestDocCard>
 
       <h2 id="striped">Striped</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {bgItems.map((item) => (
-          <CProgress
+          <Progress
             key={item.color}
             color={item.color}
             variant={c[5]}
@@ -257,9 +257,9 @@ export function ProgressPage() {
       </TestDocCard>
 
       <h2 id="animated-stripes">Animated stripes</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {bgItems.map((item) => (
-          <CProgress
+          <Progress
             key={item.color}
             color={item.color}
             variant={c[5]}

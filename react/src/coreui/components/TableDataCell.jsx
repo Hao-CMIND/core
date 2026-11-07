@@ -46,3 +46,6 @@ CTableDataCell.propTypes = {
 }
 
 CTableDataCell.displayName = 'CTableDataCell'
+
+export { CTableDataCell as TableDataCell }
+export default CTableDataCell

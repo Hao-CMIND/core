@@ -43,3 +43,6 @@ CNav.propTypes = {
 }
 
 CNav.displayName = 'CNav'
+
+export { CNav as Nav }
+export default CNav

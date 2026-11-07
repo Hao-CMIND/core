@@ -145,3 +145,6 @@ COffcanvas.propTypes = {
 }
 
 COffcanvas.displayName = 'COffcanvas'
+
+export { COffcanvas as Offcanvas }
+export default COffcanvas

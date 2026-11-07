@@ -709,3 +709,6 @@ CSmartTable.propTypes = {
 }
 
 CSmartTable.displayName = 'CSmartTable'
+
+export { CSmartTable as SmartTable }
+export default CSmartTable

@@ -51,3 +51,6 @@ CContainer.propTypes = {
 }
 
 CContainer.displayName = 'CContainer'
+
+export { CContainer as Container }
+export default CContainer

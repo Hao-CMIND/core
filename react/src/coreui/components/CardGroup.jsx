@@ -19,3 +19,6 @@ CCardGroup.propTypes = {
 }
 
 CCardGroup.displayName = 'CCardGroup'
+
+export { CCardGroup as CardGroup }
+export default CCardGroup

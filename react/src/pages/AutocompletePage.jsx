@@ -6,16 +6,16 @@ import React, { useRef, useState } from 'react'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAutocomplete } from '@/coreui/components/Autocomplete.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { Autocomplete } from '@/coreui/components/Autocomplete.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 
 const c = [
-  'CAutocomplete',
-  'CRow',
-  'CCol',
-  'CIcon',
+  'Autocomplete',
+  'Row',
+  'Col',
+  'Icon',
   'Framework',
   'Fruit',
   "['Angular', 'Bootstrap', 'Next.js', 'React.js', 'Vue.js']",
@@ -405,8 +405,8 @@ export function AutocompletePage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Autocomplete
           cleaner
           highlightOptionsOnSearch
           indicator
@@ -421,8 +421,8 @@ export function AutocompletePage() {
         />
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Autocomplete
           cleaner
           highlightOptionsOnSearch
           indicator
@@ -438,10 +438,10 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h2 id="component-v-model-support">Component v-model support</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CRow>
-          <CCol md={6}>
-            <CAutocomplete
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Row>
+          <Col md={6}>
+            <Autocomplete
               label="Framework (Controlled)"
               options={c[11]}
               placeholder="Select framework..."
@@ -450,9 +450,9 @@ export function AutocompletePage() {
               onChange={(val) => setSelectedFramework(typeof val === 'object' && val ? val.label : val)}
             />
             <p className="mt-2">Selected: {selectedFramework || 'None'}</p>
-          </CCol>
-          <CCol md={6}>
-            <CAutocomplete
+          </Col>
+          <Col md={6}>
+            <Autocomplete
               label="Country (Controlled)"
               options={countries}
               placeholder="Select country..."
@@ -461,24 +461,24 @@ export function AutocompletePage() {
               onChange={(val) => setSelectedCountry(typeof val === 'object' && val ? val.value : val)}
             />
             <p className="mt-2">Selected value: {selectedCountry || 'None'}</p>
-          </CCol>
-        </CRow>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <h2 id="search-functionality">Search functionality</h2>
       <h3 id="default-search">Default search</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CAutocomplete options={c[11]} placeholder={c[8]} />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Autocomplete options={c[11]} placeholder={c[8]} />
       </TestDocCard>
 
       <h3 id="global-search">Global search</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CAutocomplete options={c[11]} placeholder={c[8]} search="global" text={c[13][0]} />
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Autocomplete options={c[11]} placeholder={c[8]} search="global" text={c[13][0]} />
       </TestDocCard>
 
       <h2 id="restricted-selection">Restricted selection</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Autocomplete
           allowOnlyDefinedOptions
           label={c[4]}
           options={c[11]}
@@ -489,13 +489,13 @@ export function AutocompletePage() {
 
       <h2 id="blur-behavior">Blur behavior</h2>
       <h3 id="auto-selection-on-exact-match">Auto-selection on exact match</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CAutocomplete label={c[5]} options={c[12]} placeholder={c[13][3]} text={c[13][4]} />
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Autocomplete label={c[5]} options={c[12]} placeholder={c[13][3]} text={c[13][4]} />
       </TestDocCard>
 
       <h3 id="strict-mode-behavior">Strict mode behavior</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Autocomplete
           allowOnlyDefinedOptions
           label={c[5]}
           options={c[12]}
@@ -505,8 +505,8 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h3 id="non-strict-mode-behavior-default">Non-strict mode behavior (default)</h3>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Autocomplete
           label={c[5]}
           options={c[12]}
           placeholder={c[13][7]}
@@ -527,8 +527,8 @@ export function AutocompletePage() {
 
       <h2 id="user-experience-enhancements">User experience enhancements</h2>
       <h3 id="show-hints">Show hints</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <Autocomplete
           label={c[4]}
           options={c[11]}
           placeholder={c[13][10]}
@@ -538,8 +538,8 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h3 id="highlight-matching-text">Highlight matching text</h3>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <Autocomplete
           highlightOptionsOnSearch
           label={c[4]}
           options={c[11]}
@@ -549,24 +549,24 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h2 id="validation-states">Validation states</h2>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CRow>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <Row>
           {validCols.map((item) => (
-            <CCol key={item.label} md={6}>
-              <CAutocomplete
+            <Col key={item.label} md={6}>
+              <Autocomplete
                 {...item.props}
                 label={item.label}
                 options={c[11]}
                 placeholder={item.placeholder}
               />
-            </CCol>
+            </Col>
           ))}
-        </CRow>
+        </Row>
       </TestDocCard>
 
       <h2 id="disabled-state">Disabled state</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <Autocomplete
           disabled
           label={c[4]}
           options={c[11]}
@@ -576,9 +576,9 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
         {sizes.map((item) => (
-          <CAutocomplete
+          <Autocomplete
             key={item.placeholder}
             options={c[11]}
             placeholder={item.placeholder}
@@ -588,48 +588,48 @@ export function AutocompletePage() {
       </TestDocCard>
 
       <h2 id="cleaner-functionality">Cleaner functionality</h2>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
-        <CAutocomplete cleaner options={c[11]} placeholder={c[13][15]} />
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <Autocomplete cleaner options={c[11]} placeholder={c[13][15]} />
       </TestDocCard>
 
       <h2 id="custom-templates">Custom templates</h2>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
-        <CRow>
-          <CCol md={6}>
-            <CAutocomplete
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
+        <Row>
+          <Col md={6}>
+            <Autocomplete
               label="Country"
               options={countries}
               placeholder="Select country"
               showHints
               optionsTemplate={(option) => (
                 <div className="d-flex">
-                  <CIcon icon={flags[option.value]} size="xl" className="me-3" />
+                  <Icon icon={flags[option.value]} size="xl" className="me-3" />
                   {option.label}
                 </div>
               )}
             />
-          </CCol>
-          <CCol md={6}>
-            <CAutocomplete
+          </Col>
+          <Col md={6}>
+            <Autocomplete
               label="City"
               options={cities}
               placeholder="Select city"
               showHints
               optionsGroupsTemplate={(option) => (
                 <div className="d-flex align-items-center">
-                  <CIcon icon={flags[option.code]} size="xl" className="me-3" />
+                  <Icon icon={flags[option.code]} size="xl" className="me-3" />
                   {option.label}
                 </div>
               )}
             />
-          </CCol>
-        </CRow>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <h2 id="external-data">External Data</h2>
       <h3 id="implementation-example">Implementation example</h3>
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
-        <CAutocomplete
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
+        <Autocomplete
           cleaner
           highlightOptionsOnSearch
           indicator

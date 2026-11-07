@@ -300,3 +300,6 @@ CSmartTableHead.propTypes = {
 }
 
 CSmartTableHead.displayName = 'CSmartTableHead'
+
+export { CSmartTableHead as SmartTableHead }
+export default CSmartTableHead

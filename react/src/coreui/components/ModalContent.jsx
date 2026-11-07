@@ -28,3 +28,6 @@ CModalContent.propTypes = {
 }
 
 CModalContent.displayName = 'CModalContent'
+
+export { CModalContent as ModalContent }
+export default CModalContent

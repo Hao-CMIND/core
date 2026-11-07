@@ -94,3 +94,6 @@ CDropdownToggle.propTypes = {
 }
 
 CDropdownToggle.displayName = 'CDropdownToggle'
+
+export { CDropdownToggle as DropdownToggle }
+export default CDropdownToggle

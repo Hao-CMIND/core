@@ -5,35 +5,35 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { FormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
 
 const c = [
   'template',
-  'CInputGroup',
-  'CInputGroupText',
-  'CFormInput',
-  'CFormLabel',
-  'CFormTextarea',
-  'CFormCheck',
-  'CButton',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CFormSelect',
+  'InputGroup',
+  'InputGroupText',
+  'FormInput',
+  'FormLabel',
+  'FormTextarea',
+  'FormCheck',
+  'Button',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'FormSelect',
   'basic-addon1',
   'basic-addon2',
   'basic-addon3',
@@ -389,219 +389,219 @@ export function InputGroupPage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CInputGroup className="mb-3">
-          <CInputGroupText id={c[14]}>{c[17]}</CInputGroupText>
-          <CFormInput placeholder={c[18]} aria-label={c[18]} aria-describedby={c[14]} />
-        </CInputGroup>
-        <CInputGroup className="mb-3">
-          <CFormInput placeholder={c[19]} aria-label={c[19]} aria-describedby={c[15]} />
-          <CInputGroupText id={c[15]}>{c[20]}</CInputGroupText>
-        </CInputGroup>
-        <CFormLabel htmlFor={c[21]}>{c[22]}</CFormLabel>
-        <CInputGroup className="mb-3">
-          <CInputGroupText id={c[16]}>{c[23]}</CInputGroupText>
-          <CFormInput id={c[21]} aria-describedby={c[16]} />
-        </CInputGroup>
-        <CInputGroup className="mb-3">
-          <CInputGroupText>{c[24]}</CInputGroupText>
-          <CFormInput aria-label={c[25]} />
-          <CInputGroupText>{c[26]}</CInputGroupText>
-        </CInputGroup>
-        <CInputGroup className="mb-3">
-          <CFormInput placeholder={c[18]} aria-label={c[18]} />
-          <CInputGroupText>{c[17]}</CInputGroupText>
-          <CFormInput placeholder={c[27]} aria-label={c[27]} />
-        </CInputGroup>
-        <CInputGroup>
-          <CInputGroupText>{c[28]}</CInputGroupText>
-          <CFormTextarea aria-label={c[28]} />
-        </CInputGroup>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <InputGroup className="mb-3">
+          <InputGroupText id={c[14]}>{c[17]}</InputGroupText>
+          <FormInput placeholder={c[18]} aria-label={c[18]} aria-describedby={c[14]} />
+        </InputGroup>
+        <InputGroup className="mb-3">
+          <FormInput placeholder={c[19]} aria-label={c[19]} aria-describedby={c[15]} />
+          <InputGroupText id={c[15]}>{c[20]}</InputGroupText>
+        </InputGroup>
+        <FormLabel htmlFor={c[21]}>{c[22]}</FormLabel>
+        <InputGroup className="mb-3">
+          <InputGroupText id={c[16]}>{c[23]}</InputGroupText>
+          <FormInput id={c[21]} aria-describedby={c[16]} />
+        </InputGroup>
+        <InputGroup className="mb-3">
+          <InputGroupText>{c[24]}</InputGroupText>
+          <FormInput aria-label={c[25]} />
+          <InputGroupText>{c[26]}</InputGroupText>
+        </InputGroup>
+        <InputGroup className="mb-3">
+          <FormInput placeholder={c[18]} aria-label={c[18]} />
+          <InputGroupText>{c[17]}</InputGroupText>
+          <FormInput placeholder={c[27]} aria-label={c[27]} />
+        </InputGroup>
+        <InputGroup>
+          <InputGroupText>{c[28]}</InputGroupText>
+          <FormTextarea aria-label={c[28]} />
+        </InputGroup>
       </TestDocCard>
 
       <h2 id="wrapping">Wrapping</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CInputGroup className="flex-nowrap">
-          <CInputGroupText id={c[29]}>{c[17]}</CInputGroupText>
-          <CFormInput placeholder={c[18]} aria-label={c[18]} aria-describedby={c[29]} />
-        </CInputGroup>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <InputGroup className="flex-nowrap">
+          <InputGroupText id={c[29]}>{c[17]}</InputGroupText>
+          <FormInput placeholder={c[18]} aria-label={c[18]} aria-describedby={c[29]} />
+        </InputGroup>
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {sizingItems.map((item, idx) => (
-          <CInputGroup
+          <InputGroup
             key={item.id}
             size={item.size}
             className={idx < 2 ? 'mb-3' : undefined}
           >
-            <CInputGroupText id={item.id}>{item.label}</CInputGroupText>
-            <CFormInput aria-label={c[30]} aria-describedby={item.id} />
-          </CInputGroup>
+            <InputGroupText id={item.id}>{item.label}</InputGroupText>
+            <FormInput aria-label={c[30]} aria-describedby={item.id} />
+          </InputGroup>
         ))}
       </TestDocCard>
 
       <h2 id="checkboxes-and-radios">Checkboxes and radios</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {checkItems.map((item, idx) => (
-          <CInputGroup
+          <InputGroup
             key={item.type}
             className={idx === 0 ? 'mb-3' : undefined}
           >
-            <CInputGroupText>
-              <CFormCheck type={item.type} value="" aria-label={item.checkAria} />
-            </CInputGroupText>
-            <CFormInput aria-label={item.inputAria} />
-          </CInputGroup>
+            <InputGroupText>
+              <FormCheck type={item.type} value="" aria-label={item.checkAria} />
+            </InputGroupText>
+            <FormInput aria-label={item.inputAria} />
+          </InputGroup>
         ))}
       </TestDocCard>
 
       <h2 id="multiple-inputs">Multiple inputs</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CInputGroup>
-          <CInputGroupText>{c[31]}</CInputGroupText>
-          <CFormInput aria-label={c[32]} />
-          <CFormInput aria-label={c[33]} />
-        </CInputGroup>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <InputGroup>
+          <InputGroupText>{c[31]}</InputGroupText>
+          <FormInput aria-label={c[32]} />
+          <FormInput aria-label={c[33]} />
+        </InputGroup>
       </TestDocCard>
 
       <h2 id="multiple-addons">Multiple addons</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CInputGroup className="mb-3">
-          <CInputGroupText>{c[24]}</CInputGroupText>
-          <CInputGroupText>{c[35]}</CInputGroupText>
-          <CFormInput aria-label={c[34]} />
-        </CInputGroup>
-        <CInputGroup>
-          <CFormInput aria-label={c[34]} />
-          <CInputGroupText>{c[24]}</CInputGroupText>
-          <CInputGroupText>{c[35]}</CInputGroupText>
-        </CInputGroup>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <InputGroup className="mb-3">
+          <InputGroupText>{c[24]}</InputGroupText>
+          <InputGroupText>{c[35]}</InputGroupText>
+          <FormInput aria-label={c[34]} />
+        </InputGroup>
+        <InputGroup>
+          <FormInput aria-label={c[34]} />
+          <InputGroupText>{c[24]}</InputGroupText>
+          <InputGroupText>{c[35]}</InputGroupText>
+        </InputGroup>
       </TestDocCard>
 
       <h2 id="button-addons">Button addons</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CInputGroup className="mb-3">
-          <CButton id={c[36]} type="button" color="secondary" variant="outline">{c[38]}</CButton>
-          <CFormInput placeholder="" aria-label={c[39]} aria-describedby={c[36]} />
-        </CInputGroup>
-        <CInputGroup className="mb-3">
-          <CFormInput placeholder={c[19]} aria-label={c[19]} aria-describedby={c[37]} />
-          <CButton id={c[37]} type="button" color="secondary" variant="outline">{c[38]}</CButton>
-        </CInputGroup>
-        <CInputGroup className="mb-3">
-          <CButton type="button" color="secondary" variant="outline">{c[38]}</CButton>
-          <CButton type="button" color="secondary" variant="outline">{c[38]}</CButton>
-          <CFormInput placeholder="" aria-label={c[40]} />
-        </CInputGroup>
-        <CInputGroup>
-          <CFormInput placeholder={c[19]} aria-label={c[41]} />
-          <CButton type="button" color="secondary" variant="outline">{c[38]}</CButton>
-          <CButton type="button" color="secondary" variant="outline">{c[38]}</CButton>
-        </CInputGroup>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <InputGroup className="mb-3">
+          <Button id={c[36]} type="button" color="secondary" variant="outline">{c[38]}</Button>
+          <FormInput placeholder="" aria-label={c[39]} aria-describedby={c[36]} />
+        </InputGroup>
+        <InputGroup className="mb-3">
+          <FormInput placeholder={c[19]} aria-label={c[19]} aria-describedby={c[37]} />
+          <Button id={c[37]} type="button" color="secondary" variant="outline">{c[38]}</Button>
+        </InputGroup>
+        <InputGroup className="mb-3">
+          <Button type="button" color="secondary" variant="outline">{c[38]}</Button>
+          <Button type="button" color="secondary" variant="outline">{c[38]}</Button>
+          <FormInput placeholder="" aria-label={c[40]} />
+        </InputGroup>
+        <InputGroup>
+          <FormInput placeholder={c[19]} aria-label={c[41]} />
+          <Button type="button" color="secondary" variant="outline">{c[38]}</Button>
+          <Button type="button" color="secondary" variant="outline">{c[38]}</Button>
+        </InputGroup>
       </TestDocCard>
 
       <h2 id="buttons-with-dropdowns">Buttons with dropdowns</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         {[0, 1, 2].map((idx) => (
-          <CInputGroup key={idx} className={idx < 2 ? 'mb-3' : undefined}>
+          <InputGroup key={idx} className={idx < 2 ? 'mb-3' : undefined}>
             {idx !== 1 && (
-              <CDropdown variant="input-group">
-                <CDropdownToggle color="secondary" variant="outline">{c[42]}</CDropdownToggle>
-                <CDropdownMenu>
+              <Dropdown variant="input-group">
+                <DropdownToggle color="secondary" variant="outline">{c[42]}</DropdownToggle>
+                <DropdownMenu>
                   {dropdownItems.map((t) => (
-                    <CDropdownItem key={t} href="#">{t}</CDropdownItem>
+                    <DropdownItem key={t} href="#">{t}</DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{c[46]}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[46]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
             )}
-            <CFormInput aria-label={idx === 2 ? c[48] : c[47]} />
+            <FormInput aria-label={idx === 2 ? c[48] : c[47]} />
             {idx !== 0 && (
-              <CDropdown alignment="end" variant="input-group">
-                <CDropdownToggle color="secondary" variant="outline">{c[42]}</CDropdownToggle>
-                <CDropdownMenu>
+              <Dropdown alignment="end" variant="input-group">
+                <DropdownToggle color="secondary" variant="outline">{c[42]}</DropdownToggle>
+                <DropdownMenu>
                   {dropdownItems.map((t) => (
-                    <CDropdownItem key={t} href="#">{t}</CDropdownItem>
+                    <DropdownItem key={t} href="#">{t}</DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{c[46]}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[46]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
             )}
-          </CInputGroup>
+          </InputGroup>
         ))}
       </TestDocCard>
 
       <h2 id="segmented-buttons">Segmented buttons</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         {[0, 1].map((idx) => (
-          <CInputGroup key={idx} className={idx === 0 ? 'mb-3' : undefined}>
-            {idx === 1 && <CFormInput aria-label={c[49]} />}
-            <CDropdown alignment={idx === 1 ? 'end' : undefined} variant="input-group">
-              <CButton type="button" color="secondary" variant="outline">{c[43]}</CButton>
-              <CDropdownToggle color="secondary" variant="outline" split />
-              <CDropdownMenu>
+          <InputGroup key={idx} className={idx === 0 ? 'mb-3' : undefined}>
+            {idx === 1 && <FormInput aria-label={c[49]} />}
+            <Dropdown alignment={idx === 1 ? 'end' : undefined} variant="input-group">
+              <Button type="button" color="secondary" variant="outline">{c[43]}</Button>
+              <DropdownToggle color="secondary" variant="outline" split />
+              <DropdownMenu>
                 {dropdownItems.map((t) => (
-                  <CDropdownItem key={t} href="#">{t}</CDropdownItem>
+                  <DropdownItem key={t} href="#">{t}</DropdownItem>
                 ))}
-                <CDropdownDivider />
-                <CDropdownItem href="#">{c[46]}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
-            {idx === 0 && <CFormInput aria-label={c[49]} />}
-          </CInputGroup>
+                <DropdownDivider />
+                <DropdownItem href="#">{c[46]}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+            {idx === 0 && <FormInput aria-label={c[49]} />}
+          </InputGroup>
         ))}
       </TestDocCard>
 
       <h2 id="custom-forms">Custom forms</h2>
       <h3 id="custom-select">Custom select</h3>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
         {[0, 1, 2, 3].map((idx) => {
           const id = selectIds[idx]
           const selectEl = (
-            <CFormSelect key="sel" id={id} aria-label={idx >= 2 ? c[55] : undefined}>
+            <FormSelect key="sel" id={id} aria-label={idx >= 2 ? c[55] : undefined}>
               <option>{c[51]}</option>
               {selectOpts.map((opt, oIdx) => (
                 <option key={oIdx} value={String(oIdx + 1)}>{opt}</option>
               ))}
-            </CFormSelect>
+            </FormSelect>
           )
           const addonEl = idx < 2 ? (
-            <CInputGroupText key="addon" as="label" htmlFor={id}>{c[50]}</CInputGroupText>
+            <InputGroupText key="addon" as="label" htmlFor={id}>{c[50]}</InputGroupText>
           ) : (
-            <CButton key="addon" type="button" color="secondary" variant="outline">{c[38]}</CButton>
+            <Button key="addon" type="button" color="secondary" variant="outline">{c[38]}</Button>
           )
           return (
-            <CInputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
+            <InputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
               {idx % 2 === 0 ? [addonEl, selectEl] : [selectEl, addonEl]}
-            </CInputGroup>
+            </InputGroup>
           )
         })}
       </TestDocCard>
 
       <h3 id="custom-file-input">Custom file input</h3>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
         {[0, 1, 2, 3].map((idx) => {
           const id = fileIds[idx]
           const addonId = fileAddonIds[idx]
           if (idx < 2) {
-            const lbl = <CInputGroupText key="lbl" as="label" htmlFor={id}>{c[56]}</CInputGroupText>
-            const file = <CFormInput key="file" id={id} type="file" />
+            const lbl = <InputGroupText key="lbl" as="label" htmlFor={id}>{c[56]}</InputGroupText>
+            const file = <FormInput key="file" id={id} type="file" />
             return (
-              <CInputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
+              <InputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
                 {idx === 0 ? [lbl, file] : [file, lbl]}
-              </CInputGroup>
+              </InputGroup>
             )
           }
           const btn = (
-            <CButton key="btn" id={addonId} type="button" color="secondary" variant="outline">
+            <Button key="btn" id={addonId} type="button" color="secondary" variant="outline">
               {c[38]}
-            </CButton>
+            </Button>
           )
           const file = (
-            <CFormInput
+            <FormInput
               key="file"
               id={id}
               type="file"
@@ -610,9 +610,9 @@ export function InputGroupPage() {
             />
           )
           return (
-            <CInputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
+            <InputGroup key={idx} className={idx < 3 ? 'mb-3' : undefined}>
               {idx === 2 ? [btn, file] : [file, btn]}
-            </CInputGroup>
+            </InputGroup>
           )
         })}
       </TestDocCard>

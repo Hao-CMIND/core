@@ -17,3 +17,6 @@ CTabContent.propTypes = {
 }
 
 CTabContent.displayName = 'CTabContent'
+
+export { CTabContent as TabContent }
+export default CTabContent

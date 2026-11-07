@@ -31,3 +31,6 @@ CNavbarNav.propTypes = {
 }
 
 CNavbarNav.displayName = 'CNavbarNav'
+
+export { CNavbarNav as NavbarNav }
+export default CNavbarNav

@@ -28,3 +28,6 @@ CButtonToolbar.propTypes = {
 }
 
 CButtonToolbar.displayName = 'CButtonToolbar'
+
+export { CButtonToolbar as ButtonToolbar }
+export default CButtonToolbar

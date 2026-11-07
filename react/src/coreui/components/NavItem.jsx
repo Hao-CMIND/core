@@ -32,3 +32,6 @@ CNavItem.propTypes = {
 }
 
 CNavItem.displayName = 'CNavItem'
+
+export { CNavItem as NavItem }
+export default CNavItem

@@ -91,3 +91,6 @@ CFormSelect.propTypes = {
 }
 
 CFormSelect.displayName = 'CFormSelect'
+
+export { CFormSelect as FormSelect }
+export default CFormSelect

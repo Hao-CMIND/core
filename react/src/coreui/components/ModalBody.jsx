@@ -28,3 +28,6 @@ CModalBody.propTypes = {
 }
 
 CModalBody.displayName = 'CModalBody'
+
+export { CModalBody as ModalBody }
+export default CModalBody

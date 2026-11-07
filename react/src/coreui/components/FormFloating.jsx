@@ -28,3 +28,6 @@ CFormFloating.propTypes = {
 }
 
 CFormFloating.displayName = 'CFormFloating'
+
+export { CFormFloating as FormFloating }
+export default CFormFloating

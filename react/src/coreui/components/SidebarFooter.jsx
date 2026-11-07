@@ -28,3 +28,6 @@ CSidebarFooter.propTypes = {
 }
 
 CSidebarFooter.displayName = 'CSidebarFooter'
+
+export { CSidebarFooter as SidebarFooter }
+export default CSidebarFooter

@@ -11,13 +11,17 @@ import './TestDocCard.css'
 /**
  * @param {object} props
  * @param {string[]|string} [props.missing=[]] 缺漏組件清單或單域名稱
- * @param {string} [props.code=''] 預設/HTML 範例代碼
- * @param {string} [props.pugCode=''] Pug 範例代碼
- * @param {string} [props.jsxCode=''] JSX 範例代碼
+ * @param {string} [props.htm=''] 預設/HTML/JSX 範例代碼
+ * @param {string} [props.pug=''] Pug 範例代碼
+ * @param {string} [props.code=''] 舊版相容代碼欄位
+ * @param {string} [props.pugCode=''] 舊版相容 Pug 代碼
+ * @param {string} [props.jsxCode=''] 舊版相容 JSX 代碼
  * @param {React.ReactNode} [props.children] 範例預覽渲染節點
  */
 export function TestDocCard({
   missing = [],
+  htm = '',
+  pug = '',
   code = '',
   pugCode = '',
   jsxCode = '',
@@ -35,17 +39,19 @@ export function TestDocCard({
     return [missing]
   }, [missing])
 
+  const rawHtm = htm || jsxCode || code || ''
+  const rawPug = pug || pugCode || ''
+
   // 依當前 syntaxMode 決定展示代碼與語系 (僅 JSX 與 PUG 模式)
   const { displayCode, displayLang } = useMemo(() => {
     if (syntaxMode === 'pug') {
-      if (pugCode) return { displayCode: pugCode, displayLang: 'pug' }
-      return { displayCode: jsxCode || code || '', displayLang: 'jsx' }
+      if (rawPug) return { displayCode: rawPug, displayLang: 'pug' }
+      return { displayCode: rawHtm, displayLang: 'jsx' }
     }
     // 預設 'jsx'
-    if (jsxCode) return { displayCode: jsxCode, displayLang: 'jsx' }
-    if (code) return { displayCode: code, displayLang: 'jsx' }
-    return { displayCode: pugCode || '', displayLang: 'pug' }
-  }, [syntaxMode, code, pugCode, jsxCode])
+    if (rawHtm) return { displayCode: rawHtm, displayLang: 'jsx' }
+    return { displayCode: rawPug, displayLang: 'pug' }
+  }, [syntaxMode, rawHtm, rawPug])
 
   // 代碼高亮非同步處理
   useEffect(() => {
@@ -107,7 +113,7 @@ export function TestDocCard({
     }, 1500)
   }
 
-  const hasCodeBlock = Boolean(code || pugCode || jsxCode)
+  const hasCodeBlock = Boolean(rawHtm || rawPug)
 
   return (
     <div className="card test-doc-card">
@@ -137,23 +143,22 @@ export function TestDocCard({
                 ❌ 捕捉到組件運行時錯誤 (Runtime Error)
               </h6>
               <p className="mb-1 fw-bold">{error?.message || String(error)}</p>
-              {error?.stack && (
-                <pre
-                  className="bg-dark text-white p-2 rounded small mt-2 mb-0"
-                  style={{ maxHeight: '200px', overflow: 'auto' }}
-                >
-                  {error.stack}
-                </pre>
-              )}
+              <pre
+                className="bg-dark text-white p-2 rounded small mt-2 mb-0"
+                style={{ maxHeight: '200px', overflow: 'auto' }}
+              >
+                {error?.stack}
+              </pre>
             </div>
           )}
         >
           <div className="test-preview-area">
-            {children || (missingList.length > 0 ? (
-              <div className="text-muted fst-italic">
-                (因組件缺失，無法渲染動態範例，請參考下方代碼)
-              </div>
-            ) : null)}
+            {children ||
+              (missingList.length > 0 && (
+                <div className="text-muted fst-italic">
+                  (因組件缺失，無法渲染動態範例，請參考下方代碼)
+                </div>
+              ))}
           </div>
         </ErrorBoundary>
 

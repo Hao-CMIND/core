@@ -50,3 +50,6 @@ CModalDialog.propTypes = {
 }
 
 CModalDialog.displayName = 'CModalDialog'
+
+export { CModalDialog as ModalDialog }
+export default CModalDialog

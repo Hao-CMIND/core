@@ -254,3 +254,6 @@ CChip.propTypes = {
 }
 
 CChip.displayName = 'CChip'
+
+export { CChip as Chip }
+export default CChip

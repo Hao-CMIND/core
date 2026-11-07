@@ -44,3 +44,6 @@ CBackdrop.propTypes = {
 }
 
 CBackdrop.displayName = 'CBackdrop'
+
+export { CBackdrop as Backdrop }
+export default CBackdrop

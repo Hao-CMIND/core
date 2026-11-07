@@ -87,3 +87,6 @@ CTabList.propTypes = {
 }
 
 CTabList.displayName = 'CTabList'
+
+export { CTabList as TabList }
+export default CTabList

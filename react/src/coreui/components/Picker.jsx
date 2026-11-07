@@ -145,3 +145,6 @@ CPicker.propTypes = {
   toggler: PropTypes.node,
   visible: PropTypes.bool,
 }
+
+export { CPicker as Picker }
+export default CPicker

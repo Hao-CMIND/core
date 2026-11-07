@@ -66,3 +66,6 @@ CFormTextarea.propTypes = {
 }
 
 CFormTextarea.displayName = 'CFormTextarea'
+
+export { CFormTextarea as FormTextarea }
+export default CFormTextarea

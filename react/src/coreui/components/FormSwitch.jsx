@@ -62,3 +62,6 @@ CFormSwitch.propTypes = {
 }
 
 CFormSwitch.displayName = 'CFormSwitch'
+
+export { CFormSwitch as FormSwitch }
+export default CFormSwitch

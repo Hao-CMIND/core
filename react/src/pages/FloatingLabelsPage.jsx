@@ -5,19 +5,19 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormTextarea } from '@/coreui/components/FormTextarea.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormTextarea } from '@/coreui/components/FormTextarea.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
 
 const c = [
-  'CFormInput',
-  'CFormFloating',
-  'CFormTextarea',
-  'CFormSelect',
-  'CRow',
-  'CCol',
+  'FormInput',
+  'FormFloating',
+  'FormTextarea',
+  'FormSelect',
+  'Row',
+  'Col',
   'Email address',
   'name@example.com',
   'test@example.com',
@@ -206,9 +206,9 @@ export function FloatingLabelsPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {ex1Inputs.map((item) => (
-          <CFormInput
+          <FormInput
             key={item.id}
             id={item.id}
             floatingClassName={item.cls}
@@ -219,8 +219,8 @@ export function FloatingLabelsPage() {
         ))}
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CFormInput
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <FormInput
           id="floatingInputValue"
           type="email"
           floatingLabel={c[11]}
@@ -229,9 +229,9 @@ export function FloatingLabelsPage() {
         />
       </TestDocCard>
 
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {ex3Inputs.map((item) => (
-          <CFormInput
+          <FormInput
             key={item.id}
             id={item.id}
             floatingClassName={item.cls}
@@ -246,16 +246,16 @@ export function FloatingLabelsPage() {
       </TestDocCard>
 
       <h2 id="textareas">Textareas</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CFormTextarea
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <FormTextarea
           id="floatingTextarea"
           floatingLabel={c[12]}
           placeholder={c[13]}
         />
       </TestDocCard>
 
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CFormTextarea
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <FormTextarea
           id="floatingTextarea2"
           placeholder={c[13]}
           floatingLabel={c[12]}
@@ -264,8 +264,8 @@ export function FloatingLabelsPage() {
       </TestDocCard>
 
       <h2 id="selects">Selects</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CFormSelect
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <FormSelect
           id="floatingSelect"
           floatingLabel={c[14]}
           aria-label={c[15]}
@@ -275,23 +275,23 @@ export function FloatingLabelsPage() {
               {opt.text}
             </option>
           ))}
-        </CFormSelect>
+        </FormSelect>
       </TestDocCard>
 
       <h2 id="layout">Layout</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CRow xs={{ gutter: 2 }}>
-          <CCol md>
-            <CFormInput
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Row xs={{ gutter: 2 }}>
+          <Col md>
+            <FormInput
               id="floatingInputGrid"
               type="email"
               floatingLabel={c[6]}
               placeholder={c[7]}
               defaultValue={c[9]}
             />
-          </CCol>
-          <CCol md>
-            <CFormSelect
+          </Col>
+          <Col md>
+            <FormSelect
               id="floatingSelectGrid"
               floatingLabel={c[6]}
               aria-label={c[14]}
@@ -301,9 +301,9 @@ export function FloatingLabelsPage() {
                   {opt.text}
                 </option>
               ))}
-            </CFormSelect>
-          </CCol>
-        </CRow>
+            </FormSelect>
+          </Col>
+        </Row>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

@@ -5,13 +5,13 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CChipSet } from '@/coreui/components/ChipSet.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { ChipSet } from '@/coreui/components/ChipSet.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const c = [
-  'CChipSet',
-  'CChip',
-  'CButton',
+  'ChipSet',
+  'Chip',
+  'Button',
   ['Apple', 'Banana', 'Cherry', 'Date'],
   ['Design', 'Development', 'Marketing', 'Sales'],
   ['Small', 'Medium', 'Large'],
@@ -182,14 +182,14 @@ export function ChipSetPage() {
   return (
     <>
       <h2 id="basic-chip-set">Basic chip set</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CChipSet chips={c[3]} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <ChipSet chips={c[3]} />
       </TestDocCard>
 
       <h2 id="selectable-chips">Selectable chips</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div>
-          <CChipSet
+          <ChipSet
             selectable
             chips={c[4]}
             selected={selected2}
@@ -200,9 +200,9 @@ export function ChipSetPage() {
       </TestDocCard>
 
       <h3 id="single-selection">Single selection</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div>
-          <CChipSet
+          <ChipSet
             selectable
             selectionMode="single"
             chips={c[5]}
@@ -214,9 +214,9 @@ export function ChipSetPage() {
       </TestDocCard>
 
       <h2 id="filter-chips">Filter chips</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div>
-          <CChipSet
+          <ChipSet
             filter
             chips={c[4]}
             selected={selected4}
@@ -227,13 +227,13 @@ export function ChipSetPage() {
       </TestDocCard>
 
       <h2 id="removable-chips">Removable chips</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <div>
-          <CChipSet removable chips={chips5} onRemove={handleRemove5} />
+          <ChipSet removable chips={chips5} onRemove={handleRemove5} />
           {chips5.length === 0 && (
-            <CButton size="sm" color="secondary" className="mt-2" onClick={resetChips5}>
+            <Button size="sm" color="secondary" className="mt-2" onClick={resetChips5}>
               {c[7]}
-            </CButton>
+            </Button>
           )}
         </div>
       </TestDocCard>

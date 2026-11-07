@@ -19,3 +19,6 @@ CCardBody.propTypes = {
 }
 
 CCardBody.displayName = 'CCardBody'
+
+export { CCardBody as CardBody }
+export default CCardBody

@@ -210,3 +210,6 @@ CPopover.propTypes = {
 }
 
 CPopover.displayName = 'CPopover'
+
+export { CPopover as Popover }
+export default CPopover

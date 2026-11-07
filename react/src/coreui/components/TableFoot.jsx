@@ -31,3 +31,6 @@ CTableFoot.propTypes = {
 }
 
 CTableFoot.displayName = 'CTableFoot'
+
+export { CTableFoot as TableFoot }
+export default CTableFoot

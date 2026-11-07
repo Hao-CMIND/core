@@ -53,3 +53,6 @@ CProgressBar.propTypes = {
 }
 
 CProgressBar.displayName = 'CProgressBar'
+
+export { CProgressBar as ProgressBar }
+export default CProgressBar

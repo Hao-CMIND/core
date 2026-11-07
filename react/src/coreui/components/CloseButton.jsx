@@ -36,3 +36,6 @@ CCloseButton.propTypes = {
 }
 
 CCloseButton.displayName = 'CCloseButton'
+
+export { CCloseButton as CloseButton }
+export default CCloseButton

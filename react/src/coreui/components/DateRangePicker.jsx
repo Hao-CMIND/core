@@ -691,3 +691,6 @@ CDateRangePicker.propTypes = {
 }
 
 CDateRangePicker.displayName = 'CDateRangePicker'
+
+export { CDateRangePicker as DateRangePicker }
+export default CDateRangePicker

@@ -132,3 +132,6 @@ CToast.propTypes = {
 }
 
 CToast.displayName = 'CToast'
+
+export { CToast as Toast }
+export default CToast

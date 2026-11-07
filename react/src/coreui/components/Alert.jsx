@@ -85,3 +85,6 @@ CAlert.propTypes = {
 }
 
 CAlert.displayName = 'CAlert'
+
+export { CAlert as Alert }
+export default CAlert

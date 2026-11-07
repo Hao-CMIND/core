@@ -104,3 +104,6 @@ CChipSet.propTypes = {
 }
 
 CChipSet.displayName = 'CChipSet'
+
+export { CChipSet as ChipSet }
+export default CChipSet

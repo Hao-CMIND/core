@@ -5,40 +5,40 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CHeader } from '@/coreui/components/Header.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CHeaderBrand } from '@/coreui/components/HeaderBrand.jsx'
-import { CHeaderToggler } from '@/coreui/components/HeaderToggler.jsx'
-import { CCollapse } from '@/coreui/components/Collapse.jsx'
-import { CHeaderNav } from '@/coreui/components/HeaderNav.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavLink } from '@/coreui/components/NavLink.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { Header } from '@/coreui/components/Header.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { HeaderBrand } from '@/coreui/components/HeaderBrand.jsx'
+import { HeaderToggler } from '@/coreui/components/HeaderToggler.jsx'
+import { Collapse } from '@/coreui/components/Collapse.jsx'
+import { HeaderNav } from '@/coreui/components/HeaderNav.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavLink } from '@/coreui/components/NavLink.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const c = [
-  'CHeader',
-  'CContainer',
-  'CHeaderBrand',
-  'CHeaderToggler',
-  'CCollapse',
-  'CHeaderNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CForm',
-  'CFormInput',
-  'CButton',
+  'Header',
+  'Container',
+  'HeaderBrand',
+  'HeaderToggler',
+  'Collapse',
+  'HeaderNav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Form',
+  'FormInput',
+  'Button',
   'Header',
   'Dropdown button',
   'Search',
@@ -160,45 +160,45 @@ export function HeaderPage() {
   return (
     <>
       <h2 id="supported-content">Supported content</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CHeader>
-          <CContainer fluid>
-            <CHeaderBrand href="#">{c[16]}</CHeaderBrand>
-            <CHeaderToggler onClick={() => setVisible(!visible)} />
-            <CCollapse className="header-collapse" visible={visible}>
-              <CHeaderNav>
-                <CNavItem>
-                  <CNavLink href="#" active>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Header>
+          <Container fluid>
+            <HeaderBrand href="#">{c[16]}</HeaderBrand>
+            <HeaderToggler onClick={() => setVisible(!visible)} />
+            <Collapse className="header-collapse" visible={visible}>
+              <HeaderNav>
+                <NavItem>
+                  <NavLink href="#" active>
                     {c[19]}
-                  </CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">{c[20]}</CNavLink>
-                </CNavItem>
-                <CDropdown variant="nav-item">
-                  <CDropdownToggle color="secondary">{c[17]}</CDropdownToggle>
-                  <CDropdownMenu>
-                    <CDropdownItem href="#">{dropItems[0]}</CDropdownItem>
-                    <CDropdownItem href="#">{dropItems[1]}</CDropdownItem>
-                    <CDropdownDivider />
-                    <CDropdownItem href="#">{dropItems[2]}</CDropdownItem>
-                  </CDropdownMenu>
-                </CDropdown>
-                <CNavItem>
-                  <CNavLink href="#" disabled>
+                  </NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink href="#">{c[20]}</NavLink>
+                </NavItem>
+                <Dropdown variant="nav-item">
+                  <DropdownToggle color="secondary">{c[17]}</DropdownToggle>
+                  <DropdownMenu>
+                    <DropdownItem href="#">{dropItems[0]}</DropdownItem>
+                    <DropdownItem href="#">{dropItems[1]}</DropdownItem>
+                    <DropdownDivider />
+                    <DropdownItem href="#">{dropItems[2]}</DropdownItem>
+                  </DropdownMenu>
+                </Dropdown>
+                <NavItem>
+                  <NavLink href="#" disabled>
                     {c[21]}
-                  </CNavLink>
-                </CNavItem>
-              </CHeaderNav>
-              <CForm className="d-flex" onSubmit={(e) => e.preventDefault()}>
-                <CFormInput className="me-2" type="search" placeholder={c[18]} />
-                <CButton type="submit" color="success" variant="outline">
+                  </NavLink>
+                </NavItem>
+              </HeaderNav>
+              <Form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+                <FormInput className="me-2" type="search" placeholder={c[18]} />
+                <Button type="submit" color="success" variant="outline">
                   {c[18]}
-                </CButton>
-              </CForm>
-            </CCollapse>
-          </CContainer>
-        </CHeader>
+                </Button>
+              </Form>
+            </Collapse>
+          </Container>
+        </Header>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

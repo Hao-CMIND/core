@@ -31,3 +31,6 @@ CAccordionButton.propTypes = {
 }
 
 CAccordionButton.displayName = 'CAccordionButton'
+
+export { CAccordionButton as AccordionButton }
+export default CAccordionButton

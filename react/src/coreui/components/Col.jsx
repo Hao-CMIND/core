@@ -80,3 +80,6 @@ CCol.propTypes = {
 }
 
 CCol.displayName = 'CCol'
+
+export { CCol as Col }
+export default CCol

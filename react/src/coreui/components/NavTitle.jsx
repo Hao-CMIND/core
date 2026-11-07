@@ -25,3 +25,6 @@ CNavTitle.propTypes = {
 }
 
 CNavTitle.displayName = 'CNavTitle'
+
+export { CNavTitle as NavTitle }
+export default CNavTitle

@@ -1,9 +1,7 @@
-// Auto-generated from react/md/*.md: only headings that contain an ```html example are kept.
-// `id` is the id of the matching <h2>-<h6> in the page; `heading` is the page title shown in the top bar.
+// TOC data and route metadata (title, kw, heading, items)
 const rawTocData = {
   "/react/accordion": {
-    "title": "accordion",
-    "doc": "accordion.md",
+    "title": "Accordion",
     "heading": "React component - Accordion",
     "items": [
       {
@@ -26,8 +24,7 @@ const rawTocData = {
     ]
   },
   "/react/alert": {
-    "title": "alert",
-    "doc": "alert.md",
+    "title": "Alert",
     "heading": "React component - Alert",
     "items": [
       {
@@ -70,8 +67,8 @@ const rawTocData = {
     ]
   },
   "/react/autocomplete": {
-    "title": "autocomplete",
-    "doc": "autocomplete.md",
+    "title": "Autocomplete",
+    "kw": "forms",
     "heading": "React component - Autocomplete",
     "items": [
       {
@@ -185,8 +182,7 @@ const rawTocData = {
     ]
   },
   "/react/avatar": {
-    "title": "avatar",
-    "doc": "avatar.md",
+    "title": "Avatar",
     "heading": "React component - Avatar",
     "items": [
       {
@@ -227,8 +223,7 @@ const rawTocData = {
     ]
   },
   "/react/badge": {
-    "title": "badge",
-    "doc": "badge.md",
+    "title": "Badge",
     "heading": "React component - Badge",
     "items": [
       {
@@ -261,8 +256,7 @@ const rawTocData = {
     ]
   },
   "/react/breadcrumb": {
-    "title": "breadcrumb",
-    "doc": "breadcrumb.md",
+    "title": "Breadcrumb",
     "heading": "React component - Breadcrumb",
     "items": [
       {
@@ -278,8 +272,7 @@ const rawTocData = {
     ]
   },
   "/react/button": {
-    "title": "button",
-    "doc": "button.md",
+    "title": "Buttons",
     "heading": "React component - Buttons",
     "items": [
       {
@@ -361,8 +354,7 @@ const rawTocData = {
     ]
   },
   "/react/button-group": {
-    "title": "button-group",
-    "doc": "button-group.md",
+    "title": "Button Group",
     "heading": "React component - Button Group",
     "items": [
       {
@@ -408,8 +400,7 @@ const rawTocData = {
     ]
   },
   "/react/calendar": {
-    "title": "calendar",
-    "doc": "calendar.md",
+    "title": "Calendar",
     "heading": "React component - Calendar",
     "items": [
       {
@@ -530,8 +521,7 @@ const rawTocData = {
     ]
   },
   "/react/callout": {
-    "title": "callout",
-    "doc": "callout.md",
+    "title": "Callout",
     "heading": "React component - Callout",
     "items": [
       {
@@ -542,8 +532,7 @@ const rawTocData = {
     ]
   },
   "/react/card": {
-    "title": "card",
-    "doc": "card.md",
+    "title": "Card",
     "heading": "React component - Card",
     "items": [
       {
@@ -684,8 +673,7 @@ const rawTocData = {
     ]
   },
   "/react/carousel": {
-    "title": "carousel",
-    "doc": "carousel.md",
+    "title": "Carousel",
     "heading": "React component - Carousel",
     "items": [
       {
@@ -728,8 +716,8 @@ const rawTocData = {
     ]
   },
   "/react/checkbox": {
-    "title": "checkbox",
-    "doc": "checkbox.md",
+    "title": "Checkbox",
+    "kw": "forms",
     "heading": "React component - Checkbox",
     "items": [
       {
@@ -791,8 +779,7 @@ const rawTocData = {
     ]
   },
   "/react/chip": {
-    "title": "chip",
-    "doc": "chip.md",
+    "title": "Chip",
     "heading": "React component - Chip",
     "items": [
       {
@@ -867,8 +854,8 @@ const rawTocData = {
     ]
   },
   "/react/chip-input": {
-    "title": "chip-input",
-    "doc": "chip-input.md",
+    "title": "Chip Input",
+    "kw": "forms",
     "heading": "React component - Chip Input",
     "items": [
       {
@@ -987,8 +974,7 @@ const rawTocData = {
     ]
   },
   "/react/chip-set": {
-    "title": "chip-set",
-    "doc": "chip-set.md",
+    "title": "Chip Set",
     "heading": "React component - Chip Set",
     "items": [
       {
@@ -1021,8 +1007,7 @@ const rawTocData = {
     ]
   },
   "/react/close-button": {
-    "title": "close-button",
-    "doc": "close-button.md",
+    "title": "Close Button",
     "heading": "React component - Close Button",
     "items": [
       {
@@ -1043,8 +1028,7 @@ const rawTocData = {
     ]
   },
   "/react/collapse": {
-    "title": "collapse",
-    "doc": "collapse.md",
+    "title": "Collapse",
     "heading": "React component - Collapse",
     "items": [
       {
@@ -1065,8 +1049,7 @@ const rawTocData = {
     ]
   },
   "/react/columns": {
-    "title": "columns",
-    "doc": "columns.md",
+    "title": "Columns",
     "heading": "React component - Columns",
     "items": [
       {
@@ -1121,8 +1104,8 @@ const rawTocData = {
     ]
   },
   "/react/date-picker": {
-    "title": "date-picker",
-    "doc": "date-picker.md",
+    "title": "Date Picker",
+    "kw": "forms",
     "heading": "React component - Date Picker",
     "items": [
       {
@@ -1268,8 +1251,8 @@ const rawTocData = {
     ]
   },
   "/react/date-range-picker": {
-    "title": "date-range-picker",
-    "doc": "date-range-picker.md",
+    "title": "Date Range Picker",
+    "kw": "forms",
     "heading": "React component - Date Range Picker",
     "items": [
       {
@@ -1415,8 +1398,7 @@ const rawTocData = {
     ]
   },
   "/react/dropdown": {
-    "title": "dropdown",
-    "doc": "dropdown.md",
+    "title": "Dropdown",
     "heading": "React component - Dropdown",
     "items": [
       {
@@ -1525,8 +1507,8 @@ const rawTocData = {
     ]
   },
   "/react/floating-labels": {
-    "title": "floating-labels",
-    "doc": "floating-labels.md",
+    "title": "Floating Labels",
+    "kw": "forms",
     "heading": "React component - Floating Labels",
     "items": [
       {
@@ -1552,8 +1534,7 @@ const rawTocData = {
     ]
   },
   "/react/focus-trap": {
-    "title": "focus-trap",
-    "doc": "focus-trap.md",
+    "title": "Focus Trap",
     "heading": "React component - Focus Trap",
     "items": [
       {
@@ -1613,8 +1594,7 @@ const rawTocData = {
     ]
   },
   "/react/footer": {
-    "title": "footer",
-    "doc": "footer.md",
+    "title": "Footer",
     "heading": "React component - Footer",
     "items": [
       {
@@ -1625,8 +1605,7 @@ const rawTocData = {
     ]
   },
   "/react/grid": {
-    "title": "grid",
-    "doc": "grid.md",
+    "title": "Grid",
     "heading": "React component - Grid",
     "items": [
       {
@@ -1686,8 +1665,7 @@ const rawTocData = {
     ]
   },
   "/react/gutters": {
-    "title": "gutters",
-    "doc": "gutters.md",
+    "title": "Gutters",
     "heading": "React component - Gutters",
     "items": [
       {
@@ -1718,8 +1696,7 @@ const rawTocData = {
     ]
   },
   "/react/header": {
-    "title": "header",
-    "doc": "header.md",
+    "title": "Header",
     "heading": "React component - Header",
     "items": [
       {
@@ -1730,8 +1707,7 @@ const rawTocData = {
     ]
   },
   "/react/icon": {
-    "title": "icon",
-    "doc": "icon.md",
+    "title": "Icon",
     "heading": "React component - Icon",
     "items": [
       {
@@ -1764,8 +1740,7 @@ const rawTocData = {
     ]
   },
   "/react/image": {
-    "title": "image",
-    "doc": "image.md",
+    "title": "Image",
     "heading": "React component - Image",
     "items": [
       {
@@ -1786,8 +1761,8 @@ const rawTocData = {
     ]
   },
   "/react/input": {
-    "title": "input",
-    "doc": "input.md",
+    "title": "Input",
+    "kw": "forms",
     "heading": "React component - Input",
     "items": [
       {
@@ -1828,8 +1803,8 @@ const rawTocData = {
     ]
   },
   "/react/input-group": {
-    "title": "input-group",
-    "doc": "input-group.md",
+    "title": "Input Group",
+    "kw": "forms",
     "heading": "React component - Input Group",
     "items": [
       {
@@ -1897,8 +1872,8 @@ const rawTocData = {
     ]
   },
   "/react/layout": {
-    "title": "layout",
-    "doc": "layout.md",
+    "title": "Layout",
+    "kw": "forms",
     "heading": "React component - Layout",
     "items": [
       {
@@ -1941,8 +1916,7 @@ const rawTocData = {
     ]
   },
   "/react/list-group": {
-    "title": "list-group",
-    "doc": "list-group.md",
+    "title": "List Group",
     "heading": "React component - List Group",
     "items": [
       {
@@ -1998,8 +1972,7 @@ const rawTocData = {
     ]
   },
   "/react/loading-button": {
-    "title": "loading-button",
-    "doc": "loading-button.md",
+    "title": "Loading Button",
     "heading": "React component - Loading Button",
     "items": [
       {
@@ -2027,8 +2000,7 @@ const rawTocData = {
     ]
   },
   "/react/modal": {
-    "title": "modal",
-    "doc": "modal.md",
+    "title": "Modal",
     "heading": "React component - Modal",
     "items": [
       {
@@ -2086,8 +2058,8 @@ const rawTocData = {
     ]
   },
   "/react/multi-select": {
-    "title": "multi-select",
-    "doc": "multi-select.md",
+    "title": "Multi Select",
+    "kw": "forms",
     "heading": "React component - Multi Select",
     "items": [
       {
@@ -2221,8 +2193,7 @@ const rawTocData = {
     ]
   },
   "/react/navbar": {
-    "title": "navbar",
-    "doc": "navbar.md",
+    "title": "Navbar",
     "heading": "React component - Navbar",
     "items": [
       {
@@ -2292,8 +2263,7 @@ const rawTocData = {
     ]
   },
   "/react/navs-tabs": {
-    "title": "navs-tabs",
-    "doc": "navs-tabs.md",
+    "title": "Navs & Tabs",
     "heading": "React component - Navs & Tabs",
     "items": [
       {
@@ -2383,8 +2353,7 @@ const rawTocData = {
     ]
   },
   "/react/offcanvas": {
-    "title": "offcanvas",
-    "doc": "offcanvas.md",
+    "title": "Offcanvas",
     "heading": "React component - Offcanvas",
     "items": [
       {
@@ -2437,8 +2406,8 @@ const rawTocData = {
     ]
   },
   "/react/one-time-password-input": {
-    "title": "one-time-password-input",
-    "doc": "one-time-password-input.md",
+    "title": "OTP Input",
+    "kw": "forms",
     "heading": "React component - OTP Input",
     "items": [
       {
@@ -2494,8 +2463,7 @@ const rawTocData = {
     ]
   },
   "/react/pagination": {
-    "title": "pagination",
-    "doc": "pagination.md",
+    "title": "Pagination",
     "heading": "React component - Pagination",
     "items": [
       {
@@ -2526,8 +2494,8 @@ const rawTocData = {
     ]
   },
   "/react/password-input": {
-    "title": "password-input",
-    "doc": "password-input.md",
+    "title": "Password Input",
+    "kw": "forms",
     "heading": "React component - Password Input",
     "items": [
       {
@@ -2553,8 +2521,7 @@ const rawTocData = {
     ]
   },
   "/react/placeholder": {
-    "title": "placeholder",
-    "doc": "placeholder.md",
+    "title": "Placeholder",
     "heading": "React component - Placeholder",
     "items": [
       {
@@ -2592,8 +2559,7 @@ const rawTocData = {
     ]
   },
   "/react/popover": {
-    "title": "popover",
-    "doc": "popover.md",
+    "title": "Popover",
     "heading": "React component - Popover",
     "items": [
       {
@@ -2638,8 +2604,7 @@ const rawTocData = {
     ]
   },
   "/react/progress": {
-    "title": "progress",
-    "doc": "progress.md",
+    "title": "Progress",
     "heading": "React component - Progress",
     "items": [
       {
@@ -2680,8 +2645,8 @@ const rawTocData = {
     ]
   },
   "/react/radio": {
-    "title": "radio",
-    "doc": "radio.md",
+    "title": "Radio",
+    "kw": "forms",
     "heading": "React component - Radio",
     "items": [
       {
@@ -2736,8 +2701,8 @@ const rawTocData = {
     ]
   },
   "/react/range": {
-    "title": "range",
-    "doc": "range.md",
+    "title": "Range",
+    "kw": "forms",
     "heading": "React component - Range",
     "items": [
       {
@@ -2763,8 +2728,8 @@ const rawTocData = {
     ]
   },
   "/react/range-slider": {
-    "title": "range-slider",
-    "doc": "range-slider.md",
+    "title": "Range Slider",
+    "kw": "forms",
     "heading": "React component - Range Slider",
     "items": [
       {
@@ -2858,8 +2823,8 @@ const rawTocData = {
     ]
   },
   "/react/rating": {
-    "title": "rating",
-    "doc": "rating.md",
+    "title": "Rating",
+    "kw": "forms",
     "heading": "React component - Rating",
     "items": [
       {
@@ -2927,8 +2892,7 @@ const rawTocData = {
     ]
   },
   "/react/search-button": {
-    "title": "search-button",
-    "doc": "search-button.md",
+    "title": "Search Button",
     "heading": "React component - Search Button",
     "items": [
       {
@@ -2949,8 +2913,8 @@ const rawTocData = {
     ]
   },
   "/react/select": {
-    "title": "select",
-    "doc": "select.md",
+    "title": "Select",
+    "kw": "forms",
     "heading": "React component - Select",
     "items": [
       {
@@ -2971,8 +2935,7 @@ const rawTocData = {
     ]
   },
   "/react/sidebar": {
-    "title": "sidebar",
-    "doc": "sidebar.md",
+    "title": "Sidebar",
     "heading": "React component - Sidebar",
     "items": [
       {
@@ -3032,8 +2995,7 @@ const rawTocData = {
     ]
   },
   "/react/smart-pagination": {
-    "title": "smart-pagination",
-    "doc": "smart-pagination.md",
+    "title": "Smart Pagination",
     "heading": "React component - Smart Pagination",
     "items": [
       {
@@ -3054,8 +3016,7 @@ const rawTocData = {
     ]
   },
   "/react/smart-table": {
-    "title": "smart-table",
-    "doc": "smart-table.md",
+    "title": "Smart Table",
     "heading": "React component - Smart Table",
     "items": [
       {
@@ -3117,8 +3078,7 @@ const rawTocData = {
     ]
   },
   "/react/spinner": {
-    "title": "spinner",
-    "doc": "spinner.md",
+    "title": "Spinner",
     "heading": "React component - Spinner",
     "items": [
       {
@@ -3151,8 +3111,8 @@ const rawTocData = {
     ]
   },
   "/react/stepper": {
-    "title": "stepper",
-    "doc": "stepper.md",
+    "title": "Stepper",
+    "kw": "forms",
     "heading": "React component - Stepper",
     "items": [
       {
@@ -3205,8 +3165,8 @@ const rawTocData = {
     ]
   },
   "/react/switch": {
-    "title": "switch",
-    "doc": "switch.md",
+    "title": "Switch",
+    "kw": "forms",
     "heading": "React component - Switch",
     "items": [
       {
@@ -3227,8 +3187,7 @@ const rawTocData = {
     ]
   },
   "/react/table": {
-    "title": "table",
-    "doc": "table.md",
+    "title": "Table",
     "heading": "React component - Table",
     "items": [
       {
@@ -3330,8 +3289,7 @@ const rawTocData = {
     ]
   },
   "/react/tabs": {
-    "title": "tabs",
-    "doc": "tabs.md",
+    "title": "Tabs",
     "heading": "React component - Tabs",
     "items": [
       {
@@ -3384,8 +3342,8 @@ const rawTocData = {
     ]
   },
   "/react/textarea": {
-    "title": "textarea",
-    "doc": "textarea.md",
+    "title": "Textarea",
+    "kw": "forms",
     "heading": "React component - Textarea",
     "items": [
       {
@@ -3406,8 +3364,8 @@ const rawTocData = {
     ]
   },
   "/react/time-picker": {
-    "title": "time-picker",
-    "doc": "time-picker.md",
+    "title": "Time Picker",
+    "kw": "forms",
     "heading": "React component - Time Picker",
     "items": [
       {
@@ -3501,8 +3459,7 @@ const rawTocData = {
     ]
   },
   "/react/toast": {
-    "title": "toast",
-    "doc": "toast.md",
+    "title": "Toast",
     "heading": "React component - Toast",
     "items": [
       {
@@ -3540,8 +3497,7 @@ const rawTocData = {
     ]
   },
   "/react/tooltip": {
-    "title": "tooltip",
-    "doc": "tooltip.md",
+    "title": "Tooltip",
     "heading": "React component - Tooltip",
     "items": [
       {
@@ -3586,8 +3542,8 @@ const rawTocData = {
     ]
   },
   "/react/validation": {
-    "title": "validation",
-    "doc": "validation.md",
+    "title": "Validation",
+    "kw": "forms",
     "heading": "React component - Validation",
     "items": [
       {
@@ -3618,8 +3574,7 @@ const rawTocData = {
     ]
   },
   "/react/virtual-scroller": {
-    "title": "virtual-scroller",
-    "doc": "virtual-scroller.md",
+    "title": "Virtual Scroller",
     "heading": "React component - Virtual Scroller",
     "items": [
       {
@@ -3628,7 +3583,7 @@ const rawTocData = {
         "level": 2
       }
     ]
-  },
+  }
 }
 
 export const tocData = new Proxy(rawTocData, {
@@ -3651,4 +3606,3 @@ export const tocData = new Proxy(rawTocData, {
     return target[prop]
   }
 })
-

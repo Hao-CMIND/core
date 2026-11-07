@@ -5,14 +5,14 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
 
 const c = [
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   'p-3 border bg-light',
   'Custom column padding',
   'px-4',
@@ -128,72 +128,71 @@ export function GuttersPage() {
       {[c[5], c[6]].map((cls, idx) => (
         <TestDocCard
           key={cls}
-          code={ex[idx][0]}
-          jsxCode={ex[idx][0]}
-          pugCode={ex[idx][1]}
+          htm={ex[idx][0]}
+          pug={ex[idx][1]}
         >
-          <CContainer className={cls}>
-            <CRow xs={{ gutterX: 5 }}>
+          <Container className={cls}>
+            <Row xs={{ gutterX: 5 }}>
               {[1, 2].map((n) => (
-                <CCol key={n}>
+                <Col key={n}>
                   <div className={c[3]}>{c[4]}</div>
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </TestDocCard>
       ))}
 
       <h2 id="vertical-gutters">Vertical gutters</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CContainer className={c[6]}>
-          <CRow xs={{ gutterY: 5 }}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Container className={c[6]}>
+          <Row xs={{ gutterY: 5 }}>
             {[1, 2, 3, 4].map((n) => (
-              <CCol key={n} xs={{ span: 6 }}>
+              <Col key={n} xs={{ span: 6 }}>
                 <div className={c[3]}>{c[4]}</div>
-              </CCol>
+              </Col>
             ))}
-          </CRow>
-        </CContainer>
+          </Row>
+        </Container>
       </TestDocCard>
 
       <h2 id="horizontal-vertical-gutters">Horizontal &amp; vertical gutters</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CContainer>
-          <CRow xs={{ gutter: 2 }}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Container>
+          <Row xs={{ gutter: 2 }}>
             {[1, 2, 3, 4].map((n) => (
-              <CCol key={n} xs={{ span: 6 }}>
+              <Col key={n} xs={{ span: 6 }}>
                 <div className={c[3]}>{c[4]}</div>
-              </CCol>
+              </Col>
             ))}
-          </CRow>
-        </CContainer>
+          </Row>
+        </Container>
       </TestDocCard>
 
       <h2 id="row-columns-gutters">Row columns gutters</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CContainer>
-          <CRow xs={{ cols: 2, gutter: 2 }} lg={{ cols: 5, gutter: 3 }}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Container>
+          <Row xs={{ cols: 2, gutter: 2 }} lg={{ cols: 5, gutter: 3 }}>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-              <CCol key={n}>
+              <Col key={n}>
                 <div className={c[3]}>{c[7]}</div>
-              </CCol>
+              </Col>
             ))}
-          </CRow>
-        </CContainer>
+          </Row>
+        </Container>
       </TestDocCard>
 
       <h2 id="no-gutters">No gutters</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div className={c[8]}>
-          <CRow xs={{ gutter: 0 }}>
-            <CCol sm={6} md={8}>
+          <Row xs={{ gutter: 0 }}>
+            <Col sm={6} md={8}>
               {c[9]}
-            </CCol>
-            <CCol xs={6} md={4}>
+            </Col>
+            <Col xs={6} md={4}>
               {c[10]}
-            </CCol>
-          </CRow>
+            </Col>
+          </Row>
         </div>
       </TestDocCard>
 

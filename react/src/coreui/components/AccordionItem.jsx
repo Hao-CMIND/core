@@ -42,3 +42,6 @@ CAccordionItem.propTypes = {
 }
 
 CAccordionItem.displayName = 'CAccordionItem'
+
+export { CAccordionItem as AccordionItem }
+export default CAccordionItem

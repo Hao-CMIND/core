@@ -120,3 +120,6 @@ CVirtualScroller.propTypes = {
 }
 
 CVirtualScroller.displayName = 'CVirtualScroller'
+
+export { CVirtualScroller as VirtualScroller }
+export default CVirtualScroller

@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CTimePicker } from '@/coreui/components/TimePicker.jsx'
+import { TimePicker } from '@/coreui/components/TimePicker.jsx'
 
 const c = [
-  'CTimePicker',
+  'TimePicker',
   'Time',
   'en-US',
   '02:17:35 PM',
@@ -206,21 +206,21 @@ export function TimePickerPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className={c[4]}>
           {ex1Items.map((item, idx) => (
             <div key={idx} className={item.colClass}>
-              <CTimePicker label={c[1]} locale={c[2]} {...item.props} />
+              <TimePicker label={c[1]} locale={c[2]} {...item.props} />
             </div>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="vmodel">vModel</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className="row mb-3">
           <div className="col-lg-6">
-            <CTimePicker
+            <TimePicker
               time={vTime}
               onTimeChange={(val, localeStr) => setVTime(localeStr || val || '')}
               label={c[1]}
@@ -232,11 +232,11 @@ export function TimePickerPage() {
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {sizingItems.map((item) => (
           <div key={item.size} className={c[4]}>
             <div className={item.colClass}>
-              <CTimePicker locale={c[2]} size={item.size} />
+              <TimePicker locale={c[2]} size={item.size} />
             </div>
           </div>
         ))}
@@ -245,10 +245,10 @@ export function TimePickerPage() {
       {stateSections.map((item) => (
         <React.Fragment key={item.id}>
           <h2 id={item.id}>{item.title}</h2>
-          <TestDocCard code={ex[item.exIdx][0]} jsxCode={ex[item.exIdx][0]} pugCode={ex[item.exIdx][1]}>
+          <TestDocCard htm={ex[item.exIdx][0]} pug={ex[item.exIdx][1]}>
             <div className={c[4]}>
               <div className={c[5]}>
-                <CTimePicker {...item.props} locale={c[2]} />
+                <TimePicker {...item.props} locale={c[2]} />
               </div>
             </div>
           </TestDocCard>
@@ -257,21 +257,21 @@ export function TimePickerPage() {
 
       <h2 id="custom-formats">Custom formats</h2>
       <h3 id="disable-minutes-and-seconds">Disable minutes and seconds</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div className={c[4]}>
           {ex6Items.map((item, idx) => (
             <div key={idx} className={item.colClass}>
-              <CTimePicker {...item.props} locale={c[2]} />
+              <TimePicker {...item.props} locale={c[2]} />
             </div>
           ))}
         </div>
       </TestDocCard>
 
       <h3 id="custom-hours-minutes-and-seconds">Custom hours, minutes and seconds</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div className={c[4]}>
           <div className={c[7]}>
-            <CTimePicker
+            <TimePicker
               locale={c[2]}
               hours={[1, 3, 5, 7]}
               minutes={[0, 15, 30, 45]}
@@ -287,10 +287,10 @@ export function TimePickerPage() {
           {group.items.map((item) => (
             <React.Fragment key={item.id}>
               <h3 id={item.id}>{item.title}</h3>
-              <TestDocCard code={ex[item.exIdx][0]} jsxCode={ex[item.exIdx][0]} pugCode={ex[item.exIdx][1]}>
+              <TestDocCard htm={ex[item.exIdx][0]} pug={ex[item.exIdx][1]}>
                 <div className={c[4]} dir={group.dir}>
                   <div className={c[5]}>
-                    <CTimePicker {...item.props} />
+                    <TimePicker {...item.props} />
                   </div>
                 </div>
               </TestDocCard>

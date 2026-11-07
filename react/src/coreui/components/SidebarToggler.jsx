@@ -30,3 +30,6 @@ CSidebarToggler.propTypes = {
 }
 
 CSidebarToggler.displayName = 'CSidebarToggler'
+
+export { CSidebarToggler as SidebarToggler }
+export default CSidebarToggler

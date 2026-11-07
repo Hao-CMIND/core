@@ -30,3 +30,6 @@ CAlertHeading.propTypes = {
 }
 
 CAlertHeading.displayName = 'CAlertHeading'
+
+export { CAlertHeading as AlertHeading }
+export default CAlertHeading

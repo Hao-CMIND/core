@@ -87,3 +87,6 @@ CProgress.propTypes = {
 }
 
 CProgress.displayName = 'CProgress'
+
+export { CProgress as Progress }
+export default CProgress

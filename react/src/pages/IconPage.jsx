@@ -6,8 +6,8 @@ import React from 'react'
 import { cilList, cilShieldAlt } from '@coreui/icons'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
-import { CIconSvg } from '@/coreui/components/IconSvg.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
+import { IconSvg } from '@/coreui/components/IconSvg.jsx'
 
 const colors = ['', 'primary', 'secondary', 'success', 'danger', 'warning', 'info']
 const cssColors = ['red', 'green']
@@ -24,8 +24,8 @@ const svgPaths = [
 ]
 
 const c = [
-  'CIcon',
-  'CIconSvg',
+  'Icon',
+  'IconSvg',
   'cilList',
   'cilShieldAlt',
   (comp, icons = '') =>
@@ -195,17 +195,17 @@ export default function IconPage() {
     <>
       <h2 id="usage">Usage</h2>
       <h3 id="single-react-icon">Single React icon</h3>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         {[cilList, cilShieldAlt].map((ic, i) => (
-          <CIcon key={i} icon={ic} size="xl" />
+          <Icon key={i} icon={ic} size="xl" />
         ))}
       </TestDocCard>
 
       <h3 id="color">Color</h3>
       <h4 id="utility-classes">Utility classes</h4>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         {colors.map((col, i) => (
-          <CIcon
+          <Icon
             key={i}
             icon={cilList}
             className={col ? `text-${col}` : undefined}
@@ -215,9 +215,9 @@ export default function IconPage() {
       </TestDocCard>
 
       <h4 id="css-variables">CSS Variables</h4>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {cssColors.map((col) => (
-          <CIcon
+          <Icon
             key={col}
             icon={cilList}
             size="xl"
@@ -227,9 +227,9 @@ export default function IconPage() {
       </TestDocCard>
 
       <h3 id="sizing">Sizing</h3>
-      <TestDocCard code={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         {sizes.map((sz, i) => (
-          <CIcon
+          <Icon
             key={i}
             icon={cilList}
             size={sz || undefined}
@@ -238,8 +238,8 @@ export default function IconPage() {
       </TestDocCard>
 
       <h3 id="custom-svg-icons">Custom SVG Icons</h3>
-      <TestDocCard code={ex[4][0]} pugCode={ex[4][1]}>
-        <CIconSvg size="4xl">
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <IconSvg size="4xl">
           <svg
             viewBox="0 0 102 116"
             version="1.1"
@@ -254,7 +254,7 @@ export default function IconPage() {
               </g>
             </g>
           </svg>
-        </CIconSvg>
+        </IconSvg>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

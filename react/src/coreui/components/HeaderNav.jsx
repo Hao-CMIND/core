@@ -31,3 +31,6 @@ CHeaderNav.propTypes = {
 }
 
 CHeaderNav.displayName = 'CHeaderNav'
+
+export { CHeaderNav as HeaderNav }
+export default CHeaderNav

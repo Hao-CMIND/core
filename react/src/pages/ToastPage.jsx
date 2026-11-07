@@ -5,20 +5,20 @@
 import React, { useRef, useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CToast } from '@/coreui/components/Toast.jsx'
-import { CToastHeader } from '@/coreui/components/ToastHeader.jsx'
-import { CToastBody } from '@/coreui/components/ToastBody.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CToaster } from '@/coreui/components/Toaster.jsx'
-import { CToastClose } from '@/coreui/components/ToastClose.jsx'
+import { Toast } from '@/coreui/components/Toast.jsx'
+import { ToastHeader } from '@/coreui/components/ToastHeader.jsx'
+import { ToastBody } from '@/coreui/components/ToastBody.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Toaster } from '@/coreui/components/Toaster.jsx'
+import { ToastClose } from '@/coreui/components/ToastClose.jsx'
 
 const c = [
-  'CToast',
-  'CToastHeader',
-  'CToastBody',
-  'CToaster',
-  'CToastClose',
-  'CButton',
+  'Toast',
+  'ToastHeader',
+  'ToastBody',
+  'Toaster',
+  'ToastClose',
+  'Button',
   'CoreUI for React.js',
   '7 min ago',
   'Hello, world! This is a toast message.',
@@ -258,8 +258,8 @@ export function ToastPage() {
 
   const createToast = () => {
     addToast(
-      <CToast>
-        <CToastHeader closeButton>
+      <Toast>
+        <ToastHeader closeButton>
           <svg
             className="rounded me-2"
             width="20"
@@ -273,9 +273,9 @@ export function ToastPage() {
           </svg>
           <div className={c[12]}>{c[6]}</div>
           <small>{c[7]}</small>
-        </CToastHeader>
-        <CToastBody>{c[8]}</CToastBody>
-      </CToast>,
+        </ToastHeader>
+        <ToastBody>{c[8]}</ToastBody>
+      </Toast>,
     )
   }
 
@@ -283,9 +283,9 @@ export function ToastPage() {
     <>
       <h2 id="examples">Examples</h2>
       <h3 id="basic">Basic</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CToast animation={false} autohide={false} visible={true}>
-          <CToastHeader closeButton>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Toast animation={false} autohide={false} visible={true}>
+          <ToastHeader closeButton>
             <svg
               className="rounded me-2"
               width="20"
@@ -299,22 +299,22 @@ export function ToastPage() {
             </svg>
             <div className={c[12]}>{c[6]}</div>
             <small>{c[7]}</small>
-          </CToastHeader>
-          <CToastBody>{c[8]}</CToastBody>
-        </CToast>
+          </ToastHeader>
+          <ToastBody>{c[8]}</ToastBody>
+        </Toast>
       </TestDocCard>
 
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton color="primary" onClick={createToast}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button color="primary" onClick={createToast}>
           {c[14]}
-        </CButton>
-        <CToaster className="p-3" placement="top-end" push={toast} ref={toaster} />
+        </Button>
+        <Toaster className="p-3" placement="top-end" push={toast} ref={toaster} />
       </TestDocCard>
 
       <h3 id="translucent">Translucent</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CToast autohide={false} visible={true}>
-          <CToastHeader closeButton>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Toast autohide={false} visible={true}>
+          <ToastHeader closeButton>
             <svg
               className="rounded me-2"
               width="20"
@@ -328,17 +328,17 @@ export function ToastPage() {
             </svg>
             <div className={c[12]}>{c[6]}</div>
             <small>{c[7]}</small>
-          </CToastHeader>
-          <CToastBody>{c[8]}</CToastBody>
-        </CToast>
+          </ToastHeader>
+          <ToastBody>{c[8]}</ToastBody>
+        </Toast>
       </TestDocCard>
 
       <h3 id="stacking">Stacking</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CToaster className="position-static">
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Toaster className="position-static">
           {[1, 2].map((n) => (
-            <CToast key={n} autohide={false} visible={true}>
-              <CToastHeader closeButton>
+            <Toast key={n} autohide={false} visible={true}>
+              <ToastHeader closeButton>
                 <svg
                   className="rounded me-2"
                   width="20"
@@ -352,47 +352,47 @@ export function ToastPage() {
                 </svg>
                 <div className={c[12]}>{c[6]}</div>
                 <small>{c[7]}</small>
-              </CToastHeader>
-              <CToastBody>{c[8]}</CToastBody>
-            </CToast>
+              </ToastHeader>
+              <ToastBody>{c[8]}</ToastBody>
+            </Toast>
           ))}
-        </CToaster>
+        </Toaster>
       </TestDocCard>
 
       <h3 id="custom-content">Custom content</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CToast autohide={false} visible={true} className={c[13]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Toast autohide={false} visible={true} className={c[13]}>
           <div className="d-flex">
-            <CToastBody>{c[8]}</CToastBody>
-            <CToastClose className="me-2 m-auto" />
+            <ToastBody>{c[8]}</ToastBody>
+            <ToastClose className="me-2 m-auto" />
           </div>
-        </CToast>
+        </Toast>
       </TestDocCard>
 
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CToast autohide={false} visible={true} className={c[13]}>
-          <CToastBody>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Toast autohide={false} visible={true} className={c[13]}>
+          <ToastBody>
             {c[8]}
             <div className="mt-2 pt-2 border-top">
-              <CButton type="button" color="primary" size="sm">
+              <Button type="button" color="primary" size="sm">
                 {c[15]}
-              </CButton>
-              <CToastClose as={CButton} color="secondary" size="sm" className="ms-1">
+              </Button>
+              <ToastClose as={Button} color="secondary" size="sm" className="ms-1">
                 {c[16]}
-              </CToastClose>
+              </ToastClose>
             </div>
-          </CToastBody>
-        </CToast>
+          </ToastBody>
+        </Toast>
       </TestDocCard>
 
       <h3 id="color-schemes">Color schemes</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CToast autohide={false} visible={true} color="primary" className={`text-white ${c[13]}`}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Toast autohide={false} visible={true} color="primary" className={`text-white ${c[13]}`}>
           <div className="d-flex">
-            <CToastBody>{c[8]}</CToastBody>
-            <CToastClose className="me-2 m-auto" white />
+            <ToastBody>{c[8]}</ToastBody>
+            <ToastClose className="me-2 m-auto" white />
           </div>
-        </CToast>
+        </Toast>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CRating } from '@/coreui/components/Rating.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { Rating } from '@/coreui/components/Rating.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 import {
   cilStar,
   cilHeart,
@@ -25,10 +25,10 @@ const cisStar = [
 ]
 
 const c = [
-  'CRating',
-  'CButton',
-  'CIcon',
-  'CBadge',
+  'Rating',
+  'Button',
+  'Icon',
+  'Badge',
   'Selected value: ',
   'reset',
   ['Very bad', 'Bad', 'Meh', 'Good', 'Very good'],
@@ -246,19 +246,19 @@ export function RatingPage() {
   const [label16, setLabel16] = useState(c[6][2])
 
   const moodIcons = {
-    1: <CIcon icon={cilMoodVeryBad} />,
-    2: <CIcon icon={cilMoodBad} />,
-    3: <CIcon icon={cilMeh} />,
-    4: <CIcon icon={cilMoodGood} />,
-    5: <CIcon icon={cilMoodVeryGood} />,
+    1: <Icon icon={cilMoodVeryBad} />,
+    2: <Icon icon={cilMoodBad} />,
+    3: <Icon icon={cilMeh} />,
+    4: <Icon icon={cilMoodGood} />,
+    5: <Icon icon={cilMoodVeryGood} />,
   }
 
   const moodActiveIcons = {
-    1: <CIcon icon={cilMoodVeryBad} className="text-danger-emphasis" />,
-    2: <CIcon icon={cilMoodBad} className="text-danger" />,
-    3: <CIcon icon={cilMeh} className="text-warning" />,
-    4: <CIcon icon={cilMoodGood} className="text-success" />,
-    5: <CIcon icon={cilMoodVeryGood} className="text-success-emphasis" />,
+    1: <Icon icon={cilMoodVeryBad} className="text-danger-emphasis" />,
+    2: <Icon icon={cilMoodBad} className="text-danger" />,
+    3: <Icon icon={cilMeh} className="text-warning" />,
+    4: <Icon icon={cilMoodGood} className="text-success" />,
+    5: <Icon icon={cilMoodVeryGood} className="text-success-emphasis" />,
   }
 
   const handleFeedbackChange = (val) => {
@@ -279,13 +279,13 @@ export function RatingPage() {
   return (
     <>
       <h2 id="how-to-use-react-rating-component">How to use React Rating Component.</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CRating value={3} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Rating value={3} />
       </TestDocCard>
 
       <h3 id="vmodel">vModel</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CRating value={selected} onChange={setSelected} />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Rating value={selected} onChange={setSelected} />
         <div className="mt-3">
           {c[4]}
           {selected}
@@ -293,77 +293,77 @@ export function RatingPage() {
       </TestDocCard>
 
       <h2 id="allow-clear">Allow clear</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CRating allowClear value={clearVal} onChange={setClearVal} />
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Rating allowClear value={clearVal} onChange={setClearVal} />
       </TestDocCard>
 
       <h2 id="resettable">Resettable</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div className="d-flex align-items-center">
-          <CRating value={currentValue4} onChange={setCurrentValue4} />
-          <CButton className="ms-3" color="primary" onClick={() => setCurrentValue4(null)}>
+          <Rating value={currentValue4} onChange={setCurrentValue4} />
+          <Button className="ms-3" color="primary" onClick={() => setCurrentValue4(null)}>
             {c[5]}
-          </CButton>
+          </Button>
         </div>
       </TestDocCard>
 
       <h2 id="read-only">Read only</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CRating readOnly value={3} />
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Rating readOnly value={3} />
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CRating disabled value={3} />
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Rating disabled value={3} />
       </TestDocCard>
 
       <h2 id="tooltips">Tooltips</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CRating tooltips value={3} />
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Rating tooltips value={3} />
       </TestDocCard>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CRating tooltips={c[6]} value={3} />
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Rating tooltips={c[6]} value={3} />
       </TestDocCard>
 
       <h2 id="sizes">Sizes</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         <div className="d-flex flex-column gap-2">
-          <CRating size="sm" value={3} />
-          <CRating value={3} />
-          <CRating size="lg" value={3} />
+          <Rating size="sm" value={3} />
+          <Rating value={3} />
+          <Rating size="lg" value={3} />
         </div>
       </TestDocCard>
 
       <h2 id="precision">Precision</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CRating precision={0.25} value={3} />
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <Rating precision={0.25} value={3} />
       </TestDocCard>
 
       <h2 id="number-of-items">Number of items</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CRating itemCount={20} value={5} />
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <Rating itemCount={20} value={5} />
       </TestDocCard>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
-        <CRating itemCount={3} value={1} />
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <Rating itemCount={3} value={1} />
       </TestDocCard>
 
       <h2 id="custom-icons">Custom icons</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CRating
-          activeIcon={<CIcon icon={cisStar} />}
-          icon={<CIcon icon={cilStar} />}
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <Rating
+          activeIcon={<Icon icon={cisStar} />}
+          icon={<Icon icon={cilStar} />}
           value={3}
         />
       </TestDocCard>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
-        <CRating
-          activeIcon={<CIcon icon={cilHeart} className="text-danger" />}
-          icon={<CIcon icon={cilHeart} />}
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
+        <Rating
+          activeIcon={<Icon icon={cilHeart} className="text-danger" />}
+          icon={<Icon icon={cilHeart} />}
           value={3}
         />
       </TestDocCard>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
-        <CRating
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
+        <Rating
           activeIcon={moodActiveIcons}
           highlightOnlySelected
           icon={moodIcons}
@@ -373,19 +373,19 @@ export function RatingPage() {
       </TestDocCard>
 
       <h2 id="custom-feedback">Custom feedback</h2>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
         <div className="d-flex align-items-center">
           <div className="text-body-secondary me-3">{currentValue16} / 5</div>
-          <CRating
+          <Rating
             className="d-inline-flex"
             value={currentValue16}
             onChange={handleFeedbackChange}
             onHover={handleFeedbackHover}
           />
           {label16 && (
-            <CBadge className="ms-3" color="dark">
+            <Badge className="ms-3" color="dark">
               {label16}
-            </CBadge>
+            </Badge>
           )}
         </div>
       </TestDocCard>

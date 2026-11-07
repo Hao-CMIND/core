@@ -31,3 +31,6 @@ CFormRange.propTypes = {
 }
 
 CFormRange.displayName = 'CFormRange'
+
+export { CFormRange as FormRange }
+export default CFormRange

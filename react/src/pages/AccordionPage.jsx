@@ -5,10 +5,10 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CAccordion } from '@/coreui/components/Accordion.jsx'
-import { CAccordionItem } from '@/coreui/components/AccordionItem.jsx'
-import { CAccordionHeader } from '@/coreui/components/AccordionHeader.jsx'
-import { CAccordionBody } from '@/coreui/components/AccordionBody.jsx'
+import { Accordion } from '@/coreui/components/Accordion.jsx'
+import { AccordionItem } from '@/coreui/components/AccordionItem.jsx'
+import { AccordionHeader } from '@/coreui/components/AccordionHeader.jsx'
+import { AccordionBody } from '@/coreui/components/AccordionBody.jsx'
 
 const items = [
   { key: 1, order: 'first' },
@@ -17,10 +17,10 @@ const items = [
 ]
 
 const c = [
-  'CAccordion',
-  'CAccordionItem',
-  'CAccordionHeader',
-  'CAccordionBody',
+  'Accordion',
+  'AccordionItem',
+  'AccordionHeader',
+  'AccordionBody',
   "It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the",
   ', though the transition does limit overflow.',
   '.accordion-body',
@@ -132,48 +132,48 @@ export function AccordionPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CAccordion activeItemKey={2}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <Accordion activeItemKey={2}>
           {items.map((item) => (
-            <CAccordionItem key={item.key} itemKey={item.key}>
-              <CAccordionHeader>{c[7](item.key)}</CAccordionHeader>
-              <CAccordionBody>
+            <AccordionItem key={item.key} itemKey={item.key}>
+              <AccordionHeader>{c[7](item.key)}</AccordionHeader>
+              <AccordionBody>
                 <strong>{c[8](item.order)}</strong> {c[4]}
                 <code>{c[6]}</code>{c[5]}
-              </CAccordionBody>
-            </CAccordionItem>
+              </AccordionBody>
+            </AccordionItem>
           ))}
-        </CAccordion>
+        </Accordion>
       </TestDocCard>
 
       <h3 id="flush">Flush</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CAccordion flush>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Accordion flush>
           {items.map((item) => (
-            <CAccordionItem key={item.key} itemKey={item.key}>
-              <CAccordionHeader>{c[7](item.key)}</CAccordionHeader>
-              <CAccordionBody>
+            <AccordionItem key={item.key} itemKey={item.key}>
+              <AccordionHeader>{c[7](item.key)}</AccordionHeader>
+              <AccordionBody>
                 <strong>{c[8](item.order)}</strong> {c[4]}
                 <code>{c[6]}</code>{c[5]}
-              </CAccordionBody>
-            </CAccordionItem>
+              </AccordionBody>
+            </AccordionItem>
           ))}
-        </CAccordion>
+        </Accordion>
       </TestDocCard>
 
       <h3 id="always-open">Always open</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CAccordion alwaysOpen activeItemKey={2}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Accordion alwaysOpen activeItemKey={2}>
           {items.map((item) => (
-            <CAccordionItem key={item.key} itemKey={item.key}>
-              <CAccordionHeader>{c[7](item.key)}</CAccordionHeader>
-              <CAccordionBody>
+            <AccordionItem key={item.key} itemKey={item.key}>
+              <AccordionHeader>{c[7](item.key)}</AccordionHeader>
+              <AccordionBody>
                 <strong>{c[8](item.order)}</strong> {c[4]}
                 <code>{c[6]}</code>{c[5]}
-              </CAccordionBody>
-            </CAccordionItem>
+              </AccordionBody>
+            </AccordionItem>
           ))}
-        </CAccordion>
+        </Accordion>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

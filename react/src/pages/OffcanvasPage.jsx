@@ -5,22 +5,22 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { COffcanvas } from '@/coreui/components/Offcanvas.jsx'
-import { COffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
-import { COffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
-import { COffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
-import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CAlert } from '@/coreui/components/Alert.jsx'
+import { Offcanvas } from '@/coreui/components/Offcanvas.jsx'
+import { OffcanvasHeader } from '@/coreui/components/OffcanvasHeader.jsx'
+import { OffcanvasTitle } from '@/coreui/components/OffcanvasTitle.jsx'
+import { OffcanvasBody } from '@/coreui/components/OffcanvasBody.jsx'
+import { CloseButton } from '@/coreui/components/CloseButton.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Alert } from '@/coreui/components/Alert.jsx'
 
 const c = [
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'CCloseButton',
-  'COffcanvasBody',
-  'CButton',
-  'CAlert',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'CloseButton',
+  'OffcanvasBody',
+  'Button',
+  'Alert',
   'Offcanvas',
   'Responsive offcanvas',
   'Toggle offcanvas',
@@ -238,196 +238,196 @@ export function OffcanvasPage() {
       <h2 id="examples">Examples</h2>
 
       <h3 id="offcanvas-components">Offcanvas components</h3>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div
           className="bg-light border rounded overflow-hidden"
           style={{ position: 'relative', height: '20rem', transform: 'translate(0)' }}
         >
-          <COffcanvas backdrop={false} placement="start" scroll portal={false} visible={true}>
-            <COffcanvasHeader>
-              <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-              <CCloseButton className="text-reset" />
-            </COffcanvasHeader>
-            <COffcanvasBody>{c[14]}</COffcanvasBody>
-          </COffcanvas>
+          <Offcanvas backdrop={false} placement="start" scroll portal={false} visible={true}>
+            <OffcanvasHeader>
+              <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+              <CloseButton className="text-reset" />
+            </OffcanvasHeader>
+            <OffcanvasBody>{c[14]}</OffcanvasBody>
+          </Offcanvas>
         </div>
       </TestDocCard>
 
       <h3 id="live-demo">Live demo</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CButton color="primary" onClick={() => setVisibleLive(true)}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Button color="primary" onClick={() => setVisibleLive(true)}>
           {c[9]}
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           placement="start"
           visible={visibleLive}
           onHide={() => setVisibleLive(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleLive(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>{c[14]}</COffcanvasBody>
-        </COffcanvas>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleLive(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>{c[14]}</OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <h3 id="body-scrolling">Body scrolling</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
-        <CButton color="primary" onClick={() => setVisibleScrolling(true)}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <Button color="primary" onClick={() => setVisibleScrolling(true)}>
           Enable body scrolling
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           backdrop={false}
           placement="start"
           scroll={true}
           visible={visibleScrolling}
           onHide={() => setVisibleScrolling(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>Offcanvas with body scrolling</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleScrolling(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>
+          <OffcanvasHeader>
+            <OffcanvasTitle>Offcanvas with body scrolling</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleScrolling(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>
             <p>{c[10]}</p>
-          </COffcanvasBody>
-        </COffcanvas>
+          </OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <h3 id="body-scrolling-and-backdrop">Body scrolling and backdrop</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CButton color="primary" onClick={() => setVisibleBoth(true)}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Button color="primary" onClick={() => setVisibleBoth(true)}>
           Enable both scrolling &amp; backdrop
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           placement="start"
           scroll={true}
           visible={visibleBoth}
           onHide={() => setVisibleBoth(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>Backdrop with scrolling</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleBoth(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>
+          <OffcanvasHeader>
+            <OffcanvasTitle>Backdrop with scrolling</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleBoth(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>
             <p>{c[10]}</p>
-          </COffcanvasBody>
-        </COffcanvas>
+          </OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <h3 id="static-backdrop">Static backdrop</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CButton color="primary" onClick={() => setVisibleStatic(true)}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Button color="primary" onClick={() => setVisibleStatic(true)}>
           Toggle static offcanvas
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           backdrop="static"
           placement="start"
           visible={visibleStatic}
           onHide={() => setVisibleStatic(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>Backdrop with scrolling</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleStatic(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>
+          <OffcanvasHeader>
+            <OffcanvasTitle>Backdrop with scrolling</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleStatic(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>
             <p>{c[11]}</p>
-          </COffcanvasBody>
-        </COffcanvas>
+          </OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <h2 id="dark-offcanvas">Dark offcanvas</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div
           className="bg-body-secondary border rounded overflow-hidden"
           style={{ position: 'relative', height: '20rem', transform: 'translate(0)' }}
         >
-          <COffcanvas backdrop={false} dark placement="start" scroll portal={false} visible={true}>
-            <COffcanvasHeader>
-              <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-              <CCloseButton className="text-reset" />
-            </COffcanvasHeader>
-            <COffcanvasBody>{c[14]}</COffcanvasBody>
-          </COffcanvas>
+          <Offcanvas backdrop={false} dark placement="start" scroll portal={false} visible={true}>
+            <OffcanvasHeader>
+              <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+              <CloseButton className="text-reset" />
+            </OffcanvasHeader>
+            <OffcanvasBody>{c[14]}</OffcanvasBody>
+          </Offcanvas>
         </div>
       </TestDocCard>
 
       <h2 id="responsive">Responsive</h2>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CButton color="primary" className="d-lg-none" onClick={() => setVisibleResponsive(true)}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Button color="primary" className="d-lg-none" onClick={() => setVisibleResponsive(true)}>
           {c[9]}
-        </CButton>
-        <CAlert className="d-none d-lg-block" color="info">
+        </Button>
+        <Alert className="d-none d-lg-block" color="info">
           {c[12]}
-        </CAlert>
-        <COffcanvas
+        </Alert>
+        <Offcanvas
           backdrop="static"
           placement="start"
           responsive="lg"
           visible={visibleResponsive}
           onHide={() => setVisibleResponsive(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[8]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleResponsive(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[8]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleResponsive(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>
             <p>
               {c[13][0]}<code>{c[13][1]}</code>.
             </p>
-          </COffcanvasBody>
-        </COffcanvas>
+          </OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <h2 id="placement">Placement</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CButton color="primary" onClick={() => setVisibleTop(true)}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Button color="primary" onClick={() => setVisibleTop(true)}>
           Toggle top offcanvas
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           placement="top"
           visible={visibleTop}
           onHide={() => setVisibleTop(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleTop(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>{c[14]}</COffcanvasBody>
-        </COffcanvas>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleTop(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>{c[14]}</OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CButton color="primary" onClick={() => setVisibleEnd(true)}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Button color="primary" onClick={() => setVisibleEnd(true)}>
           Toggle right offcanvas
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           placement="end"
           visible={visibleEnd}
           onHide={() => setVisibleEnd(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleEnd(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>{c[14]}</COffcanvasBody>
-        </COffcanvas>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleEnd(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>{c[14]}</OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CButton color="primary" onClick={() => setVisibleBottom(true)}>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <Button color="primary" onClick={() => setVisibleBottom(true)}>
           Toggle bottom offcanvas
-        </CButton>
-        <COffcanvas
+        </Button>
+        <Offcanvas
           placement="bottom"
           visible={visibleBottom}
           onHide={() => setVisibleBottom(false)}
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{c[7]}</COffcanvasTitle>
-            <CCloseButton className="text-reset" onClick={() => setVisibleBottom(false)} />
-          </COffcanvasHeader>
-          <COffcanvasBody>{c[14]}</COffcanvasBody>
-        </COffcanvas>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{c[7]}</OffcanvasTitle>
+            <CloseButton className="text-reset" onClick={() => setVisibleBottom(false)} />
+          </OffcanvasHeader>
+          <OffcanvasBody>{c[14]}</OffcanvasBody>
+        </Offcanvas>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

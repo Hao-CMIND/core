@@ -18,3 +18,6 @@ CProgressStacked.propTypes = {
 }
 
 CProgressStacked.displayName = 'CProgressStacked'
+
+export { CProgressStacked as ProgressStacked }
+export default CProgressStacked

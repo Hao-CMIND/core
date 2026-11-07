@@ -20,3 +20,6 @@ CTableCaption.propTypes = {
 }
 
 CTableCaption.displayName = 'CTableCaption'
+
+export { CTableCaption as TableCaption }
+export default CTableCaption

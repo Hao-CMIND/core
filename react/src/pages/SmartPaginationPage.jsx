@@ -5,10 +5,10 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSmartPagination } from '@/coreui/components/SmartPagination.jsx'
+import { SmartPagination } from '@/coreui/components/SmartPagination.jsx'
 
 const c = [
-  'CSmartPagination',
+  'SmartPagination',
   'activePage={6} pages={10}',
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react-pro'`,
   (body, script) => `${script}\n\nexport const Example = () => (\n${body}\n)`,
@@ -125,7 +125,7 @@ const apiItems = [
 function SmartPaginationDemo({ size, align }) {
   const [activePage, setActivePage] = useState(6)
   return (
-    <CSmartPagination
+    <SmartPagination
       activePage={activePage}
       pages={10}
       size={size}
@@ -139,23 +139,23 @@ export function SmartPaginationPage() {
   return (
     <>
       <h2 id="overview">Overview</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <SmartPaginationDemo />
       </TestDocCard>
 
       <h2 id="sizing">Sizing</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <SmartPaginationDemo size="lg" />
       </TestDocCard>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <SmartPaginationDemo size="sm" />
       </TestDocCard>
 
       <h2 id="alignment">Alignment</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <SmartPaginationDemo align="center" />
       </TestDocCard>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <SmartPaginationDemo align="end" />
       </TestDocCard>
 

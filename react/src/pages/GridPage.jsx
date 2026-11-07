@@ -5,9 +5,9 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CContainer } from '@/coreui/components/Container.jsx'
-import { CRow } from '@/coreui/components/Row.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
+import { Container } from '@/coreui/components/Container.jsx'
+import { Row } from '@/coreui/components/Row.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
 
 const rowCols = [
   { row: { xs: { cols: 2 } }, jAttr: 'xs={{ cols: 2 }}', pAttr: 'xs={ cols: 2 }' },
@@ -23,9 +23,9 @@ const rowCols = [
 ]
 
 const c = [
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   'docs-example-row',
   'One of three columns',
   '2 of 3 (wider)',
@@ -164,143 +164,143 @@ export function GridPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className={c[3]}>
-          <CContainer>
-            <CRow>
+          <Container>
+            <Row>
               {[1, 2, 3].map((n) => (
-                <CCol key={n} sm="auto">
+                <Col key={n} sm="auto">
                   {c[4]}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
       <h2 id="auto-layout-columns">Auto-layout columns</h2>
       <h3 id="equal-width">Equal-width</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
         <div className={c[3]}>
-          <CContainer>
+          <Container>
             {[2, 3].map((total) => (
-              <CRow key={total}>
+              <Row key={total}>
                 {Array.from({ length: total }, (_, i) => i + 1).map((n) => (
-                  <CCol key={n}>{c[11](n, total)}</CCol>
+                  <Col key={n}>{c[11](n, total)}</Col>
                 ))}
-              </CRow>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="setting-one-column-width">Setting one column width</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div className={c[3]}>
-          <CContainer>
+          <Container>
             {[1, 2].map((r) => (
-              <CRow key={r}>
-                <CCol>{c[11](1, 3)}</CCol>
-                <CCol xs={6}>{c[5]}</CCol>
-                <CCol>{c[11](3, 3)}</CCol>
-              </CRow>
+              <Row key={r}>
+                <Col>{c[11](1, 3)}</Col>
+                <Col xs={6}>{c[5]}</Col>
+                <Col>{c[11](3, 3)}</Col>
+              </Row>
             ))}
-          </CContainer>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="variable-width-content">Variable width content</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div className={c[3]}>
-          <CContainer>
+          <Container>
             <div className={c[7]}>
-              <CCol xs lg={2}>
+              <Col xs lg={2}>
                 {c[11](1, 3)}
-              </CCol>
-              <CCol md="auto">{c[6]}</CCol>
-              <CCol xs lg={2}>
+              </Col>
+              <Col md="auto">{c[6]}</Col>
+              <Col xs lg={2}>
                 {c[11](3, 3)}
-              </CCol>
+              </Col>
             </div>
-            <CRow>
-              <CCol>{c[11](1, 3)}</CCol>
-              <CCol md="auto">{c[6]}</CCol>
-              <CCol xs lg={2}>
+            <Row>
+              <Col>{c[11](1, 3)}</Col>
+              <Col md="auto">{c[6]}</Col>
+              <Col xs lg={2}>
                 {c[11](3, 3)}
-              </CCol>
-            </CRow>
-          </CContainer>
+              </Col>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
       <h2 id="responsive-classes">Responsive classes</h2>
       <h3 id="all-breakpoints">All breakpoints</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
         <div className={c[3]}>
-          <CContainer>
-            <CRow>
+          <Container>
+            <Row>
               {[1, 2, 3, 4].map((n) => (
-                <CCol key={n}>col</CCol>
+                <Col key={n}>col</Col>
               ))}
-            </CRow>
-            <CRow>
+            </Row>
+            <Row>
               {['8', '4'].map((w) => (
-                <CCol key={w} xs={Number(w)}>
+                <Col key={w} xs={Number(w)}>
                   col-{w}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="stacked-to-horizontal">Stacked to horizontal</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div className={c[3]}>
-          <CContainer>
-            <CRow>
+          <Container>
+            <Row>
               {['8', '4'].map((w) => (
-                <CCol key={w} sm={Number(w)}>
+                <Col key={w} sm={Number(w)}>
                   col-sm-{w}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-            <CRow>
+            </Row>
+            <Row>
               {[1, 2, 3].map((n) => (
-                <CCol key={n} sm>
+                <Col key={n} sm>
                   col-sm
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
       <h3 id="mix-and-match">Mix and match</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div className={c[3]}>
-          <CContainer>
-            <CRow>
-              <CCol md={8}>.col-md-8</CCol>
-              <CCol xs={6} md={4}>
+          <Container>
+            <Row>
+              <Col md={8}>.col-md-8</Col>
+              <Col xs={6} md={4}>
                 {c[9]}
-              </CCol>
-            </CRow>
-            <CRow>
+              </Col>
+            </Row>
+            <Row>
               {[1, 2, 3].map((n) => (
-                <CCol key={n} xs={6} md={4}>
+                <Col key={n} xs={6} md={4}>
                   {c[9]}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-            <CRow>
+            </Row>
+            <Row>
               {[1, 2].map((n) => (
-                <CCol key={n} xs={6}>
+                <Col key={n} xs={6}>
                   {c[10]}
-                </CCol>
+                </Col>
               ))}
-            </CRow>
-          </CContainer>
+            </Row>
+          </Container>
         </div>
       </TestDocCard>
 
@@ -308,20 +308,19 @@ export function GridPage() {
       {rowCols.map((rc, idx) => (
         <TestDocCard
           key={idx}
-          code={ex[idx + 7][0]}
-          jsxCode={ex[idx + 7][0]}
-          pugCode={ex[idx + 7][1]}
+          htm={ex[idx + 7][0]}
+          pug={ex[idx + 7][1]}
         >
           <div className={c[3]}>
-            <CContainer>
-              <CRow {...rc.row}>
+            <Container>
+              <Row {...rc.row}>
                 {[1, 2, 3, 4].map((n) => (
-                  <CCol key={n} xs={rc.col3 && n === 3 ? 6 : undefined}>
+                  <Col key={n} xs={rc.col3 && n === 3 ? 6 : undefined}>
                     {c[8]}
-                  </CCol>
+                  </Col>
                 ))}
-              </CRow>
-            </CContainer>
+              </Row>
+            </Container>
           </div>
         </TestDocCard>
       ))}

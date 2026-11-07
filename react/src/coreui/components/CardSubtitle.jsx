@@ -26,3 +26,6 @@ CCardSubtitle.propTypes = {
 }
 
 CCardSubtitle.displayName = 'CCardSubtitle'
+
+export { CCardSubtitle as CardSubtitle }
+export default CCardSubtitle

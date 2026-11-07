@@ -5,30 +5,30 @@
 import React, { useId, useRef, useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CStepper } from '@/coreui/components/Stepper.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CCol } from '@/coreui/components/Col.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CFormCheck } from '@/coreui/components/FormCheck.jsx'
-import { CFormInput } from '@/coreui/components/FormInput.jsx'
-import { CFormLabel } from '@/coreui/components/FormLabel.jsx'
-import { CFormSelect } from '@/coreui/components/FormSelect.jsx'
-import { CInputGroup } from '@/coreui/components/InputGroup.jsx'
-import { CInputGroupText } from '@/coreui/components/InputGroupText.jsx'
-import { CPasswordInput } from '@/coreui/components/PasswordInput.jsx'
+import { Stepper } from '@/coreui/components/Stepper.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Col } from '@/coreui/components/Col.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { FormLabel } from '@/coreui/components/FormLabel.jsx'
+import { FormSelect } from '@/coreui/components/FormSelect.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { PasswordInput } from '@/coreui/components/PasswordInput.jsx'
 
 const c = [
-  'CStepper',
-  'CButton',
-  'CCol',
-  'CForm',
-  'CFormCheck',
-  'CFormInput',
-  'CFormLabel',
-  'CFormSelect',
-  'CInputGroup',
-  'CInputGroupText',
-  'CPasswordInput',
+  'Stepper',
+  'Button',
+  'Col',
+  'Form',
+  'FormCheck',
+  'FormInput',
+  'FormLabel',
+  'FormSelect',
+  'InputGroup',
+  'InputGroupText',
+  'PasswordInput',
   ['Step 1', 'Step 2', 'Step 3'],
   "['Step 1', 'Step 2', 'Step 3']",
   'Username',
@@ -49,7 +49,7 @@ const c = [
   'Łukasz',
   'Holeczek',
   (list, extra = '', hooks = 'useId, useRef, useState') =>
-    `import React${hooks ? `, { ${hooks} }` : ''} from 'react'\nimport {\n  ${list.filter((x) => x !== 'CStepper' && x !== 'CPasswordInput').join(',\n  ')},\n} from '@coreui/react'\nimport { ${list.filter((x) => x === 'CStepper' || x === 'CPasswordInput').join(', ')} } from '@coreui/react-pro'${extra ? `\n${extra}` : ''}`,
+    `import React${hooks ? `, { ${hooks} }` : ''} from 'react'\nimport {\n  ${list.filter((x) => x !== 'Stepper' && x !== 'PasswordInput').join(',\n  ')},\n} from '@coreui/react'\nimport { ${list.filter((x) => x === 'Stepper' || x === 'PasswordInput').join(', ')} } from '@coreui/react-pro'${extra ? `\n${extra}` : ''}`,
 ]
 
 const formImports = [
@@ -315,81 +315,81 @@ const InteractiveStepper = ({
       label: c[11][0],
       formRef: formStep1Ref,
       content: (
-        <CForm
+        <Form
           className={`row g-3${layout === 'vertical' ? ' py-3' : ''}`}
           ref={formStep1Ref}
           noValidate={customValidation || !validation}
           validated={customValidation ? validationState === 1 : undefined}
           onSubmit={(e) => e.preventDefault()}
         >
-          <CCol md={4}>
-            <CFormInput type="text" defaultValue={c[28]} label={c[26]} required={required} />
-          </CCol>
-          <CCol md={4}>
-            <CFormInput type="text" defaultValue={c[29]} label={c[27]} required={required} />
-          </CCol>
-          <CCol md={4}>
-            <CFormLabel htmlFor={`validationCustomUsername-${uid}-01`}>{c[13]}</CFormLabel>
-            <CInputGroup>
-              <CInputGroupText id={`inputGroupPrependFeedback-${uid}`}>@</CInputGroupText>
-              <CFormInput
+          <Col md={4}>
+            <FormInput type="text" defaultValue={c[28]} label={c[26]} required={required} />
+          </Col>
+          <Col md={4}>
+            <FormInput type="text" defaultValue={c[29]} label={c[27]} required={required} />
+          </Col>
+          <Col md={4}>
+            <FormLabel htmlFor={`validationCustomUsername-${uid}-01`}>{c[13]}</FormLabel>
+            <InputGroup>
+              <InputGroupText id={`inputGroupPrependFeedback-${uid}`}>@</InputGroupText>
+              <FormInput
                 type="text"
                 id={`validationCustomUsername-${uid}-01`}
                 aria-describedby={`inputGroupPrependFeedback-${uid}`}
                 required={required}
               />
-            </CInputGroup>
-          </CCol>
-        </CForm>
+            </InputGroup>
+          </Col>
+        </Form>
       ),
     },
     {
       label: c[11][1],
       formRef: formStep2Ref,
       content: (
-        <CForm
+        <Form
           className={`row g-3${layout === 'vertical' ? ' py-3' : ''}`}
           ref={formStep2Ref}
           noValidate={customValidation || !validation}
           validated={customValidation ? validationState === 2 : undefined}
           onSubmit={(e) => e.preventDefault()}
         >
-          <CCol md={6}>
-            <CFormInput type="text" label={c[14]} />
-          </CCol>
-          <CCol md={3}>
-            <CFormSelect label={c[15]}>
+          <Col md={6}>
+            <FormInput type="text" label={c[14]} />
+          </Col>
+          <Col md={3}>
+            <FormSelect label={c[15]}>
               <option disabled>{c[16]}</option>
               <option>...</option>
-            </CFormSelect>
-          </CCol>
-          <CCol md={3}>
-            <CFormInput type="text" label={c[17]} />
-          </CCol>
-        </CForm>
+            </FormSelect>
+          </Col>
+          <Col md={3}>
+            <FormInput type="text" label={c[17]} />
+          </Col>
+        </Form>
       ),
     },
     {
       label: c[11][2],
       formRef: formStep3Ref,
       content: (
-        <CForm
+        <Form
           className={`row g-3${layout === 'vertical' ? ' pt-3' : ''}`}
           ref={formStep3Ref}
           noValidate={customValidation || !validation}
           validated={customValidation ? validationState === 3 : undefined}
           onSubmit={(e) => e.preventDefault()}
         >
-          <CCol md={6}>
-            <CFormInput type="email" label={c[18]} required={required} />
-          </CCol>
-          <CCol md={6}>
-            <CPasswordInput label={c[19]} required={required} />
-          </CCol>
-          <CCol xs={12}>
-            <CFormCheck type="checkbox" label={c[20]} required={required} />
-          </CCol>
-        </CForm>
+          <Col md={6}>
+            <FormInput type="email" label={c[18]} required={required} />
+          </Col>
+          <Col md={6}>
+            <PasswordInput label={c[19]} required={required} />
+          </Col>
+          <Col xs={12}>
+            <FormCheck type="checkbox" label={c[20]} required={required} />
+          </Col>
+        </Form>
       ),
     },
   ]
@@ -411,7 +411,7 @@ const InteractiveStepper = ({
 
   return (
     <>
-      <CStepper
+      <Stepper
         layout={layout}
         stepButtonLayout={stepButtonLayout}
         steps={steps}
@@ -425,22 +425,22 @@ const InteractiveStepper = ({
       {finish && <div className="mt-3">{c[21]}</div>}
       <div className="d-flex gap-2 mt-4">
         {!finish && currentStep > 1 && (
-          <CButton color="secondary" onClick={() => stepperRef.current?.prev()}>
+          <Button color="secondary" onClick={() => stepperRef.current?.prev()}>
             {c[22]}
-          </CButton>
+          </Button>
         )}
         {!finish && currentStep < steps.length && (
-          <CButton color="primary" onClick={() => stepperRef.current?.next()}>
+          <Button color="primary" onClick={() => stepperRef.current?.next()}>
             {c[23]}
-          </CButton>
+          </Button>
         )}
         {!finish && currentStep === steps.length && (
-          <CButton color="primary" onClick={() => stepperRef.current?.finish()}>
+          <Button color="primary" onClick={() => stepperRef.current?.finish()}>
             {c[24]}
-          </CButton>
+          </Button>
         )}
         {finish && (
-          <CButton
+          <Button
             color="danger"
             onClick={() => {
               stepperRef.current?.reset()
@@ -448,7 +448,7 @@ const InteractiveStepper = ({
             }}
           >
             {c[25]}
-          </CButton>
+          </Button>
         )}
       </div>
     </>
@@ -459,43 +459,43 @@ export function StepperPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <InteractiveStepper />
       </TestDocCard>
 
       <h2 id="vertical-indicator-layout">Vertical indicator layout</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CStepper steps={c[11]} stepButtonLayout="vertical" />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Stepper steps={c[11]} stepButtonLayout="vertical" />
       </TestDocCard>
 
       <h2 id="vertical-layout">Vertical layout</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <InteractiveStepper layout="vertical" />
       </TestDocCard>
 
       <h2 id="linear-stepper-form-wizard">Linear stepper (Form Wizard)</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CStepper steps={c[11]} />
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Stepper steps={c[11]} />
       </TestDocCard>
 
       <h2 id="non-linear-stepper">Non-linear stepper</h2>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CStepper linear={false} steps={c[11]} />
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Stepper linear={false} steps={c[11]} />
       </TestDocCard>
 
       <h2 id="form-validation">Form validation</h2>
       <h3 id="native-browser-validation">Native browser validation</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <InteractiveStepper required />
       </TestDocCard>
 
       <h3 id="custom-validation">Custom validation</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <InteractiveStepper required customValidation />
       </TestDocCard>
 
       <h3 id="disable-validation">Disable validation</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         <InteractiveStepper required validation={false} />
       </TestDocCard>
 

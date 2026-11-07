@@ -5,12 +5,12 @@
 import React from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CCloseButton } from '@/coreui/components/CloseButton.jsx'
+import { CloseButton } from '@/coreui/components/CloseButton.jsx'
 
 const darkStates = [false, true]
 
 const c = [
-  'CCloseButton',
+  'CloseButton',
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
   (body, script, isFragment = false) =>
     isFragment
@@ -54,19 +54,19 @@ export default function CloseButtonPage() {
   return (
     <>
       <h2 id="example">Example</h2>
-      <TestDocCard code={ex[0][0]} pugCode={ex[0][1]}>
-        <CCloseButton />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <CloseButton />
       </TestDocCard>
 
       <h2 id="disabled-state">Disabled state</h2>
-      <TestDocCard code={ex[1][0]} pugCode={ex[1][1]}>
-        <CCloseButton disabled />
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <CloseButton disabled />
       </TestDocCard>
 
       <h2 id="dark-variant">Dark variant</h2>
-      <TestDocCard code={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         {darkStates.map((disabled, idx) => (
-          <CCloseButton key={idx} dark disabled={disabled} />
+          <CloseButton key={idx} dark disabled={disabled} />
         ))}
       </TestDocCard>
 

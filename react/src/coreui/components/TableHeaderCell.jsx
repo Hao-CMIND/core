@@ -31,3 +31,6 @@ CTableHeaderCell.propTypes = {
 }
 
 CTableHeaderCell.displayName = 'CTableHeaderCell'
+
+export { CTableHeaderCell as TableHeaderCell }
+export default CTableHeaderCell

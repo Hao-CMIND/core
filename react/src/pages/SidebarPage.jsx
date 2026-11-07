@@ -22,43 +22,43 @@ import {
 import avatar1 from '@/assets/1.jpg'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CSidebar } from '@/coreui/components/Sidebar.jsx'
-import { CSidebarBrand } from '@/coreui/components/SidebarBrand.jsx'
-import { CSidebarHeader } from '@/coreui/components/SidebarHeader.jsx'
-import { CSidebarNav } from '@/coreui/components/SidebarNav.jsx'
-import { CSidebarFooter } from '@/coreui/components/SidebarFooter.jsx'
-import { CNavTitle } from '@/coreui/components/NavTitle.jsx'
-import { CNavItem } from '@/coreui/components/NavItem.jsx'
-import { CNavGroup } from '@/coreui/components/NavGroup.jsx'
-import { CBadge } from '@/coreui/components/Badge.jsx'
-import { CAvatar } from '@/coreui/components/Avatar.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
-import { CDropdown } from '@/coreui/components/Dropdown.jsx'
-import { CDropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
-import { CDropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
-import { CDropdownItem } from '@/coreui/components/DropdownItem.jsx'
-import { CDropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
-import { CIcon } from '@/coreui/components/Icon.jsx'
+import { Sidebar } from '@/coreui/components/Sidebar.jsx'
+import { SidebarBrand } from '@/coreui/components/SidebarBrand.jsx'
+import { SidebarHeader } from '@/coreui/components/SidebarHeader.jsx'
+import { SidebarNav } from '@/coreui/components/SidebarNav.jsx'
+import { SidebarFooter } from '@/coreui/components/SidebarFooter.jsx'
+import { NavTitle } from '@/coreui/components/NavTitle.jsx'
+import { NavItem } from '@/coreui/components/NavItem.jsx'
+import { NavGroup } from '@/coreui/components/NavGroup.jsx'
+import { Badge } from '@/coreui/components/Badge.jsx'
+import { Avatar } from '@/coreui/components/Avatar.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+import { Icon } from '@/coreui/components/Icon.jsx'
 
 const c = [
-  'CSidebar',
-  'CSidebarBrand',
-  'CSidebarHeader',
-  'CSidebarNav',
-  'CSidebarFooter',
-  'CSidebarToggler',
-  'CNavTitle',
-  'CNavItem',
-  'CNavGroup',
-  'CNavLink',
-  'CBadge',
-  'CAvatar',
-  'CButton',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
+  'Sidebar',
+  'SidebarBrand',
+  'SidebarHeader',
+  'SidebarNav',
+  'SidebarFooter',
+  'SidebarToggler',
+  'NavTitle',
+  'NavItem',
+  'NavGroup',
+  'NavLink',
+  'Badge',
+  'Avatar',
+  'Button',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
   'CoreUI Logo Full',
   'CoreUI Logo Signet',
   'Nav Title',
@@ -129,47 +129,47 @@ const sc = [
 const ex = [
   // 0: Examples (full desktop)
   [
-    `${sc[0]}\n\nexport const Example = () => {\n  const [unfoldable, setUnfoldable] = useState(false)\n\n  return (\n    <div className="position-relative overflow-hidden" style={{ height: '900px', transform: 'translate(0)' }}>\n      <${c[0]} className="border-end h-100" unfoldable={unfoldable}>\n        <${c[2]} className="position-relative">\n          <${c[1]}>\n            <CoreUILogo full className="d-sidebar-narrow-none" />\n            <CoreUILogo full={false} className="d-sidebar-narrow" />\n          </${c[1]}>\n          <${c[12]}\n            className="d-flex d-sidebar-narrow-none"\n            size="sm"\n            variant="ghost"\n            onClick={() => setUnfoldable(!unfoldable)}\n          >\n            <CIcon className="icon icon-lg d-sidebar-narrow-unfoldable" icon={cilSidebarOpen} />\n            <CIcon className="icon icon-lg d-sidebar-narrow-unfoldable-none" icon={cilSidebarClose} />\n          </${c[12]}>\n        </${c[2]}>\n        <${c[3]} variant="tree">\n          <${c[6]}>${c[20]}</${c[6]}>\n          <${c[7]} href="#">\n            <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n          </${c[7]}>\n          <${c[7]} disabled href="#">\n            <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n          </${c[7]}>\n          <${c[7]} href="#">\n            <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}\n            <${c[10]} color="primary ms-auto">NEW</${c[10]}>\n          </${c[7]}>\n          <${c[8]}\n            toggler={({ visible }) => (\n              <>\n                <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group\n                <span className="nav-group-toggle-indicator">\n                  <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />\n                </span>\n              </>\n            )}\n            compact\n            visible\n          >\n            <${c[7]} href="#">Item</${c[7]}>\n            <${c[7]} href="#">Item</${c[7]}>\n          </${c[8]}>\n        </${c[3]}>\n      </${c[0]}>\n    </div>\n  )\n}`,
+    `${sc[0]}\n\nexport const Example = () => {\n  const [unfoldable, setUnfoldable] = useState(false)\n\n  return (\n    <div className="position-relative overflow-hidden" style={{ height: '900px', transform: 'translate(0)' }}>\n      <${c[0]} className="border-end h-100" unfoldable={unfoldable}>\n        <${c[2]} className="position-relative">\n          <${c[1]}>\n            <CoreUILogo full className="d-sidebar-narrow-none" />\n            <CoreUILogo full={false} className="d-sidebar-narrow" />\n          </${c[1]}>\n          <${c[12]}\n            className="d-flex d-sidebar-narrow-none"\n            size="sm"\n            variant="ghost"\n            onClick={() => setUnfoldable(!unfoldable)}\n          >\n            <Icon className="icon icon-lg d-sidebar-narrow-unfoldable" icon={cilSidebarOpen} />\n            <Icon className="icon icon-lg d-sidebar-narrow-unfoldable-none" icon={cilSidebarClose} />\n          </${c[12]}>\n        </${c[2]}>\n        <${c[3]} variant="tree">\n          <${c[6]}>${c[20]}</${c[6]}>\n          <${c[7]} href="#">\n            <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n          </${c[7]}>\n          <${c[7]} disabled href="#">\n            <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n          </${c[7]}>\n          <${c[7]} href="#">\n            <Icon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}\n            <${c[10]} color="primary ms-auto">NEW</${c[10]}>\n          </${c[7]}>\n          <${c[8]}\n            toggler={({ visible }) => (\n              <>\n                <Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group\n                <span className="nav-group-toggle-indicator">\n                  <Icon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />\n                </span>\n              </>\n            )}\n            compact\n            visible\n          >\n            <${c[7]} href="#">Item</${c[7]}>\n            <${c[7]} href="#">Item</${c[7]}>\n          </${c[8]}>\n        </${c[3]}>\n      </${c[0]}>\n    </div>\n  )\n}`,
     `${sc[0]}\n\nexport const Example = () => {\n  const [unfoldable, setUnfoldable] = useState(false)\n\n  return pug\`\n    div.position-relative.overflow-hidden(style={ height: '900px', transform: 'translate(0)' })\n      ${c[0]}.border-end.h-100(unfoldable=unfoldable)\n        ${c[2]}.position-relative\n          ${c[1]}\n            CoreUILogo(full, className="d-sidebar-narrow-none")\n            CoreUILogo(full=false, className="d-sidebar-narrow")\n          ${c[12]}.d-flex.d-sidebar-narrow-none(\n            size="sm",\n            variant="ghost",\n            onClick=() => setUnfoldable(!unfoldable)\n          )\n            CIcon.icon.icon-lg.d-sidebar-narrow-unfoldable(icon=cilSidebarOpen)\n            CIcon.icon.icon-lg.d-sidebar-narrow-unfoldable-none(icon=cilSidebarClose)\n        ${c[3]}(variant="tree")\n          ${c[6]} ${c[20]}\n          ${c[7]}(href="#")\n            CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n            |  Nav item\n          ${c[7]}(disabled, href="#")\n            CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n            |  Nav item\n          ${c[7]}(href="#")\n            CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n            |  With badge\n            ${c[10]}(color="primary ms-auto") NEW\n  \`\n}`,
   ],
   // 1: Narrow sidebar
   [
-    `${sc[1]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" narrow>\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full={false} />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilSpeedometer} />\n      </${c[7]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilCloudDownload} />\n      </${c[7]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[1]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" narrow>\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full={false} />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilSpeedometer} />\n      </${c[7]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilCloudDownload} />\n      </${c[7]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[1]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end(narrow)\n    ${c[2]}.border-bottom\n      ${c[1]}\n        CoreUILogo(full=false)\n    ${c[3]}\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilCloudDownload)\n\``,
   ],
   // 2: Unfoldable sidebar
   [
-    `${sc[2]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" unfoldable>\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full className="d-sidebar-narrow-none" />\n        <CoreUILogo full={false} className="d-sidebar-narrow" />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[6]}>${c[20]}</${c[6]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n      </${c[7]}>\n      <${c[8]} toggler={<><CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown</>} visible>\n        <${c[7]} href="#">Nav dropdown item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[2]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" unfoldable>\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full className="d-sidebar-narrow-none" />\n        <CoreUILogo full={false} className="d-sidebar-narrow" />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[6]}>${c[20]}</${c[6]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n      </${c[7]}>\n      <${c[8]} toggler={<><Icon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown</>} visible>\n        <${c[7]} href="#">Nav dropdown item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[2]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end(unfoldable)\n    ${c[2]}.border-bottom\n      ${c[1]}\n        CoreUILogo(full, className="d-sidebar-narrow-none")\n        CoreUILogo(full=false, className="d-sidebar-narrow")\n    ${c[3]}\n      ${c[6]} ${c[20]}\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n        |  Nav item\n      ${c[8]}(visible)\n        ${c[7]}(href="#") Nav dropdown item\n\``,
   ],
   // 3: Compact navigation
   [
-    `${sc[3]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]} compact>\n      <${c[6]}>Compact nav</${c[6]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> ${c[24]}\n      </${c[7]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilLayers} /> Components\n      </${c[7]}>\n      <${c[8]} toggler={<><CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nested group</>} visible>\n        <${c[7]} href="#">Item 1</${c[7]}>\n        <${c[7]} href="#">Item 2</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[3]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]} compact>\n      <${c[6]}>Compact nav</${c[6]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilSpeedometer} /> ${c[24]}\n      </${c[7]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilLayers} /> Components\n      </${c[7]}>\n      <${c[8]} toggler={<><Icon customClassName="nav-icon" icon={cilPuzzle} /> Nested group</>} visible>\n        <${c[7]} href="#">Item 1</${c[7]}>\n        <${c[7]} href="#">Item 2</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[3]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end\n    ${c[3]}(compact)\n      ${c[6]} Compact nav\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n        |  ${c[24]}\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilLayers)\n        |  Components\n      ${c[8]}(visible)\n        ${c[7]}(href="#") Item 1\n        ${c[7]}(href="#") Item 2\n\``,
   ],
   // 4: Tree navigation
   [
-    `${sc[4]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]} variant="tree">\n      <${c[8]} toggler={<><CIcon customClassName="nav-icon" icon={cilFolder} /> Parent item</>} visible>\n        <${c[7]} href="#">\n          <span className="nav-icon"><span className="nav-icon-bullet" /></span> Child item\n        </${c[7]}>\n        <${c[8]} toggler={<><span className="nav-icon"><span className="nav-icon-bullet" /></span> Nested group</>} visible>\n          <${c[7]} href="#">\n            <span className="nav-icon"><span className="nav-icon-bullet" /></span> Nested child\n          </${c[7]}>\n        </${c[8]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[4]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]} variant="tree">\n      <${c[8]} toggler={<><Icon customClassName="nav-icon" icon={cilFolder} /> Parent item</>} visible>\n        <${c[7]} href="#">\n          <span className="nav-icon"><span className="nav-icon-bullet" /></span> Child item\n        </${c[7]}>\n        <${c[8]} toggler={<><span className="nav-icon"><span className="nav-icon-bullet" /></span> Nested group</>} visible>\n          <${c[7]} href="#">\n            <span className="nav-icon"><span className="nav-icon-bullet" /></span> Nested child\n          </${c[7]}>\n        </${c[8]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[4]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end\n    ${c[3]}(variant="tree")\n      ${c[8]}(visible)\n        ${c[7]}(href="#")\n          span.nav-icon\n            span.nav-icon-bullet\n          |  Child item\n        ${c[8]}(visible)\n          ${c[7]}(href="#")\n            span.nav-icon\n              span.nav-icon-bullet\n            |  Nested child\n\``,
   ],
   // 5: Group indicator
   [
-    `${sc[5]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]}>\n      <${c[8]} toggler={<><CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group</>} visible>\n        <${c[7]} href="#">Items group item</${c[7]}>\n        <${c[7]} href="#">Items group item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[5]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]}>\n      <${c[8]} toggler={<><Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group</>} visible>\n        <${c[7]} href="#">Items group item</${c[7]}>\n        <${c[7]} href="#">Items group item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[5]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end\n    ${c[3]}\n      ${c[8]}(visible)\n        ${c[7]}(href="#") Items group item\n        ${c[7]}(href="#") Items group item\n\``,
   ],
   // 6: Custom group indicator
   [
-    `${sc[6]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]}>\n      <${c[8]}\n        toggler={({ visible }) => (\n          <>\n            <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group\n            <span className="nav-group-toggle-indicator">\n              <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />\n            </span>\n          </>\n        )}\n        visible\n      >\n        <${c[7]} href="#">Items group item</${c[7]}>\n        <${c[7]} href="#">Items group item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[6]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end">\n    <${c[3]}>\n      <${c[8]}\n        toggler={({ visible }) => (\n          <>\n            <Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group\n            <span className="nav-group-toggle-indicator">\n              <Icon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />\n            </span>\n          </>\n        )}\n        visible\n      >\n        <${c[7]} href="#">Items group item</${c[7]}>\n        <${c[7]} href="#">Items group item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[6]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end\n    ${c[3]}\n      ${c[8]}(\n        toggler=({ visible }) => pug\`\n          CIcon(customClassName="nav-icon", icon=cilPuzzle)\n          |  Items group\n          span.nav-group-toggle-indicator\n            CIcon.icon.icon-sm(icon=visible ? cilMinus : cilPlus)\n        \`,\n        visible\n      )\n        ${c[7]}(href="#") Items group item\n        ${c[7]}(href="#") Items group item\n\``,
   ],
   // 7: Controlled navigation group
   [
-    `${sc[7]}\n\nexport const Example = () => {\n  const [visible, setVisible] = useState(true)\n  const [locked, setLocked] = useState(true)\n\n  const handleVisibleChange = (value) => {\n    if (!value && locked) return\n    setVisible(value)\n  }\n\n  return (\n    <${c[0]} className="border-end">\n      <${c[3]}>\n        <${c[7]} href="#">\n          <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> ${c[24]}\n        </${c[7]}>\n        <${c[8]}\n          toggler={<><CIcon customClassName="nav-icon" icon={cilPuzzle} /> Active section</>}\n          visible={visible}\n          onVisibleChange={handleVisibleChange}\n        >\n          <${c[7]} href="#">Overview</${c[7]}>\n          <${c[7]} href="#">Settings</${c[7]}>\n        </${c[8]}>\n      </${c[3]}>\n      <${c[4]} className="border-top">\n        <${c[12]} color="primary" size="sm" onClick={() => setLocked(!locked)}>\n          {locked ? '${c[29]}' : '${c[30]}'}\n        </${c[12]}>\n      </${c[4]}>\n    </${c[0]}>\n  )\n}`,
+    `${sc[7]}\n\nexport const Example = () => {\n  const [visible, setVisible] = useState(true)\n  const [locked, setLocked] = useState(true)\n\n  const handleVisibleChange = (value) => {\n    if (!value && locked) return\n    setVisible(value)\n  }\n\n  return (\n    <${c[0]} className="border-end">\n      <${c[3]}>\n        <${c[7]} href="#">\n          <Icon customClassName="nav-icon" icon={cilSpeedometer} /> ${c[24]}\n        </${c[7]}>\n        <${c[8]}\n          toggler={<><Icon customClassName="nav-icon" icon={cilPuzzle} /> Active section</>}\n          visible={visible}\n          onVisibleChange={handleVisibleChange}\n        >\n          <${c[7]} href="#">Overview</${c[7]}>\n          <${c[7]} href="#">Settings</${c[7]}>\n        </${c[8]}>\n      </${c[3]}>\n      <${c[4]} className="border-top">\n        <${c[12]} color="primary" size="sm" onClick={() => setLocked(!locked)}>\n          {locked ? '${c[29]}' : '${c[30]}'}\n        </${c[12]}>\n      </${c[4]}>\n    </${c[0]}>\n  )\n}`,
     `${sc[7]}\n\nexport const Example = () => {\n  const [visible, setVisible] = useState(true)\n  const [locked, setLocked] = useState(true)\n\n  const handleVisibleChange = (value) => {\n    if (!value && locked) return\n    setVisible(value)\n  }\n\n  return pug\`\n    ${c[0]}.border-end\n      ${c[3]}\n        ${c[7]}(href="#")\n          CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n          |  ${c[24]}\n        ${c[8]}(\n          visible=visible,\n          onVisibleChange=handleVisibleChange\n        )\n          ${c[7]}(href="#") Overview\n          ${c[7]}(href="#") Settings\n      ${c[4]}.border-top\n        ${c[12]}(color="primary", size="sm", onClick=() => setLocked(!locked))\n          | #{locked ? '${c[29]}' : '${c[30]}'}\n  \`\n}`,
   ],
   // 8: Dark sidebar
   [
-    `${sc[8]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" colorScheme="dark">\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[6]}>${c[20]}</${c[6]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n      </${c[7]}>\n      <${c[7]} href="#">\n        <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}\n        <${c[10]} color="primary ms-auto">NEW</${c[10]}>\n      </${c[7]}>\n      <${c[8]} toggler={<><CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown</>} visible>\n        <${c[7]} href="#">Nav dropdown item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
+    `${sc[8]}\n\nexport const Example = () => (\n  <${c[0]} className="border-end" colorScheme="dark">\n    <${c[2]} className="border-bottom">\n      <${c[1]}>\n        <CoreUILogo full />\n      </${c[1]}>\n    </${c[2]}>\n    <${c[3]}>\n      <${c[6]}>${c[20]}</${c[6]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item\n      </${c[7]}>\n      <${c[7]} href="#">\n        <Icon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}\n        <${c[10]} color="primary ms-auto">NEW</${c[10]}>\n      </${c[7]}>\n      <${c[8]} toggler={<><Icon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown</>} visible>\n        <${c[7]} href="#">Nav dropdown item</${c[7]}>\n      </${c[8]}>\n    </${c[3]}>\n  </${c[0]}>\n)`,
     `${sc[8]}\n\nexport const Example = () => pug\`\n  ${c[0]}.border-end(colorScheme="dark")\n    ${c[2]}.border-bottom\n      ${c[1]}\n        CoreUILogo(full)\n    ${c[3]}\n      ${c[6]} ${c[20]}\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n        |  Nav item\n      ${c[7]}(href="#")\n        CIcon(customClassName="nav-icon", icon=cilSpeedometer)\n        |  With badge\n        ${c[10]}(color="primary ms-auto") NEW\n      ${c[8]}(visible)\n        ${c[7]}(href="#") Nav dropdown item\n\``,
   ],
 ]
@@ -319,51 +319,51 @@ export function SidebarPage() {
   return (
     <>
       <h2 id="examples">Examples</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
         <div className="position-relative overflow-hidden" style={{ height: '900px', transform: 'translate(0)' }}>
-          <CSidebar className="border-end h-100" unfoldable={unfoldable}>
-            <CSidebarHeader className="position-relative">
-              <CSidebarBrand>
+          <Sidebar className="border-end h-100" unfoldable={unfoldable}>
+            <SidebarHeader className="position-relative">
+              <SidebarBrand>
                 <CoreUILogo full className="d-sidebar-narrow-none" />
                 <CoreUILogo full={false} className="d-sidebar-narrow" />
-              </CSidebarBrand>
-              <CButton
+              </SidebarBrand>
+              <Button
                 className="d-flex d-sidebar-narrow-none"
                 size="sm"
                 variant="ghost"
                 onClick={() => setUnfoldable(!unfoldable)}
               >
-                <CIcon className="icon icon-lg d-sidebar-narrow-unfoldable" icon={cilSidebarOpen} />
-                <CIcon className="icon icon-lg d-sidebar-narrow-unfoldable-none" icon={cilSidebarClose} />
-              </CButton>
-            </CSidebarHeader>
-            <CSidebarNav variant="tree">
-              <CNavTitle>{c[20]}</CNavTitle>
-              <CNavItem href="#">
-                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-              </CNavItem>
-              <CNavItem disabled href="#">
-                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-              </CNavItem>
-              <CNavItem href="#">
-                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}
-                <CBadge color="primary ms-auto">NEW</CBadge>
-              </CNavItem>
-              <CNavGroup
+                <Icon className="icon icon-lg d-sidebar-narrow-unfoldable" icon={cilSidebarOpen} />
+                <Icon className="icon icon-lg d-sidebar-narrow-unfoldable-none" icon={cilSidebarClose} />
+              </Button>
+            </SidebarHeader>
+            <SidebarNav variant="tree">
+              <NavTitle>{c[20]}</NavTitle>
+              <NavItem href="#">
+                <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+              </NavItem>
+              <NavItem disabled href="#">
+                <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+              </NavItem>
+              <NavItem href="#">
+                <Icon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}
+                <Badge color="primary ms-auto">NEW</Badge>
+              </NavItem>
+              <NavGroup
                 toggler={({ visible }) => (
                   <>
-                    <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group
+                    <Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group
                     <span className="nav-group-toggle-indicator">
-                      <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
+                      <Icon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
                     </span>
                   </>
                 )}
                 compact
                 visible
               >
-                <CNavItem href="#">Item</CNavItem>
-                <CNavItem href="#">Item</CNavItem>
-                <CNavGroup
+                <NavItem href="#">Item</NavItem>
+                <NavItem href="#">Item</NavItem>
+                <NavGroup
                   toggler={({ visible }) => (
                     <>
                       <span className="nav-icon">
@@ -371,163 +371,163 @@ export function SidebarPage() {
                       </span>{' '}
                       Items group 2
                       <span className="nav-group-toggle-indicator">
-                        <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
+                        <Icon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
                       </span>
                     </>
                   )}
                   visible
                 >
-                  <CNavItem href="#">Item</CNavItem>
-                  <CNavItem href="#">Item</CNavItem>
-                </CNavGroup>
-              </CNavGroup>
-              <CNavItem href={c[26]}>
-                <CIcon customClassName="nav-icon" icon={cilCloudDownload} /> {c[25]}
-              </CNavItem>
-            </CSidebarNav>
-            <CSidebarFooter>
-              <CDropdown className="w-100" direction="dropup">
-                <CDropdownToggle
+                  <NavItem href="#">Item</NavItem>
+                  <NavItem href="#">Item</NavItem>
+                </NavGroup>
+              </NavGroup>
+              <NavItem href={c[26]}>
+                <Icon customClassName="nav-icon" icon={cilCloudDownload} /> {c[25]}
+              </NavItem>
+            </SidebarNav>
+            <SidebarFooter>
+              <Dropdown className="w-100" direction="dropup">
+                <DropdownToggle
                   caret={false}
                   className="w-100 d-flex gap-2 p-1 align-items-center"
                   variant="ghost"
                 >
-                  <CAvatar shape="rounded" size="md" src={avatar1} />
+                  <Avatar shape="rounded" size="md" src={avatar1} />
                   <div className="small text-start d-sidebar-narrow-none">
                     <div className="fw-semibold">{c[27]}</div>
                     <div>{c[28]}</div>
                   </div>
-                  <CIcon className="nav-icon ms-auto d-sidebar-narrow-none" icon={cilOptions} />
-                </CDropdownToggle>
-                <CDropdownMenu className="w-100">
+                  <Icon className="nav-icon ms-auto d-sidebar-narrow-none" icon={cilOptions} />
+                </DropdownToggle>
+                <DropdownMenu className="w-100">
                   <div className="d-flex gap-2 px-2">
-                    <CAvatar shape="rounded" size="md" src={avatar1} />
+                    <Avatar shape="rounded" size="md" src={avatar1} />
                     <div className="small text-start">
                       <div className="fw-semibold">{c[27]}</div>
                       <div>{c[28]}</div>
                     </div>
                   </div>
-                  <CDropdownDivider />
+                  <DropdownDivider />
                   {userDropdownItems.map((item) => (
-                    <CDropdownItem key={item.text} href="#">
+                    <DropdownItem key={item.text} href="#">
                       <div className="d-flex align-items-center gap-2">
-                        <CIcon icon={item.icon} />
+                        <Icon icon={item.icon} />
                         {item.text}
                       </div>
-                    </CDropdownItem>
+                    </DropdownItem>
                   ))}
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">
+                  <DropdownDivider />
+                  <DropdownItem href="#">
                     <div className="d-flex align-items-center gap-2">
-                      <CIcon icon={cilAccountLogout} />
+                      <Icon icon={cilAccountLogout} />
                       Logout
                     </div>
-                  </CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
-            </CSidebarFooter>
-          </CSidebar>
+                  </DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+            </SidebarFooter>
+          </Sidebar>
         </div>
       </TestDocCard>
 
       <h3 id="narrow-sidebar">Narrow sidebar</h3>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CSidebar className="border-end" narrow>
-          <CSidebarHeader className="border-bottom">
-            <CSidebarBrand>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <Sidebar className="border-end" narrow>
+          <SidebarHeader className="border-bottom">
+            <SidebarBrand>
               <CoreUILogo full={false} />
-            </CSidebarBrand>
-          </CSidebarHeader>
-          <CSidebarNav>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} />
-            </CNavItem>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilCloudDownload} />
-            </CNavItem>
-          </CSidebarNav>
-        </CSidebar>
+            </SidebarBrand>
+          </SidebarHeader>
+          <SidebarNav>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilSpeedometer} />
+            </NavItem>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilCloudDownload} />
+            </NavItem>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <h3 id="unfoldable-sidebar">Unfoldable sidebar</h3>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div
           className="position-relative overflow-hidden"
           style={{ height: '30rem', transform: 'translate(0)' }}
         >
-          <CSidebar className="border-end" unfoldable>
-            <CSidebarHeader className="border-bottom">
-              <CSidebarBrand>
+          <Sidebar className="border-end" unfoldable>
+            <SidebarHeader className="border-bottom">
+              <SidebarBrand>
                 <CoreUILogo full className="d-sidebar-narrow-none" />
                 <CoreUILogo full={false} className="d-sidebar-narrow" />
-              </CSidebarBrand>
-            </CSidebarHeader>
-            <CSidebarNav>
-              <CNavTitle>{c[20]}</CNavTitle>
-              <CNavItem href="#">
-                <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-              </CNavItem>
-              <CNavGroup
+              </SidebarBrand>
+            </SidebarHeader>
+            <SidebarNav>
+              <NavTitle>{c[20]}</NavTitle>
+              <NavItem href="#">
+                <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+              </NavItem>
+              <NavGroup
                 toggler={
                   <>
-                    <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
+                    <Icon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
                   </>
                 }
                 visible
               >
-                <CNavItem href="#">Nav dropdown item</CNavItem>
-              </CNavGroup>
-            </CSidebarNav>
-          </CSidebar>
+                <NavItem href="#">Nav dropdown item</NavItem>
+              </NavGroup>
+            </SidebarNav>
+          </Sidebar>
         </div>
       </TestDocCard>
 
       <h2 id="navigation">Navigation</h2>
       <h3 id="compact-navigation">Compact navigation</h3>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
-        <CSidebar className="border-end">
-          <CSidebarNav compact>
-            <CNavTitle>Compact nav</CNavTitle>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> {c[24]}
-            </CNavItem>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilLayers} /> Components
-            </CNavItem>
-            <CNavGroup
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <Sidebar className="border-end">
+          <SidebarNav compact>
+            <NavTitle>Compact nav</NavTitle>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilSpeedometer} /> {c[24]}
+            </NavItem>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilLayers} /> Components
+            </NavItem>
+            <NavGroup
               toggler={
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nested group
+                  <Icon customClassName="nav-icon" icon={cilPuzzle} /> Nested group
                 </>
               }
               visible
             >
-              <CNavItem href="#">Item 1</CNavItem>
-              <CNavItem href="#">Item 2</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+              <NavItem href="#">Item 1</NavItem>
+              <NavItem href="#">Item 2</NavItem>
+            </NavGroup>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <h3 id="tree-navigation">Tree navigation</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CSidebar className="border-end">
-          <CSidebarNav variant="tree">
-            <CNavGroup
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <Sidebar className="border-end">
+          <SidebarNav variant="tree">
+            <NavGroup
               toggler={
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilFolder} /> Parent item
+                  <Icon customClassName="nav-icon" icon={cilFolder} /> Parent item
                 </>
               }
               visible
             >
-              <CNavItem href="#">
+              <NavItem href="#">
                 <span className="nav-icon">
                   <span className="nav-icon-bullet" />
                 </span>{' '}
                 Child item
-              </CNavItem>
-              <CNavGroup
+              </NavItem>
+              <NavGroup
                 toggler={
                   <>
                     <span className="nav-icon">
@@ -538,116 +538,116 @@ export function SidebarPage() {
                 }
                 visible
               >
-                <CNavItem href="#">
+                <NavItem href="#">
                   <span className="nav-icon">
                     <span className="nav-icon-bullet" />
                   </span>{' '}
                   Nested child
-                </CNavItem>
-              </CNavGroup>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+                </NavItem>
+              </NavGroup>
+            </NavGroup>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <h3 id="group-indicator">Group indicator</h3>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
-        <CSidebar className="border-end">
-          <CSidebarNav>
-            <CNavGroup
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <Sidebar className="border-end">
+          <SidebarNav>
+            <NavGroup
               toggler={
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group
+                  <Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group
                 </>
               }
               visible
             >
-              <CNavItem href="#">Items group item</CNavItem>
-              <CNavItem href="#">Items group item</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+              <NavItem href="#">Items group item</NavItem>
+              <NavItem href="#">Items group item</NavItem>
+            </NavGroup>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <h3 id="custom-group-indicator">Custom group indicator</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
-        <CSidebar className="border-end">
-          <CSidebarNav>
-            <CNavGroup
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <Sidebar className="border-end">
+          <SidebarNav>
+            <NavGroup
               toggler={({ visible }) => (
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Items group
+                  <Icon customClassName="nav-icon" icon={cilPuzzle} /> Items group
                   <span className="nav-group-toggle-indicator">
-                    <CIcon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
+                    <Icon className="icon icon-sm" icon={visible ? cilMinus : cilPlus} />
                   </span>
                 </>
               )}
               visible
             >
-              <CNavItem href="#">Items group item</CNavItem>
-              <CNavItem href="#">Items group item</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+              <NavItem href="#">Items group item</NavItem>
+              <NavItem href="#">Items group item</NavItem>
+            </NavGroup>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <h3 id="controlled-navigation-group">Controlled navigation group</h3>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
-        <CSidebar className="border-end">
-          <CSidebarNav>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> {c[24]}
-            </CNavItem>
-            <CNavGroup
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        <Sidebar className="border-end">
+          <SidebarNav>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilSpeedometer} /> {c[24]}
+            </NavItem>
+            <NavGroup
               toggler={
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Active section
+                  <Icon customClassName="nav-icon" icon={cilPuzzle} /> Active section
                 </>
               }
               visible={controlledVisible}
               onVisibleChange={handleVisibleChange}
             >
-              <CNavItem href="#">Overview</CNavItem>
-              <CNavItem href="#">Settings</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-          <CSidebarFooter className="border-top">
-            <CButton color="primary" size="sm" onClick={() => setLocked(!locked)}>
+              <NavItem href="#">Overview</NavItem>
+              <NavItem href="#">Settings</NavItem>
+            </NavGroup>
+          </SidebarNav>
+          <SidebarFooter className="border-top">
+            <Button color="primary" size="sm" onClick={() => setLocked(!locked)}>
               {locked ? c[29] : c[30]}
-            </CButton>
-          </CSidebarFooter>
-        </CSidebar>
+            </Button>
+          </SidebarFooter>
+        </Sidebar>
       </TestDocCard>
 
       <h2 id="dark-sidebar">Dark sidebar</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
-        <CSidebar className="border-end" colorScheme="dark">
-          <CSidebarHeader className="border-bottom">
-            <CSidebarBrand>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        <Sidebar className="border-end" colorScheme="dark">
+          <SidebarHeader className="border-bottom">
+            <SidebarBrand>
               <CoreUILogo full />
-            </CSidebarBrand>
-          </CSidebarHeader>
-          <CSidebarNav>
-            <CNavTitle>{c[20]}</CNavTitle>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
-            </CNavItem>
-            <CNavItem href="#">
-              <CIcon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}
-              <CBadge color="primary ms-auto">NEW</CBadge>
-            </CNavItem>
-            <CNavGroup
+            </SidebarBrand>
+          </SidebarHeader>
+          <SidebarNav>
+            <NavTitle>{c[20]}</NavTitle>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilSpeedometer} /> Nav item
+            </NavItem>
+            <NavItem href="#">
+              <Icon customClassName="nav-icon" icon={cilSpeedometer} /> With badge{' '}
+              <Badge color="primary ms-auto">NEW</Badge>
+            </NavItem>
+            <NavGroup
               toggler={
                 <>
-                  <CIcon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
+                  <Icon customClassName="nav-icon" icon={cilPuzzle} /> Nav dropdown
                 </>
               }
               visible
             >
-              <CNavItem href="#">Nav dropdown item</CNavItem>
-            </CNavGroup>
-          </CSidebarNav>
-        </CSidebar>
+              <NavItem href="#">Nav dropdown item</NavItem>
+            </NavGroup>
+          </SidebarNav>
+        </Sidebar>
       </TestDocCard>
 
       <ApiTable items={apiItems} />

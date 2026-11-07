@@ -5,14 +5,14 @@
 import React, { useState } from 'react'
 import TestDocCard from '@/components/TestDocCard.jsx'
 import ApiTable from '@/components/ApiTable.jsx'
-import { CChipInput } from '@/coreui/components/ChipInput.jsx'
-import { CForm } from '@/coreui/components/Form.jsx'
-import { CButton } from '@/coreui/components/Button.jsx'
+import { ChipInput } from '@/coreui/components/ChipInput.jsx'
+import { Form } from '@/coreui/components/Form.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
 
 const c = [
-  'CChipInput',
-  'CForm',
-  'CButton',
+  'ChipInput',
+  'Form',
+  'Button',
   'mt-2 text-muted',
   'mt-3 text-muted small',
   'mt-3 text-body-secondary',
@@ -323,13 +323,13 @@ export function ChipInputPage() {
   return (
     <>
       <h2 id="basic-example">Basic example</h2>
-      <TestDocCard code={ex[0][0]} jsxCode={ex[0][0]} pugCode={ex[0][1]}>
-        <CChipInput value={tags1} onChange={setTags1} placeholder={c[6]} />
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <ChipInput value={tags1} onChange={setTags1} placeholder={c[6]} />
       </TestDocCard>
 
       <h2 id="with-label">With label</h2>
-      <TestDocCard code={ex[1][0]} jsxCode={ex[1][0]} pugCode={ex[1][1]}>
-        <CChipInput
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <ChipInput
           id="skills-input"
           value={skills2}
           onChange={setSkills2}
@@ -339,10 +339,10 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="sizes">Sizes</h2>
-      <TestDocCard code={ex[2][0]} jsxCode={ex[2][0]} pugCode={ex[2][1]}>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
         <div>
           <div className="mb-3">
-            <CChipInput
+            <ChipInput
               id="size-sm"
               size="sm"
               value={sizeSm}
@@ -352,7 +352,7 @@ export function ChipInputPage() {
             />
           </div>
           <div className="mb-3">
-            <CChipInput
+            <ChipInput
               id="size-md"
               value={sizeMd}
               onChange={setSizeMd}
@@ -361,7 +361,7 @@ export function ChipInputPage() {
             />
           </div>
           <div>
-            <CChipInput
+            <ChipInput
               id="size-lg"
               size="lg"
               value={sizeLg}
@@ -374,9 +374,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="color-variants">Color variants</h2>
-      <TestDocCard code={ex[3][0]} jsxCode={ex[3][0]} pugCode={ex[3][1]}>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={colorTags}
             onChange={setColorTags}
             chipClassName={(value) => `chip-${value}`}
@@ -389,8 +389,8 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h3 id="static-chip-class">Static chip class</h3>
-      <TestDocCard code={ex[4][0]} jsxCode={ex[4][0]} pugCode={ex[4][1]}>
-        <CChipInput
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <ChipInput
           value={tags5}
           onChange={setTags5}
           chipClassName="chip-info"
@@ -399,9 +399,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="separator">Separator</h2>
-      <TestDocCard code={ex[5][0]} jsxCode={ex[5][0]} pugCode={ex[5][1]}>
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={tags6}
             onChange={setTags6}
             separator=";"
@@ -414,9 +414,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h3 id="no-separator">No separator</h3>
-      <TestDocCard code={ex[6][0]} jsxCode={ex[6][0]} pugCode={ex[6][1]}>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={tags7}
             onChange={setTags7}
             separator={null}
@@ -429,9 +429,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="maximum-chips">Maximum chips</h2>
-      <TestDocCard code={ex[7][0]} jsxCode={ex[7][0]} pugCode={ex[7][1]}>
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={tags8}
             onChange={setTags8}
             maxChips={5}
@@ -444,9 +444,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="create-on-blur">Create on blur</h2>
-      <TestDocCard code={ex[8][0]} jsxCode={ex[8][0]} pugCode={ex[8][1]}>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={tags9}
             onChange={setTags9}
             createOnBlur={false}
@@ -459,19 +459,19 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="disabled">Disabled</h2>
-      <TestDocCard code={ex[9][0]} jsxCode={ex[9][0]} pugCode={ex[9][1]}>
-        <CChipInput disabled defaultValue={['React', 'Vue', 'Angular']} />
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <ChipInput disabled defaultValue={['React', 'Vue', 'Angular']} />
       </TestDocCard>
 
       <h2 id="readonly">Readonly</h2>
-      <TestDocCard code={ex[10][0]} jsxCode={ex[10][0]} pugCode={ex[10][1]}>
-        <CChipInput readOnly defaultValue={['Read', 'Only', 'Chips']} />
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <ChipInput readOnly defaultValue={['Read', 'Only', 'Chips']} />
       </TestDocCard>
 
       <h2 id="selectable-chips">Selectable chips</h2>
-      <TestDocCard code={ex[11][0]} jsxCode={ex[11][0]} pugCode={ex[11][1]}>
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={items}
             onChange={setItems}
             selectable
@@ -485,18 +485,18 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="form-integration">Form integration</h2>
-      <TestDocCard code={ex[12][0]} jsxCode={ex[12][0]} pugCode={ex[12][1]}>
-        <CForm onSubmit={handleSubmit}>
-          <CChipInput
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <Form onSubmit={handleSubmit}>
+          <ChipInput
             value={tags13}
             onChange={setTags13}
             name="tags"
             label="Tags"
             placeholder={c[19]}
           />
-          <CButton type="submit" color="primary" className="mt-2">
+          <Button type="submit" color="primary" className="mt-2">
             {c[20]}
-          </CButton>
+          </Button>
           {submitted && (
             <div className="mt-2 text-success">
               <small>
@@ -505,13 +505,13 @@ export function ChipInputPage() {
               </small>
             </div>
           )}
-        </CForm>
+        </Form>
       </TestDocCard>
 
       <h2 id="events">Events</h2>
-      <TestDocCard code={ex[13][0]} jsxCode={ex[13][0]} pugCode={ex[13][1]}>
+      <TestDocCard htm={ex[13][0]} pug={ex[13][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             value={tags14}
             onChange={setTags14}
             placeholder={c[22]}
@@ -535,17 +535,17 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="usage-with-v-model">Usage with v-model</h2>
-      <TestDocCard code={ex[14][0]} jsxCode={ex[14][0]} pugCode={ex[14][1]}>
+      <TestDocCard htm={ex[14][0]} pug={ex[14][1]}>
         <div>
-          <CChipInput value={tags15} onChange={setTags15} placeholder={c[6]} />
+          <ChipInput value={tags15} onChange={setTags15} placeholder={c[6]} />
           <div className={c[5]}>{c[34](tags15.join(', ') || '(empty)')}</div>
         </div>
       </TestDocCard>
 
       <h3 id="default-values">Default values</h3>
-      <TestDocCard code={ex[15][0]} jsxCode={ex[15][0]} pugCode={ex[15][1]}>
+      <TestDocCard htm={ex[15][0]} pug={ex[15][1]}>
         <div>
-          <CChipInput
+          <ChipInput
             defaultValue={['HTML', 'CSS', 'JavaScript']}
             placeholder={c[24]}
             onChange={(chips) => setLastChange(chips.join(', '))}
@@ -555,9 +555,9 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h2 id="paste-support">Paste support</h2>
-      <TestDocCard code={ex[16][0]} jsxCode={ex[16][0]} pugCode={ex[16][1]}>
+      <TestDocCard htm={ex[16][0]} pug={ex[16][1]}>
         <div>
-          <CChipInput value={tags17} onChange={setTags17} placeholder={c[26]} />
+          <ChipInput value={tags17} onChange={setTags17} placeholder={c[26]} />
           <p className={c[3]}>
             <small>{c[27]}</small>
           </p>
@@ -566,8 +566,8 @@ export function ChipInputPage() {
 
       <h2 id="examples-with-real-world-scenarios">Examples with real-world scenarios</h2>
       <h3 id="email-recipients">Email recipients</h3>
-      <TestDocCard code={ex[17][0]} jsxCode={ex[17][0]} pugCode={ex[17][1]}>
-        <CChipInput
+      <TestDocCard htm={ex[17][0]} pug={ex[17][1]}>
+        <ChipInput
           size="sm"
           value={emails}
           onChange={setEmails}
@@ -577,8 +577,8 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h3 id="skills-selector">Skills selector</h3>
-      <TestDocCard code={ex[18][0]} jsxCode={ex[18][0]} pugCode={ex[18][1]}>
-        <CChipInput
+      <TestDocCard htm={ex[18][0]} pug={ex[18][1]}>
+        <ChipInput
           value={skills}
           onChange={setSkills}
           label={c[29]}
@@ -589,8 +589,8 @@ export function ChipInputPage() {
       </TestDocCard>
 
       <h3 id="product-tags">Product tags</h3>
-      <TestDocCard code={ex[19][0]} jsxCode={ex[19][0]} pugCode={ex[19][1]}>
-        <CChipInput
+      <TestDocCard htm={ex[19][0]} pug={ex[19][1]}>
+        <ChipInput
           value={prodTags}
           onChange={setProdTags}
           label={c[31]}
