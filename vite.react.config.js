@@ -15,6 +15,27 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./react/src', import.meta.url))
     }
   },
+    build: {
+    outDir: '../dist/react',
+    emptyOutDir: true,
+    cssCodeSplit: true,
+
+    rollupOptions: {
+      output: {
+        entryFileNames: 'js/[name].js',
+        chunkFileNames: 'js/[name].js',
+        assetFileNames: assetInfo => {
+          const name = assetInfo.name || ''
+
+          if (name.endsWith('.css')) {
+            return 'css/[name][extname]'
+          }
+
+          return 'assets/[name][extname]'
+        }
+      }
+    }
+  },
   server: {
     port: 5173,
     strictPort: true,
