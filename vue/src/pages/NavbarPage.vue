@@ -1,370 +1,370 @@
 ﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CNavbar expand="lg" color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-        <CNavbarToggler @click="vis[0] = !vis[0]" />
-        <CCollapse class="navbar-collapse" :visible="vis[0]">
-          <CNavbarNav>
-            <CNavItem>
-              <CNavLink href="#" active> {{ c[26] }} </CNavLink>
-            </CNavItem>
-            <CNavItem>
-              <CNavLink href="#">{{ c[27] }}</CNavLink>
-            </CNavItem>
-            <CDropdown variant="nav-item" :popper="false">
-              <CDropdownToggle color="secondary">{{ c[28] }}</CDropdownToggle>
-              <CDropdownMenu>
-                <CDropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</CDropdownItem>
-                <CDropdownDivider />
-                <CDropdownItem href="#">{{ c[31] }}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
-            <CNavItem>
-              <CNavLink href="#" disabled> {{ c[32] }} </CNavLink>
-            </CNavItem>
-          </CNavbarNav>
-          <CForm class="d-flex">
-            <CFormInput type="search" class="me-2" :placeholder="c[33]" />
-            <CButton type="submit" color="success" variant="outline">{{ c[33] }}</CButton>
-          </CForm>
-        </CCollapse>
-      </CContainer>
-    </CNavbar>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Navbar expand="lg" color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+        <NavbarToggler @click="vis[0] = !vis[0]" />
+        <Collapse class="navbar-collapse" :visible="vis[0]">
+          <NavbarNav>
+            <NavItem>
+              <NavLink href="#" active> {{ c[26] }} </NavLink>
+            </NavItem>
+            <NavItem>
+              <NavLink href="#">{{ c[27] }}</NavLink>
+            </NavItem>
+            <Dropdown variant="nav-item" :popper="false">
+              <DropdownToggle color="secondary">{{ c[28] }}</DropdownToggle>
+              <DropdownMenu>
+                <DropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</DropdownItem>
+                <DropdownDivider />
+                <DropdownItem href="#">{{ c[31] }}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+            <NavItem>
+              <NavLink href="#" disabled> {{ c[32] }} </NavLink>
+            </NavItem>
+          </NavbarNav>
+          <Form class="d-flex">
+            <FormInput type="search" class="me-2" :placeholder="c[33]" />
+            <Button type="submit" color="success" variant="outline">{{ c[33] }}</Button>
+          </Form>
+        </Collapse>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h3 id="brand">Brand</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-      </CContainer>
-    </CNavbar>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Navbar color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+      </Container>
+    </Navbar>
     <br />
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand class="mb-0 h1">{{ c[25] }}</CNavbarBrand>
-      </CContainer>
-    </CNavbar>
+    <Navbar color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand class="mb-0 h1">{{ c[25] }}</NavbarBrand>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <TestDocCard
     v-for="b in brandImgs"
     :key="b.exIdx"
-    :code="ex[b.exIdx][0]"
-    :pug-code="ex[b.exIdx][1]"
+    :htm="ex[b.exIdx][0]"
+    :pug="ex[b.exIdx][1]"
   >
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">
+    <Navbar color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">
           <img :src="signetImg" alt="" width="22" height="24" :class="b.cls" />
           {{ b.text }}
-        </CNavbarBrand>
-      </CContainer>
-    </CNavbar>
+        </NavbarBrand>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h3 id="nav">Nav</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CNavbar expand="lg" color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-        <CNavbarToggler
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Navbar expand="lg" color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+        <NavbarToggler
           :aria-label="c[35]"
           aria-expanded="{visible}"
           @click="vis[1] = !vis[1]"
         />
-        <CCollapse class="navbar-collapse" :visible="vis[1]">
-          <CNavbarNav>
-            <CNavItem v-for="item in navLinks" :key="item.text">
-              <CNavLink href="#" :active="item.active" :disabled="item.disabled">{{
+        <Collapse class="navbar-collapse" :visible="vis[1]">
+          <NavbarNav>
+            <NavItem v-for="item in navLinks" :key="item.text">
+              <NavLink href="#" :active="item.active" :disabled="item.disabled">{{
                 item.hText
-              }}</CNavLink>
-            </CNavItem>
-          </CNavbarNav>
-        </CCollapse>
-      </CContainer>
-    </CNavbar>
+              }}</NavLink>
+            </NavItem>
+          </NavbarNav>
+        </Collapse>
+      </Container>
+    </Navbar>
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CNavbar expand="lg" color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-        <CNavbarToggler
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Navbar expand="lg" color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+        <NavbarToggler
           :aria-label="c[35]"
           aria-expanded="{visible}"
           @click="vis[2] = !vis[2]"
         />
-        <CCollapse class="navbar-collapse" :visible="vis[2]">
-          <CNavbarNav as="nav">
-            <CNavLink
+        <Collapse class="navbar-collapse" :visible="vis[2]">
+          <NavbarNav as="nav">
+            <NavLink
               v-for="item in navLinks"
               :key="item.text"
               href="#"
               :active="item.active"
               :disabled="item.disabled"
-              >{{ item.hText }}</CNavLink
+              >{{ item.hText }}</NavLink
             >
-          </CNavbarNav>
-        </CCollapse>
-      </CContainer>
-    </CNavbar>
+          </NavbarNav>
+        </Collapse>
+      </Container>
+    </Navbar>
   </TestDocCard>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CNavbar expand="lg" color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-        <CNavbarToggler
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Navbar expand="lg" color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+        <NavbarToggler
           :aria-label="c[35]"
           aria-expanded="{visible}"
           @click="vis[3] = !vis[3]"
         />
-        <CCollapse class="navbar-collapse" :visible="vis[3]">
-          <CNavbarNav>
-            <CNavItem v-for="item in navLinks.slice(0, 3)" :key="item.text">
-              <CNavLink href="#" :active="item.active">{{ item.hText }}</CNavLink>
-            </CNavItem>
-            <CDropdown variant="nav-item" :popper="false">
-              <CDropdownToggle>{{ c[38] }}</CDropdownToggle>
-              <CDropdownMenu>
-                <CDropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</CDropdownItem>
-                <CDropdownDivider />
-                <CDropdownItem href="#">{{ c[31] }}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
-          </CNavbarNav>
-        </CCollapse>
-      </CContainer>
-    </CNavbar>
+        <Collapse class="navbar-collapse" :visible="vis[3]">
+          <NavbarNav>
+            <NavItem v-for="item in navLinks.slice(0, 3)" :key="item.text">
+              <NavLink href="#" :active="item.active">{{ item.hText }}</NavLink>
+            </NavItem>
+            <Dropdown variant="nav-item" :popper="false">
+              <DropdownToggle>{{ c[38] }}</DropdownToggle>
+              <DropdownMenu>
+                <DropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</DropdownItem>
+                <DropdownDivider />
+                <DropdownItem href="#">{{ c[31] }}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          </NavbarNav>
+        </Collapse>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h3 id="forms">Forms</h3>
   <TestDocCard
     v-for="f in [7, 8]"
     :key="f"
-    :code="ex[f][0]"
-    :pug-code="ex[f][1]"
+    :htm="ex[f][0]"
+    :pug="ex[f][1]"
   >
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand v-if="f === 8" href="#">{{ c[25] }}</CNavbarBrand>
-        <CForm class="d-flex">
-          <CFormInput type="search" class="me-2" :placeholder="c[33]" />
-          <CButton type="submit" color="success" variant="outline">{{ c[33] }}</CButton>
-        </CForm>
-      </CContainer>
-    </CNavbar>
+    <Navbar color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand v-if="f === 8" href="#">{{ c[25] }}</NavbarBrand>
+        <Form class="d-flex">
+          <FormInput type="search" class="me-2" :placeholder="c[33]" />
+          <Button type="submit" color="success" variant="outline">{{ c[33] }}</Button>
+        </Form>
+      </Container>
+    </Navbar>
   </TestDocCard>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CNavbar color-scheme="light" class="bg-light">
-      <CForm class="container-fluid">
-        <CInputGroup>
-          <CInputGroupText id="basic-addon1">@</CInputGroupText>
-          <CFormInput :placeholder="c[39]" :aria-label="c[39]" aria-describedby="basic-addon1" />
-        </CInputGroup>
-      </CForm>
-    </CNavbar>
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <Navbar color-scheme="light" class="bg-light">
+      <Form class="container-fluid">
+        <InputGroup>
+          <InputGroupText id="basic-addon1">@</InputGroupText>
+          <FormInput :placeholder="c[39]" :aria-label="c[39]" aria-describedby="basic-addon1" />
+        </InputGroup>
+      </Form>
+    </Navbar>
   </TestDocCard>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CNavbar color-scheme="light" class="bg-light">
-      <CForm class="container-fluid justify-content-start">
-        <CButton type="button" color="success" variant="outline" class="me-2">{{ c[40] }}</CButton>
-        <CButton type="button" color="secondary" variant="outline" size="sm">{{ c[41] }}</CButton>
-      </CForm>
-    </CNavbar>
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Navbar color-scheme="light" class="bg-light">
+      <Form class="container-fluid justify-content-start">
+        <Button type="button" color="success" variant="outline" class="me-2">{{ c[40] }}</Button>
+        <Button type="button" color="secondary" variant="outline" size="sm">{{ c[41] }}</Button>
+      </Form>
+    </Navbar>
   </TestDocCard>
   <h3 id="text">Text</h3>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarText>{{ c[42] }}</CNavbarText>
-      </CContainer>
-    </CNavbar>
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <Navbar color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarText>{{ c[42] }}</NavbarText>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h2 id="color-schemes">Color schemes</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
     <template v-for="(cs, idx) in colorSchemes" :key="idx">
       <br v-if="idx" />
-      <CNavbar expand="lg" :color-scheme="cs.scheme" :class="cs.cls" :style="cs.style">
-        <CContainer fluid>
-          <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-          <CNavbarToggler
+      <Navbar expand="lg" :color-scheme="cs.scheme" :class="cs.cls" :style="cs.style">
+        <Container fluid>
+          <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+          <NavbarToggler
             :aria-label="c[35]"
             aria-expanded="{visible}"
             @click="vis[4] = !vis[4]"
           />
-          <CCollapse class="navbar-collapse" :visible="vis[4]">
-            <CNavbarNav>
-              <CNavItem>
-                <CNavLink href="#" active> {{ c[26] }} </CNavLink>
-              </CNavItem>
-              <CNavItem>
-                <CNavLink href="#">{{ c[27] }}</CNavLink>
-              </CNavItem>
-              <CDropdown variant="nav-item" :popper="false">
-                <CDropdownToggle color="secondary">{{ c[28] }}</CDropdownToggle>
-                <CDropdownMenu>
-                  <CDropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</CDropdownItem>
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{{ c[31] }}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
-              <CNavItem>
-                <CNavLink href="#" disabled> {{ c[32] }} </CNavLink>
-              </CNavItem>
-            </CNavbarNav>
-            <CForm class="d-flex">
-              <CFormInput type="search" class="me-2" :placeholder="c[33]" />
-              <CButton type="submit" :color="cs.btn" variant="outline">{{ c[33] }}</CButton>
-            </CForm>
-          </CCollapse>
-        </CContainer>
-      </CNavbar>
+          <Collapse class="navbar-collapse" :visible="vis[4]">
+            <NavbarNav>
+              <NavItem>
+                <NavLink href="#" active> {{ c[26] }} </NavLink>
+              </NavItem>
+              <NavItem>
+                <NavLink href="#">{{ c[27] }}</NavLink>
+              </NavItem>
+              <Dropdown variant="nav-item" :popper="false">
+                <DropdownToggle color="secondary">{{ c[28] }}</DropdownToggle>
+                <DropdownMenu>
+                  <DropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</DropdownItem>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{{ c[31] }}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+              <NavItem>
+                <NavLink href="#" disabled> {{ c[32] }} </NavLink>
+              </NavItem>
+            </NavbarNav>
+            <Form class="d-flex">
+              <FormInput type="search" class="me-2" :placeholder="c[33]" />
+              <Button type="submit" :color="cs.btn" variant="outline">{{ c[33] }}</Button>
+            </Form>
+          </Collapse>
+        </Container>
+      </Navbar>
     </template>
   </TestDocCard>
   <h2 id="containers">Containers</h2>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CContainer>
-      <CNavbar color-scheme="light" class="bg-light">
-        <CContainer fluid>
-          <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-        </CContainer>
-      </CNavbar>
-    </CContainer>
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <Container>
+      <Navbar color-scheme="light" class="bg-light">
+        <Container fluid>
+          <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+        </Container>
+      </Navbar>
+    </Container>
   </TestDocCard>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CNavbar color-scheme="light" class="bg-light">
-      <CContainer breakpoint="md">
-        <CNavbarBrand href="#">{{ c[25] }}</CNavbarBrand>
-      </CContainer>
-    </CNavbar>
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <Navbar color-scheme="light" class="bg-light">
+      <Container breakpoint="md">
+        <NavbarBrand href="#">{{ c[25] }}</NavbarBrand>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h2 id="placement">Placement</h2>
   <TestDocCard
     v-for="p in placements"
     :key="p.exIdx"
-    :code="ex[p.exIdx][0]"
-    :pug-code="ex[p.exIdx][1]"
+    :htm="ex[p.exIdx][0]"
+    :pug="ex[p.exIdx][1]"
   >
     <div
       v-if="p.wrap"
       class="position-relative overflow-hidden"
       style="height: 60px; transform: translate(0)"
     >
-      <CNavbar color-scheme="light" class="bg-light" :placement="p.placement">
-        <CContainer fluid>
-          <CNavbarBrand href="#">{{ p.text }}</CNavbarBrand>
-        </CContainer>
-      </CNavbar>
+      <Navbar color-scheme="light" class="bg-light" :placement="p.placement">
+        <Container fluid>
+          <NavbarBrand href="#">{{ p.text }}</NavbarBrand>
+        </Container>
+      </Navbar>
     </div>
-    <CNavbar v-else color-scheme="light" class="bg-light" :placement="p.placement">
-      <CContainer fluid>
-        <CNavbarBrand href="#">{{ p.text }}</CNavbarBrand>
-      </CContainer>
-    </CNavbar>
+    <Navbar v-else color-scheme="light" class="bg-light" :placement="p.placement">
+      <Container fluid>
+        <NavbarBrand href="#">{{ p.text }}</NavbarBrand>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h2 id="responsive-behaviors">Responsive behaviors</h2>
   <h3 id="toggler">Toggler</h3>
   <TestDocCard
     v-for="t in togglers"
     :key="t.exIdx"
-    :code="ex[t.exIdx][0]"
-    :pug-code="ex[t.exIdx][1]"
+    :htm="ex[t.exIdx][0]"
+    :pug="ex[t.exIdx][1]"
   >
-    <CNavbar expand="lg" color-scheme="light" class="bg-light">
-      <CContainer fluid>
-        <CNavbarBrand v-if="t.pos === 1" href="#">{{ c[25] }}</CNavbarBrand>
-        <CNavbarToggler
+    <Navbar expand="lg" color-scheme="light" class="bg-light">
+      <Container fluid>
+        <NavbarBrand v-if="t.pos === 1" href="#">{{ c[25] }}</NavbarBrand>
+        <NavbarToggler
           :aria-label="c[35]"
           aria-expanded="{visible}"
           @click="vis[t.visIdx] = !vis[t.visIdx]"
         />
-        <CNavbarBrand v-if="t.pos === 2" href="#">{{ c[25] }}</CNavbarBrand>
-        <CCollapse class="navbar-collapse" :visible="vis[t.visIdx]">
-          <CNavbarBrand v-if="t.pos === 0" href="#">{{ c[47] }}</CNavbarBrand>
-          <CNavbarNav class="me-auto mb-2 mb-lg-0">
-            <CNavItem v-for="item in basicNavLinks" :key="item.text">
-              <CNavLink href="#" :active="item.active" :disabled="item.disabled">{{
+        <NavbarBrand v-if="t.pos === 2" href="#">{{ c[25] }}</NavbarBrand>
+        <Collapse class="navbar-collapse" :visible="vis[t.visIdx]">
+          <NavbarBrand v-if="t.pos === 0" href="#">{{ c[47] }}</NavbarBrand>
+          <NavbarNav class="me-auto mb-2 mb-lg-0">
+            <NavItem v-for="item in basicNavLinks" :key="item.text">
+              <NavLink href="#" :active="item.active" :disabled="item.disabled">{{
                 item.hText
-              }}</CNavLink>
-            </CNavItem>
-          </CNavbarNav>
-          <CForm class="d-flex">
-            <CFormInput type="search" class="me-2" :placeholder="c[33]" />
-            <CButton type="submit" color="success" variant="outline">{{ c[33] }}</CButton>
-          </CForm>
-        </CCollapse>
-      </CContainer>
-    </CNavbar>
+              }}</NavLink>
+            </NavItem>
+          </NavbarNav>
+          <Form class="d-flex">
+            <FormInput type="search" class="me-2" :placeholder="c[33]" />
+            <Button type="submit" color="success" variant="outline">{{ c[33] }}</Button>
+          </Form>
+        </Collapse>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h3 id="external-content">External content</h3>
-  <TestDocCard :code="ex[22][0]" :pug-code="ex[22][1]">
-    <CCollapse id="navbarToggleExternalContent" :visible="vis[8]" data-theme="dark">
+  <TestDocCard :htm="ex[22][0]" :pug="ex[22][1]">
+    <Collapse id="navbarToggleExternalContent" :visible="vis[8]" data-theme="dark">
       <div class="bg-dark p-4">
         <h5 class="text-body-emphasis h4">{{ c[48] }}</h5>
         <span class="text-body-secondary">{{ c[49] }}</span>
       </div>
-    </CCollapse>
-    <CNavbar color-scheme="dark" class="bg-dark">
-      <CContainer fluid>
-        <CNavbarToggler
+    </Collapse>
+    <Navbar color-scheme="dark" class="bg-dark">
+      <Container fluid>
+        <NavbarToggler
           aria-controls="navbarToggleExternalContent"
           :aria-label="c[35]"
           @click="vis[8] = !vis[8]"
         />
-      </CContainer>
-    </CNavbar>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h3 id="offcanvas">Offcanvas</h3>
   <TestDocCard
     v-for="o in offcanvases"
     :key="o.exIdx"
-    :code="ex[o.exIdx][0]"
-    :pug-code="ex[o.exIdx][1]"
+    :htm="ex[o.exIdx][0]"
+    :pug="ex[o.exIdx][1]"
   >
-    <CNavbar color-scheme="light" class="bg-light" :expand="o.expand">
-      <CContainer fluid>
-        <CNavbarBrand>{{ c[50] }}</CNavbarBrand>
-        <CNavbarToggler
+    <Navbar color-scheme="light" class="bg-light" :expand="o.expand">
+      <Container fluid>
+        <NavbarBrand>{{ c[50] }}</NavbarBrand>
+        <NavbarToggler
           :aria-controls="o.id"
           :aria-label="c[35]"
           @click="vis[o.visIdx] = !vis[o.visIdx]"
         />
-        <COffcanvas
+        <Offcanvas
           :id="o.id"
           placement="end"
           :visible="vis[o.visIdx]"
           @hide="vis[o.visIdx] = false"
         >
-          <COffcanvasHeader>
-            <COffcanvasTitle>{{ c[51] }}</COffcanvasTitle>
-            <CCloseButton class="text-reset" @click="vis[o.visIdx] = false" />
-          </COffcanvasHeader>
-          <COffcanvasBody>
-            <CNavbarNav>
-              <CNavItem>
-                <CNavLink href="#" active> {{ c[26] }} </CNavLink>
-              </CNavItem>
-              <CNavItem>
-                <CNavLink href="#">{{ c[27] }}</CNavLink>
-              </CNavItem>
-              <CDropdown variant="nav-item" :popper="false">
-                <CDropdownToggle color="secondary">{{ c[28] }}</CDropdownToggle>
-                <CDropdownMenu>
-                  <CDropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</CDropdownItem>
-                  <CDropdownDivider />
-                  <CDropdownItem href="#">{{ c[31] }}</CDropdownItem>
-                </CDropdownMenu>
-              </CDropdown>
-              <CNavItem>
-                <CNavLink href="#" disabled> {{ c[32] }} </CNavLink>
-              </CNavItem>
-            </CNavbarNav>
-            <CForm class="d-flex">
-              <CFormInput type="search" class="me-2" :placeholder="c[33]" />
-              <CButton type="submit" color="success" variant="outline"> {{ c[33] }} </CButton>
-            </CForm>
-          </COffcanvasBody>
-        </COffcanvas>
-      </CContainer>
-    </CNavbar>
+          <OffcanvasHeader>
+            <OffcanvasTitle>{{ c[51] }}</OffcanvasTitle>
+            <CloseButton class="text-reset" @click="vis[o.visIdx] = false" />
+          </OffcanvasHeader>
+          <OffcanvasBody>
+            <NavbarNav>
+              <NavItem>
+                <NavLink href="#" active> {{ c[26] }} </NavLink>
+              </NavItem>
+              <NavItem>
+                <NavLink href="#">{{ c[27] }}</NavLink>
+              </NavItem>
+              <Dropdown variant="nav-item" :popper="false">
+                <DropdownToggle color="secondary">{{ c[28] }}</DropdownToggle>
+                <DropdownMenu>
+                  <DropdownItem v-for="t in dropdownItems" :key="t" href="#">{{ t }}</DropdownItem>
+                  <DropdownDivider />
+                  <DropdownItem href="#">{{ c[31] }}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+              <NavItem>
+                <NavLink href="#" disabled> {{ c[32] }} </NavLink>
+              </NavItem>
+            </NavbarNav>
+            <Form class="d-flex">
+              <FormInput type="search" class="me-2" :placeholder="c[33]" />
+              <Button type="submit" color="success" variant="outline"> {{ c[33] }} </Button>
+            </Form>
+          </OffcanvasBody>
+        </Offcanvas>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -374,59 +374,59 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import signetImg from '@/assets/coreui-signet.svg'
 import { ref } from 'vue'
-import CNavbar from '@/coreui/components/Navbar.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CNavbarBrand from '@/coreui/components/NavbarBrand.vue'
-import CNavbarToggler from '@/coreui/components/NavbarToggler.vue'
-import CCollapse from '@/coreui/components/Collapse.vue'
-import CNavbarNav from '@/coreui/components/NavbarNav.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavLink from '@/coreui/components/NavLink.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CInputGroup from '@/coreui/components/InputGroup.vue'
-import CInputGroupText from '@/coreui/components/InputGroupText.vue'
-import CNavbarText from '@/coreui/components/NavbarText.vue'
-import COffcanvas from '@/coreui/components/Offcanvas.vue'
-import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
-import CCloseButton from '@/coreui/components/CloseButton.vue'
-import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import Navbar from '@/coreui/components/Navbar.vue'
+import Container from '@/coreui/components/Container.vue'
+import NavbarBrand from '@/coreui/components/NavbarBrand.vue'
+import NavbarToggler from '@/coreui/components/NavbarToggler.vue'
+import Collapse from '@/coreui/components/Collapse.vue'
+import NavbarNav from '@/coreui/components/NavbarNav.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavLink from '@/coreui/components/NavLink.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import Form from '@/coreui/components/Form.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Button from '@/coreui/components/Button.vue'
+import InputGroup from '@/coreui/components/InputGroup.vue'
+import InputGroupText from '@/coreui/components/InputGroupText.vue'
+import NavbarText from '@/coreui/components/NavbarText.vue'
+import Offcanvas from '@/coreui/components/Offcanvas.vue'
+import OffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import OffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
+import CloseButton from '@/coreui/components/CloseButton.vue'
+import OffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
 
 const vis = ref([true, true, true, true, true, true, true, true, false, false, false])
 
 const c = [
   'template',
-  'CNavbar',
-  'CContainer',
-  'CNavbarBrand',
-  'CNavbarToggler',
-  'CCollapse',
-  'CNavbarNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CForm',
-  'CFormInput',
-  'CButton',
-  'CInputGroup',
-  'CInputGroupText',
-  'CNavbarText',
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'CCloseButton',
-  'COffcanvasBody',
+  'Navbar',
+  'Container',
+  'NavbarBrand',
+  'NavbarToggler',
+  'Collapse',
+  'NavbarNav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Form',
+  'FormInput',
+  'Button',
+  'InputGroup',
+  'InputGroupText',
+  'NavbarText',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'CloseButton',
+  'OffcanvasBody',
   'Navbar',
   'Home',
   'Link',
@@ -470,8 +470,8 @@ const c = [
     `${pad}${c[9]}(variant="nav-item" :popper="false")\n${pad}  ${c[10]}${togglePugAttr} ${label}\n${pad}  ${c[11]}\n${pad}    ${c[12]}(href="#") ${c[29]}\n${pad}    ${c[12]}(href="#") ${c[30]}\n${pad}    ${c[13]}\n${pad}    ${c[12]}(href="#") ${c[31]}`
   ],
   [
-    `      <CNavbarToggler\n        aria-label="Toggle navigation"\n        aria-expanded="{visible}"\n        @click="visible = !visible"\n      />`,
-    `      CNavbarToggler(\n        aria-label="Toggle navigation"\n        aria-expanded="{visible}"\n        @click="visible = !visible"\n      )`
+    `      <NavbarToggler\n        aria-label="Toggle navigation"\n        aria-expanded="{visible}"\n        @click="visible = !visible"\n      />`,
+    `      NavbarToggler(\n        aria-label="Toggle navigation"\n        aria-expanded="{visible}"\n        @click="visible = !visible"\n      )`
   ],
   (hPlacement = '', pPlacement = '', brand = c[25], hCont = 'fluid', pCont = 'fluid') => [
     `  <${c[1]} color-scheme="light" class="bg-light"${hPlacement}>\n    <${c[2]} ${hCont}>\n      <${c[3]} href="#">${brand}</${c[3]}>\n    </${c[2]}>\n  </${c[1]}>`,

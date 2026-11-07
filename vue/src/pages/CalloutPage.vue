@@ -1,9 +1,9 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CCallout v-for="color in colors" :key="color" :color="color">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Callout v-for="color in colors" :key="color" :color="color">
       {{ c[2] }} {{ c[3] }}
-    </CCallout>
+    </Callout>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -11,20 +11,19 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CCallout from '@/coreui/components/Callout.vue'
+import Callout from '@/coreui/components/Callout.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
 const c = [
   'template',
-  'CCallout',
+  'Callout',
   'New to or unfamiliar with flexbox? Read this CSS Tricks flexbox guide for background,',
   'terminology, guidelines, and code snippets.',
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[4]([c[1]])]
 const s = ['', '']
 

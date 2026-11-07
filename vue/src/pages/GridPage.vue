@@ -1,111 +1,111 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="n in 3" :key="n" sm="auto"> {{ c[5] }} </CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col v-for="n in 3" :key="n" sm="auto"> {{ c[5] }} </Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h2 id="auto-layout-columns">Auto-layout columns</h2>
   <h3 id="equal-width">Equal-width</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow v-for="total in [2, 3]" :key="total">
-          <CCol v-for="n in total" :key="n"> {{ c[12](n, total) }} </CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-for="total in [2, 3]" :key="total">
+          <Col v-for="n in total" :key="n"> {{ c[12](n, total) }} </Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="setting-one-column-width">Setting one column width</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow v-for="r in 2" :key="r">
-          <CCol> {{ c[12](1, 3) }} </CCol>
-          <CCol xs="6"> {{ c[6] }} </CCol>
-          <CCol> {{ c[12](3, 3) }} </CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-for="r in 2" :key="r">
+          <Col> {{ c[12](1, 3) }} </Col>
+          <Col xs="6"> {{ c[6] }} </Col>
+          <Col> {{ c[12](3, 3) }} </Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="variable-width-content">Variable width content</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div :class="c[4]">
-      <CContainer>
+      <Container>
         <div :class="c[8]">
-          <CCol xs lg="2"> {{ c[12](1, 3) }} </CCol>
-          <CCol md="auto"> {{ c[7] }} </CCol>
-          <CCol xs lg="2"> {{ c[12](3, 3) }} </CCol>
+          <Col xs lg="2"> {{ c[12](1, 3) }} </Col>
+          <Col md="auto"> {{ c[7] }} </Col>
+          <Col xs lg="2"> {{ c[12](3, 3) }} </Col>
         </div>
-        <CRow>
-          <CCol> {{ c[12](1, 3) }} </CCol>
-          <CCol md="auto"> {{ c[7] }} </CCol>
-          <CCol xs lg="2"> {{ c[12](3, 3) }} </CCol>
-        </CRow>
-      </CContainer>
+        <Row>
+          <Col> {{ c[12](1, 3) }} </Col>
+          <Col md="auto"> {{ c[7] }} </Col>
+          <Col xs lg="2"> {{ c[12](3, 3) }} </Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h2 id="responsive-classes">Responsive classes</h2>
   <h3 id="all-breakpoints">All breakpoints</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="n in 4" :key="n">col</CCol>
-        </CRow>
-        <CRow>
-          <CCol v-for="w in ['8', '4']" :key="w" :xs="w">col-{{ w }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col v-for="n in 4" :key="n">col</Col>
+        </Row>
+        <Row>
+          <Col v-for="w in ['8', '4']" :key="w" :xs="w">col-{{ w }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="stacked-to-horizontal">Stacked to horizontal</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="w in ['8', '4']" :key="w" :sm="w">col-sm-{{ w }}</CCol>
-        </CRow>
-        <CRow>
-          <CCol v-for="n in 3" :key="n" sm>col-sm</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col v-for="w in ['8', '4']" :key="w" :sm="w">col-sm-{{ w }}</Col>
+        </Row>
+        <Row>
+          <Col v-for="n in 3" :key="n" sm>col-sm</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="mix-and-match">Mix and match</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div :class="c[4]">
-      <CContainer>
-        <CRow>
-          <CCol md="8">.col-md-8</CCol>
-          <CCol xs="6" md="4">{{ c[10] }}</CCol>
-        </CRow>
-        <CRow>
-          <CCol v-for="n in 3" :key="n" xs="6" md="4">{{ c[10] }}</CCol>
-        </CRow>
-        <CRow>
-          <CCol v-for="n in 2" :key="n" xs="6">{{ c[11] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col md="8">.col-md-8</Col>
+          <Col xs="6" md="4">{{ c[10] }}</Col>
+        </Row>
+        <Row>
+          <Col v-for="n in 3" :key="n" xs="6" md="4">{{ c[10] }}</Col>
+        </Row>
+        <Row>
+          <Col v-for="n in 2" :key="n" xs="6">{{ c[11] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="row-columns">Row columns</h3>
   <TestDocCard
     v-for="(rc, idx) in rowCols"
     :key="idx"
-    :code="ex[idx + 7][0]"
-    :pug-code="ex[idx + 7][1]"
+    :htm="ex[idx + 7][0]"
+    :pug="ex[idx + 7][1]"
   >
     <div :class="c[4]">
-      <CContainer>
-        <CRow v-bind="rc.row">
-          <CCol v-for="n in 4" :key="n" :xs="rc.col3 && n === 3 ? '6' : undefined">{{ c[9] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-bind="rc.row">
+          <Col v-for="n in 4" :key="n" :xs="rc.col3 && n === 3 ? '6' : undefined">{{ c[9] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -114,9 +114,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
+import Container from '@/coreui/components/Container.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
 
 const rowCols = [
   { row: { xs: { cols: 2 } }, attr: ':xs="{ cols: 2 }"' },
@@ -132,9 +132,9 @@ const rowCols = [
 
 const c = [
   'template',
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   'docs-example-row',
   'One of three columns',
   '2 of 3 (wider)',
@@ -151,7 +151,6 @@ const c = [
     `<${c[0]}>\n  <div class="${c[4]}">\n    <${c[1]}>\n${body}\n    </${c[1]}>\n  </div>\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n  div.${c[4]}\n    ${c[1]}\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[15]([c[1], c[2], c[3]]), c[15]([c[1], c[3], c[2]])]
 
 const s = Array(20).fill('')

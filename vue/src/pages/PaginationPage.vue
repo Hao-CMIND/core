@@ -1,46 +1,46 @@
 ﻿<template>
   <h2 id="overview">Overview</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CPagination :aria-label="c[3]">
-      <CPaginationItem v-for="item in baseItems" :key="item" href="#">{{ item }}</CPaginationItem>
-    </CPagination>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Pagination :aria-label="c[3]">
+      <PaginationItem v-for="item in baseItems" :key="item" href="#">{{ item }}</PaginationItem>
+    </Pagination>
   </TestDocCard>
   <h2 id="working-with-icons">Working with icons</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CPagination :aria-label="c[3]">
-      <CPaginationItem :aria-label="c[4]" href="#"
-        ><span aria-hidden="true">&laquo;</span></CPaginationItem
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Pagination :aria-label="c[3]">
+      <PaginationItem :aria-label="c[4]" href="#"
+        ><span aria-hidden="true">&laquo;</span></PaginationItem
       >
-      <CPaginationItem v-for="n in 3" :key="n" href="#">{{ n }}</CPaginationItem>
-      <CPaginationItem :aria-label="c[5]" href="#"
-        ><span aria-hidden="true">&raquo;</span></CPaginationItem
+      <PaginationItem v-for="n in 3" :key="n" href="#">{{ n }}</PaginationItem>
+      <PaginationItem :aria-label="c[5]" href="#"
+        ><span aria-hidden="true">&raquo;</span></PaginationItem
       >
-    </CPagination>
+    </Pagination>
   </TestDocCard>
   <h2 id="disabled-and-active-states">Disabled and active states</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CPagination :aria-label="c[3]">
-      <CPaginationItem :aria-label="c[4]" href="#" disabled
-        ><span aria-hidden="true">&laquo;</span></CPaginationItem
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Pagination :aria-label="c[3]">
+      <PaginationItem :aria-label="c[4]" href="#" disabled
+        ><span aria-hidden="true">&laquo;</span></PaginationItem
       >
-      <CPaginationItem v-for="n in 3" :key="n" href="#" :active="n === 1">{{ n }}</CPaginationItem>
-      <CPaginationItem :aria-label="c[5]" href="#"
-        ><span aria-hidden="true">&raquo;</span></CPaginationItem
+      <PaginationItem v-for="n in 3" :key="n" href="#" :active="n === 1">{{ n }}</PaginationItem>
+      <PaginationItem :aria-label="c[5]" href="#"
+        ><span aria-hidden="true">&raquo;</span></PaginationItem
       >
-    </CPagination>
+    </Pagination>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard v-for="(sz, i) in sizes" :key="sz" :code="ex[i + 3][0]" :pug-code="ex[i + 3][1]">
-    <CPagination :size="sz" :aria-label="c[3]">
-      <CPaginationItem v-for="item in baseItems" :key="item" href="#">{{ item }}</CPaginationItem>
-    </CPagination>
+  <TestDocCard v-for="(sz, i) in sizes" :key="sz" :htm="ex[i + 3][0]" :pug="ex[i + 3][1]">
+    <Pagination :size="sz" :aria-label="c[3]">
+      <PaginationItem v-for="item in baseItems" :key="item" href="#">{{ item }}</PaginationItem>
+    </Pagination>
   </TestDocCard>
   <h2 id="alignment">Alignment</h2>
-  <TestDocCard v-for="(al, i) in aligns" :key="al" :code="ex[i + 5][0]" :pug-code="ex[i + 5][1]">
-    <CPagination :align="al" :aria-label="c[3]">
-      <CPaginationItem disabled>{{ c[4] }}</CPaginationItem>
-      <CPaginationItem v-for="item in tailItems" :key="item" href="#">{{ item }}</CPaginationItem>
-    </CPagination>
+  <TestDocCard v-for="(al, i) in aligns" :key="al" :htm="ex[i + 5][0]" :pug="ex[i + 5][1]">
+    <Pagination :align="al" :aria-label="c[3]">
+      <PaginationItem disabled>{{ c[4] }}</PaginationItem>
+      <PaginationItem v-for="item in tailItems" :key="item" href="#">{{ item }}</PaginationItem>
+    </Pagination>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -48,16 +48,16 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CPagination from '@/coreui/components/Pagination.vue'
-import CPaginationItem from '@/coreui/components/PaginationItem.vue'
+import Pagination from '@/coreui/components/Pagination.vue'
+import PaginationItem from '@/coreui/components/PaginationItem.vue'
 
 const sizes = ['lg', 'sm']
 const aligns = ['center', 'end']
 
 const c = [
   'template',
-  'CPagination',
-  'CPaginationItem',
+  'Pagination',
+  'PaginationItem',
   'Page navigation example',
   'Previous',
   'Next',
@@ -73,7 +73,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const tailItems = [1, 2, 3, c[5]]
 const baseItems = [c[4], ...tailItems]
 

@@ -1,44 +1,44 @@
 ﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CProgress v-for="v in basicValues" :key="v" :value="v" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Progress v-for="v in basicValues" :key="v" :value="v" />
   </TestDocCard>
   <h2 id="labels">Labels</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CProgress :value="25">25%</CProgress>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Progress :value="25">25%</Progress>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CProgress :value="10" color="success">
-      <CProgressBar class="overflow-visible text-dark px-2">{{ c[4] }}</CProgressBar>
-    </CProgress>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Progress :value="10" color="success">
+      <ProgressBar class="overflow-visible text-dark px-2">{{ c[4] }}</ProgressBar>
+    </Progress>
   </TestDocCard>
   <h2 id="height">Height</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CProgress v-for="h in heights" :key="h" :height="h" :value="25" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Progress v-for="h in heights" :key="h" :height="h" :value="25" />
   </TestDocCard>
   <h2 id="backgrounds">Backgrounds</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CProgress v-for="item in bgItems" :key="item.color" :color="item.color" :value="item.value" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Progress v-for="item in bgItems" :key="item.color" :color="item.color" :value="item.value" />
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CProgress v-for="item in bgItems" :key="item.color" :color="item.color" :value="item.value">
-      <CProgressBar :class="item.dark ? c[5] : undefined">{{ item.value }}%</CProgressBar>
-    </CProgress>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Progress v-for="item in bgItems" :key="item.color" :color="item.color" :value="item.value">
+      <ProgressBar :class="item.dark ? c[5] : undefined">{{ item.value }}%</ProgressBar>
+    </Progress>
   </TestDocCard>
   <h2 id="multiple-bars">Multiple bars</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CProgressStacked>
-      <CProgress
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <ProgressStacked>
+      <Progress
         v-for="item in stackedItems"
         :key="item.value"
         :color="item.color"
         :value="item.value"
       />
-    </CProgressStacked>
+    </ProgressStacked>
   </TestDocCard>
   <h2 id="striped">Striped</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CProgress
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Progress
       v-for="item in bgItems"
       :key="item.color"
       :color="item.color"
@@ -47,8 +47,8 @@
     />
   </TestDocCard>
   <h2 id="animated-stripes">Animated stripes</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CProgress
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Progress
       v-for="item in bgItems"
       :key="item.color"
       :color="item.color"
@@ -63,9 +63,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CProgress from '@/coreui/components/Progress.vue'
-import CProgressBar from '@/coreui/components/ProgressBar.vue'
-import CProgressStacked from '@/coreui/components/ProgressStacked.vue'
+import Progress from '@/coreui/components/Progress.vue'
+import ProgressBar from '@/coreui/components/ProgressBar.vue'
+import ProgressStacked from '@/coreui/components/ProgressStacked.vue'
 
 const basicValues = [0, 25, 50, 75, 100]
 const heights = [1, 20]
@@ -83,9 +83,9 @@ const stackedItems = [
 
 const c = [
   'template',
-  'CProgress',
-  'CProgressBar',
-  'CProgressStacked',
+  'Progress',
+  'ProgressBar',
+  'ProgressStacked',
   'Long label text for the progress bar, set to a dark color',
   'text-dark',
   'striped',
@@ -93,7 +93,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[7]([c[1]]), c[7]([c[1], c[2]]), c[7]([c[3], c[1]])]
 const s = Array(14).fill('')
 

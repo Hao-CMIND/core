@@ -1,60 +1,60 @@
 ﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="slides-only">Slides only</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CCarousel>
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Carousel>
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-      </CCarouselItem>
-    </CCarousel>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <h3 id="with-controls">With controls</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CCarousel controls>
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Carousel controls>
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-      </CCarouselItem>
-    </CCarousel>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <h3 id="with-indicators">With indicators</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CCarousel controls indicators>
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Carousel controls indicators>
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-      </CCarouselItem>
-    </CCarousel>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <h3 id="with-captions">With captions</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CCarousel controls indicators>
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Carousel controls indicators>
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-        <CCarouselCaption :class="c[5]">
+        <CarouselCaption :class="c[5]">
           <h5>{{ c[8](item.order) }}</h5>
           <p>{{ c[9](item.order.toLowerCase()) }}</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-    </CCarousel>
+        </CarouselCaption>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <h3 id="crossfade">Crossfade</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CCarousel controls indicators transition="crossfade">
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Carousel controls indicators transition="crossfade">
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-      </CCarouselItem>
-    </CCarousel>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <h2 id="dark-variant">Dark variant</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CCarousel controls indicators dark>
-      <CCarouselItem v-for="item in slides" :key="item.id">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Carousel controls indicators dark>
+      <CarouselItem v-for="item in slides" :key="item.id">
         <img :class="c[4]" :src="item.img" :alt="c[6](item.id)" />
-        <CCarouselCaption :class="c[5]">
+        <CarouselCaption :class="c[5]">
           <h5>{{ c[8](item.order) }}</h5>
           <p>{{ c[9](item.order.toLowerCase()) }}</p>
-        </CCarouselCaption>
-      </CCarouselItem>
-    </CCarousel>
+        </CarouselCaption>
+      </CarouselItem>
+    </Carousel>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -65,9 +65,9 @@ import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
 import reactImg from '@/assets/react.jpg'
 import angularImg from '@/assets/angular.jpg'
-import CCarousel from '@/coreui/components/Carousel.vue'
-import CCarouselItem from '@/coreui/components/CarouselItem.vue'
-import CCarouselCaption from '@/coreui/components/CarouselCaption.vue'
+import Carousel from '@/coreui/components/Carousel.vue'
+import CarouselItem from '@/coreui/components/CarouselItem.vue'
+import CarouselCaption from '@/coreui/components/CarouselCaption.vue'
 
 const slides = [
   { id: 1, name: 'vue', img: vueImg, order: 'First' },
@@ -77,9 +77,9 @@ const slides = [
 
 const c = [
   'template',
-  'CCarousel',
-  'CCarouselItem',
-  'CCarouselCaption',
+  'Carousel',
+  'CarouselItem',
+  'CarouselCaption',
   'd-block w-100',
   'd-none d-md-block',
   (id) => `slide ${id}`,
@@ -90,7 +90,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[10]([c[1], c[2]]),
   c[10]([c[1], c[2], c[3]]),

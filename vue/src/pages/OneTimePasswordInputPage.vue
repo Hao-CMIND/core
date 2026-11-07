@@ -1,106 +1,106 @@
 ﻿<template>
   <h2 id="basic-example">Basic Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CForm>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Form>
       <div class="mb-3">
-        <COneTimePassword id="basicOTP" v-model="value1" :label="c[4]" name="otp">
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-        </COneTimePassword>
+        <OneTimePassword id="basicOTP" v-model="value1" :label="c[4]" name="otp">
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+        </OneTimePassword>
       </div>
       <div v-if="value1" class="text-body-secondary small">{{ c[5] }}{{ value1 }}</div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="one-time-password-types">One-time password types</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div v-for="(item, i) in typeItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
-      <COneTimePassword :label="item[0]" :type="item[1]" :masked="item[2]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <OneTimePassword :label="item[0]" :type="item[1]" :masked="item[2]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
   </TestDocCard>
   <h2 id="placeholders">Placeholders</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div v-for="(item, i) in placeholderItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
-      <COneTimePassword :label="item[0]" :placeholder="item[1]" :type="item[2]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <OneTimePassword :label="item[0]" :placeholder="item[1]" :type="item[2]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
   </TestDocCard>
   <h2 id="pre-filled-values">Pre-filled values</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CForm>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Form>
       <div class="mb-3">
-        <COneTimePassword id="prefilledOTPModel" v-model="value4" :label="c[6]" name="otp1">
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-        </COneTimePassword>
+        <OneTimePassword id="prefilledOTPModel" v-model="value4" :label="c[6]" name="otp1">
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+        </OneTimePassword>
       </div>
       <div class="mb-3">
-        <COneTimePassword
+        <OneTimePassword
           id="prefilledOTPValue"
           :label="c[7]"
           name="otp2"
           :value="valueWithProp"
           @change="handleChange"
         >
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-          <COneTimePasswordInput />
-        </COneTimePassword>
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+          <OneTimePasswordInput />
+        </OneTimePassword>
       </div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="input-modes">Input modes</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
     <div v-for="(item, i) in modeItems" :key="i" :class="i === 0 ? 'mb-3' : undefined">
-      <COneTimePassword :label="item[0]" :linear="item[1]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <OneTimePassword :label="item[0]" :linear="item[1]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
   </TestDocCard>
   <h2 id="auto-submit">Auto-submit</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <form @submit.prevent="handleSubmit">
-      <COneTimePassword
+      <OneTimePassword
         v-model="otpValue"
         :label="c[8]"
         :auto-submit="true"
         @complete="onComplete"
       >
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
       <div class="mt-2">
         <small v-if="submitted" class="text-success">{{ c[9] }}{{ otpValue }}</small>
         <small v-else class="text-muted">{{ c[10] }}</small>
@@ -108,74 +108,74 @@
     </form>
   </TestDocCard>
   <h2 id="custom-layouts">Custom layouts</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div class="mb-3">
-      <COneTimePassword :label="c[11][0]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
+      <OneTimePassword :label="c[11][0]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
         <div :class="c[12]">-</div>
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
     <div class="mb-3">
-      <COneTimePassword :label="c[11][1]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
+      <OneTimePassword :label="c[11][1]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
         <div :class="c[12]">•</div>
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
         <div :class="c[12]">•</div>
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
     <div>
-      <COneTimePassword :label="c[11][2]" masked>
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <OneTimePassword :label="c[11][2]" masked>
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
     <div v-for="(item, i) in sizeItems" :key="i" :class="i < 2 ? 'mb-3' : undefined">
-      <COneTimePassword :label="item[0]" :size="item[1]">
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-        <COneTimePasswordInput />
-      </COneTimePassword>
+      <OneTimePassword :label="item[0]" :size="item[1]">
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+        <OneTimePasswordInput />
+      </OneTimePassword>
     </div>
   </TestDocCard>
   <h2 id="disabled-state">Disabled state</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <COneTimePassword :label="c[13]" value="123456" disabled>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <OneTimePassword :label="c[13]" value="123456" disabled>
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+    </OneTimePassword>
   </TestDocCard>
   <h2 id="read-only-state">Read-only state</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <COneTimePassword v-model="value10" readonly>
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-      <COneTimePasswordInput />
-    </COneTimePassword>
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <OneTimePassword v-model="value10" readonly>
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+      <OneTimePasswordInput />
+    </OneTimePassword>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -184,9 +184,9 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/Form.vue'
-import COneTimePassword from '@/coreui/components/OneTimePassword.vue'
-import COneTimePasswordInput from '@/coreui/components/OneTimePasswordInput.vue'
+import Form from '@/coreui/components/Form.vue'
+import OneTimePassword from '@/coreui/components/OneTimePassword.vue'
+import OneTimePasswordInput from '@/coreui/components/OneTimePasswordInput.vue'
 
 const typeItems = [
   ['Numeric OTP (default)', 'number', false, ' type="number"'],
@@ -213,9 +213,9 @@ const sizeItems = [
 
 const c = [
   'template',
-  'CForm',
-  'COneTimePassword',
-  'COneTimePasswordInput',
+  'Form',
+  'OneTimePassword',
+  'OneTimePasswordInput',
   'Enter OTP Code',
   'Current value: ',
   'OTP with pre-filled value (v-model)',
@@ -233,7 +233,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 1 (renamed: value->value1)
 const value1 = ref('')
 

@@ -1,13 +1,13 @@
 ﻿<template>
   <h2 id="usage">Usage</h2>
   <h3 id="single-vuejs-icon">Single Vue.js icon</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CIcon v-for="ic in [icon.cilList, icon.cilShieldAlt]" :key="ic[1]" :icon="ic" size="xl" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Icon v-for="ic in [icon.cilList, icon.cilShieldAlt]" :key="ic[1]" :icon="ic" size="xl" />
   </TestDocCard>
   <h3 id="color">Color</h3>
   <h4 id="utility-classes">Utility classes</h4>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CIcon
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Icon
       v-for="col in colors"
       :key="col"
       :icon="icon.cilList"
@@ -16,8 +16,8 @@
     />
   </TestDocCard>
   <h4 id="css-variables">CSS Variables</h4>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CIcon
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Icon
       v-for="col in cssColors"
       :key="col"
       :icon="icon.cilList"
@@ -26,8 +26,8 @@
     />
   </TestDocCard>
   <h3 id="sizing">Sizing</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CIcon
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Icon
       v-for="sz in sizes"
       :key="sz"
       :icon="icon.cilList"
@@ -35,8 +35,8 @@
     />
   </TestDocCard>
   <h3 id="custom-svg-icons">Custom SVG Icons</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CIconSvg size="4xl">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <IconSvg size="4xl">
       <svg
         viewBox="0 0 102 116"
         version="1.1"
@@ -49,7 +49,7 @@
           </g>
         </g>
       </svg>
-    </CIconSvg>
+    </IconSvg>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -57,9 +57,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CIcon from '@/coreui/components/Icon.vue'
+import Icon from '@/coreui/components/Icon.vue'
 import * as icon from '@coreui/icons'
-import CIconSvg from '@/coreui/components/IconSvg.vue'
+import IconSvg from '@/coreui/components/IconSvg.vue'
 
 const colors = ['', 'primary', 'secondary', 'success', 'danger', 'warning', 'info']
 const cssColors = ['red', 'green']
@@ -77,8 +77,8 @@ const svgPaths = [
 
 const c = [
   'template',
-  'CIcon',
-  'CIconSvg',
+  'Icon',
+  'IconSvg',
   'icon.cilList',
   'icon.cilShieldAlt',
   (comp, extra = '') =>
@@ -86,7 +86,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[5](c[1], "import * as icon from '@coreui/icons'"), c[5](c[2])]
 
 const s = Array(10).fill('')

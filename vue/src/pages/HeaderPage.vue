@@ -1,37 +1,37 @@
 ﻿<template>
   <h2 id="supported-content">Supported content</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CHeader>
-      <CContainer fluid>
-        <CHeaderBrand href="#">{{ c[17] }}</CHeaderBrand>
-        <CHeaderToggler @click="visible = !visible" />
-        <CCollapse class="header-collapse" :visible="visible">
-          <CHeaderNav>
-            <CNavItem>
-              <CNavLink href="#" active> {{ c[20] }} </CNavLink>
-            </CNavItem>
-            <CNavItem>
-              <CNavLink href="#">{{ c[21] }}</CNavLink>
-            </CNavItem>
-            <CDropdown variant="nav-item">
-              <CDropdownToggle color="secondary">{{ c[18] }}</CDropdownToggle>
-              <CDropdownMenu>
-                <CDropdownItem v-for="d in dropItems.slice(0, 2)" :key="d" href="#">{{ d }}</CDropdownItem>
-                <CDropdownDivider />
-                <CDropdownItem href="#">{{ dropItems[2] }}</CDropdownItem>
-              </CDropdownMenu>
-            </CDropdown>
-            <CNavItem>
-              <CNavLink href="#" disabled> {{ c[22] }} </CNavLink>
-            </CNavItem>
-          </CHeaderNav>
-          <CForm class="d-flex" @submit.prevent>
-            <CFormInput class="me-2" type="search" :placeholder="c[19]" />
-            <CButton type="submit" color="success" variant="outline">{{ c[19] }}</CButton>
-          </CForm>
-        </CCollapse>
-      </CContainer>
-    </CHeader>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Header>
+      <Container fluid>
+        <HeaderBrand href="#">{{ c[17] }}</HeaderBrand>
+        <HeaderToggler @click="visible = !visible" />
+        <Collapse class="header-collapse" :visible="visible">
+          <HeaderNav>
+            <NavItem>
+              <NavLink href="#" active> {{ c[20] }} </NavLink>
+            </NavItem>
+            <NavItem>
+              <NavLink href="#">{{ c[21] }}</NavLink>
+            </NavItem>
+            <Dropdown variant="nav-item">
+              <DropdownToggle color="secondary">{{ c[18] }}</DropdownToggle>
+              <DropdownMenu>
+                <DropdownItem v-for="d in dropItems.slice(0, 2)" :key="d" href="#">{{ d }}</DropdownItem>
+                <DropdownDivider />
+                <DropdownItem href="#">{{ dropItems[2] }}</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+            <NavItem>
+              <NavLink href="#" disabled> {{ c[22] }} </NavLink>
+            </NavItem>
+          </HeaderNav>
+          <Form class="d-flex" @submit.prevent>
+            <FormInput class="me-2" type="search" :placeholder="c[19]" />
+            <Button type="submit" color="success" variant="outline">{{ c[19] }}</Button>
+          </Form>
+        </Collapse>
+      </Container>
+    </Header>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -40,44 +40,44 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CHeader from '@/coreui/components/Header.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CHeaderBrand from '@/coreui/components/HeaderBrand.vue'
-import CHeaderToggler from '@/coreui/components/HeaderToggler.vue'
-import CCollapse from '@/coreui/components/Collapse.vue'
-import CHeaderNav from '@/coreui/components/HeaderNav.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavLink from '@/coreui/components/NavLink.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Header from '@/coreui/components/Header.vue'
+import Container from '@/coreui/components/Container.vue'
+import HeaderBrand from '@/coreui/components/HeaderBrand.vue'
+import HeaderToggler from '@/coreui/components/HeaderToggler.vue'
+import Collapse from '@/coreui/components/Collapse.vue'
+import HeaderNav from '@/coreui/components/HeaderNav.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavLink from '@/coreui/components/NavLink.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import Form from '@/coreui/components/Form.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const visible = ref(true)
 const dropItems = ['Action', 'Another action', 'Something else here']
 
 const c = [
   'template',
-  'CHeader',
-  'CContainer',
-  'CHeaderBrand',
-  'CHeaderToggler',
-  'CCollapse',
-  'CHeaderNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CForm',
-  'CFormInput',
-  'CButton',
+  'Header',
+  'Container',
+  'HeaderBrand',
+  'HeaderToggler',
+  'Collapse',
+  'HeaderNav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Form',
+  'FormInput',
+  'Button',
   'Header',
   'Dropdown button',
   'Search',
@@ -89,7 +89,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[23](c.slice(1, 17), "import { ref } from 'vue'\nconst visible = ref(true)")]
 
 const s = ['', '']

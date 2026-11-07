@@ -1,8 +1,8 @@
 ﻿<template>
   <template v-for="(sec, idx) in sections" :key="sec.id">
     <h2 :id="sec.id">{{ sec.title }}</h2>
-    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
-      <CFormSwitch
+    <TestDocCard :htm="ex[idx][0]" :pug="ex[idx][1]">
+      <FormSwitch
         v-for="item in sec.items"
         :key="item.id"
         :id="item.id"
@@ -21,11 +21,11 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormSwitch from '@/coreui/components/FormSwitch.vue'
+import FormSwitch from '@/coreui/components/FormSwitch.vue'
 
 const c = [
   'template',
-  'CFormSwitch',
+  'FormSwitch',
   'switch checkbox input',
   'reverse switch',
   (prefix) => `${prefix} ${c[2]}`,
@@ -33,7 +33,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sections = [
   {
     id: 'example',

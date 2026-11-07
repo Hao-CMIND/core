@@ -45,7 +45,7 @@
 
       <!-- 範例代碼 (Shiki 高亮) -->
       <div
-        v-if="code || pugCode"
+        v-if="htm || pug || code || pugCode"
         class="pt-3 overflow-hidden position-relative"
       >
         <button
@@ -81,6 +81,14 @@ const props = defineProps({
     type: [Array, String],
     default: () => []
   },
+  htm: {
+    type: String,
+    default: ''
+  },
+  pug: {
+    type: String,
+    default: ''
+  },
   code: {
     type: String,
     default: ''
@@ -98,9 +106,12 @@ const highlightedHtml = ref('')
 const copied = ref(false)
 let copiedTimer = null
 
-// Pug is written statically in each page (`pugCode`); code without a pug version shows as-is.
+const rawHtm = computed(() => props.htm || props.code || '')
+const rawPug = computed(() => props.pug || props.pugCode || '')
+
+// Pug is written statically in each page (`pug`); code without a pug version shows as-is.
 const displayCode = computed(() =>
-  syntaxMode.value === 'pug' && props.pugCode ? props.pugCode : props.code
+  syntaxMode.value === 'pug' && rawPug.value ? rawPug.value : rawHtm.value
 )
 
 watch(

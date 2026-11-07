@@ -1,7 +1,7 @@
 ﻿<template>
   <h2 id="radios">Radios</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <FormCheck
       v-for="item in defaultRadios"
       :id="item.id"
       :key="item.id"
@@ -12,8 +12,8 @@
     />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormCheck
       v-for="(val, idx) in vModelRadios"
       :id="`flexRadioVModel${idx + 1}`"
       :key="val"
@@ -26,8 +26,8 @@
     <div>Picked: {{ picked }}</div>
   </TestDocCard>
   <h3 id="disabled">Disabled</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <FormCheck
       v-for="item in disabledRadios"
       :id="item.id"
       :key="item.id"
@@ -39,8 +39,8 @@
     />
   </TestDocCard>
   <h2 id="default-stacked">Default (stacked)</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <FormCheck
       v-for="item in stackedRadios"
       :id="item.id"
       :key="item.id"
@@ -53,8 +53,8 @@
     />
   </TestDocCard>
   <h2 id="inline">Inline</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <FormCheck
       v-for="item in inlineRadios"
       :id="item.id"
       :key="item.id"
@@ -67,8 +67,8 @@
     />
   </TestDocCard>
   <h2 id="reverse">Reverse</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <FormCheck
       v-for="item in reverseRadios"
       :id="item.id"
       :key="item.id"
@@ -80,12 +80,12 @@
     />
   </TestDocCard>
   <h2 id="without-labels">Without labels</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CFormCheck id="radioNoLabel" :type="c[2]" name="radioNoLabel" value="" aria-label="..." />
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <FormCheck id="radioNoLabel" :type="c[2]" name="radioNoLabel" value="" aria-label="..." />
   </TestDocCard>
   <h2 id="toggle-buttons">Toggle buttons</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <FormCheck
       v-for="item in toggleRadios"
       :id="item.id"
       :key="item.id"
@@ -99,8 +99,8 @@
     />
   </TestDocCard>
   <h3 id="outlined-styles">Outlined styles</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <FormCheck
       v-for="item in outlinedRadios"
       :id="item.id"
       :key="item.id"
@@ -119,14 +119,14 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
 
 // example 2
 const picked = ref('Four')
 
 const c = [
   'template',
-  'CFormCheck',
+  'FormCheck',
   'radio',
   'Default radio',
   'Checked radio',
@@ -142,7 +142,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const defaultRadios = [
   { id: 'flexRadioDefault1', label: c[3] },
   { id: 'flexRadioDefault2', label: c[4], checked: true }

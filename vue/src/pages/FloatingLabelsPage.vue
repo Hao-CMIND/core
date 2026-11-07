@@ -1,7 +1,7 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFormInput
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <FormInput
       v-for="item in ex1Inputs"
       :id="item.id"
       :key="item.id"
@@ -11,19 +11,19 @@
       :placeholder="item.placeholder"
     />
   </TestDocCard>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormFloating>
-      <CFormInput
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormFloating>
+      <FormInput
         id="floatingInputValue"
         type="email"
         :floating-label="c[13]"
         :placeholder="c[9]"
         :value="c[10]"
       />
-    </CFormFloating>
+    </FormFloating>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CFormInput
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <FormInput
       v-for="(item, idx) in ex3Inputs"
       id="floatingInputInvalid"
       :key="idx"
@@ -37,74 +37,74 @@
     />
   </TestDocCard>
   <h2 id="textareas">Textareas</h2>
-  <TestDocCard v-for="(item, idx) in textareas" :key="item.id" :code="ex[3 + idx][0]" :pug-code="ex[3 + idx][1]">
-    <CFormFloating>
-      <CFormTextarea
+  <TestDocCard v-for="(item, idx) in textareas" :key="item.id" :htm="ex[3 + idx][0]" :pug="ex[3 + idx][1]">
+    <FormFloating>
+      <FormTextarea
         :id="item.id"
         :floating-label="c[14]"
         :placeholder="c[15]"
         :style="item.style"
-      ></CFormTextarea>
-    </CFormFloating>
+      ></FormTextarea>
+    </FormFloating>
   </TestDocCard>
   <h2 id="selects">Selects</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CFormFloating>
-      <CFormSelect
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <FormFloating>
+      <FormSelect
         id="floatingSelect"
         :floating-label="c[16]"
         :aria-label="c[17]"
       >
         <option v-for="opt in selectOptions" :key="opt.text" :value="opt.value">{{ opt.text }}</option>
-      </CFormSelect>
-    </CFormFloating>
+      </FormSelect>
+    </FormFloating>
   </TestDocCard>
   <h2 id="layout">Layout</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CRow :xs="{ gutter: 2 }">
-      <CCol md>
-        <CFormFloating>
-          <CFormInput
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Row :xs="{ gutter: 2 }">
+      <Col md>
+        <FormFloating>
+          <FormInput
             id="floatingInputGrid"
             type="email"
             :floating-label="c[7]"
             :placeholder="c[9]"
             :value="c[11]"
           />
-        </CFormFloating>
-      </CCol>
-      <CCol md>
-        <CFormFloating>
-          <CFormSelect
+        </FormFloating>
+      </Col>
+      <Col md>
+        <FormFloating>
+          <FormSelect
             id="floatingSelectGrid"
             :floating-label="c[16]"
             :aria-label="c[17]"
           >
             <option v-for="opt in selectOptions" :key="opt.text" :value="opt.value">{{ opt.text }}</option>
-          </CFormSelect>
-        </CFormFloating>
-      </CCol>
-    </CRow>
+          </FormSelect>
+        </FormFloating>
+      </Col>
+    </Row>
   </TestDocCard>
 </template>
 
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CFormFloating from '@/coreui/components/FormFloating.vue'
-import CFormTextarea from '@/coreui/components/FormTextarea.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import FormFloating from '@/coreui/components/FormFloating.vue'
+import FormTextarea from '@/coreui/components/FormTextarea.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
 
 const c = [
   'template',
-  'CFormInput',
-  'CFormFloating',
-  'CFormTextarea',
-  'CFormSelect',
-  'CRow',
-  'CCol',
+  'FormInput',
+  'FormFloating',
+  'FormTextarea',
+  'FormSelect',
+  'Row',
+  'Col',
   'Email address',
   'Email addresss',
   'name@example.com',
@@ -122,7 +122,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const ex1Inputs = [
   { id: 'floatingInput', cls: 'mb-3', type: 'email', label: c[7], placeholder: c[9] },
   { id: 'floatingPassword', type: 'password', label: c[12], placeholder: c[12] }

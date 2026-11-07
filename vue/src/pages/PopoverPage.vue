@@ -1,16 +1,16 @@
 ﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="component">Component</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CPopover :title="c[4]" :content="c[5]" placement="right">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Popover :title="c[4]" :content="c[5]" placement="right">
       <template #toggler="{ id, on }">
-        <CButton color="danger" size="lg" :aria-describedby="id" v-on="on">{{ c[6] }}</CButton>
+        <Button color="danger" size="lg" :aria-describedby="id" v-on="on">{{ c[6] }}</Button>
       </template>
-    </CPopover>
+    </Popover>
   </TestDocCard>
   <h3 id="directive">Directive</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button
       v-c-popover="{
         header: c[4],
         content: c[5],
@@ -18,21 +18,21 @@
       }"
       color="danger"
       size="lg"
-      >{{ c[6] }}</CButton
+      >{{ c[6] }}</Button
     >
   </TestDocCard>
   <h3 id="four-directions">Four directions</h3>
   <h4 id="four-directions-component">Component</h4>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CPopover v-for="dir in directions" :key="dir" :content="c[7]" :placement="dir">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Popover v-for="dir in directions" :key="dir" :content="c[7]" :placement="dir">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[12](dir) }}</CButton>
+        <Button color="secondary" :aria-describedby="id" v-on="on">{{ c[12](dir) }}</Button>
       </template>
-    </CPopover>
+    </Popover>
   </TestDocCard>
   <h4 id="four-directions-directive">Directive</h4>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CButton
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Button
       v-for="dir in directions"
       :key="dir"
       v-c-popover="{
@@ -40,27 +40,27 @@
         placement: dir
       }"
       color="secondary"
-      >{{ c[12](dir) }}</CButton
+      >{{ c[12](dir) }}</Button
     >
   </TestDocCard>
   <h3 id="custom-popovers">Custom popovers</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CPopover :content="c[9]" placement="right" :title="c[8]" :style="customPopoverStyle">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Popover :content="c[9]" placement="right" :title="c[8]" :style="customPopoverStyle">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[8] }}</CButton>
+        <Button color="secondary" :aria-describedby="id" v-on="on">{{ c[8] }}</Button>
       </template>
-    </CPopover>
+    </Popover>
   </TestDocCard>
   <h2 id="usage">Usage</h2>
   <h3 id="disabled-elements">Disabled elements</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CPopover :content="c[10]" placement="right" :trigger="['hover', 'focus']">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Popover :content="c[10]" placement="right" :trigger="['hover', 'focus']">
       <template #toggler="{ id, on }">
         <span class="d-inline-block" :tabindex="0" :aria-describedby="id" v-on="on">
-          <CButton color="primary" disabled>{{ c[11] }}</CButton>
+          <Button color="primary" disabled>{{ c[11] }}</Button>
         </span>
       </template>
-    </CPopover>
+    </Popover>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -68,16 +68,16 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CPopover from '@/coreui/components/Popover.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Popover from '@/coreui/components/Popover.vue'
+import Button from '@/coreui/components/Button.vue'
 import { vCPopover } from '@/coreui/directives/vcPopover.js'
 
 const directions = ['top', 'right', 'bottom', 'left']
 
 const c = [
   'template',
-  'CPopover',
-  'CButton',
+  'Popover',
+  'Button',
   'v-c-popover',
   'Popover title',
   'And here\\’s some amazing content. It’s very engaging. Right?',
@@ -93,7 +93,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 5
 const customPopoverStyle = {
   '--cui-popover-max-width': '200px',

@@ -1,92 +1,92 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="offcanvas-components">Offcanvas components</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div class="docs-example-offcanvas bg-light">
-      <COffcanvas :backdrop="false" placement="start" :visible="true">
-        <COffcanvasHeader>
-          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
-          <CCloseButton class="text-reset" />
-        </COffcanvasHeader>
-        <COffcanvasBody>{{ c[15].join(' ') }}</COffcanvasBody>
-      </COffcanvas>
+      <Offcanvas :backdrop="false" placement="start" :visible="true">
+        <OffcanvasHeader>
+          <OffcanvasTitle>{{ c[8] }}</OffcanvasTitle>
+          <CloseButton class="text-reset" />
+        </OffcanvasHeader>
+        <OffcanvasBody>{{ c[15].join(' ') }}</OffcanvasBody>
+      </Offcanvas>
     </div>
   </TestDocCard>
   <template v-for="(d, idx) in liveDemos" :key="d.id">
     <h3 :id="d.id">{{ d.heading }}</h3>
-    <TestDocCard :code="ex[idx + 1][0]" :pug-code="ex[idx + 1][1]">
-      <CButton color="primary" @click="d.state.value = !d.state.value">{{ d.btn }}</CButton>
-      <COffcanvas
+    <TestDocCard :htm="ex[idx + 1][0]" :pug="ex[idx + 1][1]">
+      <Button color="primary" @click="d.state.value = !d.state.value">{{ d.btn }}</Button>
+      <Offcanvas
         :backdrop="d.backdrop"
         placement="start"
         :scroll="d.scroll"
         :visible="d.state.value"
         @hide="d.state.value = !d.state.value"
       >
-        <COffcanvasHeader>
-          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
-          <CCloseButton class="text-reset" @click="d.state.value = false" />
-        </COffcanvasHeader>
-        <COffcanvasBody>
+        <OffcanvasHeader>
+          <OffcanvasTitle>{{ c[8] }}</OffcanvasTitle>
+          <CloseButton class="text-reset" @click="d.state.value = false" />
+        </OffcanvasHeader>
+        <OffcanvasBody>
           <p v-if="d.p">{{ d.body }}</p>
           <template v-else>{{ d.body }}</template>
-        </COffcanvasBody>
-      </COffcanvas>
+        </OffcanvasBody>
+      </Offcanvas>
     </TestDocCard>
   </template>
   <h2 id="dark-offcanvas">Dark offcanvas</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div class="docs-example-offcanvas bg-body-secondary p-0 overflow-hidden">
-      <COffcanvas :backdrop="false" dark placement="start" :visible="true">
-        <COffcanvasHeader>
-          <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
-          <CCloseButton class="text-reset" />
-        </COffcanvasHeader>
-        <COffcanvasBody>{{ c[16].join(' ') }}</COffcanvasBody>
-      </COffcanvas>
+      <Offcanvas :backdrop="false" dark placement="start" :visible="true">
+        <OffcanvasHeader>
+          <OffcanvasTitle>{{ c[8] }}</OffcanvasTitle>
+          <CloseButton class="text-reset" />
+        </OffcanvasHeader>
+        <OffcanvasBody>{{ c[16].join(' ') }}</OffcanvasBody>
+      </Offcanvas>
     </div>
   </TestDocCard>
   <h2 id="responsive">Responsive</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CButton color="primary" @click="visibleResponsiveBackdrop = !visibleResponsiveBackdrop">{{
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Button color="primary" @click="visibleResponsiveBackdrop = !visibleResponsiveBackdrop">{{
       c[10]
-    }}</CButton>
-    <CAlert class="d-none d-lg-block" color="info">{{ c[13] }}</CAlert>
-    <COffcanvas
+    }}</Button>
+    <Alert class="d-none d-lg-block" color="info">{{ c[13] }}</Alert>
+    <Offcanvas
       placement="start"
       responsive="lg"
       :visible="visibleResponsiveBackdrop"
       @hide="visibleResponsiveBackdrop = !visibleResponsiveBackdrop"
     >
-      <COffcanvasHeader>
-        <COffcanvasTitle>{{ c[9] }}</COffcanvasTitle>
-        <CCloseButton class="text-reset" @click="visibleResponsiveBackdrop = false" />
-      </COffcanvasHeader>
-      <COffcanvasBody>
+      <OffcanvasHeader>
+        <OffcanvasTitle>{{ c[9] }}</OffcanvasTitle>
+        <CloseButton class="text-reset" @click="visibleResponsiveBackdrop = false" />
+      </OffcanvasHeader>
+      <OffcanvasBody>
         <p>{{ c[14][0] }}<code>{{ c[14][1] }}</code></p>
         .
-      </COffcanvasBody>
-    </COffcanvas>
+      </OffcanvasBody>
+    </Offcanvas>
   </TestDocCard>
   <h2 id="placement">Placement</h2>
   <TestDocCard
     v-for="(p, idx) in placements"
     :key="p.placement"
-    :code="ex[idx + 7][0]"
-    :pug-code="ex[idx + 7][1]"
+    :htm="ex[idx + 7][0]"
+    :pug="ex[idx + 7][1]"
   >
-    <CButton color="primary" @click="p.state.value = !p.state.value">{{ p.btn }}</CButton>
-    <COffcanvas
+    <Button color="primary" @click="p.state.value = !p.state.value">{{ p.btn }}</Button>
+    <Offcanvas
       :placement="p.placement"
       :visible="p.state.value"
       @hide="p.state.value = !p.state.value"
     >
-      <COffcanvasHeader>
-        <COffcanvasTitle>{{ c[8] }}</COffcanvasTitle>
-        <CCloseButton class="text-reset" @click="p.state.value = false" />
-      </COffcanvasHeader>
-      <COffcanvasBody>{{ c[15].join(' ') }}</COffcanvasBody>
-    </COffcanvas>
+      <OffcanvasHeader>
+        <OffcanvasTitle>{{ c[8] }}</OffcanvasTitle>
+        <CloseButton class="text-reset" @click="p.state.value = false" />
+      </OffcanvasHeader>
+      <OffcanvasBody>{{ c[15].join(' ') }}</OffcanvasBody>
+    </Offcanvas>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -95,13 +95,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import COffcanvas from '@/coreui/components/Offcanvas.vue'
-import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
-import CCloseButton from '@/coreui/components/CloseButton.vue'
-import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CAlert from '@/coreui/components/Alert.vue'
+import Offcanvas from '@/coreui/components/Offcanvas.vue'
+import OffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import OffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
+import CloseButton from '@/coreui/components/CloseButton.vue'
+import OffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import Button from '@/coreui/components/Button.vue'
+import Alert from '@/coreui/components/Alert.vue'
 
 const visible = ref(false)
 const visibleScrolling = ref(false)
@@ -114,13 +114,13 @@ const visibleBottom = ref(false)
 
 const c = [
   'template',
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'CCloseButton',
-  'COffcanvasBody',
-  'CButton',
-  'CAlert',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'CloseButton',
+  'OffcanvasBody',
+  'Button',
+  'Alert',
   'Offcanvas',
   'Responsive offcanvas',
   'Toggle offcanvas',
@@ -141,7 +141,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const defaultBodyH = `      ${c[15][0]}\n      ${c[15][1]}`
 const defaultBodyP = ` ${c[15].join(' ')}`
 

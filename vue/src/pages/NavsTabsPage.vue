@@ -1,17 +1,17 @@
 ﻿<template>
   <h2 id="base-nav">Base nav</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CNav>
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Nav>
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CNav as="nav">
-      <CNavLink
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Nav as="nav">
+      <NavLink
         v-for="(item, idx) in navItems"
         :key="idx"
         href="#"
@@ -19,122 +19,122 @@
         :disabled="item.disabled"
       >
         {{ item.text }}
-      </CNavLink>
-    </CNav>
+      </NavLink>
+    </Nav>
   </TestDocCard>
   <h2 id="available-styles">Available styles</h2>
   <h3 id="horizontal-alignment">Horizontal alignment</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CNav class="justify-content-center">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Nav class="justify-content-center">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CNav class="justify-content-end">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Nav class="justify-content-end">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="vertical">Vertical</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CNav class="flex-column">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Nav class="flex-column">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="tabs">Tabs</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CNav variant="tabs">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Nav variant="tabs">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="pills">Pills</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CNav variant="pills">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Nav variant="pills">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="underline">Underline</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CNav variant="underline">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Nav variant="underline">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="underline-border">Underline border</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CNav variant="underline-border">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Nav variant="underline-border">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="enclosed">Enclosed</h3>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CNav variant="enclosed">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <Nav variant="enclosed">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="enclosed-pills">Enclosed pills</h3>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CNav variant="enclosed-pills">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Nav variant="enclosed-pills">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="fill-and-justify">Fill and justify</h3>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CNav variant="pills" layout="fill">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <Nav variant="pills" layout="fill">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CNav variant="pills" layout="justified">
-      <CNavItem v-for="(item, idx) in navItems" :key="idx">
-        <CNavLink href="#" :active="item.active" :disabled="item.disabled">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <Nav variant="pills" layout="justified">
+      <NavItem v-for="(item, idx) in navItems" :key="idx">
+        <NavLink href="#" :active="item.active" :disabled="item.disabled">
           {{ item.text }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
+        </NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h2 id="working-with-flex-utilities">Working with flex utilities</h2>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CNav as="nav" variant="pills" class="flex-column flex-sm-row">
-      <CNavLink
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <Nav as="nav" variant="pills" class="flex-column flex-sm-row">
+      <NavLink
         v-for="(item, idx) in navItems"
         :key="idx"
         href="#"
@@ -142,49 +142,49 @@
         :disabled="item.disabled"
       >
         {{ item.text }}
-      </CNavLink>
-    </CNav>
+      </NavLink>
+    </Nav>
   </TestDocCard>
   <h2 id="using-dropdowns">Using dropdowns</h2>
   <h3 id="tabs-with-dropdowns">Tabs with dropdowns</h3>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CNav>
-      <CNavItem>
-        <CNavLink href="#" active>{{ c[10] }}</CNavLink>
-      </CNavItem>
-      <CDropdown variant="nav-item">
-        <CDropdownToggle color="secondary">{{ c[13] }}</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="action in c[14]" :key="action" href="#">{{ action }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CNavItem v-for="(item, idx) in navItems.slice(2)" :key="idx">
-        <CNavLink href="#" :disabled="item.disabled">{{ item.text }}</CNavLink>
-      </CNavItem>
-    </CNav>
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <Nav>
+      <NavItem>
+        <NavLink href="#" active>{{ c[10] }}</NavLink>
+      </NavItem>
+      <Dropdown variant="nav-item">
+        <DropdownToggle color="secondary">{{ c[13] }}</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="action in c[14]" :key="action" href="#">{{ action }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <NavItem v-for="(item, idx) in navItems.slice(2)" :key="idx">
+        <NavLink href="#" :disabled="item.disabled">{{ item.text }}</NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h3 id="pills-with-dropdowns">Pills with dropdowns</h3>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
-    <CNav variant="pills">
-      <CNavItem>
-        <CNavLink href="#" active>{{ c[10] }}</CNavLink>
-      </CNavItem>
-      <CDropdown variant="nav-item">
-        <CDropdownToggle color="secondary">{{ c[13] }}</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="action in c[14]" :key="action" href="#">{{ action }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CNavItem v-for="(item, idx) in navItems.slice(2)" :key="idx">
-        <CNavLink href="#" :disabled="item.disabled">{{ item.text }}</CNavLink>
-      </CNavItem>
-    </CNav>
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
+    <Nav variant="pills">
+      <NavItem>
+        <NavLink href="#" active>{{ c[10] }}</NavLink>
+      </NavItem>
+      <Dropdown variant="nav-item">
+        <DropdownToggle color="secondary">{{ c[13] }}</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="action in c[14]" :key="action" href="#">{{ action }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <NavItem v-for="(item, idx) in navItems.slice(2)" :key="idx">
+        <NavLink href="#" :disabled="item.disabled">{{ item.text }}</NavLink>
+      </NavItem>
+    </Nav>
   </TestDocCard>
   <h2 id="tab-panes">Tab panes</h2>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
-    <CNav variant="tabs" role="tablist">
-      <CNavItem v-for="tab in tabs" :key="tab.key">
-        <CNavLink
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
+    <Nav variant="tabs" role="tablist">
+      <NavItem v-for="tab in tabs" :key="tab.key">
+        <NavLink
           :href="c[15]"
           :active="tabPaneActiveKey === tab.key"
           @click="
@@ -194,11 +194,11 @@
           "
         >
           {{ tab.label }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
-    <CTabContent>
-      <CTabPane
+        </NavLink>
+      </NavItem>
+    </Nav>
+    <TabContent>
+      <TabPane
         v-for="tab in tabs"
         :key="tab.key"
         role="tabpanel"
@@ -206,13 +206,13 @@
         :visible="tabPaneActiveKey === tab.key"
       >
         {{ tab.text }}
-      </CTabPane>
-    </CTabContent>
+      </TabPane>
+    </TabContent>
   </TestDocCard>
-  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
-    <CNav variant="pills" role="tablist">
-      <CNavItem v-for="tab in tabs" :key="tab.key">
-        <CNavLink
+  <TestDocCard :htm="ex[17][0]" :pug="ex[17][1]">
+    <Nav variant="pills" role="tablist">
+      <NavItem v-for="tab in tabs" :key="tab.key">
+        <NavLink
           :href="c[15]"
           :active="tabPanePillsActiveKey === tab.key"
           @click="
@@ -222,11 +222,11 @@
           "
         >
           {{ tab.label }}
-        </CNavLink>
-      </CNavItem>
-    </CNav>
-    <CTabContent>
-      <CTabPane
+        </NavLink>
+      </NavItem>
+    </Nav>
+    <TabContent>
+      <TabPane
         v-for="tab in tabs"
         :key="tab.key"
         role="tabpanel"
@@ -234,8 +234,8 @@
         :visible="tabPanePillsActiveKey === tab.key"
       >
         {{ tab.text }}
-      </CTabPane>
-    </CTabContent>
+      </TabPane>
+    </TabContent>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -244,27 +244,27 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CNav from '@/coreui/components/Nav.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavLink from '@/coreui/components/NavLink.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CTabContent from '@/coreui/components/TabContent.vue'
-import CTabPane from '@/coreui/components/TabPane.vue'
+import Nav from '@/coreui/components/Nav.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavLink from '@/coreui/components/NavLink.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import TabContent from '@/coreui/components/TabContent.vue'
+import TabPane from '@/coreui/components/TabPane.vue'
 
 const c = [
   'template',
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CTabContent',
-  'CTabPane',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'TabContent',
+  'TabPane',
   'Active',
   'Link',
   'Disabled',
@@ -277,7 +277,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const navItems = [
   { text: c[10], active: true, attr: ' active' },
   { text: c[11], attr: '' },

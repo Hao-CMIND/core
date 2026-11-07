@@ -1,17 +1,17 @@
 ﻿<template>
   <h2 id="basic-example">Basic example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CChipInput v-model="tags1" :placeholder="c[7]" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <ChipInput v-model="tags1" :placeholder="c[7]" />
   </TestDocCard>
   <h2 id="with-label">With label</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CChipInput id="skills-input" v-model="skills2" label="Skills" :placeholder="c[8]" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <ChipInput id="skills-input" v-model="skills2" label="Skills" :placeholder="c[8]" />
   </TestDocCard>
   <h2 id="sizes">Sizes</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div>
       <div v-for="(item, idx) in sizeItems" :key="item.id" :class="idx < 2 ? 'mb-3' : undefined">
-        <CChipInput
+        <ChipInput
           :id="item.id"
           v-model="item.model.value"
           :label="item.label"
@@ -22,9 +22,9 @@
     </div>
   </TestDocCard>
   <h2 id="color-variants">Color variants</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div>
-      <CChipInput
+      <ChipInput
         v-model="colorTags"
         :chip-class-name="(value) => `chip-${value}`"
         :placeholder="c[9]"
@@ -35,40 +35,40 @@
     </div>
   </TestDocCard>
   <h3 id="static-chip-class">Static chip class</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CChipInput v-model="tags5" chip-class-name="chip-info" :placeholder="c[11]" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <ChipInput v-model="tags5" chip-class-name="chip-info" :placeholder="c[11]" />
   </TestDocCard>
   <h2 id="separator">Separator</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div>
-      <CChipInput v-model="tags6" separator=";" :placeholder="c[12]" />
+      <ChipInput v-model="tags6" separator=";" :placeholder="c[12]" />
       <p :class="c[4]">
         <small>{{ c[13] }}</small>
       </p>
     </div>
   </TestDocCard>
   <h3 id="no-separator">No separator</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div>
-      <CChipInput v-model="tags7" :separator="null" :placeholder="c[7]" />
+      <ChipInput v-model="tags7" :separator="null" :placeholder="c[7]" />
       <p :class="c[4]">
         <small>{{ c[14] }}</small>
       </p>
     </div>
   </TestDocCard>
   <h2 id="maximum-chips">Maximum chips</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
     <div>
-      <CChipInput v-model="tags8" :max-chips="5" :placeholder="c[15]" />
+      <ChipInput v-model="tags8" :max-chips="5" :placeholder="c[15]" />
       <p :class="c[4]">
         <small>{{ c[33](tags8.length, 5 - tags8.length) }}</small>
       </p>
     </div>
   </TestDocCard>
   <h2 id="create-on-blur">Create on blur</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <div>
-      <CChipInput v-model="tags9" :create-on-blur="false" :placeholder="c[16]" />
+      <ChipInput v-model="tags9" :create-on-blur="false" :placeholder="c[16]" />
       <p :class="c[4]">
         <small>{{ c[17] }}</small>
       </p>
@@ -76,32 +76,32 @@
   </TestDocCard>
   <template v-for="item in stateItems" :key="item.id">
     <h2 :id="item.id">{{ item.title }}</h2>
-    <TestDocCard :code="ex[item.exIdx][0]" :pug-code="ex[item.exIdx][1]">
-      <CChipInput :disabled="item.disabled" :read-only="item.readOnly" :model-value="item.val" />
+    <TestDocCard :htm="ex[item.exIdx][0]" :pug="ex[item.exIdx][1]">
+      <ChipInput :disabled="item.disabled" :read-only="item.readOnly" :model-value="item.val" />
     </TestDocCard>
   </template>
   <h2 id="selectable-chips">Selectable chips</h2>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
     <div>
-      <CChipInput v-model="items" selectable :placeholder="c[18]" @select="handleSelect" />
+      <ChipInput v-model="items" selectable :placeholder="c[18]" @select="handleSelect" />
       <p v-if="selectedItems.length" :class="c[5]">Selected: {{ selectedItems.join(', ') }}</p>
       <p v-else :class="c[5]">{{ c[19] }}</p>
     </div>
   </TestDocCard>
   <h2 id="form-integration">Form integration</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CForm @submit.prevent="handleSubmit">
-      <CChipInput v-model="tags13" name="tags" label="Tags" :placeholder="c[20]" />
-      <CButton type="submit" color="primary" class="mt-2">{{ c[21] }}</CButton>
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <Form @submit.prevent="handleSubmit">
+      <ChipInput v-model="tags13" name="tags" label="Tags" :placeholder="c[20]" />
+      <Button type="submit" color="primary" class="mt-2">{{ c[21] }}</Button>
       <div v-if="submitted" class="mt-2 text-success">
         <small>{{ c[22] }}{{ submittedTags }}</small>
       </div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="events">Events</h2>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
     <div>
-      <CChipInput v-model="tags14" :placeholder="c[23]" @add="onAdd" @remove="onRemove" />
+      <ChipInput v-model="tags14" :placeholder="c[23]" @add="onAdd" @remove="onRemove" />
       <div v-if="events.length" class="mt-3 p-3 bg-light rounded">
         <h6>{{ c[24] }}</h6>
         <ul class="list-unstyled small mb-0">
@@ -114,16 +114,16 @@
     </div>
   </TestDocCard>
   <h2 id="usage-with-v-model">Usage with v-model</h2>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
     <div>
-      <CChipInput v-model="tags15" :placeholder="c[7]" />
+      <ChipInput v-model="tags15" :placeholder="c[7]" />
       <div :class="c[6]">{{ c[34](tags15.join(', ') || '(empty)') }}</div>
     </div>
   </TestDocCard>
   <h3 id="default-values">Default values</h3>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
     <div>
-      <CChipInput
+      <ChipInput
         :default-value="['HTML', 'CSS', 'JavaScript']"
         :placeholder="c[25]"
         @change="handleChange"
@@ -132,9 +132,9 @@
     </div>
   </TestDocCard>
   <h2 id="paste-support">Paste support</h2>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
     <div>
-      <CChipInput v-model="tags17" :placeholder="c[27]" />
+      <ChipInput v-model="tags17" :placeholder="c[27]" />
       <p :class="c[4]">
         <small>{{ c[28] }}</small>
       </p>
@@ -143,8 +143,8 @@
   <h2 id="examples-with-real-world-scenarios">Examples with real-world scenarios</h2>
   <template v-for="scn in scenarios" :key="scn.id">
     <h3 :id="scn.id">{{ scn.title }}</h3>
-    <TestDocCard :code="ex[scn.exIdx][0]" :pug-code="ex[scn.exIdx][1]">
-      <CChipInput
+    <TestDocCard :htm="ex[scn.exIdx][0]" :pug="ex[scn.exIdx][1]">
+      <ChipInput
         v-model="scn.model.value"
         :label="scn.label"
         :max-chips="scn.maxChips"
@@ -162,15 +162,15 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CChipInput from '@/coreui/components/ChipInput.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CButton from '@/coreui/components/Button.vue'
+import ChipInput from '@/coreui/components/ChipInput.vue'
+import Form from '@/coreui/components/Form.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const c = [
   'template',
-  'CChipInput',
-  'CForm',
-  'CButton',
+  'ChipInput',
+  'Form',
+  'Button',
   'mt-2 text-muted',
   'mt-3 text-muted small',
   'mt-3 text-body-secondary',
@@ -210,7 +210,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const tags1 = ref(['Vue.js', 'TypeScript', 'CoreUI'])
 const skills2 = ref(['Problem Solving', 'Teamwork', 'Communication'])
 const smallTags = ref(['Small chip'])

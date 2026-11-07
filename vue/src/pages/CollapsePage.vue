@@ -1,42 +1,42 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CButton color="primary" href="#" @click.prevent="visible = !visible">{{ c[7] }}</CButton>
-    <CButton color="primary" @click="visible = !visible">{{ c[8] }}</CButton>
-    <CCollapse :visible="visible">
-      <CCard class="mt-3">
-        <CCardBody>{{ c[10].join(' ') }}</CCardBody>
-      </CCard>
-    </CCollapse>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Button color="primary" href="#" @click.prevent="visible = !visible">{{ c[7] }}</Button>
+    <Button color="primary" @click="visible = !visible">{{ c[8] }}</Button>
+    <Collapse :visible="visible">
+      <Card class="mt-3">
+        <CardBody>{{ c[10].join(' ') }}</CardBody>
+      </Card>
+    </Collapse>
   </TestDocCard>
   <h2 id="horizontal">Horizontal</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button
       class="mb-3"
       color="primary"
       aria-expanded="{visible}"
       aria-controls="collapseWidthExample"
       @click="visibleHorizontal = !visibleHorizontal"
-      >{{ c[8] }}</CButton
+      >{{ c[8] }}</Button
     >
     <div style="min-height: 120px">
-      <CCollapse horizontal :visible="visibleHorizontal">
-        <CCard style="width: 300px">
-          <CCardBody>{{ c[11].join(' ') }}</CCardBody>
-        </CCard>
-      </CCollapse>
+      <Collapse horizontal :visible="visibleHorizontal">
+        <Card style="width: 300px">
+          <CardBody>{{ c[11].join(' ') }}</CardBody>
+        </Card>
+      </Collapse>
     </div>
   </TestDocCard>
   <h2 id="multiple-targets">Multiple targets</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Button
       v-for="t in multiTargets"
       :key="t.key"
       color="primary"
       @click="t.state.value = !t.state.value"
-      >{{ t.label }}</CButton
+      >{{ t.label }}</Button
     >
-    <CButton
+    <Button
       color="primary"
       @click="
         () => {
@@ -46,16 +46,16 @@
       "
     >
       {{ c[9] }}
-    </CButton>
-    <CRow>
-      <CCol v-for="t in multiTargets" :key="t.key" xs="6">
-        <CCollapse :visible="t.state.value">
-          <CCard class="mt-3">
-            <CCardBody>{{ c[10].join(' ') }}</CCardBody>
-          </CCard>
-        </CCollapse>
-      </CCol>
-    </CRow>
+    </Button>
+    <Row>
+      <Col v-for="t in multiTargets" :key="t.key" xs="6">
+        <Collapse :visible="t.state.value">
+          <Card class="mt-3">
+            <CardBody>{{ c[10].join(' ') }}</CardBody>
+          </Card>
+        </Collapse>
+      </Col>
+    </Row>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -64,12 +64,12 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CButton from '@/coreui/components/Button.vue'
-import CCollapse from '@/coreui/components/Collapse.vue'
-import CCard from '@/coreui/components/Card.vue'
-import CCardBody from '@/coreui/components/CardBody.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
+import Button from '@/coreui/components/Button.vue'
+import Collapse from '@/coreui/components/Collapse.vue'
+import Card from '@/coreui/components/Card.vue'
+import CardBody from '@/coreui/components/CardBody.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
 
 // example 1
 const visible = ref(false)
@@ -88,12 +88,12 @@ const multiTargets = [
 
 const c = [
   'template',
-  'CCollapse',
-  'CButton',
-  'CCard',
-  'CCardBody',
-  'CRow',
-  'CCol',
+  'Collapse',
+  'Button',
+  'Card',
+  'CardBody',
+  'Row',
+  'Col',
   'Link',
   'Button',
   'Toggle both elements',
@@ -111,7 +111,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[12]([c[2], c[1], c[3], c[4]], "import { ref } from 'vue'\nconst visible = ref(false)"),
   c[12]([c[2], c[1], c[3], c[4]], "import { ref } from 'vue'\nconst visibleHorizontal = ref(false)"),

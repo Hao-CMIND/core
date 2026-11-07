@@ -11,13 +11,13 @@
     <TestDocCard
       :title="`${c[3]} & ${c[1]} & ${c[2]} - 自訂統計儀表卡片 (已實作組件)`"
       :doc="c[13]"
-      :code="ex[0][0]"
-      :pug-code="ex[0][1]"
+      :htm="ex[0][0]"
+      :pug="ex[0][1]"
     >
-      <CRow>
-        <CCol v-for="item in customCards" :key="item.bg" :sm="6" :xl="3" class="mb-3">
-          <CCard :class="`bg-${item.bg} ${item.dark ? 'text-dark' : 'text-white'} border-0 shadow-sm`">
-            <CCardBody class="pb-3 d-flex justify-content-between align-items-start">
+      <Row>
+        <Col v-for="item in customCards" :key="item.bg" :sm="6" :xl="3" class="mb-3">
+          <Card :class="`bg-${item.bg} ${item.dark ? 'text-dark' : 'text-white'} border-0 shadow-sm`">
+            <CardBody class="pb-3 d-flex justify-content-between align-items-start">
               <div>
                 <div class="fs-4 fw-semibold">{{ item.val }}</div>
                 <div :class="item.dark ? 'text-dark small opacity-75' : 'text-white-50 small'">
@@ -27,61 +27,61 @@
               <span :class="`badge ${item.dark ? 'bg-dark text-white' : `bg-white text-${item.bg}`} fw-bold`">
                 {{ item.badge }}
               </span>
-            </CCardBody>
-          </CCard>
-        </CCol>
-      </CRow>
+            </CardBody>
+          </Card>
+        </Col>
+      </Row>
     </TestDocCard>
 
     <!-- 範例 2: CWidgetStatsF - 側邊圖示小組件 (已實裝實體組件動態渲染) -->
     <TestDocCard
       :title="`${c[5]} - 側邊圖示統計小組件 (實體組件動態渲染)`"
       :doc="c[13]"
-      :code="ex[1][0]"
-      :pug-code="ex[1][1]"
+      :htm="ex[1][0]"
+      :pug="ex[1][1]"
     >
       <div>
         <h6 class="text-secondary mb-3">基礎側邊圖示指標卡片：</h6>
-        <CRow class="mb-4">
-          <CCol
+        <Row class="mb-4">
+          <Col
             v-for="(item, idx) in statsFBasic"
             :key="item.color"
             :sm="6"
             :xl="3"
             :class="idx < 3 ? 'mb-3 mb-xl-0' : undefined"
           >
-            <CWidgetStatsF :color="item.color" :title="item.title" :value="item.value">
+            <WidgetStatsF :color="item.color" :title="item.title" :value="item.value">
               <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
+                <Icon :icon="cilSettings" size="xl" />
               </template>
-            </CWidgetStatsF>
-          </CCol>
-        </CRow>
+            </WidgetStatsF>
+          </Col>
+        </Row>
 
         <h6 class="text-secondary mb-3">具備底部導航連結 (Footer Link) 之指標卡片：</h6>
-        <CRow>
-          <CCol
+        <Row>
+          <Col
             v-for="(item, idx) in statsFFooter"
             :key="item.color"
             :sm="6"
             :class="idx === 0 ? 'mb-3 mb-sm-0' : undefined"
           >
-            <CWidgetStatsF :color="item.color" :title="item.title" :value="item.value">
+            <WidgetStatsF :color="item.color" :title="item.title" :value="item.value">
               <template #icon>
-                <CIcon :icon="cilSettings" size="xl" />
+                <Icon :icon="cilSettings" size="xl" />
               </template>
               <template #footer>
-                <CLink
+                <Link
                   class="fw-bold text-decoration-none text-body-secondary d-flex align-items-center small"
                   href="javascript:void(0);"
                 >
                   {{ item.link }}
-                  <CIcon :icon="cilArrowRight" class="ms-auto" width="16" />
-                </CLink>
+                  <Icon :icon="cilArrowRight" class="ms-auto" width="16" />
+                </Link>
               </template>
-            </CWidgetStatsF>
-          </CCol>
-        </CRow>
+            </WidgetStatsF>
+          </Col>
+        </Row>
       </div>
     </TestDocCard>
 
@@ -92,8 +92,8 @@
       :title="`${item.comp} - ${item.title}`"
       :doc="c[13]"
       :missing="[item.comp]"
-      :code="ex[item.exIdx][0]"
-      :pug-code="ex[item.exIdx][1]"
+      :htm="ex[item.exIdx][0]"
+      :pug="ex[item.exIdx][1]"
     />
   </div>
   <ApiTable :items="apiItems" />
@@ -102,29 +102,29 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CCard from '@/coreui/components/Card.vue'
-import CCardBody from '@/coreui/components/CardBody.vue'
-import CWidgetStatsF from '@/coreui/components/WidgetStatsF.vue'
-import CIcon from '@/coreui/components/Icon.vue'
-import CLink from '@/coreui/components/Link.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
+import Card from '@/coreui/components/Card.vue'
+import CardBody from '@/coreui/components/CardBody.vue'
+import WidgetStatsF from '@/coreui/components/WidgetStatsF.vue'
+import Icon from '@/coreui/components/Icon.vue'
+import Link from '@/coreui/components/Link.vue'
 import { cilSettings, cilArrowRight } from '@coreui/icons'
 
 const c = [
   'template',
-  'CRow',
-  'CCol',
-  'CCard',
-  'CCardBody',
-  'CWidgetStatsF',
-  'CIcon',
-  'CLink',
-  'CWidgetStatsA',
-  'CWidgetStatsB',
-  'CWidgetStatsC',
-  'CWidgetStatsD',
-  'CWidgetStatsE',
+  'Row',
+  'Col',
+  'Card',
+  'CardBody',
+  'WidgetStatsF',
+  'Icon',
+  'Link',
+  'WidgetStatsA',
+  'WidgetStatsB',
+  'WidgetStatsC',
+  'WidgetStatsD',
+  'WidgetStatsE',
   'widgets.md',
   ':xs="12" :sm="6" :xl="3"',
   'title="Widget title"\n        value="89.9%"',
@@ -135,7 +135,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const customCards = [
   { bg: 'primary', val: '26,140', title: '活躍會員 (Users)', badge: '+12.5%', dark: false },
   { bg: 'info', val: '$6,250', title: '本月總收益 (Income)', badge: '+40.9%', dark: false },
@@ -210,11 +209,11 @@ const ex = [
   [
     c[17](
       ':sm="6"',
-      `      <${c[8]} class="mb-3" color="primary">\n        <${c[0]} #value>26K (-12.4%)</${c[0]}>\n        <${c[0]} #title>Users</${c[0]}>\n        <${c[0]} #chart>\n          <CChart type="line" :data="chartData" />\n        </${c[0]}>\n      </${c[8]}>`
+      `      <${c[8]} class="mb-3" color="primary">\n        <${c[0]} #value>26K (-12.4%)</${c[0]}>\n        <${c[0]} #title>Users</${c[0]}>\n        <${c[0]} #chart>\n          <Chart type="line" :data="chartData" />\n        </${c[0]}>\n      </${c[8]}>`
     ),
     c[18](
       ':sm="6"',
-      `      ${c[8]}.mb-3(color="primary")\n        ${c[0]}(#value) 26K (-12.4%)\n        ${c[0]}(#title) Users\n        ${c[0]}(#chart)\n          CChart(type="line" :data="chartData")`
+      `      ${c[8]}.mb-3(color="primary")\n        ${c[0]}(#value) 26K (-12.4%)\n        ${c[0]}(#title) Users\n        ${c[0]}(#chart)\n          Chart(type="line" :data="chartData")`
     ),
     2
   ],

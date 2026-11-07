@@ -1,99 +1,99 @@
 ﻿<template>
   <h2 id="how-to-use-vue-rating-component">How to use Vue Rating Component.</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CRating :value="3" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Rating :value="3" />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CRating v-model="selected" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Rating v-model="selected" />
     <div class="mt-3">{{ c[5] }}{{ selected }}</div>
   </TestDocCard>
   <h2 id="allow-clear">Allow clear</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CRating allow-clear :value="3" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Rating allow-clear :value="3" />
   </TestDocCard>
   <h2 id="resettable">Resettable</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div class="d-flex align-items-center">
-      <CRating :value="currentValue4" @change="(value) => setCurrentValue4(value)" />
-      <CButton class="ms-3" color="primary" @click="setCurrentValue4(null)">{{ c[6] }}</CButton>
+      <Rating :value="currentValue4" @change="(value) => setCurrentValue4(value)" />
+      <Button class="ms-3" color="primary" @click="setCurrentValue4(null)">{{ c[6] }}</Button>
     </div>
   </TestDocCard>
   <h2 id="read-only">Read only</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CRating read-only :value="3" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Rating read-only :value="3" />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CRating disabled :value="3" />
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Rating disabled :value="3" />
   </TestDocCard>
   <h2 id="tooltips">Tooltips</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CRating tooltips :value="3" />
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Rating tooltips :value="3" />
   </TestDocCard>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CRating :tooltips="c[7]" :value="3" />
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Rating :tooltips="c[7]" :value="3" />
   </TestDocCard>
   <h2 id="sizes">Sizes</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CRating v-for="(sz, i) in sizes" :key="i" :size="sz" :value="3" />
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Rating v-for="(sz, i) in sizes" :key="i" :size="sz" :value="3" />
   </TestDocCard>
   <h2 id="precision">Precision</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CRating :precision="0.25" :value="3" />
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <Rating :precision="0.25" :value="3" />
   </TestDocCard>
   <h2 id="number-of-items">Number of items</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CRating :item-count="20" :value="5" />
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Rating :item-count="20" :value="5" />
   </TestDocCard>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CRating :item-count="3" :value="1" />
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <Rating :item-count="3" :value="1" />
   </TestDocCard>
   <h2 id="custom-icons">Custom icons</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CRating :value="3">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <Rating :value="3">
       <template #activeIcon>
-        <CIcon :icon="cisStar" custom-class-name=" " />
+        <Icon :icon="cisStar" custom-class-name=" " />
       </template>
       <template #icon>
-        <CIcon :icon="cilStar" custom-class-name=" " />
+        <Icon :icon="cilStar" custom-class-name=" " />
       </template>
-    </CRating>
+    </Rating>
   </TestDocCard>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CRating :value="3">
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <Rating :value="3">
       <template #activeIcon>
-        <CIcon :icon="cilHeart" custom-class-name="text-danger" />
+        <Icon :icon="cilHeart" custom-class-name="text-danger" />
       </template>
       <template #icon>
-        <CIcon :icon="cilHeart" custom-class-name=" " />
+        <Icon :icon="cilHeart" custom-class-name=" " />
       </template>
-    </CRating>
+    </Rating>
   </TestDocCard>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CRating highlight-only-selected :tooltips="c[7]" :value="3">
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <Rating highlight-only-selected :tooltips="c[7]" :value="3">
       <template #icon="{ value }">
-        <CIcon :icon="icons[value].icon" :custom-class-name="icons[value].customClassName" />
+        <Icon :icon="icons[value].icon" :custom-class-name="icons[value].customClassName" />
       </template>
       <template #activeIcon="{ value }">
-        <CIcon
+        <Icon
           :icon="activeIcons[value].icon"
           :custom-class-name="activeIcons[value].customClassName"
         />
       </template>
-    </CRating>
+    </Rating>
   </TestDocCard>
   <h2 id="custom-feedback">Custom feedback</h2>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
     <div class="d-flex align-items-center">
       <div class="text-body-secondary me-3">{{ currentValue16 }} / 5</div>
-      <CRating
+      <Rating
         class="d-inline-flex"
         :value="currentValue16"
         @change="(value) => setCurrentValue16(value)"
         @hover="(value) => setLabel(value ? labels[value] : labels[currentValue16])"
       />
-      <CBadge v-if="label" class="ms-3" color="dark">{{ label }}</CBadge>
+      <Badge v-if="label" class="ms-3" color="dark">{{ label }}</Badge>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -103,10 +103,10 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CRating from '@/coreui/components/Rating.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CIcon from '@/coreui/components/Icon.vue'
-import CBadge from '@/coreui/components/Badge.vue'
+import Rating from '@/coreui/components/Rating.vue'
+import Button from '@/coreui/components/Button.vue'
+import Icon from '@/coreui/components/Icon.vue'
+import Badge from '@/coreui/components/Badge.vue'
 import {
   cilStar,
   cilHeart,
@@ -133,10 +133,10 @@ const moodList = [
 
 const c = [
   'template',
-  'CRating',
-  'CButton',
-  'CIcon',
-  'CBadge',
+  'Rating',
+  'Button',
+  'Icon',
+  'Badge',
   'Selected value: ',
   'reset',
   ['Very bad', 'Bad', 'Meh', 'Good', 'Very good'],
@@ -161,7 +161,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const selected = ref(2)
 
 const currentValue4 = ref(3)

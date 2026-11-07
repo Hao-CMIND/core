@@ -1,26 +1,26 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="tooltips-on-links">Tooltips on links</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <p class="text-body-secondary">
       <template v-for="([text, link], idx) in linkItems" :key="idx">
         {{ text }}
-        <CLink v-c-tooltip="c[5]"> {{ link }} </CLink>
+        <Link v-c-tooltip="c[5]"> {{ link }} </Link>
       </template>
       {{ c[6] }}
     </p>
   </TestDocCard>
   <h3 id="component">Component</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CTooltip v-for="p in placements" :key="p" :content="c[7]" :placement="p">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Tooltip v-for="p in placements" :key="p" :content="c[7]" :placement="p">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[13](p) }}</CButton>
+        <Button color="secondary" :aria-describedby="id" v-on="on">{{ c[13](p) }}</Button>
       </template>
-    </CTooltip>
+    </Tooltip>
   </TestDocCard>
   <h3 id="directive">Directive</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Button
       v-for="p in placements"
       :key="p"
       v-c-tooltip="{
@@ -28,27 +28,27 @@
         placement: p
       }"
       color="secondary"
-      >{{ c[13](p) }}</CButton
+      >{{ c[13](p) }}</Button
     >
   </TestDocCard>
   <h3 id="custom-tooltips">Custom tooltips</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CTooltip :content="c[8]" placement="top" :style="customTooltipStyle">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Tooltip :content="c[8]" placement="top" :style="customTooltipStyle">
       <template #toggler="{ id, on }">
-        <CButton color="secondary" :aria-describedby="id" v-on="on">{{ c[9] }}</CButton>
+        <Button color="secondary" :aria-describedby="id" v-on="on">{{ c[9] }}</Button>
       </template>
-    </CTooltip>
+    </Tooltip>
   </TestDocCard>
   <h2 id="usage">Usage</h2>
   <h3 id="disabled-elements">Disabled elements</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CTooltip :content="c[10]">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Tooltip :content="c[10]">
       <template #toggler="{ id, on }">
         <span class="d-inline-block" :tabindex="0" :aria-describedby="id" v-on="on">
-          <CButton color="primary" disabled>{{ c[11] }}</CButton>
+          <Button color="primary" disabled>{{ c[11] }}</Button>
         </span>
       </template>
-    </CTooltip>
+    </Tooltip>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -56,10 +56,10 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CLink from '@/coreui/components/Link.vue'
+import Link from '@/coreui/components/Link.vue'
 import { vCTooltip } from '@/coreui/directives/vcTooltip.js'
-import CTooltip from '@/coreui/components/Tooltip.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Tooltip from '@/coreui/components/Tooltip.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const placements = ['top', 'right', 'bottom', 'left']
 
@@ -78,9 +78,9 @@ const linkItems = [
 
 const c = [
   'template',
-  'CLink',
-  'CTooltip',
-  'CButton',
+  'Link',
+  'Tooltip',
+  'Button',
   'v-c-tooltip',
   'Tooltip text',
   'freegan cred raw denim single-origin coffee viral.',
@@ -96,7 +96,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 4
 const customTooltipStyle = {
   '--cui-tooltip-bg': 'var(--cui-primary)'

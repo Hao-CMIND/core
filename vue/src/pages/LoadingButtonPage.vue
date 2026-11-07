@@ -1,14 +1,14 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CLoadingButton v-for="(v, i) in variants" :key="i" :color="c[2]" :timeout="2000" :variant="v">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <LoadingButton v-for="(v, i) in variants" :key="i" :color="c[2]" :timeout="2000" :variant="v">
       {{ c[3] }}
-    </CLoadingButton>
+    </LoadingButton>
   </TestDocCard>
   <h2 id="spinners">Spinners</h2>
   <h3 id="border-default">Border (Default)</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CLoadingButton
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <LoadingButton
       v-for="item in spinnerItems"
       :key="item.color"
       :color="item.color"
@@ -16,11 +16,11 @@
       :timeout="2000"
     >
       {{ c[3] }}
-    </CLoadingButton>
+    </LoadingButton>
   </TestDocCard>
   <h3 id="grow">Grow</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CLoadingButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <LoadingButton
       v-for="item in spinnerItems"
       :key="item.color"
       :color="item.color"
@@ -29,7 +29,7 @@
       :timeout="2000"
     >
       {{ c[3] }}
-    </CLoadingButton>
+    </LoadingButton>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -37,7 +37,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CLoadingButton from '@/coreui/components/LoadingButton.vue'
+import LoadingButton from '@/coreui/components/LoadingButton.vue'
 
 const variants = [undefined, 'outline', 'ghost']
 
@@ -49,7 +49,7 @@ const spinnerItems = [
 
 const c = [
   'template',
-  'CLoadingButton',
+  'LoadingButton',
   'primary',
   'Submit',
   'grow',
@@ -57,7 +57,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[5]([c[1]])]
 const s = Array(6).fill('')
 

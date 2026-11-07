@@ -2,9 +2,9 @@
   <template v-for="(d, idx) in demos" :key="idx">
     <h2 v-if="d.h2" :id="d.h2[0]">{{ d.h2[1] }}</h2>
     <h3 v-if="d.h3" :id="d.h3[0]">{{ d.h3[1] }}</h3>
-    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
+    <TestDocCard :htm="ex[idx][0]" :pug="ex[idx][1]">
       <div v-if="d.wiz">
-        <CStepper
+        <Stepper
           :ref="(el) => (d.wiz.stepperRef.value = el)"
           :steps="c[11]"
           :layout="d.wiz.layout"
@@ -28,21 +28,21 @@
               ]"
               :novalidate="d.wiz.novalidate"
             >
-              <CCol v-for="f in step1Fields" :key="f[1]" :md="4">
-                <CFormInput type="text" :value="f[0]" :label="f[1]" :required="d.wiz.req" />
-              </CCol>
-              <CCol :md="4">
-                <CFormLabel :for="c[26](d.wiz.uid)">{{ c[13] }}</CFormLabel>
-                <CInputGroup>
-                  <CInputGroupText :id="c[27](d.wiz.uid)">@</CInputGroupText>
-                  <CFormInput
+              <Col v-for="f in step1Fields" :key="f[1]" :md="4">
+                <FormInput type="text" :value="f[0]" :label="f[1]" :required="d.wiz.req" />
+              </Col>
+              <Col :md="4">
+                <FormLabel :for="c[26](d.wiz.uid)">{{ c[13] }}</FormLabel>
+                <InputGroup>
+                  <InputGroupText :id="c[27](d.wiz.uid)">@</InputGroupText>
+                  <FormInput
                     :id="c[26](d.wiz.uid)"
                     type="text"
                     :aria-describedby="c[27](d.wiz.uid)"
                     :required="d.wiz.req"
                   />
-                </CInputGroup>
-              </CCol>
+                </InputGroup>
+              </Col>
             </form>
           </template>
 
@@ -56,18 +56,18 @@
               ]"
               :novalidate="d.wiz.novalidate"
             >
-              <CCol :md="6">
-                <CFormInput type="text" :label="c[14]" />
-              </CCol>
-              <CCol :md="3">
-                <CFormSelect :label="c[15]">
+              <Col :md="6">
+                <FormInput type="text" :label="c[14]" />
+              </Col>
+              <Col :md="3">
+                <FormSelect :label="c[15]">
                   <option disabled>{{ c[16] }}</option>
                   <option>...</option>
-                </CFormSelect>
-              </CCol>
-              <CCol :md="3">
-                <CFormInput type="text" :label="c[17]" />
-              </CCol>
+                </FormSelect>
+              </Col>
+              <Col :md="3">
+                <FormInput type="text" :label="c[17]" />
+              </Col>
             </form>
           </template>
 
@@ -81,33 +81,33 @@
               ]"
               :novalidate="d.wiz.novalidate"
             >
-              <CCol :md="6">
-                <CFormInput type="email" :label="c[18]" :required="d.wiz.req" />
-              </CCol>
-              <CCol :md="6">
-                <CPasswordInput :label="c[19]" :required="d.wiz.req" />
-              </CCol>
-              <CCol :xs="12">
-                <CFormCheck type="checkbox" :label="c[20]" :required="d.wiz.req" />
-              </CCol>
+              <Col :md="6">
+                <FormInput type="email" :label="c[18]" :required="d.wiz.req" />
+              </Col>
+              <Col :md="6">
+                <PasswordInput :label="c[19]" :required="d.wiz.req" />
+              </Col>
+              <Col :xs="12">
+                <FormCheck type="checkbox" :label="c[20]" :required="d.wiz.req" />
+              </Col>
             </form>
           </template>
-        </CStepper>
+        </Stepper>
         <div v-if="d.wiz.finish.value">{{ c[21] }}</div>
 
         <div class="d-flex gap-2 mt-4">
           <template v-for="b in navBtns" :key="b.act">
-            <CButton
+            <Button
               v-if="b.show(d.wiz)"
               :color="b.color"
               @click="d.wiz.stepperRef.value?.[b.act]()"
             >
               {{ b.label }}
-            </CButton>
+            </Button>
           </template>
         </div>
       </div>
-      <CStepper
+      <Stepper
         v-else
         :linear="d.linear"
         :steps="c[11]"
@@ -122,16 +122,16 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref, useId } from 'vue'
-import CButton from '@/coreui/components/Button.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
-import CInputGroup from '@/coreui/components/InputGroup.vue'
-import CInputGroupText from '@/coreui/components/InputGroupText.vue'
-import CPasswordInput from '@/coreui/components/PasswordInput.vue'
-import CStepper from '@/coreui/components/Stepper.vue'
+import Button from '@/coreui/components/Button.vue'
+import Col from '@/coreui/components/Col.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
+import InputGroup from '@/coreui/components/InputGroup.vue'
+import InputGroupText from '@/coreui/components/InputGroupText.vue'
+import PasswordInput from '@/coreui/components/PasswordInput.vue'
+import Stepper from '@/coreui/components/Stepper.vue'
 
 const step1Fields = [
   ['Łukasz', 'First name'],
@@ -140,16 +140,16 @@ const step1Fields = [
 
 const c = [
   'template',
-  'CStepper',
-  'CButton',
-  'CCol',
-  'CFormCheck',
-  'CFormInput',
-  'CFormLabel',
-  'CFormSelect',
-  'CInputGroup',
-  'CInputGroupText',
-  'CPasswordInput',
+  'Stepper',
+  'Button',
+  'Col',
+  'FormCheck',
+  'FormInput',
+  'FormLabel',
+  'FormSelect',
+  'InputGroup',
+  'InputGroupText',
+  'PasswordInput',
   ['Step 1', 'Step 2', 'Step 3'],
   "['Step 1', 'Step 2', 'Step 3']",
   'Username',

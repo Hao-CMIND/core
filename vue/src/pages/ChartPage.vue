@@ -9,8 +9,8 @@
       :title="item.title"
       :doc="c[3]"
       :missing="[c[1]]"
-      :code="ex[i][0]"
-      :pug-code="ex[i][1]"
+      :htm="ex[i][0]"
+      :pug="ex[i][1]"
     />
   </div>
 </template>
@@ -20,7 +20,7 @@ import TestDocCard from '@/components/TestDocCard.vue'
 
 const c = [
   'template',
-  'CChart',
+  'Chart',
   'Chart 圖表組件',
   'chart.md',
   "labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],",
@@ -39,7 +39,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[10]([c[1]])]
 
 const s = [

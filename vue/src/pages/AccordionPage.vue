@@ -1,39 +1,39 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CAccordion>
-      <CAccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
-        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
-        <CAccordionBody>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Accordion>
+      <AccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
+        <AccordionHeader>{{ c[8](item.key) }}</AccordionHeader>
+        <AccordionBody>
           <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
           <code>{{ c[7] }}</code>{{ c[6] }}
-        </CAccordionBody>
-      </CAccordionItem>
-    </CAccordion>
+        </AccordionBody>
+      </AccordionItem>
+    </Accordion>
   </TestDocCard>
   <h3 id="flush">Flush</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CAccordion flush>
-      <CAccordionItem v-for="item in items" :key="item.key">
-        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
-        <CAccordionBody>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Accordion flush>
+      <AccordionItem v-for="item in items" :key="item.key">
+        <AccordionHeader>{{ c[8](item.key) }}</AccordionHeader>
+        <AccordionBody>
           <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
           <code>{{ c[7] }}</code>{{ c[6] }}
-        </CAccordionBody>
-      </CAccordionItem>
-    </CAccordion>
+        </AccordionBody>
+      </AccordionItem>
+    </Accordion>
   </TestDocCard>
   <h3 id="always-open">Always open</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CAccordion :active-item-key="2" always-open>
-      <CAccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
-        <CAccordionHeader>{{ c[8](item.key) }}</CAccordionHeader>
-        <CAccordionBody>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Accordion :active-item-key="2" always-open>
+      <AccordionItem v-for="item in items" :key="item.key" :item-key="item.key">
+        <AccordionHeader>{{ c[8](item.key) }}</AccordionHeader>
+        <AccordionBody>
           <strong>{{ c[9](item.order) }}</strong> {{ c[5] }}
           <code>{{ c[7] }}</code>{{ c[6] }}
-        </CAccordionBody>
-      </CAccordionItem>
-    </CAccordion>
+        </AccordionBody>
+      </AccordionItem>
+    </Accordion>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -41,10 +41,10 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CAccordion from '@/coreui/components/Accordion.vue'
-import CAccordionItem from '@/coreui/components/AccordionItem.vue'
-import CAccordionHeader from '@/coreui/components/AccordionHeader.vue'
-import CAccordionBody from '@/coreui/components/AccordionBody.vue'
+import Accordion from '@/coreui/components/Accordion.vue'
+import AccordionItem from '@/coreui/components/AccordionItem.vue'
+import AccordionHeader from '@/coreui/components/AccordionHeader.vue'
+import AccordionBody from '@/coreui/components/AccordionBody.vue'
 
 const items = [
   { key: 1, order: 'first' },
@@ -54,10 +54,10 @@ const items = [
 
 const c = [
   'template',
-  'CAccordion',
-  'CAccordionItem',
-  'CAccordionHeader',
-  'CAccordionBody',
+  'Accordion',
+  'AccordionItem',
+  'AccordionHeader',
+  'AccordionBody',
   "It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the",
   ', though the transition does limit overflow.',
   '.accordion-body',
@@ -67,7 +67,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const scriptCode = c[10](c.slice(1, 5))
 const s = ['', '', '', '']
 

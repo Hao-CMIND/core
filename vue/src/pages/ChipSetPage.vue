@@ -1,23 +1,23 @@
 ﻿<template>
   <h2 id="basic-chip-set">Basic chip set</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CChipSet :chips="c[3]" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <ChipSet :chips="c[3]" />
   </TestDocCard>
   <h2 id="selectable-chips">Selectable chips</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CChipSet v-model:selected="selected2" selectable :chips="c[4]" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <ChipSet v-model:selected="selected2" selectable :chips="c[4]" />
   </TestDocCard>
   <h3 id="single-selection">Single selection</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CChipSet v-model:selected="selected3" selectable selection-mode="single" :chips="c[5]" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <ChipSet v-model:selected="selected3" selectable selection-mode="single" :chips="c[5]" />
   </TestDocCard>
   <h2 id="filter-chips">Filter chips</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CChipSet v-model:selected="selected4" filter :chips="c[4]" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <ChipSet v-model:selected="selected4" filter :chips="c[4]" />
   </TestDocCard>
   <h2 id="removable-chips">Removable chips</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CChipSet v-model:chips="chips5" removable />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <ChipSet v-model:chips="chips5" removable />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -26,12 +26,12 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CChipSet from '@/coreui/components/ChipSet.vue'
+import ChipSet from '@/coreui/components/ChipSet.vue'
 
 const c = [
   'template',
-  'CChipSet',
-  'CChip',
+  'ChipSet',
+  'Chip',
   ['Apple', 'Banana', 'Cherry', 'Date'],
   ['Design', 'Development', 'Marketing', 'Sales'],
   ['Small', 'Medium', 'Large'],
@@ -42,7 +42,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const selected2 = ref(['Development', 'Sales'])
 const selected3 = ref(['Small'])
 const selected4 = ref(['Development', 'Sales'])

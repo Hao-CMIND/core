@@ -1,9 +1,9 @@
 ﻿<template>
   <h2 id="virtual-scroll-10000-items">Virtual scroll (10000 Items)</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CVirtualScroller class="border" :visible-items="20">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <VirtualScroller class="border" :visible-items="20">
       <div v-for="item in 10000" :key="item">Option {{ item }}</div>
-    </CVirtualScroller>
+    </VirtualScroller>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -11,18 +11,17 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CVirtualScroller from '@/coreui/components/VirtualScroller.vue'
+import VirtualScroller from '@/coreui/components/VirtualScroller.vue'
 
 const c = [
   'template',
-  'CVirtualScroller',
+  'VirtualScroller',
   'v-for="item in 10000" :key="item"',
   'Option {{ item }}',
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue-pro'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[4]([c[1]])]
 
 const ex = [

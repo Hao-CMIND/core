@@ -1,117 +1,117 @@
 ﻿<template>
   <h2 id="alignment">Alignment</h2>
   <h3 id="vertical-alignment">Vertical alignment</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div :class="c[7]">
-      <CContainer>
-        <CRow v-for="a in aligns" :key="a" :class="`align-items-${a}`">
-          <CCol v-for="n in 3" :key="n">{{ c[4] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-for="a in aligns" :key="a" :class="`align-items-${a}`">
+          <Col v-for="n in 3" :key="n">{{ c[4] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div :class="c[7]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="a in aligns" :key="a" :class="`align-self-${a}`">{{ c[4] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col v-for="a in aligns" :key="a" :class="`align-self-${a}`">{{ c[4] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="horizontal-alignment">Horizontal alignment</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow v-for="j in justifies" :key="j" :class="`justify-content-${j}`">
-          <CCol v-for="n in 2" :key="n" xs="4">{{ c[5] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-for="j in justifies" :key="j" :class="`justify-content-${j}`">
+          <Col v-for="n in 2" :key="n" xs="4">{{ c[5] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="column-wrapping">Column wrapping</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow>
-          <CCol xs="9">.col-9</CCol>
-          <CCol xs="4">.col-4<br />{{ c[9].replace('&gt;', '>') }} {{ c[10] }}</CCol>
-          <CCol xs="6">.col-6<br />{{ c[11] }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col xs="9">.col-9</Col>
+          <Col xs="4">.col-4<br />{{ c[9].replace('&gt;', '>') }} {{ c[10] }}</Col>
+          <Col xs="6">.col-6<br />{{ c[11] }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="column-breaks">Column breaks</h3>
-  <TestDocCard v-for="(b, idx) in breaks" :key="b.sm" :code="ex[4 + idx][0]" :pug-code="ex[4 + idx][1]">
+  <TestDocCard v-for="(b, idx) in breaks" :key="b.sm" :htm="ex[4 + idx][0]" :pug="ex[4 + idx][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="n in 2" :key="`a-${n}`" xs="6" :sm="b.sm">{{ c[14](b.sm) }}</CCol>
+      <Container>
+        <Row>
+          <Col v-for="n in 2" :key="`a-${n}`" xs="6" :sm="b.sm">{{ c[14](b.sm) }}</Col>
           <div :class="b.cls"></div>
-          <CCol v-for="n in 2" :key="`b-${n}`" xs="6" :sm="b.sm">{{ c[14](b.sm) }}</CCol>
-        </CRow>
-      </CContainer>
+          <Col v-for="n in 2" :key="`b-${n}`" xs="6" :sm="b.sm">{{ c[14](b.sm) }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h2 id="reordering">Reordering</h2>
   <h3 id="order-props">Order props</h3>
-  <TestDocCard v-for="(list, idx) in orders" :key="idx" :code="ex[6 + idx][0]" :pug-code="ex[6 + idx][1]">
+  <TestDocCard v-for="(list, idx) in orders" :key="idx" :htm="ex[6 + idx][0]" :pug="ex[6 + idx][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow>
-          <CCol v-for="(col, cIdx) in list" :key="cIdx" :xs="col.xs">{{ col.text }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row>
+          <Col v-for="(col, cIdx) in list" :key="cIdx" :xs="col.xs">{{ col.text }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h3 id="offsetting-columns">Offsetting columns</h3>
   <h4 id="offset-prop">Offset prop</h4>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow v-for="(row, rIdx) in offsets1" :key="rIdx">
-          <CCol v-for="(col, cIdx) in row" :key="cIdx" :md="col.md">{{ col.text }}</CCol>
-        </CRow>
-      </CContainer>
+      <Container>
+        <Row v-for="(row, rIdx) in offsets1" :key="rIdx">
+          <Col v-for="(col, cIdx) in row" :key="cIdx" :md="col.md">{{ col.text }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow v-for="(row, rIdx) in offsets2" :key="rIdx">
-          <CCol v-for="(col, cIdx) in row" :key="cIdx" :sm="col.sm" :md="col.md" :lg="col.lg">{{
+      <Container>
+        <Row v-for="(row, rIdx) in offsets2" :key="rIdx">
+          <Col v-for="(col, cIdx) in row" :key="cIdx" :sm="col.sm" :md="col.md" :lg="col.lg">{{
             col.text
-          }}</CCol>
-        </CRow>
-      </CContainer>
+          }}</Col>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h4 id="margin-utilities">Margin utilities</h4>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
     <div :class="c[6]">
-      <CContainer>
-        <CRow v-for="(row, rIdx) in margins" :key="rIdx">
-          <CCol
+      <Container>
+        <Row v-for="(row, rIdx) in margins" :key="rIdx">
+          <Col
             v-for="(col, cIdx) in row"
             :key="cIdx"
             :xs="col.xs"
             :md="col.md"
             :class="col.cls"
-            >{{ col.text }}</CCol
+            >{{ col.text }}</Col
           >
-        </CRow>
-      </CContainer>
+        </Row>
+      </Container>
     </div>
   </TestDocCard>
   <h2 id="standalone-column-component">Standalone column component</h2>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CCol
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <Col
       v-for="(col, idx) in standalones"
       :key="idx"
       :xs="col.xs"
       :sm="col.sm"
       :class="c[8]"
-      >{{ col.text }}</CCol
+      >{{ col.text }}</Col
     >
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -120,9 +120,9 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
+import Container from '@/coreui/components/Container.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
 
 const aligns = ['start', 'center', 'end']
 const justifies = ['start', 'center', 'end', 'around', 'between', 'evenly']
@@ -195,9 +195,9 @@ const standalones = [
 
 const c = [
   'template',
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   ' One of three columns ',
   ' One of two columns ',
   'docs-example-row',
@@ -217,7 +217,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[17]([c[1], c[2], c[3]]), c[17]([c[3]])]
 const s = Array(22).fill('')
 

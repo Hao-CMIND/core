@@ -1,7 +1,7 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CMultiSelect
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <MultiSelect
       :label="c[7]"
       :options="options"
       :text="c[8]"
@@ -11,47 +11,47 @@
   </TestDocCard>
   <h2 id="search">Search</h2>
   <h3 id="disable-search">Disable search</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CMultiSelect :options="options2" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <MultiSelect :options="options2" />
   </TestDocCard>
   <h3 id="global-search">Global search</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CMultiSelect :options="options" :search="c[9]" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <MultiSelect :options="options" :search="c[9]" />
   </TestDocCard>
   <h2 id="modes">Modes</h2>
   <h3 id="allow-create-options">Allow create options</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CMultiSelect allow-create-options :options="options" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <MultiSelect allow-create-options :options="options" />
   </TestDocCard>
   <h3 id="clear-search-on-select">Clear search on select</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CMultiSelect clear-search-on-select :options="options" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <MultiSelect clear-search-on-select :options="options" />
   </TestDocCard>
   <h2 id="selection-types">Selection types</h2>
   <template v-for="item in selectionTypes" :key="item.id">
     <h3 :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
-      <CMultiSelect :options="options2" :selection-type="item.id" />
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
+      <MultiSelect :options="options2" :selection-type="item.id" />
     </TestDocCard>
   </template>
   <h2 id="select-all">Select all</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CMultiSelect :options="options" search />
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <MultiSelect :options="options" search />
   </TestDocCard>
   <h3 id="acting-on-filtered-options">Acting on filtered options</h3>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CMultiSelect :options="options" search select-all-mode="filtered" />
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <MultiSelect :options="options" search select-all-mode="filtered" />
   </TestDocCard>
   <h3 id="hiding-select-all-when-search-has-no-results">Hiding select all when search has no results</h3>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CMultiSelect :options="options" search />
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <MultiSelect :options="options" search />
   </TestDocCard>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CMultiSelect :options="options" search :hide-select-all-on-search-no-results="false" />
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <MultiSelect :options="options" search :hide-select-all-on-search-no-results="false" />
   </TestDocCard>
   <h2 id="selection-limit">Selection limit</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CAlert
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <Alert
       v-if="limitReached"
       color="warning"
       dismissible
@@ -62,8 +62,8 @@
       "
     >
       {{ c[10] }}
-    </CAlert>
-    <CMultiSelect
+    </Alert>
+    <MultiSelect
       :options="options"
       search
       :selection-limit="3"
@@ -75,15 +75,15 @@
     />
   </TestDocCard>
   <h2 id="selectable-groups">Selectable groups</h2>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CMultiSelect :options="options14" search options-groups-selectable />
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <MultiSelect :options="options14" search options-groups-selectable />
   </TestDocCard>
   <h2 id="custom-dropdown-header">Custom dropdown header</h2>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CMultiSelect :options="options15" :placeholder="c[11]" search>
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <MultiSelect :options="options15" :placeholder="c[11]" search>
       <template #header="{ state, actions }">
         <div class="d-flex flex-wrap gap-2">
-          <CButton
+          <Button
             v-for="(btn, idx) in headerBtns"
             :key="idx"
             size="sm"
@@ -93,43 +93,43 @@
             @click="btn.action(actions)"
           >
             {{ btn.label(state) }}
-          </CButton>
+          </Button>
         </div>
       </template>
-    </CMultiSelect>
+    </MultiSelect>
   </TestDocCard>
   <h2 id="single-selection">Single Selection</h2>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
-    <CMultiSelect :multiple="false" :options="options" />
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
+    <MultiSelect :multiple="false" :options="options" />
   </TestDocCard>
   <h2 id="custom-options-and-options-group-labels">Custom options and options group labels</h2>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
-    <CRow>
-      <CCol :md="6">
-        <CMultiSelect :label="c[12]" :options="countries" options-style="text">
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
+    <Row>
+      <Col :md="6">
+        <MultiSelect :label="c[12]" :options="countries" options-style="text">
           <template #options="{ option }">
             <div class="d-flex">
-              <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
+              <Icon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
             </div>
           </template>
-        </CMultiSelect>
-      </CCol>
-      <CCol :md="6">
-        <CMultiSelect :label="c[13]" :options="cities">
+        </MultiSelect>
+      </Col>
+      <Col :md="6">
+        <MultiSelect :label="c[13]" :options="cities">
           <template #options-groups="{ option }">
             <div class="d-flex align-items-center">
-              <CIcon class="me-3" :icon="flags[option.code]" size="xl" /> {{ option.label }}
+              <Icon class="me-3" :icon="flags[option.code]" size="xl" /> {{ option.label }}
             </div>
           </template>
-        </CMultiSelect>
-      </CCol>
-    </CRow>
+        </MultiSelect>
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="coordinated-selection">Coordinated selection</h2>
-  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
-    <CRow>
-      <CCol :md="6">
-        <CMultiSelect
+  <TestDocCard :htm="ex[17][0]" :pug="ex[17][1]">
+    <Row>
+      <Col :md="6">
+        <MultiSelect
           :label="c[12]"
           :multiple="false"
           :options="countries2"
@@ -138,46 +138,46 @@
         >
           <template #options="{ option }">
             <div class="d-flex">
-              <CIcon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
+              <Icon class="me-3" :icon="flags[option.value]" size="xl" /> {{ option.label }}
             </div>
           </template>
-        </CMultiSelect>
-      </CCol>
-      <CCol :md="6">
-        <CMultiSelect
+        </MultiSelect>
+      </Col>
+      <Col :md="6">
+        <MultiSelect
           :label="c[13]"
           :multiple="false"
           :options="availableCities"
           options-style="text"
           reset-selection-on-options-change
         />
-      </CCol>
-    </CRow>
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
-    <CMultiSelect :options="options2" disabled />
+  <TestDocCard :htm="ex[18][0]" :pug="ex[18][1]">
+    <MultiSelect :options="options2" disabled />
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
-    <CRow>
-      <CCol
+  <TestDocCard :htm="ex[19][0]" :pug="ex[19][1]">
+    <Row>
+      <Col
         v-for="(item, idx) in sizingCols"
         :key="idx"
         :md="6"
         :class="{ 'mb-3': item.mb }"
       >
-        <CMultiSelect :options="options" :selection-type="item.type" :size="item.size" />
-      </CCol>
-    </CRow>
+        <MultiSelect :options="options" :selection-type="item.type" :size="item.size" />
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="virtual-scroller-1000-records">Virtual Scroller (1000 records)</h2>
-  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
-    <CMultiSelect :options="options" :search="false" />
+  <TestDocCard :htm="ex[20][0]" :pug="ex[20][1]">
+    <MultiSelect :options="options" :search="false" />
   </TestDocCard>
   <h2 id="external-data">External Data</h2>
-  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
-    <CMultiSelect
+  <TestDocCard :htm="ex[21][0]" :pug="ex[21][1]">
+    <MultiSelect
       :label="c[14]"
       :loading="loading"
       :options="users"
@@ -199,21 +199,21 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cifPl, cifDe, cifUs, cifEs, cifGb } from '@coreui/icons'
-import CMultiSelect from '@/coreui/components/MultiSelect.vue'
-import CAlert from '@/coreui/components/Alert.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CIcon from '@/coreui/components/Icon.vue'
+import MultiSelect from '@/coreui/components/MultiSelect.vue'
+import Alert from '@/coreui/components/Alert.vue'
+import Button from '@/coreui/components/Button.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
+import Icon from '@/coreui/components/Icon.vue'
 
 const c = [
   'template',
-  'CMultiSelect',
-  'CAlert',
-  'CButton',
-  'CRow',
-  'CCol',
-  'CIcon',
+  'MultiSelect',
+  'Alert',
+  'Button',
+  'Row',
+  'Col',
+  'Icon',
   'Framework',
   'Please select your framework.',
   'global',
@@ -227,7 +227,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const labels = ['Angular', 'Bootstrap', 'React.js', 'Vue.js', 'Django', 'Laravel', 'Node.js']
 
 const options = [

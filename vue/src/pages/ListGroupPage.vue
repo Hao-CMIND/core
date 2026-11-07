@@ -1,114 +1,114 @@
 ﻿<template>
   <h2 id="basic-example">Basic example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CListGroup>
-      <CListGroupItem v-for="t in items" :key="t">{{ t }}</CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <ListGroup>
+      <ListGroupItem v-for="t in items" :key="t">{{ t }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="active-items">Active items</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CListGroup>
-      <CListGroupItem v-for="(t, i) in items" :key="t" :active="i === 0">{{ t }}</CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <ListGroup>
+      <ListGroupItem v-for="(t, i) in items" :key="t" :active="i === 0">{{ t }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="disabled-items">Disabled items</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CListGroup>
-      <CListGroupItem v-for="(t, i) in items" :key="t" :disabled="i === 0">{{ t }}</CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <ListGroup>
+      <ListGroupItem v-for="(t, i) in items" :key="t" :disabled="i === 0">{{ t }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="links-and-buttons">Links and buttons</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CListGroup>
-      <CListGroupItem
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <ListGroup>
+      <ListGroupItem
         v-for="(t, i) in items"
         :key="t"
         as="a"
         href="#"
         :active="i === 0"
         :disabled="i === 4"
-        >{{ t }}</CListGroupItem
+        >{{ t }}</ListGroupItem
       >
-    </CListGroup>
+    </ListGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CListGroup>
-      <CListGroupItem
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <ListGroup>
+      <ListGroupItem
         v-for="(t, i) in items"
         :key="t"
         as="button"
         :active="i === 0"
         :disabled="i === 4"
-        >{{ t }}</CListGroupItem
+        >{{ t }}</ListGroupItem
       >
-    </CListGroup>
+    </ListGroup>
   </TestDocCard>
   <h2 id="flush">Flush</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CListGroup flush>
-      <CListGroupItem v-for="t in items" :key="t">{{ t }}</CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <ListGroup flush>
+      <ListGroupItem v-for="t in items" :key="t">{{ t }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="horizontal">Horizontal</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <template v-for="item in layouts" :key="item">
-      <CListGroup class="mb-2" :layout="'horizontal' + item">
-        <CListGroupItem v-for="t in items.slice(0, 3)" :key="t">{{ t }}</CListGroupItem>
-      </CListGroup>
+      <ListGroup class="mb-2" :layout="'horizontal' + item">
+        <ListGroupItem v-for="t in items.slice(0, 3)" :key="t">{{ t }}</ListGroupItem>
+      </ListGroup>
     </template>
   </TestDocCard>
   <h2 id="contextual-classes">Contextual classes</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CListGroup>
-      <CListGroupItem>{{ items[1] }}</CListGroupItem>
-      <CListGroupItem v-for="item in colors" :key="item" :color="item">{{
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <ListGroup>
+      <ListGroupItem>{{ items[1] }}</ListGroupItem>
+      <ListGroupItem v-for="item in colors" :key="item" :color="item">{{
         c[12](item)
-      }}</CListGroupItem>
-    </CListGroup>
+      }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CListGroup>
-      <CListGroupItem as="a" href="#">{{ items[1] }}</CListGroupItem>
-      <CListGroupItem v-for="item in colors" :key="item" as="a" href="#" :color="item">{{
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <ListGroup>
+      <ListGroupItem as="a" href="#">{{ items[1] }}</ListGroupItem>
+      <ListGroupItem v-for="item in colors" :key="item" as="a" href="#" :color="item">{{
         c[12](item)
-      }}</CListGroupItem>
-    </CListGroup>
+      }}</ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="with-badges">With badges</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CListGroup>
-      <CListGroupItem v-for="b in badgeItems" :key="b.text" :class="c[5]"
-        >{{ b.text }}<CBadge color="primary" shape="rounded-pill">{{ b.count }}</CBadge></CListGroupItem
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <ListGroup>
+      <ListGroupItem v-for="b in badgeItems" :key="b.text" :class="c[5]"
+        >{{ b.text }}<Badge color="primary" shape="rounded-pill">{{ b.count }}</Badge></ListGroupItem
       >
-    </CListGroup>
+    </ListGroup>
   </TestDocCard>
   <h2 id="custom-content">Custom content</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CListGroup>
-      <CListGroupItem v-for="(act, i) in [true, false, false]" :key="i" as="a" href="#" :active="act">
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <ListGroup>
+      <ListGroupItem v-for="(act, i) in [true, false, false]" :key="i" as="a" href="#" :active="act">
         <div :class="c[6]">
           <h5 class="mb-1">{{ c[7] }}</h5>
           <small :class="act ? undefined : c[11]">{{ c[8] }}</small>
         </div>
         <p class="mb-1">{{ c[9][0] }} {{ c[9][1] }}</p>
         <small :class="act ? undefined : c[11]">{{ c[10] }}</small>
-      </CListGroupItem>
-    </CListGroup>
+      </ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <h2 id="checkboxes-and-radios">Checkboxes and radios</h2>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CListGroup>
-      <CListGroupItem v-for="chk in checkItems" :key="chk.label">
-        <CFormCheck :label="chk.label" :checked="chk.checked" />
-      </CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <ListGroup>
+      <ListGroupItem v-for="chk in checkItems" :key="chk.label">
+        <FormCheck :label="chk.label" :checked="chk.checked" />
+      </ListGroupItem>
+    </ListGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CListGroup>
-      <CListGroupItem v-for="chk in checkItems" :key="chk.label">
-        <CFormCheck hit-area="full" :label="chk.label" :checked="chk.checked" />
-      </CListGroupItem>
-    </CListGroup>
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <ListGroup>
+      <ListGroupItem v-for="chk in checkItems" :key="chk.label">
+        <FormCheck hit-area="full" :label="chk.label" :checked="chk.checked" />
+      </ListGroupItem>
+    </ListGroup>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -116,10 +116,10 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CListGroup from '@/coreui/components/ListGroup.vue'
-import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
-import CBadge from '@/coreui/components/Badge.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
+import ListGroup from '@/coreui/components/ListGroup.vue'
+import ListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import Badge from '@/coreui/components/Badge.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
 
 const items = [
   'Cras justo odio',
@@ -148,10 +148,10 @@ const checkItems = [
 
 const c = [
   'template',
-  'CListGroup',
-  'CListGroupItem',
-  'CBadge',
-  'CFormCheck',
+  'ListGroup',
+  'ListGroupItem',
+  'Badge',
+  'FormCheck',
   'd-flex justify-content-between align-items-center',
   'd-flex w-100 justify-content-between',
   'List group item heading',
@@ -167,7 +167,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[13]([c[1], c[2]]),
   c[13]([c[1], c[2], c[3]]),

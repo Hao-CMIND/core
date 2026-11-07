@@ -2,10 +2,10 @@
   <template v-for="(sec, idx) in sections" :key="idx">
     <h2 v-if="sec.h2" :id="sec.h2Id">{{ sec.h2 }}</h2>
     <h3 v-if="sec.h3" :id="sec.h3Id">{{ sec.h3 }}</h3>
-    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
-      <CTabs :active-item-key="sec.active">
-        <CTabList :variant="sec.variant" :layout="sec.layout">
-          <CTab
+    <TestDocCard :htm="ex[idx][0]" :pug="ex[idx][1]">
+      <Tabs :active-item-key="sec.active">
+        <TabList :variant="sec.variant" :layout="sec.layout">
+          <Tab
             v-for="tab in tabs"
             :key="tab.id"
             :aria-controls="sec.strKey ? undefined : c[7](tab.id)"
@@ -13,10 +13,10 @@
             :item-key="sec.strKey ? tab.id : tab.num"
           >
             {{ sec.longProfile && tab.num === 2 ? c[6] : tab.label }}
-          </CTab>
-        </CTabList>
-        <CTabContent>
-          <CTabPanel
+          </Tab>
+        </TabList>
+        <TabContent>
+          <TabPanel
             v-for="tab in tabs"
             :key="tab.id"
             :class="sec.pad"
@@ -24,9 +24,9 @@
             :item-key="sec.strKey ? tab.id : tab.num"
           >
             {{ c[8](tab.label) }}
-          </CTabPanel>
-        </CTabContent>
-      </CTabs>
+          </TabPanel>
+        </TabContent>
+      </Tabs>
     </TestDocCard>
   </template>
   <ApiTable :items="apiItems" />
@@ -35,11 +35,11 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CTabs from '@/coreui/components/Tabs.vue'
-import CTabList from '@/coreui/components/TabList.vue'
-import CTab from '@/coreui/components/Tab.vue'
-import CTabContent from '@/coreui/components/TabContent.vue'
-import CTabPanel from '@/coreui/components/TabPanel.vue'
+import Tabs from '@/coreui/components/Tabs.vue'
+import TabList from '@/coreui/components/TabList.vue'
+import Tab from '@/coreui/components/Tab.vue'
+import TabContent from '@/coreui/components/TabContent.vue'
+import TabPanel from '@/coreui/components/TabPanel.vue'
 
 const tabs = [
   { id: 'home', num: 1, label: 'Home' },
@@ -62,11 +62,11 @@ const sections = [
 
 const c = [
   'template',
-  'CTabs',
-  'CTabList',
-  'CTab',
-  'CTabContent',
-  'CTabPanel',
+  'Tabs',
+  'TabList',
+  'Tab',
+  'TabContent',
+  'TabPanel',
   'Profile tab with longer content',
   (id) => `${id}-tab-pane`,
   (label) => `${label} tab content`,
@@ -74,7 +74,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[9](c.slice(1, 6))]
 const s = Array(10).fill('')
 

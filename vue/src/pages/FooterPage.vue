@@ -1,16 +1,16 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFooter>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Footer>
       <div>
-        <CLink :href="c[3]">{{ c[4] }}</CLink>
+        <Link :href="c[3]">{{ c[4] }}</Link>
         <span>&copy;{{ c[5] }}</span>
       </div>
       <div>
         <span>{{ c[6] }}</span>
-        <CLink :href="c[3]">{{ c[4] }}</CLink>
+        <Link :href="c[3]">{{ c[4] }}</Link>
       </div>
-    </CFooter>
+    </Footer>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -18,13 +18,13 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFooter from '@/coreui/components/Footer.vue'
-import CLink from '@/coreui/components/Link.vue'
+import Footer from '@/coreui/components/Footer.vue'
+import Link from '@/coreui/components/Link.vue'
 
 const c = [
   'template',
-  'CFooter',
-  'CLink',
+  'Footer',
+  'Link',
   'https://coreui.io',
   'CoreUI',
   ' 2021 creativeLabs.',
@@ -33,7 +33,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[7]([c[1], c[2]])]
 
 const ex = [
