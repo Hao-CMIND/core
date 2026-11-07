@@ -303,6 +303,10 @@ const navigateOffset = offset => {
 .main-header {
   padding: 0.5rem 1.5rem;
   border-bottom: var(--border-width) var(--border-style) var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: #fff;
 }
 .main-title {
   margin: 0;
@@ -353,15 +357,18 @@ const navigateOffset = offset => {
   background-color: rgba(255, 255, 255, 0.1);
 }
 .toc-link.active {
-  color: #5856d6 !important;
-  background-color: rgba(88, 86, 214, 0.2);
+  color: #fff !important;
+  background-color: #3634a3;
+  font-weight: 600;
 }
 .toc-link-sub.active {
   font-weight: 700;
+  color: #fff !important;
+  background-color: #3634a3;
 }
 .toc-link.is-parent:not(.active) {
   color: #fff !important;
-  box-shadow: inset 2px 0 0 rgba(13, 110, 253, 0.7);
+  box-shadow: inset 2px 0 0 #3634a3;
 }
 .sidebar-nav .nav-link {
   font-weight: bold;
