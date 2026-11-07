@@ -2,17 +2,17 @@
   <template v-for="(item, i) in demoItems" :key="i">
     <h2 v-if="item.h2" :id="item.h2[0]">{{ item.h2[1] }}</h2>
     <h3 v-if="item.h3" :id="item.h3[0]">{{ item.h3[1] }}</h3>
-    <TestDocCard :code="ex[i][0]" :pug-code="ex[i][1]">
+    <TestDocCard :htm="ex[i][0]" :pug="ex[i][1]">
       <div :class="c[2]" :dir="item.dir">
-        <CCalendar :class="c[3]" v-bind="item.props" />
+        <Calendar :class="c[3]" v-bind="item.props" />
       </div>
     </TestDocCard>
   </template>
   <h2 id="custom-cell-rendering">Custom cell rendering</h2>
   <h3 id="pricing-calendar-with-custom-cells">Pricing calendar with custom cells</h3>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
     <div :class="c[2]">
-      <CCalendar
+      <Calendar
         :calendar-date="calendarDate17"
         :calendars="2"
         :class="c[3]"
@@ -43,7 +43,7 @@
             </small>
           </div>
         </template>
-      </CCalendar>
+      </Calendar>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -53,11 +53,11 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref, onMounted } from 'vue'
-import CCalendar from '@/coreui/components/Calendar.vue'
+import Calendar from '@/coreui/components/Calendar.vue'
 
 const c = [
   'template',
-  'CCalendar',
+  'Calendar',
   'd-flex justify-content-center',
   'border rounded',
   'en-US',
@@ -81,7 +81,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 8
 const calendarDate8 = new Date(2022, 2, 1)
 const disabledDates = [

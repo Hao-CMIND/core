@@ -1,21 +1,21 @@
 ﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="days">Days</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div class="row">
       <div :class="c[11]">
-        <CDateRangePicker :label="c[2]" :locale="c[3]" />
+        <DateRangePicker :label="c[2]" :locale="c[3]" />
       </div>
       <div :class="c[12]">
-        <CDateRangePicker :start-date="c[7]" :end-date="c[8]" :label="c[2]" :locale="c[3]" />
+        <DateRangePicker :start-date="c[7]" :end-date="c[8]" :label="c[2]" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h4 id="vmodel">vModel</h4>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div class="row mb-3">
       <div :class="c[14]">
-        <CDateRangePicker
+        <DateRangePicker
           v-model:start-date="vStartDate"
           v-model:end-date="vEndDate"
           :label="c[2]"
@@ -29,33 +29,33 @@
     </div>
   </TestDocCard>
   <h4 id="with-timepicker">With timepicker</h4>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div class="row">
       <div class="col-lg-7 mb-3">
-        <CDateRangePicker :locale="c[3]" timepicker />
+        <DateRangePicker :locale="c[3]" timepicker />
       </div>
       <div class="col-lg-7">
-        <CDateRangePicker :start-date="c[9]" :end-date="c[10]" :locale="c[3]" timepicker />
+        <DateRangePicker :start-date="c[9]" :end-date="c[10]" :locale="c[3]" timepicker />
       </div>
     </div>
   </TestDocCard>
   <h4 id="with-footer">With footer</h4>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div class="row">
       <div :class="c[11]">
-        <CDateRangePicker footer :locale="c[3]" />
+        <DateRangePicker footer :locale="c[3]" />
       </div>
       <div :class="c[12]">
-        <CDateRangePicker :start-date="c[7]" :end-date="c[8]" footer :locale="c[3]" />
+        <DateRangePicker :start-date="c[7]" :end-date="c[8]" footer :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <template v-for="item in selectionItems" :key="item.id">
     <h3 :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+    <TestDocCard :htm="ex[item.idx][0]" :pug="ex[item.idx][1]">
       <div class="row">
         <div :class="c[11]">
-          <CDateRangePicker
+          <DateRangePicker
             :label="c[2]"
             :locale="c[3]"
             :selection-type="item.type"
@@ -63,7 +63,7 @@
           />
         </div>
         <div :class="c[12]">
-          <CDateRangePicker
+          <DateRangePicker
             :start-date="item.start"
             :end-date="item.end"
             :label="c[2]"
@@ -76,19 +76,19 @@
     </TestDocCard>
   </template>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <div v-for="item in sizingItems" :key="item.size" :class="`row${item.rowCls}`">
       <div :class="item.colCls">
-        <CDateRangePicker :locale="c[3]" :size="item.size" />
+        <DateRangePicker :locale="c[3]" :size="item.size" />
       </div>
     </div>
   </TestDocCard>
   <template v-for="item in stateItems" :key="item.id">
     <h2 :id="item.id">{{ item.title }}</h2>
-    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+    <TestDocCard :htm="ex[item.idx][0]" :pug="ex[item.idx][1]">
       <div class="row">
         <div :class="c[13]">
-          <CDateRangePicker
+          <DateRangePicker
             :disabled="item.disabled"
             :input-read-only="item.readOnly"
             :locale="c[3]"
@@ -98,21 +98,21 @@
     </TestDocCard>
   </template>
   <h2 id="preview-date-on-hover">Preview date on hover</h2>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
     <div class="row">
       <div :class="c[11]">
-        <CDateRangePicker :label="c[15]" :locale="c[3]" />
+        <DateRangePicker :label="c[15]" :locale="c[3]" />
       </div>
       <div :class="c[12]">
-        <CDateRangePicker :label="c[16]" :locale="c[3]" :preview-date-on-hover="false" />
+        <DateRangePicker :label="c[16]" :locale="c[3]" :preview-date-on-hover="false" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="disabled-dates">Disabled dates</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
     <div class="row">
       <div :class="c[13]">
-        <CDateRangePicker
+        <DateRangePicker
           :calendar-date="calendarDate"
           :disabled-dates="disabledDates"
           :locale="c[3]"
@@ -123,18 +123,18 @@
     </div>
   </TestDocCard>
   <h3 id="disabling-weekends">Disabling weekends</h3>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
     <div class="row">
       <div :class="c[13]">
-        <CDateRangePicker :disabled-dates="disableWeekends" :locale="c[3]" />
+        <DateRangePicker :disabled-dates="disableWeekends" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="custom-ranges">Custom ranges</h2>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
     <div class="row">
       <div :class="c[13]">
-        <CDateRangePicker :ranges="customRanges" />
+        <DateRangePicker :ranges="customRanges" />
       </div>
     </div>
   </TestDocCard>
@@ -142,10 +142,10 @@
     <h2 :id="group.id">{{ group.title }}</h2>
     <template v-for="item in group.items" :key="item.id">
       <h3 :id="item.id">{{ item.title }}</h3>
-      <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+      <TestDocCard :htm="ex[item.idx][0]" :pug="ex[item.idx][1]">
         <div class="row" :dir="group.dir">
           <div :class="c[13]">
-            <CDateRangePicker :locale="item.locale" :placeholder="item.placeholder" />
+            <DateRangePicker :locale="item.locale" :placeholder="item.placeholder" />
           </div>
         </div>
       </TestDocCard>
@@ -154,10 +154,10 @@
   <h2 id="custom-formats">Custom formats</h2>
   <template v-for="item in customFormatItems" :key="item.idx">
     <h3 v-if="item.id" :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
+    <TestDocCard :htm="ex[item.idx][0]" :pug="ex[item.idx][1]">
       <div class="row">
         <div :class="item.col1">
-          <CDateRangePicker
+          <DateRangePicker
             :start-date="item.start"
             :end-date="item.end"
             :label="c[2]"
@@ -170,7 +170,7 @@
           />
         </div>
         <div :class="item.col2">
-          <CDateRangePicker
+          <DateRangePicker
             :start-date="item.start"
             :end-date="item.end"
             :label="c[4]"
@@ -195,11 +195,11 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
-import CDateRangePicker from '@/coreui/components/DateRangePicker.vue'
+import DateRangePicker from '@/coreui/components/DateRangePicker.vue'
 
 const c = [
   'template',
-  'CDateRangePicker',
+  'DateRangePicker',
   'Date range',
   'en-US',
   'Rango de fechas',

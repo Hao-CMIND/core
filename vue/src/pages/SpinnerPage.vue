@@ -1,29 +1,29 @@
 ﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CSpinner />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Spinner />
   </TestDocCard>
   <h3 id="colors">Colors</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CSpinner v-for="color in colors" :key="color" :color="color" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Spinner v-for="color in colors" :key="color" :color="color" />
   </TestDocCard>
   <h2 id="growing-spinner">Growing spinner</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CSpinner variant="grow" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Spinner variant="grow" />
   </TestDocCard>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CSpinner v-for="color in colors" :key="color" :color="color" variant="grow" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Spinner v-for="color in colors" :key="color" :color="color" variant="grow" />
   </TestDocCard>
   <h2 id="size">Size</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CSpinner v-for="(v, idx) in variants" :key="idx" size="sm" :variant="v" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Spinner v-for="(v, idx) in variants" :key="idx" size="sm" :variant="v" />
   </TestDocCard>
   <h2 id="buttons">Buttons</h2>
-  <TestDocCard v-for="(v, vIdx) in variants" :key="vIdx" :code="ex[5 + vIdx][0]" :pug-code="ex[5 + vIdx][1]">
-    <CButton v-for="withText in [false, true]" :key="withText" color="primary" disabled>
-      <CSpinner as="span" size="sm" :variant="v" aria-hidden="true" />
+  <TestDocCard v-for="(v, vIdx) in variants" :key="vIdx" :htm="ex[5 + vIdx][0]" :pug="ex[5 + vIdx][1]">
+    <Button v-for="withText in [false, true]" :key="withText" color="primary" disabled>
+      <Spinner as="span" size="sm" :variant="v" aria-hidden="true" />
       <template v-if="withText"> {{ c[3] }} </template>
-    </CButton>
+    </Button>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -31,22 +31,21 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CSpinner from '@/coreui/components/Spinner.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Spinner from '@/coreui/components/Spinner.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const variants = [undefined, 'grow']
 
 const c = [
   'template',
-  'CSpinner',
-  'CButton',
+  'Spinner',
+  'Button',
   'Loading...',
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[4]([c[1]]), c[4]([c[2], c[1]])]
 const s = Array(8).fill('')
 

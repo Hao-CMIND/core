@@ -3,54 +3,54 @@
   <TestDocCard
     v-for="(cls, idx) in [c[6], c[7]]"
     :key="cls"
-    :code="ex[idx][0]"
-    :pug-code="ex[idx][1]"
+    :htm="ex[idx][0]"
+    :pug="ex[idx][1]"
   >
-    <CContainer :class="cls">
-      <CRow :xs="{ gutterX: 5 }">
-        <CCol v-for="n in 2" :key="n">
+    <Container :class="cls">
+      <Row :xs="{ gutterX: 5 }">
+        <Col v-for="n in 2" :key="n">
           <div :class="c[4]">{{ c[5] }}</div>
-        </CCol>
-      </CRow>
-    </CContainer>
+        </Col>
+      </Row>
+    </Container>
   </TestDocCard>
   <h2 id="vertical-gutters">Vertical gutters</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CContainer :class="c[7]">
-      <CRow :xs="{ gutterY: 5 }">
-        <CCol v-for="n in 4" :key="n" :xs="{ span: 6 }">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Container :class="c[7]">
+      <Row :xs="{ gutterY: 5 }">
+        <Col v-for="n in 4" :key="n" :xs="{ span: 6 }">
           <div :class="c[4]">{{ c[5] }}</div>
-        </CCol>
-      </CRow>
-    </CContainer>
+        </Col>
+      </Row>
+    </Container>
   </TestDocCard>
   <h2 id="horizontal-vertical-gutters">Horizontal &amp; vertical gutters</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CContainer>
-      <CRow :xs="{ gutter: 2 }">
-        <CCol v-for="n in 4" :key="n" :xs="{ span: 6 }">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Container>
+      <Row :xs="{ gutter: 2 }">
+        <Col v-for="n in 4" :key="n" :xs="{ span: 6 }">
           <div :class="c[4]">{{ c[5] }}</div>
-        </CCol>
-      </CRow>
-    </CContainer>
+        </Col>
+      </Row>
+    </Container>
   </TestDocCard>
   <h2 id="row-columns-gutters">Row columns gutters</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CContainer>
-      <CRow :xs="{ cols: 2, gutter: 2 }" :lg="{ cols: 5, gutter: 3 }">
-        <CCol v-for="n in 10" :key="n">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Container>
+      <Row :xs="{ cols: 2, gutter: 2 }" :lg="{ cols: 5, gutter: 3 }">
+        <Col v-for="n in 10" :key="n">
           <div :class="c[4]">{{ c[8] }}</div>
-        </CCol>
-      </CRow>
-    </CContainer>
+        </Col>
+      </Row>
+    </Container>
   </TestDocCard>
   <h2 id="no-gutters">No gutters</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div :class="c[9]">
-      <CRow :xs="{ gutter: 0 }">
-        <CCol sm="6" md="8">{{ c[10] }}</CCol>
-        <CCol xs="6" md="4">{{ c[11] }}</CCol>
-      </CRow>
+      <Row :xs="{ gutter: 0 }">
+        <Col sm="6" md="8">{{ c[10] }}</Col>
+        <Col xs="6" md="4">{{ c[11] }}</Col>
+      </Row>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -59,15 +59,15 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
+import Container from '@/coreui/components/Container.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
 
 const c = [
   'template',
-  'CContainer',
-  'CRow',
-  'CCol',
+  'Container',
+  'Row',
+  'Col',
   'p-3 border bg-light',
   'Custom column padding',
   'px-4',
@@ -84,7 +84,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[14]([c[1], c[2], c[3]]), c[14]([c[2], c[3]])]
 
 const s = Array(6).fill('')

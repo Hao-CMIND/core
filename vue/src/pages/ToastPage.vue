@@ -2,9 +2,9 @@
   <h2 id="examples">Examples</h2>
   <template v-for="sec in [basicSections[0]]" :key="sec.id">
     <h3 :id="sec.id">{{ sec.title }}</h3>
-    <TestDocCard :code="ex[sec.exIdx][0]" :pug-code="ex[sec.exIdx][1]">
-      <CToast :autohide="false" visible>
-        <CToastHeader close-button>
+    <TestDocCard :htm="ex[sec.exIdx][0]" :pug="ex[sec.exIdx][1]">
+      <Toast :autohide="false" visible>
+        <ToastHeader close-button>
           <svg
             class="rounded me-2"
             width="20"
@@ -18,30 +18,30 @@
           </svg>
           <span :class="c[13]">{{ c[7] }}</span>
           <small>{{ c[8] }}</small>
-        </CToastHeader>
-        <CToastBody>{{ c[9] }}</CToastBody>
-      </CToast>
+        </ToastHeader>
+        <ToastBody>{{ c[9] }}</ToastBody>
+      </Toast>
     </TestDocCard>
   </template>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton color="primary" @click="createToast">{{ c[15] }}</CButton>
-    <CToaster class="p-3" placement="top-end">
-      <CToast v-for="(toast, index) in toasts" :key="index" visible>
-        <CToastHeader close-button>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button color="primary" @click="createToast">{{ c[15] }}</Button>
+    <Toaster class="p-3" placement="top-end">
+      <Toast v-for="(toast, index) in toasts" :key="index" visible>
+        <ToastHeader close-button>
           <span :class="c[13]">{{ toast.title }}</span>
           <small>{{ c[8] }}</small>
-        </CToastHeader>
-        <CToastBody>
+        </ToastHeader>
+        <ToastBody>
           {{ toast.content }}
-        </CToastBody>
-      </CToast>
-    </CToaster>
+        </ToastBody>
+      </Toast>
+    </Toaster>
   </TestDocCard>
   <template v-for="sec in [basicSections[1]]" :key="sec.id">
     <h3 :id="sec.id">{{ sec.title }}</h3>
-    <TestDocCard :code="ex[sec.exIdx][0]" :pug-code="ex[sec.exIdx][1]">
-      <CToast :autohide="false" visible>
-        <CToastHeader close-button>
+    <TestDocCard :htm="ex[sec.exIdx][0]" :pug="ex[sec.exIdx][1]">
+      <Toast :autohide="false" visible>
+        <ToastHeader close-button>
           <svg
             class="rounded me-2"
             width="20"
@@ -55,16 +55,16 @@
           </svg>
           <span :class="c[13]">{{ c[7] }}</span>
           <small>{{ c[8] }}</small>
-        </CToastHeader>
-        <CToastBody>{{ c[9] }}</CToastBody>
-      </CToast>
+        </ToastHeader>
+        <ToastBody>{{ c[9] }}</ToastBody>
+      </Toast>
     </TestDocCard>
   </template>
   <h3 id="stacking">Stacking</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CToaster class="position-static">
-      <CToast v-for="n in 2" :key="n" :autohide="false" visible>
-        <CToastHeader close-button>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Toaster class="position-static">
+      <Toast v-for="n in 2" :key="n" :autohide="false" visible>
+        <ToastHeader close-button>
           <svg
             class="rounded me-2"
             width="20"
@@ -78,39 +78,39 @@
           </svg>
           <span :class="c[13]">{{ c[7] }}</span>
           <small>{{ c[8] }}</small>
-        </CToastHeader>
-        <CToastBody>{{ c[9] }}</CToastBody>
-      </CToast>
-    </CToaster>
+        </ToastHeader>
+        <ToastBody>{{ c[9] }}</ToastBody>
+      </Toast>
+    </Toaster>
   </TestDocCard>
   <h3 id="custom-content">Custom content</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CToast :autohide="false" :class="c[14]" visible>
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Toast :autohide="false" :class="c[14]" visible>
       <div class="d-flex">
-        <CToastBody>{{ c[9] }}</CToastBody>
-        <CToastClose class="me-2 m-auto" />
+        <ToastBody>{{ c[9] }}</ToastBody>
+        <ToastClose class="me-2 m-auto" />
       </div>
-    </CToast>
+    </Toast>
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CToast :autohide="false" :class="c[14]" visible>
-      <CToastBody>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Toast :autohide="false" :class="c[14]" visible>
+      <ToastBody>
         {{ c[9] }}
         <div class="mt-2 pt-2 border-top">
-          <CButton type="button" color="primary" size="sm"> {{ c[18] }} </CButton>
-          <CToastClose :as="c[6]" color="secondary" size="sm" class="ms-1">{{ c[19] }}</CToastClose>
+          <Button type="button" color="primary" size="sm"> {{ c[18] }} </Button>
+          <ToastClose :as="c[6]" color="secondary" size="sm" class="ms-1">{{ c[19] }}</ToastClose>
         </div>
-      </CToastBody>
-    </CToast>
+      </ToastBody>
+    </Toast>
   </TestDocCard>
   <h3 id="color-schemes">Color schemes</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CToast :autohide="false" color="primary" :class="`text-white ${c[14]}`" visible>
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Toast :autohide="false" color="primary" :class="`text-white ${c[14]}`" visible>
       <div class="d-flex">
-        <CToastBody>{{ c[9] }}</CToastBody>
-        <CToastClose class="me-2 m-auto" white />
+        <ToastBody>{{ c[9] }}</ToastBody>
+        <ToastClose class="me-2 m-auto" white />
       </div>
-    </CToast>
+    </Toast>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -119,21 +119,21 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CToast from '@/coreui/components/Toast.vue'
-import CToastHeader from '@/coreui/components/ToastHeader.vue'
-import CToastBody from '@/coreui/components/ToastBody.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CToaster from '@/coreui/components/Toaster.vue'
-import CToastClose from '@/coreui/components/ToastClose.vue'
+import Toast from '@/coreui/components/Toast.vue'
+import ToastHeader from '@/coreui/components/ToastHeader.vue'
+import ToastBody from '@/coreui/components/ToastBody.vue'
+import Button from '@/coreui/components/Button.vue'
+import Toaster from '@/coreui/components/Toaster.vue'
+import ToastClose from '@/coreui/components/ToastClose.vue'
 
 const c = [
   'template',
-  'CToast',
-  'CToastHeader',
-  'CToastBody',
-  'CToaster',
-  'CToastClose',
-  'CButton',
+  'Toast',
+  'ToastHeader',
+  'ToastBody',
+  'Toaster',
+  'ToastClose',
+  'Button',
   'CoreUI for Vue.js',
   '7 min ago',
   'Hello, world! This is a toast message.',
@@ -194,7 +194,6 @@ ${pad}  ${c[3]} ${c[9]}`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const basicSections = [
   { id: 'basic', title: 'Basic', exIdx: 0 },
   { id: 'translucent', title: 'Translucent', exIdx: 2 }

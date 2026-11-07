@@ -1,7 +1,7 @@
 ﻿<template>
   <h2 id="checks">Checks</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <FormCheck
       v-for="item in ex1Items"
       :key="item[0]"
       :id="item[0]"
@@ -10,12 +10,12 @@
     />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormCheck id="flexCheckDefaultVModel" v-model="checked" :label="c[2]" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormCheck id="flexCheckDefaultVModel" v-model="checked" :label="c[2]" />
     <div>{{ c[8] }}: {{ checked }}</div>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <FormCheck
       v-for="name in names"
       :key="name"
       :id="name.toLowerCase()"
@@ -26,12 +26,12 @@
     <div>{{ c[10] }}{{ checkedNames }}</div>
   </TestDocCard>
   <h2 id="indeterminate">Indeterminate</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CFormCheck id="flexCheckIndeterminate" :label="c[4]" indeterminate />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <FormCheck id="flexCheckIndeterminate" :label="c[4]" indeterminate />
   </TestDocCard>
   <h3 id="disabled">Disabled</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <FormCheck
       v-for="item in ex5Items"
       :key="item[0]"
       :label="item[0]"
@@ -40,8 +40,8 @@
     />
   </TestDocCard>
   <h2 id="default-stacked">Default (stacked)</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <FormCheck
       v-for="item in ex6Items"
       :key="item[0]"
       :id="item[0]"
@@ -50,8 +50,8 @@
     />
   </TestDocCard>
   <h2 id="inline">Inline</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <FormCheck
       v-for="item in ex7Items"
       :key="item[0]"
       :id="`inlineCheckbox${item[0]}`"
@@ -62,8 +62,8 @@
     />
   </TestDocCard>
   <h2 id="reverse">Reverse</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <FormCheck
       v-for="item in ex8Items"
       :key="item[0]"
       :id="`reverseCheckbox${item[0]}`"
@@ -74,17 +74,17 @@
     />
   </TestDocCard>
   <h2 id="without-labels">Without labels</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CFormCheck id="checkboxNoLabel" value="" aria-label="..." />
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <FormCheck id="checkboxNoLabel" value="" aria-label="..." />
   </TestDocCard>
   <h2 id="toggle-buttons">Toggle buttons</h2>
   <TestDocCard
     v-for="item in toggleCards"
     :key="item[0]"
-    :code="ex[item[4]][0]"
-    :pug-code="ex[item[4]][1]"
+    :htm="ex[item[4]][0]"
+    :pug="ex[item[4]][1]"
   >
-    <CFormCheck
+    <FormCheck
       :id="item[0]"
       :button="{ color: 'primary' }"
       autocomplete="off"
@@ -94,8 +94,8 @@
     />
   </TestDocCard>
   <h3 id="outlined-styles">Outlined styles</h3>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CFormCheck
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <FormCheck
       v-for="item in outlinedItems"
       :key="item[0]"
       :id="item[0]"
@@ -112,7 +112,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
 
 // example 2
 const checked = ref(true)
@@ -122,7 +122,7 @@ const checkedNames = ref(['Andrew'])
 
 const c = [
   'template',
-  'CFormCheck',
+  'FormCheck',
   'Default checkbox',
   'Checked checkbox',
   'Indeterminate checkbox',
@@ -143,7 +143,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const ex1Items = [
   ['flexCheckDefault', c[2], false],
   ['flexCheckChecked', c[3], true]

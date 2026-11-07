@@ -1,210 +1,210 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="vueImg" />
-      <CCardBody>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Card style="width: 18rem">
+      <CardImage orientation="top" :src="vueImg" />
+      <CardBody>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h2 id="content-types">Content types</h2>
   <h3 id="body">Body</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CCard>
-      <CCardBody> {{ c[26] }} </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Card>
+      <CardBody> {{ c[26] }} </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="titles-text-and-links">Titles, text, and links</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CCard style="width: 18rem">
-      <CCardBody>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardSubtitle class="mb-2 text-body-secondary">{{ c[22] }}</CCardSubtitle>
-        <CCardText>{{ c[24] }}</CCardText>
-        <CCardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CCardLink>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Card style="width: 18rem">
+      <CardBody>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardSubtitle class="mb-2 text-body-secondary">{{ c[22] }}</CardSubtitle>
+        <CardText>{{ c[24] }}</CardText>
+        <CardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CardLink>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="images">Images</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="vueImg" />
-      <CCardBody>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Card style="width: 18rem">
+      <CardImage orientation="top" :src="vueImg" />
+      <CardBody>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="list-groups">List groups</h3>
-  <TestDocCard v-for="( idx) in [4, 5, 6]" :key="idx" :code="ex[idx][0]" :pug-code="ex[idx][1]">
-    <CCard style="width: 18rem">
-      <CCardHeader v-if="idx === 5">{{ c[31] }}</CCardHeader>
-      <CListGroup flush>
-        <CListGroupItem v-for="item in listItems" :key="item">{{ item }}</CListGroupItem>
-      </CListGroup>
-      <CCardFooter v-if="idx === 6">{{ c[32] }}</CCardFooter>
-    </CCard>
+  <TestDocCard v-for="( idx) in [4, 5, 6]" :key="idx" :htm="ex[idx][0]" :pug="ex[idx][1]">
+    <Card style="width: 18rem">
+      <CardHeader v-if="idx === 5">{{ c[31] }}</CardHeader>
+      <ListGroup flush>
+        <ListGroupItem v-for="item in listItems" :key="item">{{ item }}</ListGroupItem>
+      </ListGroup>
+      <CardFooter v-if="idx === 6">{{ c[32] }}</CardFooter>
+    </Card>
   </TestDocCard>
   <h3 id="kitchen-sink">Kitchen sink</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CCard style="width: 18rem">
-      <CCardImage orientation="top" :src="vueImg" />
-      <CCardBody>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-      <CListGroup flush>
-        <CListGroupItem v-for="item in listItems" :key="item">{{ item }}</CListGroupItem>
-      </CListGroup>
-      <CCardBody>
-        <CCardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CCardLink>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Card style="width: 18rem">
+      <CardImage orientation="top" :src="vueImg" />
+      <CardBody>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+      <ListGroup flush>
+        <ListGroupItem v-for="item in listItems" :key="item">{{ item }}</ListGroupItem>
+      </ListGroup>
+      <CardBody>
+        <CardLink v-for="link in [c[29], c[30]]" :key="link" href="#">{{ link }}</CardLink>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="header-and-footer">Header and footer</h3>
-  <TestDocCard v-for="item in headerExamples" :key="item.idx" :code="ex[item.idx][0]" :pug-code="ex[item.idx][1]">
-    <CCard>
-      <CCardHeader :as="item.as">{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[23] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard v-for="item in headerExamples" :key="item.idx" :htm="ex[item.idx][0]" :pug="ex[item.idx][1]">
+    <Card>
+      <CardHeader :as="item.as">{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[23] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CCard>
-      <CCardHeader>{{ c[33] }}</CCardHeader>
-      <CCardBody>
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Card>
+      <CardHeader>{{ c[33] }}</CardHeader>
+      <CardBody>
         <blockquote class="blockquote mb-0">
           <p>{{ c[34] }}</p>
           <footer class="blockquote-footer">
             {{ c[35] }}<cite :title="c[36]">{{ c[36] }}</cite>
           </footer>
         </blockquote>
-      </CCardBody>
-    </CCard>
+      </CardBody>
+    </Card>
   </TestDocCard>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CCard class="text-center">
-      <CCardHeader>{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[23] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-      <CCardFooter class="text-body-secondary">{{ c[37] }}</CCardFooter>
-    </CCard>
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <Card class="text-center">
+      <CardHeader>{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[23] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+      <CardFooter class="text-body-secondary">{{ c[37] }}</CardFooter>
+    </Card>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
   <h3 id="using-grid-markup">Using grid markup</h3>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CRow>
-      <CCol v-for="n in 2" :key="n" :sm="6">
-        <CCard>
-          <CCardBody>
-            <CCardTitle>{{ c[23] }}</CCardTitle>
-            <CCardText>{{ c[25] }}</CCardText>
-            <CButton color="primary" href="#">{{ c[28] }}</CButton>
-          </CCardBody>
-        </CCard>
-      </CCol>
-    </CRow>
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <Row>
+      <Col v-for="n in 2" :key="n" :sm="6">
+        <Card>
+          <CardBody>
+            <CardTitle>{{ c[23] }}</CardTitle>
+            <CardText>{{ c[25] }}</CardText>
+            <Button color="primary" href="#">{{ c[28] }}</Button>
+          </CardBody>
+        </Card>
+      </Col>
+    </Row>
   </TestDocCard>
   <h3 id="using-utilities">Using utilities</h3>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CCard v-for="w in ['w-75', 'w-50']" :key="w" :class="w">
-      <CCardBody>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <Card v-for="w in ['w-75', 'w-50']" :key="w" :class="w">
+      <CardBody>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="using-custom-css">Using custom CSS</h3>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CCard style="width: 18rem">
-      <CCardBody>
-        <CCardTitle>{{ c[23] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <Card style="width: 18rem">
+      <CardBody>
+        <CardTitle>{{ c[23] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h2 id="text-alignment">Text alignment</h2>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
-    <CCard v-for="(cls, idx) in [undefined, 'text-center', 'text-end']" :key="idx" :class="cls" style="width: 18rem">
-      <CCardBody>
-        <CCardTitle>{{ c[23] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
+    <Card v-for="(cls, idx) in [undefined, 'text-center', 'text-end']" :key="idx" :class="cls" style="width: 18rem">
+      <CardBody>
+        <CardTitle>{{ c[23] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h2 id="navigation">Navigation</h2>
-  <TestDocCard v-for="nav in navVariants" :key="nav.variant" :code="ex[nav.idx][0]" :pug-code="ex[nav.idx][1]">
-    <CCard class="text-center">
-      <CCardHeader>
-        <CNav :variant="nav.variant" :class="`card-header-${nav.variant}`">
-          <CNavItem v-for="item in navItems" :key="item.text">
-            <CNavLink href="#" :active="item.active" :disabled="item.disabled"> {{ item.text }} </CNavLink>
-          </CNavItem>
-        </CNav>
-      </CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[23] }}</CCardTitle>
-        <CCardText>{{ c[25] }}</CCardText>
-        <CButton color="primary" href="#">{{ c[28] }}</CButton>
-      </CCardBody>
-    </CCard>
+  <TestDocCard v-for="nav in navVariants" :key="nav.variant" :htm="ex[nav.idx][0]" :pug="ex[nav.idx][1]">
+    <Card class="text-center">
+      <CardHeader>
+        <Nav :variant="nav.variant" :class="`card-header-${nav.variant}`">
+          <NavItem v-for="item in navItems" :key="item.text">
+            <NavLink href="#" :active="item.active" :disabled="item.disabled"> {{ item.text }} </NavLink>
+          </NavItem>
+        </Nav>
+      </CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[23] }}</CardTitle>
+        <CardText>{{ c[25] }}</CardText>
+        <Button color="primary" href="#">{{ c[28] }}</Button>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h2 id="images-2">Images</h2>
   <h3 id="image-caps">Image caps</h3>
-  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
-    <CCard v-for="pos in ['top', 'bottom']" :key="pos" class="mb-3">
-      <CCardImage v-if="pos === 'top'" orientation="top" :src="vueImg" />
-      <CCardBody>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardText>{{ c[27][0] }}</CCardText>
-        <CCardText><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
-      </CCardBody>
-      <CCardImage v-if="pos === 'bottom'" orientation="bottom" :src="vueImg" />
-    </CCard>
+  <TestDocCard :htm="ex[18][0]" :pug="ex[18][1]">
+    <Card v-for="pos in ['top', 'bottom']" :key="pos" class="mb-3">
+      <CardImage v-if="pos === 'top'" orientation="top" :src="vueImg" />
+      <CardBody>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardText>{{ c[27][0] }}</CardText>
+        <CardText><small class="text-body-secondary">{{ c[38] }}</small></CardText>
+      </CardBody>
+      <CardImage v-if="pos === 'bottom'" orientation="bottom" :src="vueImg" />
+    </Card>
   </TestDocCard>
   <h3 id="image-overlays">Image overlays</h3>
-  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
-    <CCard class="mb-3 bg-dark text-white">
-      <CCardImage :src="vueImg" />
-      <CCardImageOverlay>
-        <CCardTitle>{{ c[21] }}</CCardTitle>
-        <CCardText>{{ c[27][0] }}</CCardText>
-        <CCardText>{{ c[38] }}</CCardText>
-      </CCardImageOverlay>
-    </CCard>
+  <TestDocCard :htm="ex[19][0]" :pug="ex[19][1]">
+    <Card class="mb-3 bg-dark text-white">
+      <CardImage :src="vueImg" />
+      <CardImageOverlay>
+        <CardTitle>{{ c[21] }}</CardTitle>
+        <CardText>{{ c[27][0] }}</CardText>
+        <CardText>{{ c[38] }}</CardText>
+      </CardImageOverlay>
+    </Card>
   </TestDocCard>
   <h2 id="horizontal">Horizontal</h2>
-  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
-    <CCard class="mb-3" style="max-width: 540px">
-      <CRow class="g-0">
-        <CCol :md="4">
-          <CImage class="rounded-start" fluid :src="vueImg" />
-        </CCol>
-        <CCol :md="8">
-          <CCardBody>
-            <CCardTitle>{{ c[21] }}</CCardTitle>
-            <CCardText>{{ c[27][0] }}</CCardText>
-            <CCardText><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
-          </CCardBody>
-        </CCol>
-      </CRow>
-    </CCard>
+  <TestDocCard :htm="ex[20][0]" :pug="ex[20][1]">
+    <Card class="mb-3" style="max-width: 540px">
+      <Row class="g-0">
+        <Col :md="4">
+          <Image class="rounded-start" fluid :src="vueImg" />
+        </Col>
+        <Col :md="8">
+          <CardBody>
+            <CardTitle>{{ c[21] }}</CardTitle>
+            <CardText>{{ c[27][0] }}</CardText>
+            <CardText><small class="text-body-secondary">{{ c[38] }}</small></CardText>
+          </CardBody>
+        </Col>
+      </Row>
+    </Card>
   </TestDocCard>
   <h2 id="card-styles">Card styles</h2>
   <h3 id="background-and-color">Background and color</h3>
-  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
-    <CCard
+  <TestDocCard :htm="ex[21][0]" :pug="ex[21][1]">
+    <Card
       v-for="item in bgColors"
       :key="item.color"
       :color="item.color"
@@ -212,31 +212,31 @@
       class="mb-3"
       style="max-width: 18rem"
     >
-      <CCardHeader>{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-    </CCard>
+      <CardHeader>{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[40](item.color) }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+    </Card>
   </TestDocCard>
-  <TestDocCard :code="ex[22][0]" :pug-code="ex[22][1]">
-    <CCard
+  <TestDocCard :htm="ex[22][0]" :pug="ex[22][1]">
+    <Card
       v-for="color in colors"
       :key="color"
       :text-bg-color="color"
       class="mb-3"
       style="max-width: 18rem"
     >
-      <CCardHeader>{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[40](color) }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-    </CCard>
+      <CardHeader>{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[40](color) }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="border">Border</h3>
-  <TestDocCard :code="ex[23][0]" :pug-code="ex[23][1]">
-    <CCard
+  <TestDocCard :htm="ex[23][0]" :pug="ex[23][1]">
+    <Card
       v-for="item in borderColors"
       :key="item.color"
       :text-color="item.textColor"
@@ -244,16 +244,16 @@
       :class="'border-' + item.color"
       style="max-width: 18rem"
     >
-      <CCardHeader>{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-    </CCard>
+      <CardHeader>{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[40](item.color) }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h3 id="top-border">Top border</h3>
-  <TestDocCard :code="ex[24][0]" :pug-code="ex[24][1]">
-    <CCard
+  <TestDocCard :htm="ex[24][0]" :pug="ex[24][1]">
+    <Card
       v-for="item in borderColors"
       :key="item.color"
       :text-color="item.textColor"
@@ -261,49 +261,49 @@
       :class="'border-top-' + item.color"
       style="max-width: 18rem"
     >
-      <CCardHeader>{{ c[31] }}</CCardHeader>
-      <CCardBody>
-        <CCardTitle>{{ c[40](item.color) }}</CCardTitle>
-        <CCardText>{{ c[24] }}</CCardText>
-      </CCardBody>
-    </CCard>
+      <CardHeader>{{ c[31] }}</CardHeader>
+      <CardBody>
+        <CardTitle>{{ c[40](item.color) }}</CardTitle>
+        <CardText>{{ c[24] }}</CardText>
+      </CardBody>
+    </Card>
   </TestDocCard>
   <h2 id="card-layout">Card layout</h2>
   <h3 id="card-groups">Card groups</h3>
-  <TestDocCard v-for="idx in [25, 26]" :key="idx" :code="ex[idx][0]" :pug-code="ex[idx][1]">
-    <CCardGroup>
-      <CCard v-for="(txt, i) in c[27]" :key="i">
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>{{ c[21] }}</CCardTitle>
-          <CCardText>{{ txt }}</CCardText>
-          <CCardText v-if="idx === 25"><small class="text-body-secondary">{{ c[38] }}</small></CCardText>
-        </CCardBody>
-        <CCardFooter v-if="idx === 26"><small class="text-body-secondary">{{ c[38] }}</small></CCardFooter>
-      </CCard>
-    </CCardGroup>
+  <TestDocCard v-for="idx in [25, 26]" :key="idx" :htm="ex[idx][0]" :pug="ex[idx][1]">
+    <CardGroup>
+      <Card v-for="(txt, i) in c[27]" :key="i">
+        <CardImage orientation="top" :src="vueImg" />
+        <CardBody>
+          <CardTitle>{{ c[21] }}</CardTitle>
+          <CardText>{{ txt }}</CardText>
+          <CardText v-if="idx === 25"><small class="text-body-secondary">{{ c[38] }}</small></CardText>
+        </CardBody>
+        <CardFooter v-if="idx === 26"><small class="text-body-secondary">{{ c[38] }}</small></CardFooter>
+      </Card>
+    </CardGroup>
   </TestDocCard>
   <h3 id="grid-cards">Grid cards</h3>
   <TestDocCard
     v-for="g in gridExamples"
     :key="g.idx"
-    :code="ex[g.idx][0]"
-    :pug-code="ex[g.idx][1]"
+    :htm="ex[g.idx][0]"
+    :pug="ex[g.idx][1]"
   >
-    <CRow :xs="{ cols: 1, gutter: 4 }" :md="{ cols: g.cols }">
-      <CCol v-for="(tIdx, i) in g.texts" :key="i" xs>
-        <CCard :class="g.cardClass">
-          <CCardImage orientation="top" :src="vueImg" />
-          <CCardBody>
-            <CCardTitle>{{ c[21] }}</CCardTitle>
-            <CCardText>{{ c[27][tIdx] }}</CCardText>
-          </CCardBody>
-          <CCardFooter v-if="g.footer">
+    <Row :xs="{ cols: 1, gutter: 4 }" :md="{ cols: g.cols }">
+      <Col v-for="(tIdx, i) in g.texts" :key="i" xs>
+        <Card :class="g.cardClass">
+          <CardImage orientation="top" :src="vueImg" />
+          <CardBody>
+            <CardTitle>{{ c[21] }}</CardTitle>
+            <CardText>{{ c[27][tIdx] }}</CardText>
+          </CardBody>
+          <CardFooter v-if="g.footer">
             <small class="text-body-secondary">{{ c[38] }}</small>
-          </CCardFooter>
-        </CCard>
-      </CCol>
-    </CRow>
+          </CardFooter>
+        </Card>
+      </Col>
+    </Row>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -312,26 +312,26 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CCard from '@/coreui/components/Card.vue'
-import CCardImage from '@/coreui/components/CardImage.vue'
-import CCardBody from '@/coreui/components/CardBody.vue'
-import CCardTitle from '@/coreui/components/CardTitle.vue'
-import CCardText from '@/coreui/components/CardText.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CCardSubtitle from '@/coreui/components/CardSubtitle.vue'
-import CCardLink from '@/coreui/components/CardLink.vue'
-import CListGroup from '@/coreui/components/ListGroup.vue'
-import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
-import CCardHeader from '@/coreui/components/CardHeader.vue'
-import CCardFooter from '@/coreui/components/CardFooter.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CNav from '@/coreui/components/Nav.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavLink from '@/coreui/components/NavLink.vue'
-import CCardImageOverlay from '@/coreui/components/CardImageOverlay.vue'
-import CImage from '@/coreui/components/Image.vue'
-import CCardGroup from '@/coreui/components/CardGroup.vue'
+import Card from '@/coreui/components/Card.vue'
+import CardImage from '@/coreui/components/CardImage.vue'
+import CardBody from '@/coreui/components/CardBody.vue'
+import CardTitle from '@/coreui/components/CardTitle.vue'
+import CardText from '@/coreui/components/CardText.vue'
+import Button from '@/coreui/components/Button.vue'
+import CardSubtitle from '@/coreui/components/CardSubtitle.vue'
+import CardLink from '@/coreui/components/CardLink.vue'
+import ListGroup from '@/coreui/components/ListGroup.vue'
+import ListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import CardHeader from '@/coreui/components/CardHeader.vue'
+import CardFooter from '@/coreui/components/CardFooter.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
+import Nav from '@/coreui/components/Nav.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavLink from '@/coreui/components/NavLink.vue'
+import CardImageOverlay from '@/coreui/components/CardImageOverlay.vue'
+import Image from '@/coreui/components/Image.vue'
+import CardGroup from '@/coreui/components/CardGroup.vue'
 
 const listItems = ['Cras justo odio', 'Dapibus ac facilisis in', 'Vestibulum at eros']
 const headerExamples = [
@@ -363,26 +363,26 @@ const gridExamples = [
 
 const c = [
   'template',
-  'CCard',
-  'CCardImage',
-  'CCardBody',
-  'CCardTitle',
-  'CCardText',
-  'CButton',
-  'CCardSubtitle',
-  'CCardLink',
-  'CListGroup',
-  'CListGroupItem',
-  'CCardHeader',
-  'CCardFooter',
-  'CRow',
-  'CCol',
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CCardImageOverlay',
-  'CImage',
-  'CCardGroup',
+  'Card',
+  'CardImage',
+  'CardBody',
+  'CardTitle',
+  'CardText',
+  'Button',
+  'CardSubtitle',
+  'CardLink',
+  'ListGroup',
+  'ListGroupItem',
+  'CardHeader',
+  'CardFooter',
+  'Row',
+  'Col',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'CardImageOverlay',
+  'Image',
+  'CardGroup',
   'Card title',
   'Card subtitle',
   'Special title treatment',
@@ -412,7 +412,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[41]([c[1], c[2], c[3], c[4], c[5], c[6]]),
   c[41]([c[1], c[3]]),

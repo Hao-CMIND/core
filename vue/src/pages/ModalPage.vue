@@ -1,30 +1,30 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="modal-components">Modal components</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CModal class="show d-block position-static" :backdrop="false" :keyboard="false" visible>
-      <CModalHeader>
-        <CModalTitle>{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[9] }}</CModalBody>
-      <CModalFooter>
-        <CButton color="secondary">{{ c[10] }}</CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Modal class="show d-block position-static" :backdrop="false" :keyboard="false" visible>
+      <ModalHeader>
+        <ModalTitle>{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[9] }}</ModalBody>
+      <ModalFooter>
+        <Button color="secondary">{{ c[10] }}</Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h3 id="live-demo">Live demo</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[0] = true
         }
       "
-      >{{ c[12] }}</CButton
+      >{{ c[12] }}</Button
     >
-    <CModal
+    <Modal
       :visible="v[0]"
       aria-labelledby="LiveDemoExampleLabel"
       @close="
@@ -33,12 +33,12 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="LiveDemoExampleLabel">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[13] }}</CModalBody>
-      <CModalFooter>
-        <CButton
+      <ModalHeader>
+        <ModalTitle id="LiveDemoExampleLabel">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[13] }}</ModalBody>
+      <ModalFooter>
+        <Button
           color="secondary"
           @click="
             () => {
@@ -47,23 +47,23 @@
           "
         >
           {{ c[10] }}
-        </CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+        </Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h3 id="static-backdrop">Static backdrop</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[1] = true
         }
       "
-      >{{ c[14] }}</CButton
+      >{{ c[14] }}</Button
     >
-    <CModal
+    <Modal
       backdrop="static"
       :visible="v[1]"
       aria-labelledby="StaticBackdropExampleLabel"
@@ -73,12 +73,12 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="StaticBackdropExampleLabel">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[13] }}</CModalBody>
-      <CModalFooter>
-        <CButton
+      <ModalHeader>
+        <ModalTitle id="StaticBackdropExampleLabel">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[13] }}</ModalBody>
+      <ModalFooter>
+        <Button
           color="secondary"
           @click="
             () => {
@@ -87,23 +87,23 @@
           "
         >
           {{ c[10] }}
-        </CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+        </Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h3 id="scrolling-long-content">Scrolling long content</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CButton
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[2] = true
         }
       "
-      >{{ c[14] }}</CButton
+      >{{ c[14] }}</Button
     >
-    <CModal
+    <Modal
       :visible="v[2]"
       aria-labelledby="ScrollingLongContentExampleLabel"
       @close="
@@ -112,25 +112,25 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="ScrollingLongContentExampleLabel">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>
+      <ModalHeader>
+        <ModalTitle id="ScrollingLongContentExampleLabel">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>
         <p v-for="i in 18" :key="i">{{ c[15][(i - 1) % 3] }}</p>
-      </CModalBody>
-    </CModal>
+      </ModalBody>
+    </Modal>
   </TestDocCard>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CButton
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[3] = true
         }
       "
-      >{{ c[14] }}</CButton
+      >{{ c[14] }}</Button
     >
-    <CModal
+    <Modal
       scrollable
       :visible="v[3]"
       aria-labelledby="ScrollingLongContentExampleLabel2"
@@ -140,26 +140,26 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="ScrollingLongContentExampleLabel2">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>
+      <ModalHeader>
+        <ModalTitle id="ScrollingLongContentExampleLabel2">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>
         <p v-for="i in 18" :key="i">{{ c[15][(i - 1) % 3] }}</p>
-      </CModalBody>
-    </CModal>
+      </ModalBody>
+    </Modal>
   </TestDocCard>
   <h3 id="vertically-centered">Vertically centered</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CButton
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[4] = true
         }
       "
-      >{{ c[16] }}</CButton
+      >{{ c[16] }}</Button
     >
-    <CModal
+    <Modal
       alignment="center"
       :visible="v[4]"
       aria-labelledby="VerticallyCenteredExample"
@@ -169,12 +169,12 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="VerticallyCenteredExample">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[15][0] }}</CModalBody>
-      <CModalFooter>
-        <CButton
+      <ModalHeader>
+        <ModalTitle id="VerticallyCenteredExample">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[15][0] }}</ModalBody>
+      <ModalFooter>
+        <Button
           color="secondary"
           @click="
             () => {
@@ -183,22 +183,22 @@
           "
         >
           {{ c[10] }}
-        </CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+        </Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CButton
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[5] = true
         }
       "
-      >{{ c[17] }}</CButton
+      >{{ c[17] }}</Button
     >
-    <CModal
+    <Modal
       alignment="center"
       scrollable
       :visible="v[5]"
@@ -209,12 +209,12 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="VerticallyCenteredExample2">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[15][0] }}</CModalBody>
-      <CModalFooter>
-        <CButton
+      <ModalHeader>
+        <ModalTitle id="VerticallyCenteredExample2">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[15][0] }}</ModalBody>
+      <ModalFooter>
+        <Button
           color="secondary"
           @click="
             () => {
@@ -223,23 +223,23 @@
           "
         >
           {{ c[10] }}
-        </CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+        </Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h3 id="tooltips-and-popovers">Tooltips and popovers</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CButton
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[6] = true
         }
       "
-      >{{ c[12] }}</CButton
+      >{{ c[12] }}</Button
     >
-    <CModal
+    <Modal
       :visible="v[6]"
       aria-labelledby="TooltipsAndPopoverExample"
       @close="
@@ -248,31 +248,31 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle id="TooltipsAndPopoverExample">{{ c[8] }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>
+      <ModalHeader>
+        <ModalTitle id="TooltipsAndPopoverExample">{{ c[8] }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>
         <h5>{{ c[18][0] }}</h5>
         <p>
           {{ c[18][1] }}
-          <CButton
+          <Button
             v-c-popover="{
               header: c[18][2],
               content: c[18][3]
             }"
             color="secondary"
-            >{{ c[18][4] }}</CButton
+            >{{ c[18][4] }}</Button
           >
         </p>
         <hr />
         <h5>{{ c[18][5] }}</h5>
         <p>
-          <CLink v-c-tooltip="c[18][6]">{{ c[18][7] }}</CLink> and
-          <CLink v-c-tooltip="c[18][6]">{{ c[18][8] }}</CLink> {{ c[18][9] }}
+          <Link v-c-tooltip="c[18][6]">{{ c[18][7] }}</Link> and
+          <Link v-c-tooltip="c[18][6]">{{ c[18][8] }}</Link> {{ c[18][9] }}
         </p>
-      </CModalBody>
-      <CModalFooter>
-        <CButton
+      </ModalBody>
+      <ModalFooter>
+        <Button
           color="secondary"
           @click="
             () => {
@@ -281,43 +281,43 @@
           "
         >
           {{ c[10] }}
-        </CButton>
-        <CButton color="primary">{{ c[11] }}</CButton>
-      </CModalFooter>
-    </CModal>
+        </Button>
+        <Button color="primary">{{ c[11] }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h3 id="toggle-between-modals">Toggle between modals</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CButton
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Button
       color="primary"
       @click="
         () => {
           v[7] = true
         }
       "
-      >{{ c[19] }}</CButton
+      >{{ c[19] }}</Button
     >
-    <CModal
+    <Modal
       v-for="item in toggleModals"
       :key="item.id"
       :visible="v[item.vIdx]"
       :aria-labelledby="item.id"
       @close="item.onClose"
     >
-      <CModalHeader>
-        <CModalTitle :id="item.id">{{ item.title }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>
+      <ModalHeader>
+        <ModalTitle :id="item.id">{{ item.title }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>
         <p>{{ item.body }}</p>
-      </CModalBody>
-      <CModalFooter>
-        <CButton color="primary" @click="item.onClick">{{ item.btn }}</CButton>
-      </CModalFooter>
-    </CModal>
+      </ModalBody>
+      <ModalFooter>
+        <Button color="primary" @click="item.onClick">{{ item.btn }}</Button>
+      </ModalFooter>
+    </Modal>
   </TestDocCard>
   <h2 id="optional-sizes">Optional sizes</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CButton
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <Button
       v-for="item in sizeModals"
       :key="item.size"
       color="primary"
@@ -326,9 +326,9 @@
           v[item.vIdx] = true
         }
       "
-      >{{ item.label }}</CButton
+      >{{ item.label }}</Button
     >
-    <CModal
+    <Modal
       v-for="item in sizeModals"
       :key="item.id"
       :size="item.size"
@@ -340,15 +340,15 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle :id="item.id">{{ item.label }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[20] }}</CModalBody>
-    </CModal>
+      <ModalHeader>
+        <ModalTitle :id="item.id">{{ item.label }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[20] }}</ModalBody>
+    </Modal>
   </TestDocCard>
   <h2 id="fullscreen-modal">Fullscreen Modal</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CButton
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Button
       v-for="item in fullModals"
       :key="item.ref"
       color="primary"
@@ -357,9 +357,9 @@
           v[item.vIdx] = true
         }
       "
-      >{{ item.label }}</CButton
+      >{{ item.label }}</Button
     >
-    <CModal
+    <Modal
       v-for="item in fullModals"
       :key="item.id"
       :fullscreen="item.bp"
@@ -371,11 +371,11 @@
         }
       "
     >
-      <CModalHeader>
-        <CModalTitle :id="item.id">{{ item.label }}</CModalTitle>
-      </CModalHeader>
-      <CModalBody>{{ c[20] }}</CModalBody>
-    </CModal>
+      <ModalHeader>
+        <ModalTitle :id="item.id">{{ item.label }}</ModalTitle>
+      </ModalHeader>
+      <ModalBody>{{ c[20] }}</ModalBody>
+    </Modal>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -384,13 +384,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CModal from '@/coreui/components/Modal.vue'
-import CModalHeader from '@/coreui/components/ModalHeader.vue'
-import CModalTitle from '@/coreui/components/ModalTitle.vue'
-import CModalBody from '@/coreui/components/ModalBody.vue'
-import CModalFooter from '@/coreui/components/ModalFooter.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CLink from '@/coreui/components/Link.vue'
+import Modal from '@/coreui/components/Modal.vue'
+import ModalHeader from '@/coreui/components/ModalHeader.vue'
+import ModalTitle from '@/coreui/components/ModalTitle.vue'
+import ModalBody from '@/coreui/components/ModalBody.vue'
+import ModalFooter from '@/coreui/components/ModalFooter.vue'
+import Button from '@/coreui/components/Button.vue'
+import Link from '@/coreui/components/Link.vue'
 import { vCPopover } from '@/coreui/directives/vcPopover.js'
 import { vCTooltip } from '@/coreui/directives/vcTooltip.js'
 
@@ -398,13 +398,13 @@ const v = ref(Array(18).fill(false))
 
 const c = [
   'template',
-  'CModal',
-  'CModalHeader',
-  'CModalTitle',
-  'CModalBody',
-  'CModalFooter',
-  'CButton',
-  'CLink',
+  'Modal',
+  'ModalHeader',
+  'ModalTitle',
+  'ModalBody',
+  'ModalFooter',
+  'Button',
+  'Link',
   'Modal title',
   'Modal body text goes here.',
   'Close',
@@ -521,7 +521,6 @@ ${pad}\`
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const toggleModals = [
   {
     vIdx: 7,

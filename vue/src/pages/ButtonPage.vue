@@ -1,13 +1,13 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CButton v-for="color in colors" :key="color" :color="color">{{ c[4](color) }}</CButton>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Button v-for="color in colors" :key="color" :color="color">{{ c[4](color) }}</Button>
   </TestDocCard>
   <h2 id="button-components">Button components</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton as="a" color="primary" href="#" role="button">{{ c[2] }}</CButton>
-    <CButton type="submit" color="primary">{{ c[3] }}</CButton>
-    <CButton
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button as="a" color="primary" href="#" role="button">{{ c[2] }}</Button>
+    <Button type="submit" color="primary">{{ c[3] }}</Button>
+    <Button
       v-for="t in inputTypes"
       :key="t"
       as="input"
@@ -18,71 +18,71 @@
   </TestDocCard>
   <h2 id="outline-buttons">Outline buttons</h2>
   <h3 id="base-outline-style">Base outline style</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Button
       v-for="(st, i) in baseStates"
       :key="i"
       variant="outline"
       :active="st.active"
       :disabled="st.disabled"
-      >{{ st.label || c[5]('outline') }}</CButton
+      >{{ st.label || c[5]('outline') }}</Button
     >
   </TestDocCard>
   <h3 id="themed-outline-variants">Themed outline variants</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CButton v-for="color in themeColors" :key="color" :color="color" variant="outline">{{
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Button v-for="color in themeColors" :key="color" :color="color" variant="outline">{{
       c[4](color)
-    }}</CButton>
+    }}</Button>
   </TestDocCard>
   <h2 id="ghost-buttons">Ghost buttons</h2>
   <h3 id="base-ghost-style">Base ghost style</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CButton
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Button
       v-for="(st, i) in baseStates"
       :key="i"
       variant="ghost"
       :active="st.active"
       :disabled="st.disabled"
-      >{{ st.label || c[5]('ghost') }}</CButton
+      >{{ st.label || c[5]('ghost') }}</Button
     >
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CButton v-for="color in themeColors" :key="color" :color="color" variant="ghost">{{
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Button v-for="color in themeColors" :key="color" :color="color" variant="ghost">{{
       c[4](color)
-    }}</CButton>
+    }}</Button>
   </TestDocCard>
   <h2 id="sizes">Sizes</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CButton v-for="color in colors.slice(0, 2)" :key="color" :color="color" size="lg">{{
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Button v-for="color in colors.slice(0, 2)" :key="color" :color="color" size="lg">{{
       c[6]
-    }}</CButton>
+    }}</Button>
   </TestDocCard>
   <h2 id="shapes">Shapes</h2>
   <h3 id="pill-buttons">Pill buttons</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CButton v-for="color in colors" :key="color" :color="color" shape="rounded-pill">{{
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Button v-for="color in colors" :key="color" :color="color" shape="rounded-pill">{{
       c[4](color)
-    }}</CButton>
+    }}</Button>
   </TestDocCard>
   <h3 id="square-buttons">Square buttons</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CButton v-for="color in colors" :key="color" :color="color" shape="rounded-0">{{
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Button v-for="color in colors" :key="color" :color="color" shape="rounded-0">{{
       c[4](color)
-    }}</CButton>
+    }}</Button>
   </TestDocCard>
   <h2 id="disabled-state">Disabled state</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CButton
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <Button
       v-for="(color, i) in colors.slice(0, 2)"
       :key="color"
       :color="color"
       size="lg"
       disabled
-      >{{ i ? c[3] : `${c[4](color)} ${c[3].toLowerCase()}` }}</CButton
+      >{{ i ? c[3] : `${c[4](color)} ${c[3].toLowerCase()}` }}</Button
     >
   </TestDocCard>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CButton
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <Button
       v-for="(color, i) in colors.slice(0, 2)"
       :key="color"
       as="a"
@@ -90,39 +90,39 @@
       :color="color"
       size="lg"
       disabled
-      >{{ i ? c[2] : `${c[4](color)} ${c[2].toLowerCase()}` }}</CButton
+      >{{ i ? c[2] : `${c[4](color)} ${c[2].toLowerCase()}` }}</Button
     >
   </TestDocCard>
   <h2 id="block-buttons">Block buttons</h2>
   <TestDocCard
     v-for="(blk, idx) in blockDefs"
     :key="idx"
-    :code="ex[idx + 11][0]"
-    :pug-code="ex[idx + 11][1]"
+    :htm="ex[idx + 11][0]"
+    :pug="ex[idx + 11][1]"
   >
     <div :class="blk.cls">
-      <CButton v-for="n in 2" :key="n" color="primary" :class="n === 1 && blk.firstCls ? blk.firstCls : undefined">{{
+      <Button v-for="n in 2" :key="n" color="primary" :class="n === 1 && blk.firstCls ? blk.firstCls : undefined">{{
         c[3]
-      }}</CButton>
+      }}</Button>
     </div>
   </TestDocCard>
   <h2 id="toggle-states">Toggle states</h2>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
     <div v-for="(row, rIdx) in toggleRows" :key="rIdx" :class="row.cls">
-      <CButton
+      <Button
         v-for="(t, i) in toggleStates"
         :key="i"
         :color="row.color"
         toggle
         :active="t.active"
         :disabled="t.disabled"
-        >{{ c[7](t.prefix, 'button') }}</CButton
+        >{{ c[7](t.prefix, 'button') }}</Button
       >
     </div>
   </TestDocCard>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
     <div v-for="(row, rIdx) in toggleRows" :key="rIdx" :class="row.cls">
-      <CButton
+      <Button
         v-for="(t, i) in toggleStates"
         :key="i"
         :color="row.color"
@@ -132,7 +132,7 @@
         toggle
         :active="t.active"
         :disabled="t.disabled"
-        >{{ c[7](t.prefix, 'link') }}</CButton
+        >{{ c[7](t.prefix, 'link') }}</Button
       >
     </div>
   </TestDocCard>
@@ -142,7 +142,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const colors = [
   'primary',
@@ -184,7 +184,7 @@ const toggleStates = [
 
 const c = [
   'template',
-  'CButton',
+  'Button',
   'Link',
   'Button',
   (str) => str.charAt(0).toUpperCase() + str.slice(1),
@@ -195,7 +195,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[8]([c[1]])]
 const s = Array(20).fill('')
 

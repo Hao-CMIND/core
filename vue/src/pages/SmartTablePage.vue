@@ -1,7 +1,7 @@
 ﻿<template>
   <h2 id="basic-usage">Basic usage</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <SmartTable
       :active-page="2"
       cleaner
       column-filter
@@ -26,15 +26,15 @@
     >
       <template #statusHeader="{ label }">
         {{ label }}
-        <CTooltip :content="c[10]" placement="top">
+        <Tooltip :content="c[10]" placement="top">
           <template #toggler="{ id, on }">
-            <CIcon :id="id" class="ms-2 text-body-tertiary" :icon="cilInfo" v-on="on" />
+            <Icon :id="id" class="ms-2 text-body-tertiary" :icon="cilInfo" v-on="on" />
           </template>
-        </CTooltip>
+        </Tooltip>
       </template>
       <template #avatar="{ item }">
         <td>
-          <CAvatar :src="avatarUrl(item.avatar)" />
+          <Avatar :src="avatarUrl(item.avatar)" />
         </td>
       </template>
       <template #registered="{ item }">
@@ -44,12 +44,12 @@
       </template>
       <template #status="{ item }">
         <td>
-          <CBadge :color="getBadge(item.status)">{{ item.status }}</CBadge>
+          <Badge :color="getBadge(item.status)">{{ item.status }}</Badge>
         </td>
       </template>
       <template #show_details="{ item, index }">
         <td class="py-2">
-          <CButton
+          <Button
             color="primary"
             variant="outline"
             square
@@ -57,32 +57,32 @@
             @click="toggleDetails(item, index)"
           >
             {{ details.includes(item.id) ? c[15] : c[16] }}
-          </CButton>
+          </Button>
         </td>
       </template>
       <template #details="{ item }">
-        <CCollapse :visible="details.includes(item.id)">
+        <Collapse :visible="details.includes(item.id)">
           <div class="p-3">
             <h4>
               {{ item.name }}
             </h4>
             <p class="text-body-secondary">{{ c[12] }}{{ item.registered }}</p>
-            <CButton
+            <Button
               v-for="btn in detailButtons"
               :key="btn.color"
               size="sm"
               :color="btn.color"
               :class="btn.class"
-              >{{ btn.text }}</CButton
+              >{{ btn.text }}</Button
             >
           </div>
-        </CCollapse>
+        </Collapse>
       </template>
-    </CSmartTable>
+    </SmartTable>
   </TestDocCard>
   <h2 id="column-names">Column names</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <SmartTable
       :items="items2"
       column-filter
       column-sorter
@@ -93,8 +93,8 @@
     />
   </TestDocCard>
   <h2 id="column-groups">Column groups</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <SmartTable
       :columns="columns3"
       column-sorter
       footer
@@ -104,8 +104,8 @@
     />
   </TestDocCard>
   <h3 id="table-with-headers-spanning-multiple-rows-or-columns">Table with headers spanning multiple rows or columns</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <SmartTable
       :columns="columnsColumnGroupsExample2"
       :items="itemsColumnGroupsExample2"
       :table-head-props="{ color: c[17] }"
@@ -116,11 +116,11 @@
           {{ _item }}
         </td>
       </template>
-    </CSmartTable>
+    </SmartTable>
   </TestDocCard>
   <h2 id="column-sorter">Column sorter</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <SmartTable
       :columns="columns5"
       :column-sorter="{
         multiple: true,
@@ -140,7 +140,7 @@
     >
       <template #avatar="{ item }">
         <td>
-          <CAvatar :src="avatarUrl(item.avatar)" />
+          <Avatar :src="avatarUrl(item.avatar)" />
         </td>
       </template>
       <template #registered="{ item }">
@@ -148,11 +148,11 @@
           {{ formatDate(item.registered) }}
         </td>
       </template>
-    </CSmartTable>
+    </SmartTable>
   </TestDocCard>
   <h2 id="column-filter">Column filter</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <SmartTable
       :columns="columns6"
       column-filter
       :items="items6"
@@ -165,15 +165,15 @@
     >
       <template #avatar="{ item }">
         <td>
-          <CAvatar :src="avatarUrl(item.avatar)" />
+          <Avatar :src="avatarUrl(item.avatar)" />
         </td>
       </template>
-    </CSmartTable>
+    </SmartTable>
   </TestDocCard>
   <h3 id="custom-filters">Custom filters</h3>
   <h4 id="date-range-picker">Date Range Picker</h4>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <SmartTable
       cleaner
       clickable-rows
       :columns="columns7"
@@ -193,11 +193,11 @@
       <template #registered="{ item }">
         <td>{{ convertToDate(item.registered) }}</td>
       </template>
-    </CSmartTable>
+    </SmartTable>
   </TestDocCard>
   <h4 id="multi-select">Multi Select</h4>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <SmartTable
       cleaner
       clickable-rows
       :columns="columns8"
@@ -213,8 +213,8 @@
   </TestDocCard>
   <h2 id="data-sources">Data sources</h2>
   <h3 id="external-data-10000-records">External Data (10.000+ records)</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <SmartTable
       :columns="columns9"
       :column-filter="{ external: true }"
       :column-sorter="{ external: true }"
@@ -256,8 +256,8 @@
     />
   </TestDocCard>
   <h3 id="json-10000-records">JSON (10.000+ records)</h3>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CSmartTable
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <SmartTable
       :columns="columns10"
       column-filter
       column-sorter
@@ -282,27 +282,27 @@ import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
 import { ref, computed, h, watch, onMounted } from 'vue'
 import { cilInfo } from '@coreui/icons'
-import CAvatar from '@/coreui/components/Avatar.vue'
-import CBadge from '@/coreui/components/Badge.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CCollapse from '@/coreui/components/Collapse.vue'
-import CTooltip from '@/coreui/components/Tooltip.vue'
-import CSmartTable from '@/coreui/components/SmartTable.vue'
-import CIcon from '@/coreui/components/Icon.vue'
-import CDateRangePicker from '@/coreui/components/DateRangePicker.vue'
-import CMultiSelect from '@/coreui/components/MultiSelect.vue'
+import Avatar from '@/coreui/components/Avatar.vue'
+import Badge from '@/coreui/components/Badge.vue'
+import Button from '@/coreui/components/Button.vue'
+import Collapse from '@/coreui/components/Collapse.vue'
+import Tooltip from '@/coreui/components/Tooltip.vue'
+import SmartTable from '@/coreui/components/SmartTable.vue'
+import Icon from '@/coreui/components/Icon.vue'
+import DateRangePicker from '@/coreui/components/DateRangePicker.vue'
+import MultiSelect from '@/coreui/components/MultiSelect.vue'
 
 const c = [
   'template',
-  'CSmartTable',
-  'CAvatar',
-  'CBadge',
-  'CButton',
-  'CCollapse',
-  'CTooltip',
-  'CIcon',
-  'CDateRangePicker',
-  'CMultiSelect',
+  'SmartTable',
+  'Avatar',
+  'Badge',
+  'Button',
+  'Collapse',
+  'Tooltip',
+  'Icon',
+  'DateRangePicker',
+  'MultiSelect',
   'Example Tooltip',
   'align-middle',
   'User since: ',
@@ -315,7 +315,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const detailButtons = [
   { color: 'info', text: c[13] },
   { color: 'danger', class: 'ms-1', text: c[14] }

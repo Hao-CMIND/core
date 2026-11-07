@@ -1,21 +1,21 @@
 ﻿<template>
   <h2 id="responsive-images">Responsive images</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CImage fluid :src="vueImg" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Image fluid :src="vueImg" />
   </TestDocCard>
   <h2 id="image-thumbnails">Image thumbnails</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CImage rounded thumbnail :src="vueImg" width="200" height="200" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Image rounded thumbnail :src="vueImg" width="200" height="200" />
   </TestDocCard>
   <h2 id="aligning-images">Aligning images</h2>
   <TestDocCard
     v-for="(grp, idx) in alignGroups"
     :key="idx"
-    :code="ex[idx + 2][0]"
-    :pug-code="ex[idx + 2][1]"
+    :htm="ex[idx + 2][0]"
+    :pug="ex[idx + 2][1]"
   >
     <div :class="grp.cls">
-      <CImage
+      <Image
         v-for="al in grp.aligns"
         :key="al"
         :align="al || undefined"
@@ -33,7 +33,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CImage from '@/coreui/components/Image.vue'
+import Image from '@/coreui/components/Image.vue'
 
 const alignGroups = [
   { cls: 'clearfix', aligns: ['start', 'end'] },
@@ -43,7 +43,7 @@ const alignGroups = [
 
 const c = [
   'template',
-  'CImage',
+  'Image',
   '/assets/img/vue.jpg',
   'rounded',
   'src="/assets/img/vue400.jpg" width="200" height="200"',
@@ -53,7 +53,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[7]([c[1]])]
 const s = Array(6).fill('')
 

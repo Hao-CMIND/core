@@ -1,21 +1,21 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CForm>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Form>
       <div class="mb-3">
-        <CPasswordInput :label="c[3][0]" :placeholder="c[4]" />
+        <PasswordInput :label="c[3][0]" :placeholder="c[4]" />
       </div>
       <div class="mb-3">
-        <CPasswordInput :label="c[3][1]" :placeholder="c[4]" :value="c[5]" />
+        <PasswordInput :label="c[3][1]" :placeholder="c[4]" :value="c[5]" />
       </div>
       <div>
-        <CPasswordInput v-model="password" :label="c[3][2]" :placeholder="c[4]" />
+        <PasswordInput v-model="password" :label="c[3][2]" :placeholder="c[4]" />
       </div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CPasswordInput
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <PasswordInput
       v-for="item in sizeItems"
       :key="item[0]"
       :size="item[1]"
@@ -24,8 +24,8 @@
     />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CPasswordInput
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <PasswordInput
       v-for="item in disabledItems"
       :key="item[0]"
       :placeholder="c[9](item[0])"
@@ -35,8 +35,8 @@
     />
   </TestDocCard>
   <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CPasswordInput
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <PasswordInput
       :placeholder="c[9](c[6])"
       :aria-label="c[10](c[6])"
       :value="c[7]"
@@ -50,8 +50,8 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/Form.vue'
-import CPasswordInput from '@/coreui/components/PasswordInput.vue'
+import Form from '@/coreui/components/Form.vue'
+import PasswordInput from '@/coreui/components/PasswordInput.vue'
 
 const sizeItems = [
   ['Large', 'lg'],
@@ -66,8 +66,8 @@ const disabledItems = [
 
 const c = [
   'template',
-  'CForm',
-  'CPasswordInput',
+  'Form',
+  'PasswordInput',
   ['Password', 'Password with value', 'Password with v-model value'],
   'Enter your password',
   'Top secret',
@@ -81,7 +81,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 1
 const password = ref(c[5])
 

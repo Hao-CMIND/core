@@ -1,34 +1,34 @@
 ﻿<template>
   <h2 id="basic-example">Basic example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CButtonGroup role="group" :aria-label="c[13][0]">
-      <CButton v-for="d in dirs" :key="d" color="primary">{{ d }}</CButton>
-    </CButtonGroup>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <ButtonGroup role="group" :aria-label="c[13][0]">
+      <Button v-for="d in dirs" :key="d" color="primary">{{ d }}</Button>
+    </ButtonGroup>
   </TestDocCard>
   <h5 id="ensure-the-correct-role-and-provide-a-label">Ensure the correct `role` and provide a label</h5>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButtonGroup>
-      <CButton v-for="(lk, i) in links" :key="i" href="#" color="primary" :active="lk.active">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <ButtonGroup>
+      <Button v-for="(lk, i) in links" :key="i" href="#" color="primary" :active="lk.active">
         {{ lk.label }}
-      </CButton>
-    </CButtonGroup>
+      </Button>
+    </ButtonGroup>
   </TestDocCard>
   <h2 id="mixed-styles">Mixed styles</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButtonGroup role="group" :aria-label="c[13][1]">
-      <CButton v-for="(d, i) in dirs" :key="d" :color="mixedColors[i]">{{ d }}</CButton>
-    </CButtonGroup>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <ButtonGroup role="group" :aria-label="c[13][1]">
+      <Button v-for="(d, i) in dirs" :key="d" :color="mixedColors[i]">{{ d }}</Button>
+    </ButtonGroup>
   </TestDocCard>
   <h2 id="outlined-styles">Outlined styles</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CButtonGroup role="group" :aria-label="c[13][2]">
-      <CButton v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</CButton>
-    </CButtonGroup>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <ButtonGroup role="group" :aria-label="c[13][2]">
+      <Button v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</Button>
+    </ButtonGroup>
   </TestDocCard>
   <h2 id="checkbox-and-radio-button-groups">Checkbox and radio button groups</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CButtonGroup role="group" :aria-label="c[13][3]">
-      <CFormCheck
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <ButtonGroup role="group" :aria-label="c[13][3]">
+      <FormCheck
         v-for="n in 3"
         :key="n"
         :id="`btncheck${n}`"
@@ -36,11 +36,11 @@
         autocomplete="off"
         :label="`Checkbox ${n}`"
       />
-    </CButtonGroup>
+    </ButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CButtonGroup role="group" :aria-label="c[13][3]">
-      <CFormCheck
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <ButtonGroup role="group" :aria-label="c[13][3]">
+      <FormCheck
         v-for="n in 3"
         :key="n"
         :id="`btnradio${n}`"
@@ -51,90 +51,90 @@
         :label="`Radio ${n}`"
         :checked="n === 1"
       />
-    </CButtonGroup>
+    </ButtonGroup>
   </TestDocCard>
   <h2 id="button-toolbar">Button toolbar</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CButtonToolbar role="toolbar" :aria-label="c[13][4]">
-      <CButtonGroup
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <ButtonToolbar role="toolbar" :aria-label="c[13][4]">
+      <ButtonGroup
         v-for="g in toolbarGroups"
         :key="g.label"
         class="me-2"
         role="group"
         :aria-label="g.label"
       >
-        <CButton v-for="n in g.items" :key="n" :color="g.color">{{ n }}</CButton>
-      </CButtonGroup>
-    </CButtonToolbar>
+        <Button v-for="n in g.items" :key="n" :color="g.color">{{ n }}</Button>
+      </ButtonGroup>
+    </ButtonToolbar>
   </TestDocCard>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CButtonToolbar
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <ButtonToolbar
       v-for="tb in toolbarConfigs"
       :key="tb.cls"
       :class="tb.cls"
       :role="tb.role"
       :aria-label="c[13][4]"
     >
-      <CButtonGroup class="me-2" role="group" :aria-label="toolbarGroups[0].label">
-        <CButton v-for="n in 4" :key="n" color="secondary" variant="outline">{{ n }}</CButton>
-      </CButtonGroup>
-      <CInputGroup>
-        <CInputGroupText>@</CInputGroupText>
-        <CFormInput
+      <ButtonGroup class="me-2" role="group" :aria-label="toolbarGroups[0].label">
+        <Button v-for="n in 4" :key="n" color="secondary" variant="outline">{{ n }}</Button>
+      </ButtonGroup>
+      <InputGroup>
+        <InputGroupText>@</InputGroupText>
+        <FormInput
           :placeholder="c[14]"
           :aria-label="c[14]"
           aria-describedby="btnGroupAddon"
         />
-      </CInputGroup>
-    </CButtonToolbar>
+      </InputGroup>
+    </ButtonToolbar>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <template v-for="(sg, idx) in sizeGroups" :key="sg.label">
       <br v-if="idx > 0" />
-      <CButtonGroup :size="sg.size" role="group" :aria-label="sg.label">
-        <CButton v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</CButton>
-      </CButtonGroup>
+      <ButtonGroup :size="sg.size" role="group" :aria-label="sg.label">
+        <Button v-for="d in dirs" :key="d" color="primary" variant="outline">{{ d }}</Button>
+      </ButtonGroup>
     </template>
   </TestDocCard>
   <h2 id="nesting">Nesting</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CButtonGroup role="group" :aria-label="c[13][5]">
-      <CButton v-for="n in 2" :key="n" color="primary">{{ n }}</CButton>
-      <CDropdown variant="btn-group">
-        <CDropdownToggle color="primary">{{ c[15] }}</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">{{ c[16] }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-    </CButtonGroup>
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <ButtonGroup role="group" :aria-label="c[13][5]">
+      <Button v-for="n in 2" :key="n" color="primary">{{ n }}</Button>
+      <Dropdown variant="btn-group">
+        <DropdownToggle color="primary">{{ c[15] }}</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</DropdownItem>
+          <DropdownDivider />
+          <DropdownItem href="#">{{ c[16] }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    </ButtonGroup>
   </TestDocCard>
   <h2 id="vertical-variation">Vertical variation</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
-      <CButton v-for="n in 7" :key="n" color="primary">{{ c[17] }}</CButton>
-    </CButtonGroup>
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <ButtonGroup vertical role="group" :aria-label="c[13][6]">
+      <Button v-for="n in 7" :key="n" color="primary">{{ c[17] }}</Button>
+    </ButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <ButtonGroup vertical role="group" :aria-label="c[13][6]">
       <template v-for="(isDd, idx) in verticalMix" :key="idx">
-        <CDropdown v-if="isDd" variant="btn-group">
-          <CDropdownToggle color="primary">{{ c[15] }}</CDropdownToggle>
-          <CDropdownMenu>
-            <CDropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</CDropdownItem>
-            <CDropdownDivider />
-            <CDropdownItem href="#">{{ c[16] }}</CDropdownItem>
-          </CDropdownMenu>
-        </CDropdown>
-        <CButton v-else color="primary">{{ c[17] }}</CButton>
+        <Dropdown v-if="isDd" variant="btn-group">
+          <DropdownToggle color="primary">{{ c[15] }}</DropdownToggle>
+          <DropdownMenu>
+            <DropdownItem v-for="item in ddItems" :key="item" href="#">{{ item }}</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem href="#">{{ c[16] }}</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        <Button v-else color="primary">{{ c[17] }}</Button>
       </template>
-    </CButtonGroup>
+    </ButtonGroup>
   </TestDocCard>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CButtonGroup vertical role="group" :aria-label="c[13][6]">
-      <CFormCheck
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <ButtonGroup vertical role="group" :aria-label="c[13][6]">
+      <FormCheck
         v-for="n in 3"
         :key="n"
         :id="`vbtnradio${n}`"
@@ -145,7 +145,7 @@
         :label="`Radio ${n}`"
         :checked="n === 1"
       />
-    </CButtonGroup>
+    </ButtonGroup>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -153,18 +153,18 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CButtonGroup from '@/coreui/components/ButtonGroup.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
-import CButtonToolbar from '@/coreui/components/ButtonToolbar.vue'
-import CInputGroup from '@/coreui/components/InputGroup.vue'
-import CInputGroupText from '@/coreui/components/InputGroupText.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import ButtonGroup from '@/coreui/components/ButtonGroup.vue'
+import Button from '@/coreui/components/Button.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
+import ButtonToolbar from '@/coreui/components/ButtonToolbar.vue'
+import InputGroup from '@/coreui/components/InputGroup.vue'
+import InputGroupText from '@/coreui/components/InputGroupText.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
 
 const dirs = ['Left', 'Middle', 'Right']
 const mixedColors = ['danger', 'warning', 'success']
@@ -192,18 +192,18 @@ const verticalMix = [0, 0, 1, 0, 0, 1, 1, 1]
 
 const c = [
   'template',
-  'CButtonGroup',
-  'CButton',
-  'CFormCheck',
-  'CButtonToolbar',
-  'CInputGroup',
-  'CInputGroupText',
-  'CFormInput',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
+  'ButtonGroup',
+  'Button',
+  'FormCheck',
+  'ButtonToolbar',
+  'InputGroup',
+  'InputGroupText',
+  'FormInput',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
   [
     'Basic example',
     'Basic mixed styles example',
@@ -222,7 +222,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[18]([c[1], c[2]]),
   c[18]([c[1], c[3]]),

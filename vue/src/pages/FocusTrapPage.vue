@@ -1,13 +1,13 @@
 ﻿<template>
   <h2 id="basic-usage">Basic Usage</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div>
-      <CButton color="primary" @click="trapActive1 = !trapActive1">
+      <Button color="primary" @click="trapActive1 = !trapActive1">
         {{ trapActive1 ? 'Deactivate' : 'Activate' }} {{ c[28] }}
-      </CButton>
+      </Button>
 
       <div class="mt-3 p-3 border rounded">
-        <CFocusTrap :active="trapActive1">
+        <FocusTrap :active="trapActive1">
           <div class="p-3 bg-light border rounded">
             <h5>{{ c[29] }}</h5>
             <p>{{ c[30] }}</p>
@@ -19,119 +19,119 @@
                 class="form-control"
                 :placeholder="ph"
               />
-              <CButton color="secondary">Button</CButton>
+              <Button color="secondary">Button</Button>
             </div>
           </div>
-        </CFocusTrap>
+        </FocusTrap>
       </div>
 
       <div class="mt-3 p-3 border rounded">
         <h5>{{ c[31] }}</h5>
         <p>{{ c[32] }}</p>
         <input type="text" class="form-control mb-2" placeholder="Outside input" />
-        <CButton color="warning">Outside Button</CButton>
+        <Button color="warning">Outside Button</Button>
       </div>
     </div>
   </TestDocCard>
   <h2 id="coreui-components-with-built-in-focus-trapping">CoreUI Components with Built-in Focus Trapping</h2>
   <h3 id="modal-dialog-with-cmodal">Modal Dialog with CModal</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div>
-      <CButton color="primary" @click="modalVisible = true"> {{ c[33] }} </CButton>
+      <Button color="primary" @click="modalVisible = true"> {{ c[33] }} </Button>
 
-      <CModal
+      <Modal
         :visible="modalVisible"
         aria-labelledby="modal-title"
         aria-describedby="modal-description"
         @close="modalVisible = false"
       >
-        <CModalHeader>
-          <CModalTitle id="modal-title">{{ c[34] }}</CModalTitle>
-        </CModalHeader>
-        <CModalBody>
+        <ModalHeader>
+          <ModalTitle id="modal-title">{{ c[34] }}</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
           <p id="modal-description">{{ c[35] }} {{ c[36] }}</p>
           <div v-for="f in modalFields" :key="f.id" class="mb-3">
-            <CFormLabel :for="f.id">{{ f.label }}</CFormLabel>
-            <CFormInput :id="f.id" :placeholder="f.ph" />
+            <FormLabel :for="f.id">{{ f.label }}</FormLabel>
+            <FormInput :id="f.id" :placeholder="f.ph" />
           </div>
-        </CModalBody>
-        <CModalFooter>
-          <CButton color="secondary" @click="modalVisible = false"> Close </CButton>
-          <CButton color="primary"> Save Changes </CButton>
-        </CModalFooter>
-      </CModal>
+        </ModalBody>
+        <ModalFooter>
+          <Button color="secondary" @click="modalVisible = false"> Close </Button>
+          <Button color="primary"> Save Changes </Button>
+        </ModalFooter>
+      </Modal>
     </div>
   </TestDocCard>
   <h3 id="enhanced-dropdown-menu">Enhanced Dropdown Menu</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div>
-      <CDropdown>
-        <CDropdownToggle color="primary"> Enhanced Dropdown with Focus Trap </CDropdownToggle>
-        <CDropdownMenu>
-          <CFocusTrap :active="true">
+      <Dropdown>
+        <DropdownToggle color="primary"> Enhanced Dropdown with Focus Trap </DropdownToggle>
+        <DropdownMenu>
+          <FocusTrap :active="true">
             <div>
-              <CDropdownHeader>Search Options</CDropdownHeader>
+              <DropdownHeader>Search Options</DropdownHeader>
               <div class="px-3 py-2">
-                <CFormInput size="sm" placeholder="Search items..." @keydown.escape="closeDropdown" />
+                <FormInput size="sm" placeholder="Search items..." @keydown.escape="closeDropdown" />
               </div>
-              <CDropdownDivider />
-              <CDropdownItem v-for="n in 3" :key="n" href="#">Action {{ n }}</CDropdownItem>
-              <CDropdownDivider />
+              <DropdownDivider />
+              <DropdownItem v-for="n in 3" :key="n" href="#">Action {{ n }}</DropdownItem>
+              <DropdownDivider />
               <div class="px-3 py-2">
-                <CButton size="sm" color="primary" class="me-2">Apply</CButton>
-                <CButton size="sm" color="secondary" @click="closeDropdown">Cancel</CButton>
+                <Button size="sm" color="primary" class="me-2">Apply</Button>
+                <Button size="sm" color="secondary" @click="closeDropdown">Cancel</Button>
               </div>
             </div>
-          </CFocusTrap>
-        </CDropdownMenu>
-      </CDropdown>
+          </FocusTrap>
+        </DropdownMenu>
+      </Dropdown>
     </div>
   </TestDocCard>
   <h3 id="sidebar-navigation-with-coffcanvas">Sidebar Navigation with COffcanvas</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div>
-      <CButton color="primary" @click="offcanvasVisible = true">
+      <Button color="primary" @click="offcanvasVisible = true">
         Open Sidebar with Focus Trap
-      </CButton>
+      </Button>
 
-      <COffcanvas placement="start" :visible="offcanvasVisible" @hide="offcanvasVisible = false">
-        <COffcanvasHeader>
-          <COffcanvasTitle>Navigation Sidebar</COffcanvasTitle>
-          <CCloseButton class="text-reset" @click="offcanvasVisible = false" />
-        </COffcanvasHeader>
-        <COffcanvasBody>
+      <Offcanvas placement="start" :visible="offcanvasVisible" @hide="offcanvasVisible = false">
+        <OffcanvasHeader>
+          <OffcanvasTitle>Navigation Sidebar</OffcanvasTitle>
+          <CloseButton class="text-reset" @click="offcanvasVisible = false" />
+        </OffcanvasHeader>
+        <OffcanvasBody>
           <p>{{ c[37] }} {{ c[38] }}</p>
 
           <div class="mb-3">
-            <CFormInput placeholder="Search navigation..." />
+            <FormInput placeholder="Search navigation..." />
           </div>
 
-          <CNav variant="pills" orientation="vertical">
-            <CNavItem v-for="(label, idx) in sidebarLinks" :key="label">
-              <CNavLink href="#" :active="idx === 0">{{ label }}</CNavLink>
-            </CNavItem>
-          </CNav>
+          <Nav variant="pills" orientation="vertical">
+            <NavItem v-for="(label, idx) in sidebarLinks" :key="label">
+              <NavLink href="#" :active="idx === 0">{{ label }}</NavLink>
+            </NavItem>
+          </Nav>
 
           <div class="mt-4">
-            <CButton color="primary" size="sm" class="me-2">Quick Action</CButton>
-            <CButton color="secondary" variant="outline" size="sm">Help</CButton>
+            <Button color="primary" size="sm" class="me-2">Quick Action</Button>
+            <Button color="secondary" variant="outline" size="sm">Help</Button>
           </div>
-        </COffcanvasBody>
-      </COffcanvas>
+        </OffcanvasBody>
+      </Offcanvas>
     </div>
   </TestDocCard>
   <h2 id="focus-control-options">Focus Control Options</h2>
   <h3 id="focus-first-element-vs-container">Focus First Element vs Container</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
     <div>
       <div class="mb-3">
-        <CButton color="primary" class="me-2" @click="activateTrap5(true)">
+        <Button color="primary" class="me-2" @click="activateTrap5(true)">
           Focus First Element
-        </CButton>
-        <CButton color="secondary" class="me-2" @click="activateTrap5(false)">
+        </Button>
+        <Button color="secondary" class="me-2" @click="activateTrap5(false)">
           Focus Container
-        </CButton>
-        <CButton color="danger" @click="deactivateTrap5"> Deactivate </CButton>
+        </Button>
+        <Button color="danger" @click="deactivateTrap5"> Deactivate </Button>
       </div>
 
       <div class="alert alert-info">
@@ -145,21 +145,21 @@
               <strong>{{ card.title }} ({{ card.first ? focusFirstEnabled : !focusFirstEnabled }})</strong>
             </div>
             <div class="card-body">
-              <CFocusTrap
+              <FocusTrap
                 :active="trapActive5 && (card.first ? focusFirstEnabled : !focusFirstEnabled)"
                 :focus-first-element="card.first"
               >
                 <div class="border p-3" tabindex="-1">
                   <p>{{ card.desc }}</p>
                   <div class="mb-2">
-                    <CFormInput :placeholder="card.ph" />
+                    <FormInput :placeholder="card.ph" />
                   </div>
                   <div class="mb-2">
-                    <CFormTextarea rows="2" placeholder="Textarea"></CFormTextarea>
+                    <FormTextarea rows="2" placeholder="Textarea"></FormTextarea>
                   </div>
-                  <CButton color="success">Submit</CButton>
+                  <Button color="success">Submit</Button>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@
     </div>
   </TestDocCard>
   <h3 id="focus-restoration">Focus Restoration</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div>
       <div class="mb-3">
         <p>
@@ -177,13 +177,13 @@
 
       <div class="row mb-4">
         <div class="col">
-          <CButton id="trigger-btn-1" color="primary" class="me-2" @click="activateTrap6(true)">
+          <Button id="trigger-btn-1" color="primary" class="me-2" @click="activateTrap6(true)">
             Activate with Restore Focus
-          </CButton>
-          <CButton id="trigger-btn-2" color="secondary" class="me-2" @click="activateTrap6(false)">
+          </Button>
+          <Button id="trigger-btn-2" color="secondary" class="me-2" @click="activateTrap6(false)">
             Activate without Restore Focus
-          </CButton>
-          <CButton id="trigger-btn-3" color="info"> Another Focusable Button </CButton>
+          </Button>
+          <Button id="trigger-btn-3" color="info"> Another Focusable Button </Button>
         </div>
       </div>
 
@@ -194,7 +194,7 @@
               <strong>{{ card.title }}</strong>
             </div>
             <div class="card-body">
-              <CFocusTrap
+              <FocusTrap
                 :active="trapActive6 && (card.restore ? restoreFocusEnabled : !restoreFocusEnabled)"
                 :restore-focus="card.restore"
                 @deactivate="onDeactivate6"
@@ -202,14 +202,14 @@
                 <div class="border p-3">
                   <p>{{ card.desc }}</p>
                   <div class="mb-2">
-                    <CFormInput placeholder="Type here..." />
+                    <FormInput placeholder="Type here..." />
                   </div>
                   <div class="d-flex gap-2">
-                    <CButton color="success" size="sm">Save</CButton>
-                    <CButton color="danger" size="sm" @click="deactivateTrap6">Close</CButton>
+                    <Button color="success" size="sm">Save</Button>
+                    <Button color="danger" size="sm" @click="deactivateTrap6">Close</Button>
                   </div>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
         </div>
@@ -221,13 +221,13 @@
     </div>
   </TestDocCard>
   <h2 id="event-handling">Event Handling</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div>
       <div class="mb-3">
-        <CButton color="primary" class="me-2" @click="trapActive7 = !trapActive7">
+        <Button color="primary" class="me-2" @click="trapActive7 = !trapActive7">
           {{ trapActive7 ? 'Deactivate' : 'Activate' }} {{ c[28] }}
-        </CButton>
-        <CButton color="secondary" @click="clearLog"> Clear Log </CButton>
+        </Button>
+        <Button color="secondary" @click="clearLog"> Clear Log </Button>
       </div>
 
       <div class="row">
@@ -237,7 +237,7 @@
               <strong>Focus Trap with Event Handling</strong>
             </div>
             <div class="card-body">
-              <CFocusTrap
+              <FocusTrap
                 :active="trapActive7"
                 :restore-focus="true"
                 @activate="onActivate"
@@ -248,8 +248,8 @@
                   <p>This area demonstrates focus trap event handling.</p>
 
                   <div v-for="f in eventFields" :key="f.id" class="mb-3">
-                    <CFormLabel :for="f.id">{{ f.label }}</CFormLabel>
-                    <CFormInput
+                    <FormLabel :for="f.id">{{ f.label }}</FormLabel>
+                    <FormInput
                       :id="f.id"
                       v-model="formData[f.id]"
                       :type="f.type"
@@ -259,7 +259,7 @@
                   </div>
 
                   <div class="mb-3">
-                    <CFormCheck
+                    <FormCheck
                       id="subscribe"
                       v-model="formData.subscribe"
                       label="Subscribe to newsletter"
@@ -268,11 +268,11 @@
                   </div>
 
                   <div class="d-flex gap-2">
-                    <CButton color="success" @click="handleSubmit"> Submit </CButton>
-                    <CButton color="secondary" @click="handleCancel"> Cancel </CButton>
+                    <Button color="success" @click="handleSubmit"> Submit </Button>
+                    <Button color="secondary" @click="handleCancel"> Cancel </Button>
                   </div>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
         </div>
@@ -298,7 +298,7 @@
     </div>
   </TestDocCard>
   <h2 id="conditional-focus-trapping">Conditional Focus Trapping</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
     <div>
       <div class="mb-4">
         <h5>Conditional Focus Trap Demo</h5>
@@ -313,14 +313,14 @@
             </div>
             <div class="card-body">
               <div class="mb-3">
-                <CFormLabel>User Role</CFormLabel>
-                <CFormSelect v-model="userRole" @change="updateTrapStates">
+                <FormLabel>User Role</FormLabel>
+                <FormSelect v-model="userRole" @change="updateTrapStates">
                   <option v-for="o in roleOptions" :key="o.val" :value="o.val">{{ o.label }}</option>
-                </CFormSelect>
+                </FormSelect>
               </div>
 
               <div v-for="chk in stateChecks" :key="chk.id" class="mb-3">
-                <CFormCheck
+                <FormCheck
                   :id="chk.id"
                   v-model="chk.ref.value"
                   :label="chk.label"
@@ -338,9 +338,9 @@
             </div>
             <div class="card-body">
               <div v-for="st in trapStatuses" :key="st.label" class="mb-2">
-                <CBadge :color="st.val.value ? 'success' : 'secondary'">
+                <Badge :color="st.val.value ? 'success' : 'secondary'">
                   {{ st.label }}: {{ st.val.value ? 'Active' : 'Inactive' }}
-                </CBadge>
+                </Badge>
               </div>
             </div>
           </div>
@@ -355,27 +355,27 @@
               <small class="text-muted"> Trap Active: {{ mainPanelTrapActive }} </small>
             </div>
             <div class="card-body">
-              <CFocusTrap :active="mainPanelTrapActive">
+              <FocusTrap :active="mainPanelTrapActive">
                 <div class="border p-3" :class="{ 'border-success': mainPanelTrapActive }">
                   <h6>Content Editor</h6>
                   <div class="mb-3">
-                    <CFormInput placeholder="Document title..." :disabled="!isEditingMode" />
+                    <FormInput placeholder="Document title..." :disabled="!isEditingMode" />
                   </div>
                   <div class="mb-3">
-                    <CFormTextarea
+                    <FormTextarea
                       rows="4"
                       placeholder="Document content..."
                       :disabled="!isEditingMode"
-                    ></CFormTextarea>
+                    ></FormTextarea>
                   </div>
                   <div class="d-flex gap-2">
-                    <CButton color="primary" size="sm" :disabled="!isEditingMode"> Save </CButton>
-                    <CButton color="secondary" size="sm" :disabled="!isEditingMode">
+                    <Button color="primary" size="sm" :disabled="!isEditingMode"> Save </Button>
+                    <Button color="secondary" size="sm" :disabled="!isEditingMode">
                       Preview
-                    </CButton>
+                    </Button>
                   </div>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
         </div>
@@ -387,21 +387,21 @@
               <small class="text-muted"> Trap Active: {{ sidebarTrapActive }} </small>
             </div>
             <div class="card-body">
-              <CFocusTrap :active="sidebarTrapActive">
+              <FocusTrap :active="sidebarTrapActive">
                 <div class="border p-2" :class="{ 'border-success': sidebarTrapActive }">
-                  <CNav variant="pills" orientation="vertical">
-                    <CNavItem v-for="item in condNavLinks" :key="item.label">
-                      <CNavLink
+                  <Nav variant="pills" orientation="vertical">
+                    <NavItem v-for="item in condNavLinks" :key="item.label">
+                      <NavLink
                         href="#"
                         :active="item.active"
                         :disabled="item.role ? (item.role === 'user' ? userRole === 'guest' : userRole !== 'admin') : undefined"
                       >
                         {{ item.label }}
-                      </CNavLink>
-                    </CNavItem>
-                  </CNav>
+                      </NavLink>
+                    </NavItem>
+                  </Nav>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
 
@@ -411,29 +411,29 @@
               <small class="text-muted"> Trap Active: {{ toolbarTrapActive }} </small>
             </div>
             <div class="card-body">
-              <CFocusTrap :active="toolbarTrapActive">
+              <FocusTrap :active="toolbarTrapActive">
                 <div class="border p-2" :class="{ 'border-success': toolbarTrapActive }">
                   <div class="d-grid gap-2">
-                    <CButton
+                    <Button
                       color="primary"
                       variant="outline"
                       size="sm"
                       :disabled="userRole === 'guest'"
                     >
                       New Document
-                    </CButton>
-                    <CButton color="secondary" variant="outline" size="sm"> Help </CButton>
-                    <CButton
+                    </Button>
+                    <Button color="secondary" variant="outline" size="sm"> Help </Button>
+                    <Button
                       color="info"
                       variant="outline"
                       size="sm"
                       :disabled="userRole === 'guest'"
                     >
                       Keyboard Shortcuts
-                    </CButton>
+                    </Button>
                   </div>
                 </div>
-              </CFocusTrap>
+              </FocusTrap>
             </div>
           </div>
         </div>
@@ -447,63 +447,63 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref, reactive, computed } from 'vue'
-import CButton from '@/coreui/components/Button.vue'
-import CFocusTrap from '@/coreui/components/FocusTrap.vue'
-import CModal from '@/coreui/components/Modal.vue'
-import CModalHeader from '@/coreui/components/ModalHeader.vue'
-import CModalTitle from '@/coreui/components/ModalTitle.vue'
-import CModalBody from '@/coreui/components/ModalBody.vue'
-import CModalFooter from '@/coreui/components/ModalFooter.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownHeader from '@/coreui/components/DropdownHeader.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
-import COffcanvas from '@/coreui/components/Offcanvas.vue'
-import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
-import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
-import CCloseButton from '@/coreui/components/CloseButton.vue'
-import CNav from '@/coreui/components/Nav.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavLink from '@/coreui/components/NavLink.vue'
-import CFormTextarea from '@/coreui/components/FormTextarea.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
-import CBadge from '@/coreui/components/Badge.vue'
+import Button from '@/coreui/components/Button.vue'
+import FocusTrap from '@/coreui/components/FocusTrap.vue'
+import Modal from '@/coreui/components/Modal.vue'
+import ModalHeader from '@/coreui/components/ModalHeader.vue'
+import ModalTitle from '@/coreui/components/ModalTitle.vue'
+import ModalBody from '@/coreui/components/ModalBody.vue'
+import ModalFooter from '@/coreui/components/ModalFooter.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownHeader from '@/coreui/components/DropdownHeader.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import Offcanvas from '@/coreui/components/Offcanvas.vue'
+import OffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import OffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
+import OffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import CloseButton from '@/coreui/components/CloseButton.vue'
+import Nav from '@/coreui/components/Nav.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavLink from '@/coreui/components/NavLink.vue'
+import FormTextarea from '@/coreui/components/FormTextarea.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
+import Badge from '@/coreui/components/Badge.vue'
 
 const c = [
   'template',
-  'CFocusTrap',
-  'CButton',
-  'CModal',
-  'CModalHeader',
-  'CModalTitle',
-  'CModalBody',
-  'CModalFooter',
-  'CFormLabel',
-  'CFormInput',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownHeader',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'COffcanvas',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
-  'COffcanvasBody',
-  'CCloseButton',
-  'CNav',
-  'CNavItem',
-  'CNavLink',
-  'CFormTextarea',
-  'CFormCheck',
-  'CFormSelect',
-  'CBadge',
+  'FocusTrap',
+  'Button',
+  'Modal',
+  'ModalHeader',
+  'ModalTitle',
+  'ModalBody',
+  'ModalFooter',
+  'FormLabel',
+  'FormInput',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownHeader',
+  'DropdownItem',
+  'DropdownDivider',
+  'Offcanvas',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
+  'OffcanvasBody',
+  'CloseButton',
+  'Nav',
+  'NavItem',
+  'NavLink',
+  'FormTextarea',
+  'FormCheck',
+  'FormSelect',
+  'Badge',
   'Focus Trap',
   'Focus Trapped Area',
   'Tab and Shift+Tab will cycle within this area when active.',
@@ -544,7 +544,6 @@ const c = [
   (body, script) => `<${c[0]}>\n  <div>\n${body}\n  </div>\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n  div\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 1
 const trapActive1 = ref(false)
 const trapInputs = ['First input', 'Second input']

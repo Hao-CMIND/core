@@ -1,10 +1,10 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div class="position-relative overflow-hidden" style="height: 900px; transform: translate(0)">
-      <CSidebar class="border-end h-100" :unfoldable="unfoldable">
-        <CSidebarHeader class="position-relative">
-          <CSidebarBrand>
+      <Sidebar class="border-end h-100" :unfoldable="unfoldable">
+        <SidebarHeader class="position-relative">
+          <SidebarBrand>
             <svg
               v-for="l in logos"
               :key="l.label"
@@ -24,122 +24,122 @@
                 </g>
               </g>
             </svg>
-          </CSidebarBrand>
-          <CButton
+          </SidebarBrand>
+          <Button
             class="d-flex d-sidebar-narrow-none"
             size="sm"
             variant="ghost"
             @click="unfoldable = !unfoldable"
           >
-            <CIcon class="icon icon-lg d-sidebar-narrow-unfoldable" :icon="cilSidebarOpen" />
-            <CIcon class="icon icon-lg d-sidebar-narrow-unfoldable-none" :icon="cilSidebarClose" />
-          </CButton>
-        </CSidebarHeader>
-        <CSidebarNav variant="tree">
-          <CNavTitle>{{ c[24] }}</CNavTitle>
-          <CNavItem v-for="dis in [false, true]" :key="String(dis)" :disabled="dis || undefined" href="#">
-            <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
-          </CNavItem>
-          <CNavItem href="#">
-            <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-            <CBadge color="primary" class="ms-auto">NEW</CBadge>
-          </CNavItem>
-          <CNavGroup compact visible>
+            <Icon class="icon icon-lg d-sidebar-narrow-unfoldable" :icon="cilSidebarOpen" />
+            <Icon class="icon icon-lg d-sidebar-narrow-unfoldable-none" :icon="cilSidebarClose" />
+          </Button>
+        </SidebarHeader>
+        <SidebarNav variant="tree">
+          <NavTitle>{{ c[24] }}</NavTitle>
+          <NavItem v-for="dis in [false, true]" :key="String(dis)" :disabled="dis || undefined" href="#">
+            <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
+          </NavItem>
+          <NavItem href="#">
+            <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
+            <Badge color="primary" class="ms-auto">NEW</Badge>
+          </NavItem>
+          <NavGroup compact visible>
             <template #togglerContent="{ visible }">
-              <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
+              <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
               <span class="nav-group-toggle-indicator">
-                <CIcon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
+                <Icon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
               </span>
             </template>
-            <CNavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</CNavItem>
-            <CNavGroup visible>
+            <NavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</NavItem>
+            <NavGroup visible>
               <template #togglerContent="{ visible }">
                 <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Items group 2
                 <span class="nav-group-toggle-indicator">
-                  <CIcon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
+                  <Icon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
                 </span>
               </template>
-              <CNavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</CNavItem>
-              <CNavGroup>
+              <NavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</NavItem>
+              <NavGroup>
                 <template #togglerContent="{ visible }">
                   <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Items group 3
                   <span class="nav-group-toggle-indicator">
-                    <CIcon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
+                    <Icon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
                   </span>
                 </template>
-                <CNavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</CNavItem>
-              </CNavGroup>
-            </CNavGroup>
-          </CNavGroup>
-          <CNavGroup>
+                <NavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</NavItem>
+              </NavGroup>
+            </NavGroup>
+          </NavGroup>
+          <NavGroup>
             <template #togglerContent="{ visible }">
-              <CIcon custom-class-name="nav-icon" :icon="cilSettings" /> Settings group
+              <Icon custom-class-name="nav-icon" :icon="cilSettings" /> Settings group
               <span class="nav-group-toggle-indicator">
-                <CIcon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
+                <Icon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
               </span>
             </template>
-            <CNavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</CNavItem>
-            <CNavGroup>
+            <NavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</NavItem>
+            <NavGroup>
               <template #togglerContent="{ visible }">
                 <span class="nav-icon"><span class="nav-icon-bullet"></span></span> {{ c[37] }}
                 <span class="nav-group-toggle-indicator">
-                  <CIcon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
+                  <Icon class="icon icon-sm" :icon="visible ? cilMinus : cilPlus" />
                 </span>
               </template>
-              <CNavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</CNavItem>
-            </CNavGroup>
-          </CNavGroup>
-          <CNavItem :href="c[30]">
-            <CIcon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
-          </CNavItem>
-        </CSidebarNav>
-        <CSidebarFooter>
-          <CDropdown class="w-100" direction="dropup">
-            <CDropdownToggle
+              <NavItem v-for="n in 2" :key="n" href="#">{{ c[42] }}</NavItem>
+            </NavGroup>
+          </NavGroup>
+          <NavItem :href="c[30]">
+            <Icon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
+          </NavItem>
+        </SidebarNav>
+        <SidebarFooter>
+          <Dropdown class="w-100" direction="dropup">
+            <DropdownToggle
               :caret="false"
               class="w-100 d-flex gap-2 p-1 align-items-center"
               variant="ghost"
             >
-              <CAvatar shape="rounded" size="md" :src="avatar1" />
+              <Avatar shape="rounded" size="md" :src="avatar1" />
               <div class="small text-start d-sidebar-narrow-none">
                 <div class="fw-semibold">{{ c[32] }}</div>
                 <div>{{ c[33] }}</div>
               </div>
-              <CIcon class="nav-icon ms-auto d-sidebar-narrow-none" :icon="cilOptions" />
-            </CDropdownToggle>
-            <CDropdownMenu class="w-100">
+              <Icon class="nav-icon ms-auto d-sidebar-narrow-none" :icon="cilOptions" />
+            </DropdownToggle>
+            <DropdownMenu class="w-100">
               <div class="d-flex gap-2 px-2">
-                <CAvatar shape="rounded" size="md" :src="avatar1" />
+                <Avatar shape="rounded" size="md" :src="avatar1" />
                 <div class="small text-start">
                   <div class="fw-semibold">{{ c[32] }}</div>
                   <div>{{ c[33] }}</div>
                 </div>
               </div>
-              <CDropdownDivider />
-              <CDropdownItem v-for="item in dropdownItems" :key="item.text" href="#">
+              <DropdownDivider />
+              <DropdownItem v-for="item in dropdownItems" :key="item.text" href="#">
                 <div class="d-flex align-items-center gap-2">
-                  <CIcon :icon="item.icon" />
+                  <Icon :icon="item.icon" />
                   {{ item.text }}
                 </div>
-              </CDropdownItem>
-              <CDropdownDivider />
-              <CDropdownItem href="#">
+              </DropdownItem>
+              <DropdownDivider />
+              <DropdownItem href="#">
                 <div class="d-flex align-items-center gap-2">
-                  <CIcon :icon="cilAccountLogout" />
+                  <Icon :icon="cilAccountLogout" />
                   Logout
                 </div>
-              </CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
-        </CSidebarFooter>
-      </CSidebar>
+              </DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </SidebarFooter>
+      </Sidebar>
     </div>
   </TestDocCard>
   <h3 id="narrow-sidebar">Narrow sidebar</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CSidebar class="border-end" narrow>
-      <CSidebarHeader class="border-bottom">
-        <CSidebarBrand>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Sidebar class="border-end" narrow>
+      <SidebarHeader class="border-bottom">
+        <SidebarBrand>
           <svg
             role="img"
             :aria-label="c[20]"
@@ -152,25 +152,25 @@
               <path v-for="d in [c[21], c[22]]" :key="d" :d="d"></path>
             </g>
           </svg>
-        </CSidebarBrand>
-      </CSidebarHeader>
-      <CSidebarNav>
-        <CTooltip v-for="(item, i) in narrowItems" :key="i" :content="item.text" placement="right">
+        </SidebarBrand>
+      </SidebarHeader>
+      <SidebarNav>
+        <Tooltip v-for="(item, i) in narrowItems" :key="i" :content="item.text" placement="right">
           <template #toggler="{ id, on }">
-            <CNavItem :href="item.href" :aria-describedby="id" v-on="on">
-              <CIcon custom-class-name="nav-icon" :icon="item.icon" />
-            </CNavItem>
+            <NavItem :href="item.href" :aria-describedby="id" v-on="on">
+              <Icon custom-class-name="nav-icon" :icon="item.icon" />
+            </NavItem>
           </template>
-        </CTooltip>
-      </CSidebarNav>
-    </CSidebar>
+        </Tooltip>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <h3 id="unfoldable-sidebar">Unfoldable sidebar</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div class="position-relative overflow-hidden" style="height: 30rem; transform: translate(0)">
-      <CSidebar class="border-end" unfoldable>
-        <CSidebarHeader class="border-bottom">
-          <CSidebarBrand>
+      <Sidebar class="border-end" unfoldable>
+        <SidebarHeader class="border-bottom">
+          <SidebarBrand>
             <svg
               v-for="l in logos"
               :key="l.label"
@@ -190,152 +190,152 @@
                 </g>
               </g>
             </svg>
-          </CSidebarBrand>
-        </CSidebarHeader>
-        <CSidebarNav>
-          <CNavTitle>{{ c[24] }}</CNavTitle>
-          <CNavItem href="#">
-            <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
-          </CNavItem>
-          <CNavItem href="#">
-            <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-            <CBadge color="primary" class="ms-auto">NEW</CBadge>
-          </CNavItem>
-          <CNavGroup visible>
+          </SidebarBrand>
+        </SidebarHeader>
+        <SidebarNav>
+          <NavTitle>{{ c[24] }}</NavTitle>
+          <NavItem href="#">
+            <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
+          </NavItem>
+          <NavItem href="#">
+            <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
+            <Badge color="primary" class="ms-auto">NEW</Badge>
+          </NavItem>
+          <NavGroup visible>
             <template #togglerContent>
-              <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
+              <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
             </template>
-            <CNavItem v-for="n in 2" :key="n" href="#">
+            <NavItem v-for="n in 2" :key="n" href="#">
               <span class="nav-icon"><span class="nav-icon-bullet"></span></span> {{ c[28] }}
-            </CNavItem>
-          </CNavGroup>
-          <CNavItem class="mt-auto" :href="c[30]">
-            <CIcon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
-          </CNavItem>
-          <CNavItem :href="c[31]">
-            <CIcon custom-class-name="nav-icon" :icon="cilLayers" /> Try CoreUI <strong>PRO</strong>
-          </CNavItem>
-        </CSidebarNav>
-      </CSidebar>
+            </NavItem>
+          </NavGroup>
+          <NavItem class="mt-auto" :href="c[30]">
+            <Icon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
+          </NavItem>
+          <NavItem :href="c[31]">
+            <Icon custom-class-name="nav-icon" :icon="cilLayers" /> Try CoreUI <strong>PRO</strong>
+          </NavItem>
+        </SidebarNav>
+      </Sidebar>
     </div>
   </TestDocCard>
   <h2 id="navigation">Navigation</h2>
   <h3 id="compact-navigation">Compact navigation</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CSidebar class="border-end">
-      <CSidebarNav compact>
-        <CNavTitle>Compact nav</CNavTitle>
-        <CNavItem v-for="item in compactItems" :key="item.text" href="#">
-          <CIcon custom-class-name="nav-icon" :icon="item.icon" /> {{ item.text }}
-        </CNavItem>
-        <CNavGroup visible>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Sidebar class="border-end">
+      <SidebarNav compact>
+        <NavTitle>Compact nav</NavTitle>
+        <NavItem v-for="item in compactItems" :key="item.text" href="#">
+          <Icon custom-class-name="nav-icon" :icon="item.icon" /> {{ item.text }}
+        </NavItem>
+        <NavGroup visible>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[37] }}
+            <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[37] }}
           </template>
-          <CNavItem v-for="n in 2" :key="n" href="#">{{ c[38] }}</CNavItem>
-        </CNavGroup>
-      </CSidebarNav>
-    </CSidebar>
+          <NavItem v-for="n in 2" :key="n" href="#">{{ c[38] }}</NavItem>
+        </NavGroup>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <h3 id="tree-navigation">Tree navigation</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CSidebar class="border-end">
-      <CSidebarNav variant="tree">
-        <CNavGroup visible>
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Sidebar class="border-end">
+      <SidebarNav variant="tree">
+        <NavGroup visible>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilFolder" /> Parent item
+            <Icon custom-class-name="nav-icon" :icon="cilFolder" /> Parent item
           </template>
-          <CNavItem href="#">
+          <NavItem href="#">
             <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Child item
-          </CNavItem>
-          <CNavGroup visible>
+          </NavItem>
+          <NavGroup visible>
             <template #togglerContent>
               <span class="nav-icon"><span class="nav-icon-bullet"></span></span> {{ c[37] }}
             </template>
-            <CNavItem v-for="n in 2" :key="n" href="#">
+            <NavItem v-for="n in 2" :key="n" href="#">
               <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Nested child
-            </CNavItem>
-          </CNavGroup>
-        </CNavGroup>
-      </CSidebarNav>
-    </CSidebar>
+            </NavItem>
+          </NavGroup>
+        </NavGroup>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <h3 id="group-indicator">Group indicator</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CSidebar class="border-end">
-      <CSidebarNav>
-        <CNavGroup visible>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Sidebar class="border-end">
+      <SidebarNav>
+        <NavGroup visible>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
+            <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ c[27] }}
           </template>
-          <CNavItem v-for="n in 2" :key="n" href="#">{{ c[28] }}</CNavItem>
-        </CNavGroup>
-      </CSidebarNav>
-    </CSidebar>
+          <NavItem v-for="n in 2" :key="n" href="#">{{ c[28] }}</NavItem>
+        </NavGroup>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <h3 id="custom-group-indicator">Custom group indicator</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CSidebar class="border-end">
-      <CSidebarNav>
-        <CNavGroup v-for="g in customIndGroups" :key="g.text" :visible="g.visible">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Sidebar class="border-end">
+      <SidebarNav>
+        <NavGroup v-for="g in customIndGroups" :key="g.text" :visible="g.visible">
           <template #togglerContent="{ visible }">
-            <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ g.text }}
+            <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> {{ g.text }}
             <span class="nav-group-toggle-indicator">
-              <CIcon class="icon icon-sm" :icon="visible ? g.openIcon : g.closeIcon" />
+              <Icon class="icon icon-sm" :icon="visible ? g.openIcon : g.closeIcon" />
             </span>
           </template>
-          <CNavItem v-for="n in 2" :key="n" href="#">{{ c[28] }}</CNavItem>
-        </CNavGroup>
-      </CSidebarNav>
-    </CSidebar>
+          <NavItem v-for="n in 2" :key="n" href="#">{{ c[28] }}</NavItem>
+        </NavGroup>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <h3 id="controlled-navigation-group">Controlled navigation group</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CSidebar class="border-end">
-      <CSidebarNav>
-        <CNavItem href="#">
-          <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[35] }}
-        </CNavItem>
-        <CNavGroup :visible="visible" @update:visible="handleVisibleChange">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Sidebar class="border-end">
+      <SidebarNav>
+        <NavItem href="#">
+          <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[35] }}
+        </NavItem>
+        <NavGroup :visible="visible" @update:visible="handleVisibleChange">
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> Active section
+            <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> Active section
           </template>
-          <CNavItem v-for="t in ['Overview', c[39]]" :key="t" href="#">{{ t }}</CNavItem>
-        </CNavGroup>
-        <CNavGroup>
+          <NavItem v-for="t in ['Overview', c[39]]" :key="t" href="#">{{ t }}</NavItem>
+        </NavGroup>
+        <NavGroup>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilLayers" /> {{ c[36] }}
+            <Icon custom-class-name="nav-icon" :icon="cilLayers" /> {{ c[36] }}
           </template>
-          <CNavItem v-for="t in ['Base', 'Buttons']" :key="t" href="#">{{ t }}</CNavItem>
-          <CNavGroup>
+          <NavItem v-for="t in ['Base', 'Buttons']" :key="t" href="#">{{ t }}</NavItem>
+          <NavGroup>
             <template #togglerContent>
               <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Forms
             </template>
-            <CNavItem v-for="t in ['Inputs', 'Selects']" :key="t" href="#">{{ t }}</CNavItem>
-          </CNavGroup>
-        </CNavGroup>
-        <CNavGroup>
+            <NavItem v-for="t in ['Inputs', 'Selects']" :key="t" href="#">{{ t }}</NavItem>
+          </NavGroup>
+        </NavGroup>
+        <NavGroup>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilSettings" /> {{ c[39] }}
+            <Icon custom-class-name="nav-icon" :icon="cilSettings" /> {{ c[39] }}
           </template>
-          <CNavItem v-for="t in ['Profile', 'Security']" :key="t" href="#">{{ t }}</CNavItem>
-        </CNavGroup>
-        <CNavItem :href="c[30]">
-          <CIcon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
-        </CNavItem>
-      </CSidebarNav>
-      <CSidebarFooter class="border-top">
-        <CButton color="primary" size="sm" @click="locked = !locked">
+          <NavItem v-for="t in ['Profile', 'Security']" :key="t" href="#">{{ t }}</NavItem>
+        </NavGroup>
+        <NavItem :href="c[30]">
+          <Icon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
+        </NavItem>
+      </SidebarNav>
+      <SidebarFooter class="border-top">
+        <Button color="primary" size="sm" @click="locked = !locked">
           {{ locked ? c[40] : c[41] }}
-        </CButton>
-      </CSidebarFooter>
-    </CSidebar>
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
   </TestDocCard>
   <h2 id="dark-sidebar">Dark sidebar</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CSidebar class="border-end" color-scheme="dark">
-      <CSidebarHeader class="border-bottom">
-        <CSidebarBrand>
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Sidebar class="border-end" color-scheme="dark">
+      <SidebarHeader class="border-bottom">
+        <SidebarBrand>
           <svg
             role="img"
             :aria-label="c[19]"
@@ -352,33 +352,33 @@
               </g>
             </g>
           </svg>
-        </CSidebarBrand>
-      </CSidebarHeader>
-      <CSidebarNav>
-        <CNavTitle>{{ c[24] }}</CNavTitle>
-        <CNavItem href="#">
-          <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
-        </CNavItem>
-        <CNavItem href="#">
-          <CIcon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
-          <CBadge color="primary" class="ms-auto">NEW</CBadge>
-        </CNavItem>
-        <CNavGroup>
+        </SidebarBrand>
+      </SidebarHeader>
+      <SidebarNav>
+        <NavTitle>{{ c[24] }}</NavTitle>
+        <NavItem href="#">
+          <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[25] }}
+        </NavItem>
+        <NavItem href="#">
+          <Icon custom-class-name="nav-icon" :icon="cilSpeedometer" /> {{ c[26] }}
+          <Badge color="primary" class="ms-auto">NEW</Badge>
+        </NavItem>
+        <NavGroup>
           <template #togglerContent>
-            <CIcon custom-class-name="nav-icon" :icon="cilPuzzle" /> Nav dropdown
+            <Icon custom-class-name="nav-icon" :icon="cilPuzzle" /> Nav dropdown
           </template>
-          <CNavItem v-for="n in 2" :key="n" href="#">
+          <NavItem v-for="n in 2" :key="n" href="#">
             <span class="nav-icon"><span class="nav-icon-bullet"></span></span> Nav dropdown item
-          </CNavItem>
-        </CNavGroup>
-        <CNavItem :href="c[30]">
-          <CIcon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
-        </CNavItem>
-        <CNavItem :href="c[31]">
-          <CIcon custom-class-name="nav-icon" :icon="cilLayers" /> Try CoreUI <strong>PRO</strong>
-        </CNavItem>
-      </CSidebarNav>
-    </CSidebar>
+          </NavItem>
+        </NavGroup>
+        <NavItem :href="c[30]">
+          <Icon custom-class-name="nav-icon" :icon="cilCloudDownload" /> {{ c[29] }}
+        </NavItem>
+        <NavItem :href="c[31]">
+          <Icon custom-class-name="nav-icon" :icon="cilLayers" /> Try CoreUI <strong>PRO</strong>
+        </NavItem>
+      </SidebarNav>
+    </Sidebar>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -407,24 +407,24 @@ import {
   cilChevronCircleDownAlt,
   cilChevronCircleUpAlt
 } from '@coreui/icons'
-import CAvatar from '@/coreui/components/Avatar.vue'
-import CBadge from '@/coreui/components/Badge.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CNavGroup from '@/coreui/components/NavGroup.vue'
-import CNavItem from '@/coreui/components/NavItem.vue'
-import CNavTitle from '@/coreui/components/NavTitle.vue'
-import CSidebar from '@/coreui/components/Sidebar.vue'
-import CSidebarBrand from '@/coreui/components/SidebarBrand.vue'
-import CSidebarFooter from '@/coreui/components/SidebarFooter.vue'
-import CSidebarHeader from '@/coreui/components/SidebarHeader.vue'
-import CSidebarNav from '@/coreui/components/SidebarNav.vue'
-import CIcon from '@/coreui/components/Icon.vue'
-import CTooltip from '@/coreui/components/Tooltip.vue'
+import Avatar from '@/coreui/components/Avatar.vue'
+import Badge from '@/coreui/components/Badge.vue'
+import Button from '@/coreui/components/Button.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import NavGroup from '@/coreui/components/NavGroup.vue'
+import NavItem from '@/coreui/components/NavItem.vue'
+import NavTitle from '@/coreui/components/NavTitle.vue'
+import Sidebar from '@/coreui/components/Sidebar.vue'
+import SidebarBrand from '@/coreui/components/SidebarBrand.vue'
+import SidebarFooter from '@/coreui/components/SidebarFooter.vue'
+import SidebarHeader from '@/coreui/components/SidebarHeader.vue'
+import SidebarNav from '@/coreui/components/SidebarNav.vue'
+import Icon from '@/coreui/components/Icon.vue'
+import Tooltip from '@/coreui/components/Tooltip.vue'
 
 // example 1
 const unfoldable = ref(false)
@@ -443,24 +443,24 @@ const handleVisibleChange = (value) => {
 
 const c = [
   'template',
-  'CAvatar',
-  'CBadge',
-  'CButton',
-  'CDropdown',
-  'CDropdownDivider',
-  'CDropdownItem',
-  'CDropdownMenu',
-  'CDropdownToggle',
-  'CNavGroup',
-  'CNavItem',
-  'CNavTitle',
-  'CSidebar',
-  'CSidebarBrand',
-  'CSidebarFooter',
-  'CSidebarHeader',
-  'CSidebarNav',
-  'CTooltip',
-  'CIcon',
+  'Avatar',
+  'Badge',
+  'Button',
+  'Dropdown',
+  'DropdownDivider',
+  'DropdownItem',
+  'DropdownMenu',
+  'DropdownToggle',
+  'NavGroup',
+  'NavItem',
+  'NavTitle',
+  'Sidebar',
+  'SidebarBrand',
+  'SidebarFooter',
+  'SidebarHeader',
+  'SidebarNav',
+  'Tooltip',
+  'Icon',
   'CoreUI Logo Full',
   'CoreUI Logo Signet',
   'M96 24.124 57 1.608a12 12 0 0 0-12 0L6 24.124a12.034 12.034 0 0 0-6 10.393V79.55a12.033 12.033 0 0 0 6 10.392l39 22.517a12 12 0 0 0 12 0l39-22.517a12.033 12.033 0 0 0 6-10.392V34.517a12.034 12.034 0 0 0-6-10.393ZM94 79.55a4 4 0 0 1-2 3.464l-39 22.517a4 4 0 0 1-4 0L10 83.014a4 4 0 0 1-2-3.464V34.517a4 4 0 0 1 2-3.464L49 8.536a4 4 0 0 1 4 0l39 22.517a4 4 0 0 1 2 3.464V79.55Z',
@@ -606,7 +606,6 @@ ${isEx3 ? `${c[46](true, 'd-sidebar-narrow-none')}\n${c[46](false, 'd-sidebar-na
   (pad, iconOrBullet, label) =>
     `${pad}${c[0]}(#togglerContent="{ visible }")\n${pad}  ${iconOrBullet}\n${pad}  |  ${label} \n${pad}  span.nav-group-toggle-indicator\n${pad}    ${c[18]}.icon.icon-sm(:icon="visible ? cilMinus : cilPlus")\n${pad}${c[10]}(href="#") ${c[42]}\n${pad}${c[10]}(href="#") ${c[42]}`
 ]
-
 const logos = [
   { label: c[19], cls: 'd-sidebar-narrow-none', vb: '0 0 312 115', full: true },
   { label: c[20], cls: 'd-sidebar-narrow', vb: '0 0 102 115', full: false }

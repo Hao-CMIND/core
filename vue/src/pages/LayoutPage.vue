@@ -1,58 +1,58 @@
 ﻿<template>
   <h2 id="form-grid">Form grid</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CRow>
-      <CCol v-for="n in nameFields" :key="n" xs>
-        <CFormInput :placeholder="n" :aria-label="n" />
-      </CCol>
-    </CRow>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Row>
+      <Col v-for="n in nameFields" :key="n" xs>
+        <FormInput :placeholder="n" :aria-label="n" />
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="gutters">Gutters</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CRow class="g-3">
-      <CCol v-for="n in nameFields" :key="n" xs>
-        <CFormInput :placeholder="n" :aria-label="n" />
-      </CCol>
-    </CRow>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Row class="g-3">
+      <Col v-for="n in nameFields" :key="n" xs>
+        <FormInput :placeholder="n" :aria-label="n" />
+      </Col>
+    </Row>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CForm class="row g-3">
-      <CCol v-for="g in gridInputs" :key="g.id" :md="g.md" :xs="g.xs">
-        <CFormLabel :for="g.id">{{ g.label }}</CFormLabel>
-        <CFormInput :id="g.id" :type="g.type" :placeholder="g.placeholder" />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="inputState">{{ c[17] }}</CFormLabel>
-        <CFormSelect id="inputState">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Form class="row g-3">
+      <Col v-for="g in gridInputs" :key="g.id" :md="g.md" :xs="g.xs">
+        <FormLabel :for="g.id">{{ g.label }}</FormLabel>
+        <FormInput :id="g.id" :type="g.type" :placeholder="g.placeholder" />
+      </Col>
+      <Col md="4">
+        <FormLabel for="inputState">{{ c[17] }}</FormLabel>
+        <FormSelect id="inputState">
           <option>{{ c[19] }}</option>
           <option>...</option>
-        </CFormSelect>
-      </CCol>
-      <CCol md="2">
-        <CFormLabel for="inputZip">{{ c[18] }}</CFormLabel>
-        <CFormInput id="inputZip" />
-      </CCol>
-      <CCol xs="12">
-        <CFormCheck id="gridCheck" type="checkbox" label="Check me out" />
-      </CCol>
-      <CCol xs="12">
-        <CButton color="primary" type="submit">{{ c[20] }}</CButton>
-      </CCol>
-    </CForm>
+        </FormSelect>
+      </Col>
+      <Col md="2">
+        <FormLabel for="inputZip">{{ c[18] }}</FormLabel>
+        <FormInput id="inputZip" />
+      </Col>
+      <Col xs="12">
+        <FormCheck id="gridCheck" type="checkbox" label="Check me out" />
+      </Col>
+      <Col xs="12">
+        <Button color="primary" type="submit">{{ c[20] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <h2 id="horizontal-form">Horizontal form</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CForm>
-      <CRow v-for="h in horizInputs" :key="h.id" class="mb-3">
-        <CFormLabel :for="h.id" :class="c[28]">{{ h.label }}</CFormLabel>
-        <CCol sm="10">
-          <CFormInput :id="h.id" :type="h.type" />
-        </CCol>
-      </CRow>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Form>
+      <Row v-for="h in horizInputs" :key="h.id" class="mb-3">
+        <FormLabel :for="h.id" :class="c[28]">{{ h.label }}</FormLabel>
+        <Col sm="10">
+          <FormInput :id="h.id" :type="h.type" />
+        </Col>
+      </Row>
       <fieldset class="row mb-3">
         <legend class="col-form-label col-sm-2 pt-0">Radios</legend>
-        <CCol sm="10">
-          <CFormCheck
+        <Col sm="10">
+          <FormCheck
             v-for="r in radios"
             :key="r.id"
             :id="r.id"
@@ -63,93 +63,93 @@
             :checked="r.checked"
             :disabled="r.disabled"
           />
-        </CCol>
+        </Col>
       </fieldset>
-      <CRow class="mb-3">
+      <Row class="mb-3">
         <div class="col-sm-10 offset-sm-2">
-          <CFormCheck id="gridCheck1" type="checkbox" label="Example checkbox" />
+          <FormCheck id="gridCheck1" type="checkbox" label="Example checkbox" />
         </div>
-      </CRow>
-      <CButton color="primary" type="submit">{{ c[20] }}</CButton>
-    </CForm>
+      </Row>
+      <Button color="primary" type="submit">{{ c[20] }}</Button>
+    </Form>
   </TestDocCard>
   <h3 id="horizontal-form-label-sizing">Horizontal form label sizing</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CRow v-for="l in labelSizes" :key="l.id" :class="l.mb ? 'mb-3' : undefined">
-      <CFormLabel :for="l.id" :class="`${c[28]}${l.sz ? ` col-form-label${l.sz}` : ''}`">{{
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Row v-for="l in labelSizes" :key="l.id" :class="l.mb ? 'mb-3' : undefined">
+      <FormLabel :for="l.id" :class="`${c[28]}${l.sz ? ` col-form-label${l.sz}` : ''}`">{{
         c[12]
-      }}</CFormLabel>
-      <CCol sm="10">
-        <CFormInput
+      }}</FormLabel>
+      <Col sm="10">
+        <FormInput
           :id="l.id"
           type="email"
           :class="l.sz ? `form-control form-control${l.sz}` : undefined"
           :placeholder="`col-form-label${l.sz}`"
         />
-      </CCol>
-    </CRow>
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="column-sizing">Column sizing</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CRow class="g-3">
-      <CCol v-for="col in colSizes" :key="col.label" :sm="col.sm">
-        <CFormInput :placeholder="col.label" :aria-label="col.label" />
-      </CCol>
-    </CRow>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Row class="g-3">
+      <Col v-for="col in colSizes" :key="col.label" :sm="col.sm">
+        <FormInput :placeholder="col.label" :aria-label="col.label" />
+      </Col>
+    </Row>
   </TestDocCard>
   <h2 id="auto-sizing">Auto-sizing</h2>
-  <TestDocCard v-for="(f, idx) in autoForms.slice(0, 2)" :key="idx" :code="ex[6 + idx][0]" :pug-code="ex[6 + idx][1]">
-    <CForm :class="f.hClass">
-      <CCol :xs="f.xs1" :sm="f.sm1">
-        <CFormLabel :class="c[27]" :for="f.nameId">{{ c[22] }}</CFormLabel>
-        <CFormInput :id="f.nameId" :placeholder="c[23]" />
-      </CCol>
-      <CCol :xs="f.xs1" :sm="f.sm1">
-        <CFormLabel :class="c[27]" :for="f.userId">{{ c[24] }}</CFormLabel>
-        <CInputGroup>
-          <CInputGroupText>@</CInputGroupText>
-          <CFormInput :id="f.userId" :placeholder="c[24]" />
-        </CInputGroup>
-      </CCol>
-      <CCol :xs="f.xs1" :sm="f.sm1">
-        <CFormLabel :class="c[27]" :for="f.selId">{{ c[25] }}</CFormLabel>
-        <CFormSelect :id="f.selId">
+  <TestDocCard v-for="(f, idx) in autoForms.slice(0, 2)" :key="idx" :htm="ex[6 + idx][0]" :pug="ex[6 + idx][1]">
+    <Form :class="f.hClass">
+      <Col :xs="f.xs1" :sm="f.sm1">
+        <FormLabel :class="c[27]" :for="f.nameId">{{ c[22] }}</FormLabel>
+        <FormInput :id="f.nameId" :placeholder="c[23]" />
+      </Col>
+      <Col :xs="f.xs1" :sm="f.sm1">
+        <FormLabel :class="c[27]" :for="f.userId">{{ c[24] }}</FormLabel>
+        <InputGroup>
+          <InputGroupText>@</InputGroupText>
+          <FormInput :id="f.userId" :placeholder="c[24]" />
+        </InputGroup>
+      </Col>
+      <Col :xs="f.xs1" :sm="f.sm1">
+        <FormLabel :class="c[27]" :for="f.selId">{{ c[25] }}</FormLabel>
+        <FormSelect :id="f.selId">
           <option>{{ c[19] }}</option>
           <option v-for="o in selectOpts" :key="o.val" :value="o.val">{{ o.text }}</option>
-        </CFormSelect>
-      </CCol>
-      <CCol xs="auto">
-        <CFormCheck :id="f.chkId" type="checkbox" :label="c[26]" />
-      </CCol>
-      <CCol xs="auto">
-        <CButton color="primary" type="submit">{{ c[21] }}</CButton>
-      </CCol>
-    </CForm>
+        </FormSelect>
+      </Col>
+      <Col xs="auto">
+        <FormCheck :id="f.chkId" type="checkbox" :label="c[26]" />
+      </Col>
+      <Col xs="auto">
+        <Button color="primary" type="submit">{{ c[21] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <h2 id="inline-forms">Inline forms</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CForm :class="autoForms[2].hClass">
-      <CCol xs="12">
-        <CFormLabel :class="c[27]" :for="autoForms[2].userId">{{ c[24] }}</CFormLabel>
-        <CInputGroup>
-          <CInputGroupText>@</CInputGroupText>
-          <CFormInput :id="autoForms[2].userId" :placeholder="c[24]" />
-        </CInputGroup>
-      </CCol>
-      <CCol xs="12">
-        <CFormLabel :class="c[27]" :for="autoForms[2].selId">{{ c[25] }}</CFormLabel>
-        <CFormSelect :id="autoForms[2].selId">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <Form :class="autoForms[2].hClass">
+      <Col xs="12">
+        <FormLabel :class="c[27]" :for="autoForms[2].userId">{{ c[24] }}</FormLabel>
+        <InputGroup>
+          <InputGroupText>@</InputGroupText>
+          <FormInput :id="autoForms[2].userId" :placeholder="c[24]" />
+        </InputGroup>
+      </Col>
+      <Col xs="12">
+        <FormLabel :class="c[27]" :for="autoForms[2].selId">{{ c[25] }}</FormLabel>
+        <FormSelect :id="autoForms[2].selId">
           <option>{{ c[19] }}</option>
           <option v-for="o in selectOpts" :key="o.val" :value="o.val">{{ o.text }}</option>
-        </CFormSelect>
-      </CCol>
-      <CCol xs="12">
-        <CFormCheck :id="autoForms[2].chkId" type="checkbox" :label="c[26]" />
-      </CCol>
-      <CCol xs="12">
-        <CButton color="primary" type="submit">{{ c[21] }}</CButton>
-      </CCol>
-    </CForm>
+        </FormSelect>
+      </Col>
+      <Col xs="12">
+        <FormCheck :id="autoForms[2].chkId" type="checkbox" :label="c[26]" />
+      </Col>
+      <Col xs="12">
+        <Button color="primary" type="submit">{{ c[21] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -157,30 +157,30 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CInputGroup from '@/coreui/components/InputGroup.vue'
-import CInputGroupText from '@/coreui/components/InputGroupText.vue'
+import Row from '@/coreui/components/Row.vue'
+import Col from '@/coreui/components/Col.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Form from '@/coreui/components/Form.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
+import Button from '@/coreui/components/Button.vue'
+import InputGroup from '@/coreui/components/InputGroup.vue'
+import InputGroupText from '@/coreui/components/InputGroupText.vue'
 
 const c = [
   'template',
-  'CContainer',
-  'CRow',
-  'CCol',
-  'CForm',
-  'CFormLabel',
-  'CFormInput',
-  'CFormSelect',
-  'CFormCheck',
-  'CButton',
-  'CInputGroup',
-  'CInputGroupText',
+  'Container',
+  'Row',
+  'Col',
+  'Form',
+  'FormLabel',
+  'FormInput',
+  'FormSelect',
+  'FormCheck',
+  'Button',
+  'InputGroup',
+  'InputGroupText',
   'Email',
   'Password',
   'Address',
@@ -205,7 +205,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const nameFields = ['First name', 'Last name']
 
 const gridInputs = [

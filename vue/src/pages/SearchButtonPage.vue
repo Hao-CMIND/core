@@ -1,27 +1,27 @@
 ﻿<template>
   <h2 id="basic-example">Basic example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CSearchButton
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <SearchButton
       :aria-label="c[16]"
       aria-controls="search-button-modal"
       shortcut="meta+/,ctrl+/"
       @trigger="visible1 = true"
     />
-    <CModal
+    <Modal
       id="search-button-modal"
       :visible="visible1"
       aria-labelledby="search-button-modal-title"
       @close="visible1 = false"
     >
-      <CModalHeader>
-        <CModalTitle id="search-button-modal-title" class="w-100">
-          <CFormInput type="search" :placeholder="c[17]" :aria-label="c[17]" />
-        </CModalTitle>
-      </CModalHeader>
-      <CModalBody>
+      <ModalHeader>
+        <ModalTitle id="search-button-modal-title" class="w-100">
+          <FormInput type="search" :placeholder="c[17]" :aria-label="c[17]" />
+        </ModalTitle>
+      </ModalHeader>
+      <ModalBody>
         <p class="text-body-secondary small mb-2">{{ c[18] }}</p>
-        <CListGroup flush>
-          <CListGroupItem
+        <ListGroup flush>
+          <ListGroupItem
             v-for="item in recentItems"
             :key="item"
             as="button"
@@ -29,49 +29,49 @@
             :class="c[20]"
           >
             {{ item }}
-            <CBadge color="secondary" shape="rounded-pill">{{ c[19] }}</CBadge>
-          </CListGroupItem>
-        </CListGroup>
-      </CModalBody>
-    </CModal>
+            <Badge color="secondary" shape="rounded-pill">{{ c[19] }}</Badge>
+          </ListGroupItem>
+        </ListGroup>
+      </ModalBody>
+    </Modal>
   </TestDocCard>
   <h2 id="custom-shortcut">Custom shortcut</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div>
-      <CSearchButton
+      <SearchButton
         :aria-label="c[21]"
         :placeholder="c[22]"
         shortcut="meta+i,ctrl+i"
         @trigger="count++"
       />
-      <CAlert color="info" class="mt-3 mb-0">
+      <Alert color="info" class="mt-3 mb-0">
         Triggered {{ count }} {{ count === 1 ? 'time' : 'times' }}{{ c[23] }}
-      </CAlert>
+      </Alert>
     </div>
   </TestDocCard>
   <h2 id="launch-an-offcanvas">Launch an offcanvas</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CSearchButton
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <SearchButton
       :aria-label="c[24]"
       aria-controls="search-button-offcanvas"
       shortcut="meta+shift+o,ctrl+shift+o"
       @trigger="visible3 = true"
     />
-    <COffcanvas
+    <Offcanvas
       id="search-button-offcanvas"
       placement="end"
       :visible="visible3"
       @hide="visible3 = false"
     >
-      <COffcanvasHeader>
-        <COffcanvasTitle>{{ c[25] }}</COffcanvasTitle>
-        <CCloseButton class="text-reset" @click="visible3 = false" />
-      </COffcanvasHeader>
-      <COffcanvasBody>
-        <CFormInput type="search" class="mb-3" placeholder="Search..." :aria-label="c[26]" />
+      <OffcanvasHeader>
+        <OffcanvasTitle>{{ c[25] }}</OffcanvasTitle>
+        <CloseButton class="text-reset" @click="visible3 = false" />
+      </OffcanvasHeader>
+      <OffcanvasBody>
+        <FormInput type="search" class="mb-3" placeholder="Search..." :aria-label="c[26]" />
         <p class="mb-0">{{ c[27] }}</p>
-      </COffcanvasBody>
-    </COffcanvas>
+      </OffcanvasBody>
+    </Offcanvas>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -80,21 +80,21 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CBadge from '@/coreui/components/Badge.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CListGroup from '@/coreui/components/ListGroup.vue'
-import CListGroupItem from '@/coreui/components/ListGroupItem.vue'
-import CModal from '@/coreui/components/Modal.vue'
-import CModalBody from '@/coreui/components/ModalBody.vue'
-import CModalHeader from '@/coreui/components/ModalHeader.vue'
-import CModalTitle from '@/coreui/components/ModalTitle.vue'
-import CSearchButton from '@/coreui/components/SearchButton.vue'
-import CAlert from '@/coreui/components/Alert.vue'
-import CCloseButton from '@/coreui/components/CloseButton.vue'
-import COffcanvas from '@/coreui/components/Offcanvas.vue'
-import COffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
-import COffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
-import COffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
+import Badge from '@/coreui/components/Badge.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import ListGroup from '@/coreui/components/ListGroup.vue'
+import ListGroupItem from '@/coreui/components/ListGroupItem.vue'
+import Modal from '@/coreui/components/Modal.vue'
+import ModalBody from '@/coreui/components/ModalBody.vue'
+import ModalHeader from '@/coreui/components/ModalHeader.vue'
+import ModalTitle from '@/coreui/components/ModalTitle.vue'
+import SearchButton from '@/coreui/components/SearchButton.vue'
+import Alert from '@/coreui/components/Alert.vue'
+import CloseButton from '@/coreui/components/CloseButton.vue'
+import Offcanvas from '@/coreui/components/Offcanvas.vue'
+import OffcanvasBody from '@/coreui/components/OffcanvasBody.vue'
+import OffcanvasHeader from '@/coreui/components/OffcanvasHeader.vue'
+import OffcanvasTitle from '@/coreui/components/OffcanvasTitle.vue'
 
 const visible1 = ref(false)
 const count = ref(0)
@@ -108,21 +108,21 @@ const recentItems = [
 
 const c = [
   'template',
-  'CSearchButton',
-  'CBadge',
-  'CFormInput',
-  'CListGroup',
-  'CListGroupItem',
-  'CModal',
-  'CModalBody',
-  'CModalHeader',
-  'CModalTitle',
-  'CAlert',
-  'CCloseButton',
-  'COffcanvas',
-  'COffcanvasBody',
-  'COffcanvasHeader',
-  'COffcanvasTitle',
+  'SearchButton',
+  'Badge',
+  'FormInput',
+  'ListGroup',
+  'ListGroupItem',
+  'Modal',
+  'ModalBody',
+  'ModalHeader',
+  'ModalTitle',
+  'Alert',
+  'CloseButton',
+  'Offcanvas',
+  'OffcanvasBody',
+  'OffcanvasHeader',
+  'OffcanvasTitle',
   'Open search dialog',
   'Search',
   'Recent searches',
@@ -142,7 +142,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [
   c[28]([...c.slice(2, 10), c[1]]),
   c[28]([c[10], c[1]], 'const count = ref(0)', false),

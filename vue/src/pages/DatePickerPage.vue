@@ -1,38 +1,38 @@
 ﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="days">Days</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div :class="c[2]">
       <div v-for="(d, i) in [undefined, c[7]]" :key="i" :class="c[3][i]">
-        <CDatePicker :date="d" :label="c[6]" :locale="c[4]" />
+        <DatePicker :date="d" :label="c[6]" :locale="c[4]" />
       </div>
     </div>
   </TestDocCard>
   <h4 id="vmodel">vModel</h4>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div class="row mb-3">
       <div :class="c[8]">
-        <CDatePicker v-model:date="vDate" :label="c[6]" :locale="c[4]" />
+        <DatePicker v-model:date="vDate" :label="c[6]" :locale="c[4]" />
       </div>
     </div>
     <div>{{ vDate && vDate.toLocaleDateString([], options) }}</div>
   </TestDocCard>
   <template v-for="item in withPickers" :key="item.id">
     <h4 :id="item.id">{{ item.title }}</h4>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
       <div :class="c[2]">
         <div v-for="(d, i) in [undefined, item.date]" :key="i" :class="c[3][i]">
-          <CDatePicker :date="d" :footer="item.footer" :locale="c[4]" :timepicker="item.timepicker" />
+          <DatePicker :date="d" :footer="item.footer" :locale="c[4]" :timepicker="item.timepicker" />
         </div>
       </div>
     </TestDocCard>
   </template>
   <template v-for="item in unitPickers" :key="item.id">
     <h3 :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
       <div :class="c[2]">
         <div v-for="(d, i) in [undefined, item.date]" :key="i" :class="c[3][i]">
-          <CDatePicker
+          <DatePicker
             :date="d"
             :label="item.label"
             :locale="c[4]"
@@ -44,42 +44,42 @@
     </TestDocCard>
   </template>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <div v-for="item in sizes" :key="item.size" :class="item.row">
       <div :class="item.col">
-        <CDatePicker :locale="c[4]" :size="item.size" />
+        <DatePicker :locale="c[4]" :size="item.size" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
     <div :class="c[2]">
       <div :class="c[5]">
-        <CDatePicker disabled :locale="c[4]" />
+        <DatePicker disabled :locale="c[4]" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
     <div :class="c[2]">
       <div :class="c[5]">
-        <CDatePicker input-read-only :locale="c[4]" />
+        <DatePicker input-read-only :locale="c[4]" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="preview-date-on-hover">Preview date on hover</h2>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
     <div :class="c[2]">
       <div v-for="(item, i) in previews" :key="i" :class="item.col">
-        <CDatePicker :label="item.label" :locale="c[4]" :preview-date-on-hover="item.preview" />
+        <DatePicker :label="item.label" :locale="c[4]" :preview-date-on-hover="item.preview" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="disabled-dates">Disabled dates</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
     <div :class="c[2]">
       <div :class="c[5]">
-        <CDatePicker
+        <DatePicker
           :calendar-date="calendarDate"
           :disabled-dates="disabledDates"
           :locale="c[4]"
@@ -90,20 +90,20 @@
     </div>
   </TestDocCard>
   <h3 id="disabling-weekends">Disabling weekends</h3>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
     <div :class="c[2]">
       <div :class="c[9]">
-        <CDatePicker :disabled-dates="disableWeekends" :locale="c[4]" />
+        <DatePicker :disabled-dates="disableWeekends" :locale="c[4]" />
       </div>
     </div>
   </TestDocCard>
   <h2 id="non-english-locale">Non-english locale</h2>
   <template v-for="item in localePickers" :key="item.id">
     <h3 :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
       <div :class="c[2]">
         <div :class="c[5]">
-          <CDatePicker :placeholder="item.placeholder" :locale="item.locale" />
+          <DatePicker :placeholder="item.placeholder" :locale="item.locale" />
         </div>
       </div>
     </TestDocCard>
@@ -111,27 +111,27 @@
   <h2 id="right-to-left-support">Right to left support</h2>
   <template v-for="item in rtlPickers" :key="item.id">
     <h3 :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
       <div :class="c[2]" dir="rtl">
         <div :class="c[5]">
-          <CDatePicker :placeholder="item.placeholder" :locale="item.locale" />
+          <DatePicker :placeholder="item.placeholder" :locale="item.locale" />
         </div>
       </div>
     </TestDocCard>
   </template>
   <h2 id="custom-container">Custom container</h2>
-  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
+  <TestDocCard :htm="ex[20][0]" :pug="ex[20][1]">
     <div ref="containerRef">
-      <CDatePicker :container="containerRef" :locale="c[4]" />
+      <DatePicker :container="containerRef" :locale="c[4]" />
     </div>
   </TestDocCard>
   <h2 id="custom-formats">Custom formats</h2>
   <template v-for="item in customFormats" :key="item.ex">
     <h3 v-if="item.id" :id="item.id">{{ item.title }}</h3>
-    <TestDocCard :code="ex[item.ex][0]" :pug-code="ex[item.ex][1]">
+    <TestDocCard :htm="ex[item.ex][0]" :pug="ex[item.ex][1]">
       <div :class="c[2]">
         <div v-for="(col, i) in item.cols" :key="i" :class="item.colClass">
-          <CDatePicker
+          <DatePicker
             :date="item.date"
             :label="col.label"
             :locale="col.locale"
@@ -155,11 +155,11 @@ import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { format, parse } from 'date-fns'
 import { es } from 'date-fns/locale'
-import CDatePicker from '@/coreui/components/DatePicker.vue'
+import DatePicker from '@/coreui/components/DatePicker.vue'
 
 const c = [
   'template',
-  'CDatePicker',
+  'DatePicker',
   'row',
   ['col-sm-6 col-lg-5 mb-3 mb-sm-0', 'col-sm-6 col-lg-5'],
   'en-US',

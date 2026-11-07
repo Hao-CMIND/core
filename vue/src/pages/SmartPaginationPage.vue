@@ -1,8 +1,8 @@
 ﻿<template>
   <template v-for="(item, idx) in examples" :key="idx">
     <h2 v-if="item.title" :id="item.id">{{ item.title }}</h2>
-    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
-      <CSmartPagination :active-page="6" :pages="10" :size="item.size" :align="item.align" />
+    <TestDocCard :htm="ex[idx][0]" :pug="ex[idx][1]">
+      <SmartPagination :active-page="6" :pages="10" :size="item.size" :align="item.align" />
     </TestDocCard>
   </template>
   <ApiTable :items="apiItems" />
@@ -11,7 +11,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CSmartPagination from '@/coreui/components/SmartPagination.vue'
+import SmartPagination from '@/coreui/components/SmartPagination.vue'
 
 const examples = [
   { id: 'overview', title: 'Overview', attr: '' },
@@ -23,13 +23,12 @@ const examples = [
 
 const c = [
   'template',
-  'CSmartPagination',
+  'SmartPagination',
   ':active-page="6" :pages="10"',
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue-pro'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[3]([c[1]])]
 const s = Array(2).fill('')
 

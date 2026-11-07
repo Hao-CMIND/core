@@ -1,11 +1,11 @@
 ﻿<template>
   <h2 id="default">Default</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFormSelect :aria-label="c[6]('Default')" :options="defaultOptions"></CFormSelect>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <FormSelect :aria-label="c[6]('Default')" :options="defaultOptions"></FormSelect>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormSelect
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormSelect
       v-for="item in sizes"
       :key="item.size"
       :size="item.size"
@@ -14,26 +14,26 @@
     >
       <option>{{ c[5] }}</option>
       <option v-for="opt in opts" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-    </CFormSelect>
+    </FormSelect>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CFormSelect size="lg" multiple :aria-label="c[6]('Multiple')">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <FormSelect size="lg" multiple :aria-label="c[6]('Multiple')">
       <option>{{ c[5] }}</option>
       <option v-for="opt in opts" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-    </CFormSelect>
+    </FormSelect>
   </TestDocCard>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CFormSelect :html-size="3" multiple :aria-label="c[6]('size 3')">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <FormSelect :html-size="3" multiple :aria-label="c[6]('size 3')">
       <option>{{ c[5] }}</option>
       <option v-for="opt in opts" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-    </CFormSelect>
+    </FormSelect>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CFormSelect :aria-label="c[6]('Disabled')" disabled>
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <FormSelect :aria-label="c[6]('Disabled')" disabled>
       <option>{{ c[5] }}</option>
       <option v-for="opt in opts" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
-    </CFormSelect>
+    </FormSelect>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -41,7 +41,7 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
 
 const opts = [
   { label: 'One', value: '1' },
@@ -56,17 +56,16 @@ const sizes = [
 
 const c = [
   'template',
-  'CFormSelect',
-  'CFormLabel',
-  'CFormText',
-  'CFormFeedback',
+  'FormSelect',
+  'FormLabel',
+  'FormText',
+  'FormFeedback',
   'Open this select menu',
   (prefix) => `${prefix} select example`,
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const defaultOptions = [
   c[5],
   opts[0],

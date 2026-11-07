@@ -1,53 +1,53 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div :class="c[5]">
       <div v-for="(item, idx) in ex1Items" :key="idx" :class="item.colClass">
-        <CTimePicker :label="c[2]" :locale="c[3]" v-bind="item.props" />
+        <TimePicker :label="c[2]" :locale="c[3]" v-bind="item.props" />
       </div>
     </div>
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div class="row mb-3">
       <div class="col-lg-6">
-        <CTimePicker v-model:time="vTime" :label="c[2]" :locale="c[3]" />
+        <TimePicker v-model:time="vTime" :label="c[2]" :locale="c[3]" />
       </div>
     </div>
     <div>{{ vTime }}</div>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div v-for="item in sizingItems" :key="item.size" :class="c[5]">
       <div :class="item.colClass">
-        <CTimePicker :locale="c[3]" :size="item.size" />
+        <TimePicker :locale="c[3]" :size="item.size" />
       </div>
     </div>
   </TestDocCard>
   <template v-for="item in stateSections" :key="item.id">
     <h2 :id="item.id">{{ item.title }}</h2>
-    <TestDocCard :code="ex[item.exIdx][0]" :pug-code="ex[item.exIdx][1]">
+    <TestDocCard :htm="ex[item.exIdx][0]" :pug="ex[item.exIdx][1]">
       <div :class="c[5]">
         <div :class="c[6]">
-          <CTimePicker v-bind="item.props" :locale="c[3]" />
+          <TimePicker v-bind="item.props" :locale="c[3]" />
         </div>
       </div>
     </TestDocCard>
   </template>
   <h2 id="custom-formats">Custom formats</h2>
   <h3 id="disable-minutes-and-seconds">Disable minutes and seconds</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
     <div :class="c[5]">
       <div v-for="(item, idx) in ex6Items" :key="idx" :class="item.colClass">
-        <CTimePicker v-bind="item.props" :locale="c[3]" />
+        <TimePicker v-bind="item.props" :locale="c[3]" />
       </div>
     </div>
   </TestDocCard>
   <h3 id="custom-hours-minutes-and-seconds">Custom hours, minutes and seconds</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div :class="c[5]">
       <div :class="c[8]">
-        <CTimePicker
+        <TimePicker
           :locale="c[3]"
           :hours="[1, 3, 5, 7]"
           :minutes="[0, 15, 30, 45]"
@@ -60,10 +60,10 @@
     <h2 :id="group.id">{{ group.title }}</h2>
     <template v-for="item in group.items" :key="item.id">
       <h3 :id="item.id">{{ item.title }}</h3>
-      <TestDocCard :code="ex[item.exIdx][0]" :pug-code="ex[item.exIdx][1]">
+      <TestDocCard :htm="ex[item.exIdx][0]" :pug="ex[item.exIdx][1]">
         <div :class="c[5]" :dir="group.dir">
           <div :class="c[6]">
-            <CTimePicker v-bind="item.props" />
+            <TimePicker v-bind="item.props" />
           </div>
         </div>
       </TestDocCard>
@@ -76,11 +76,11 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CTimePicker from '@/coreui/components/TimePicker.vue'
+import TimePicker from '@/coreui/components/TimePicker.vue'
 
 const c = [
   'template',
-  'CTimePicker',
+  'TimePicker',
   'Time',
   'en-US',
   '02:17:35 PM',
@@ -99,7 +99,6 @@ const c = [
   (pAttr, colPug = `.${c[6]}`, dirPug = '') =>
     `  div.${c[5]}${dirPug}\n    div${colPug}\n      ${c[1]}${pAttr}`
 ]
-
 // example 2
 const vTime = ref(c[4])
 

@@ -1,8 +1,8 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CForm>
-      <CFormInput
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Form>
+      <FormInput
         :id="c[8]"
         type="email"
         :label="c[9]"
@@ -10,11 +10,11 @@
         :text="c[11]"
         :aria-describedby="c[12]"
       />
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormInput
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormInput
       v-for="item in sizingItems"
       :key="item.label"
       type="text"
@@ -25,9 +25,9 @@
     />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <template v-for="(item, idx) in disabledItems" :key="idx">
-      <CFormInput
+      <FormInput
         type="text"
         :placeholder="item.placeholder"
         :aria-label="c[13]"
@@ -38,15 +38,15 @@
     </template>
   </TestDocCard>
   <h2 id="readonly">Readonly</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CFormInput type="text" :placeholder="c[14]" :aria-label="c[15]" readonly />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <FormInput type="text" :placeholder="c[14]" :aria-label="c[15]" readonly />
   </TestDocCard>
   <h2 id="readonly-plain-text">Readonly plain text</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CRow v-for="item in plainTextItems" :key="item.id1" class="mb-3">
-      <CFormLabel :for="item.id1" class="col-sm-2 col-form-label">{{ item.label }}</CFormLabel>
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Row v-for="item in plainTextItems" :key="item.id1" class="mb-3">
+      <FormLabel :for="item.id1" class="col-sm-2 col-form-label">{{ item.label }}</FormLabel>
       <div class="col-sm-10">
-        <CFormInput
+        <FormInput
           :id="item.id1"
           :type="item.type"
           :value="item.value"
@@ -54,13 +54,13 @@
           :plain-text="item.plain || undefined"
         />
       </div>
-    </CRow>
+    </Row>
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CForm class="row g-3">
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Form class="row g-3">
       <div v-for="item in plainTextItems" :key="item.id2" class="col-auto">
-        <CFormLabel :for="item.id2" class="visually-hidden">{{ item.label }}</CFormLabel>
-        <CFormInput
+        <FormLabel :for="item.id2" class="visually-hidden">{{ item.label }}</FormLabel>
+        <FormInput
           :id="item.id2"
           :type="item.type"
           :value="item.value"
@@ -70,14 +70,14 @@
         />
       </div>
       <div class="col-auto">
-        <CButton type="submit" color="primary" class="mb-3">{{ c[19] }}</CButton>
+        <Button type="submit" color="primary" class="mb-3">{{ c[19] }}</Button>
       </div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="file-input">File input</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div v-for="(item, idx) in fileItems" :key="item.id" :class="idx < 4 ? 'mb-3' : undefined">
-      <CFormInput
+      <FormInput
         :id="item.id"
         type="file"
         :size="item.size"
@@ -88,8 +88,8 @@
     </div>
   </TestDocCard>
   <h2 id="color">Color</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CFormInput :id="c[20]" type="color" :label="c[21]" :title="c[22]" :value="c[23]" />
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <FormInput :id="c[20]" type="color" :label="c[21]" :title="c[22]" :value="c[23]" />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -97,21 +97,21 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CRow from '@/coreui/components/Row.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Form from '@/coreui/components/Form.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import Row from '@/coreui/components/Row.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const c = [
   'template',
-  'CFormInput',
-  'CForm',
-  'CRow',
-  'CFormLabel',
-  'CButton',
-  'CFormText',
-  'CFormFeedback',
+  'FormInput',
+  'Form',
+  'Row',
+  'FormLabel',
+  'Button',
+  'FormText',
+  'FormFeedback',
   'exampleFormControlInput1',
   'Email address',
   'name@example.com',
@@ -135,7 +135,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sizingItems = [
   { size: 'lg', label: 'Large', aria: 'lg' },
   { label: 'Default', aria: 'default' },

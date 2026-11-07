@@ -1,25 +1,25 @@
 ﻿<template>
   <h2 id="overview">Overview</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CRangeSlider :value="[25, 75]" :labels="c[2]" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <RangeSlider :value="[25, 75]" :labels="c[2]" />
   </TestDocCard>
   <h3 id="vmodel">vModel</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CRangeSlider v-model="selected" :labels="c[2]" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <RangeSlider v-model="selected" :labels="c[2]" />
     <div class="mt-3">{{ c[3] }}{{ selected }}</div>
   </TestDocCard>
   <h2 id="basic-vue-range-slider">Basic Vue Range Slider</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CRangeSlider :value="50" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <RangeSlider :value="50" />
   </TestDocCard>
   <h2 id="multiple-handles">Multiple handles</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CRangeSlider v-for="(v, i) in multiVals" :key="i" class="mb-3" :value="v" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <RangeSlider v-for="(v, i) in multiVals" :key="i" class="mb-3" :value="v" />
   </TestDocCard>
   <h2 id="vertical-range-slider">Vertical Range Slider</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
     <div class="d-flex">
-      <CRangeSlider
+      <RangeSlider
         v-for="(v, i) in vertVals"
         :key="i"
         :class="i < 2 ? 'me-3' : undefined"
@@ -29,8 +29,8 @@
     </div>
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <RangeSlider
       v-for="(v, i) in pairVals"
       :key="i"
       :class="i === 0 ? 'mb-3' : undefined"
@@ -39,8 +39,8 @@
     />
   </TestDocCard>
   <h2 id="min-and-max">Min and max</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <RangeSlider
       v-for="(v, i) in pairVals"
       :key="i"
       :class="i === 0 ? 'mb-3' : undefined"
@@ -50,8 +50,8 @@
     />
   </TestDocCard>
   <h2 id="steps">Steps</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <RangeSlider
       v-for="(v, i) in pairVals"
       :key="i"
       :class="i === 0 ? 'mb-3' : undefined"
@@ -60,16 +60,16 @@
     />
   </TestDocCard>
   <h2 id="distance">Distance</h2>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
-    <CRangeSlider :distance="10" :value="[50, 75]" />
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
+    <RangeSlider :distance="10" :value="[50, 75]" />
   </TestDocCard>
   <h2 id="labels">Labels</h2>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
-    <CRangeSlider :labels="c[4]" :value="[30, 70]" />
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
+    <RangeSlider :labels="c[4]" :value="[30, 70]" />
   </TestDocCard>
   <h3 id="labels-customization">Labels customization</h3>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
+    <RangeSlider
       :min="-50"
       :max="100"
       :labels="tempLabels"
@@ -78,16 +78,16 @@
     />
   </TestDocCard>
   <h3 id="clickable-labels">Clickable labels</h3>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
-    <CRangeSlider :clickable-labels="false" :labels="c[2]" :value="[20, 80]" />
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
+    <RangeSlider :clickable-labels="false" :labels="c[2]" :value="[20, 80]" />
   </TestDocCard>
   <h2 id="tooltips">Tooltips</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
-    <CRangeSlider :tooltips="false" :value="[40, 60]" />
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
+    <RangeSlider :tooltips="false" :value="[40, 60]" />
   </TestDocCard>
   <h3 id="tooltips-formatting">Tooltips formatting</h3>
-  <TestDocCard :code="ex[13][0]" :pug-code="ex[13][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[13][0]" :pug="ex[13][1]">
+    <RangeSlider
       :max="1000"
       :labels="priceLabels"
       :tooltips-format="(value) => `$${value}`"
@@ -96,8 +96,8 @@
   </TestDocCard>
   <h2 id="track">Track</h2>
   <h3 id="disable-filling">Disable filling</h3>
-  <TestDocCard :code="ex[14][0]" :pug-code="ex[14][1]">
-    <CRangeSlider
+  <TestDocCard :htm="ex[14][0]" :pug="ex[14][1]">
+    <RangeSlider
       v-for="(v, i) in trackVals"
       :key="i"
       :class="i < 2 ? 'mb-3' : undefined"
@@ -112,7 +112,7 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CRangeSlider from '@/coreui/components/RangeSlider.vue'
+import RangeSlider from '@/coreui/components/RangeSlider.vue'
 
 const selected = ref(2)
 
@@ -135,7 +135,7 @@ const tempLabels = [
 
 const c = [
   'template',
-  'CRangeSlider',
+  'RangeSlider',
   ['Low', 'Medium', 'High'],
   'Selected value: ',
   ['Start', 'Middle', 'End'],
@@ -149,7 +149,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[10](), c[10]("import { ref } from 'vue'\nconst selected = ref(2)")]
 
 const s = Array(13).fill('')

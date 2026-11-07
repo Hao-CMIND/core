@@ -1,99 +1,99 @@
 ﻿<template>
   <h2 id="how-to-use-vue-table-component">How to use Vue Table Component</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CTable :columns="columns1" :items="items1" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Table :columns="columns1" :items="items1" />
   </TestDocCard>
 
   <h2 id="variants">Variants</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CTable :columns="columnsVariantExample" :items="itemsVariantExample" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Table :columns="columnsVariantExample" :items="itemsVariantExample" />
   </TestDocCard>
 
   <h2 id="accented-tables">Accented tables</h2>
   <h3 id="striped-rows">Striped rows</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CTable striped>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in defaultRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Table striped>
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in defaultRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</TableDataCell>
           <template v-else>
-            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+            <TableDataCell>{{ r.c1 }}</TableDataCell>
+            <TableDataCell>{{ r.c2 }}</TableDataCell>
           </template>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h3 id="striped-columns">Striped columns</h3>
   <TestDocCard
     v-for="card in stripedCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in defaultRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+    <Table v-bind="card.props">
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in defaultRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</TableDataCell>
           <template v-else>
-            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+            <TableDataCell>{{ r.c1 }}</TableDataCell>
+            <TableDataCell>{{ r.c2 }}</TableDataCell>
           </template>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h3 id="hoverable-rows">Hoverable rows</h3>
   <TestDocCard
     v-for="card in hoverCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in defaultRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+    <Table v-bind="card.props">
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in defaultRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</TableDataCell>
           <template v-else>
-            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+            <TableDataCell>{{ r.c1 }}</TableDataCell>
+            <TableDataCell>{{ r.c2 }}</TableDataCell>
           </template>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h3 id="active-tables">Active tables</h3>
   <TestDocCard
     v-for="card in activeCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props" :columns="columns1" :items="itemsActiveTableExample" />
+    <Table v-bind="card.props" :columns="columns1" :items="itemsActiveTableExample" />
   </TestDocCard>
 
   <h2 id="table-borders">Table borders</h2>
@@ -101,210 +101,210 @@
   <TestDocCard
     v-for="card in borderCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props" :columns="columns1" :items="items1" />
+    <Table v-bind="card.props" :columns="columns1" :items="items1" />
   </TestDocCard>
 
   <h3 id="tables-without-borders">Tables without borders</h3>
   <TestDocCard
     v-for="card in borderlessCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props" :columns="columns1" :items="items1" />
+    <Table v-bind="card.props" :columns="columns1" :items="items1" />
   </TestDocCard>
 
   <h2 id="small-tables">Small tables</h2>
-  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
-    <CTable small :columns="columns1" :items="items1" />
+  <TestDocCard :htm="ex[17][0]" :pug="ex[17][1]">
+    <Table small :columns="columns1" :items="items1" />
   </TestDocCard>
 
   <h2 id="vertical-alignment">Vertical alignment</h2>
-  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
-    <CTable align="middle" reponsive>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="i in 4" :key="i" scope="col" class="w-25">{{ c[10] }} {{ i }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableDataCell v-for="n in 3" :key="n"
-            >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
+  <TestDocCard :htm="ex[18][0]" :pug="ex[18][1]">
+    <Table align="middle" reponsive>
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="i in 4" :key="i" scope="col" class="w-25">{{ c[10] }} {{ i }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow>
+          <TableDataCell v-for="n in 3" :key="n"
+            >This cell inherits <code>vertical-align: middle;</code> from the table</TableDataCell
           >
-          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
-        </CTableRow>
-        <CTableRow align="bottom">
-          <CTableDataCell v-for="n in 3" :key="n"
+          <TableDataCell>{{ vaPlaceholder }}</TableDataCell>
+        </TableRow>
+        <TableRow align="bottom">
+          <TableDataCell v-for="n in 3" :key="n"
             >This cell inherits <code>vertical-align: bottom;</code> from the table
-            row</CTableDataCell
+            row</TableDataCell
           >
-          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableDataCell v-for="n in 2" :key="n"
-            >This cell inherits <code>vertical-align: middle;</code> from the table</CTableDataCell
+          <TableDataCell>{{ vaPlaceholder }}</TableDataCell>
+        </TableRow>
+        <TableRow>
+          <TableDataCell v-for="n in 2" :key="n"
+            >This cell inherits <code>vertical-align: middle;</code> from the table</TableDataCell
           >
-          <CTableDataCell align="top">This cell is aligned to the top.</CTableDataCell>
-          <CTableDataCell>{{ vaPlaceholder }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell align="top">This cell is aligned to the top.</TableDataCell>
+          <TableDataCell>{{ vaPlaceholder }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h2 id="nesting">Nesting</h2>
-  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
-    <CTable striped>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow>
-          <CTableHeaderCell scope="row">1</CTableHeaderCell>
-          <CTableDataCell>Mark</CTableDataCell>
-          <CTableDataCell>Otto</CTableDataCell>
-          <CTableDataCell>@mdo</CTableDataCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell colspan="4">
-            <CTable>
-              <CTableHead>
-                <CTableRow>
-                  <CTableHeaderCell v-for="n in 3" :key="n" scope="col">Header</CTableHeaderCell>
-                </CTableRow>
-              </CTableHead>
-              <CTableBody>
-                <CTableRow v-for="letter in ['A', 'B', 'C']" :key="letter">
-                  <CTableHeaderCell scope="row">{{ letter }}</CTableHeaderCell>
-                  <CTableDataCell>First</CTableDataCell>
-                  <CTableDataCell>Last</CTableDataCell>
-                </CTableRow>
-              </CTableBody>
-            </CTable>
-          </CTableHeaderCell>
-        </CTableRow>
-        <CTableRow>
-          <CTableHeaderCell scope="row">3</CTableHeaderCell>
-          <CTableDataCell colspan="2">{{ c[13] }}</CTableDataCell>
-          <CTableDataCell>@twitter</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+  <TestDocCard :htm="ex[19][0]" :pug="ex[19][1]">
+    <Table striped>
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow>
+          <TableHeaderCell scope="row">1</TableHeaderCell>
+          <TableDataCell>Mark</TableDataCell>
+          <TableDataCell>Otto</TableDataCell>
+          <TableDataCell>@mdo</TableDataCell>
+        </TableRow>
+        <TableRow>
+          <TableHeaderCell colspan="4">
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell v-for="n in 3" :key="n" scope="col">Header</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow v-for="letter in ['A', 'B', 'C']" :key="letter">
+                  <TableHeaderCell scope="row">{{ letter }}</TableHeaderCell>
+                  <TableDataCell>First</TableDataCell>
+                  <TableDataCell>Last</TableDataCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableHeaderCell>
+        </TableRow>
+        <TableRow>
+          <TableHeaderCell scope="row">3</TableHeaderCell>
+          <TableDataCell colspan="2">{{ c[13] }}</TableDataCell>
+          <TableDataCell>@twitter</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h2 id="anatomy">Anatomy</h2>
   <h3 id="table-head">Table head</h3>
-  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
-    <CTable>
-      <CTableHead color="light">
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in anatomyRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-          <CTableDataCell>{{ r.c2 }}</CTableDataCell>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+  <TestDocCard :htm="ex[20][0]" :pug="ex[20][1]">
+    <Table>
+      <TableHead color="light">
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in anatomyRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell>{{ r.c1 }}</TableDataCell>
+          <TableDataCell>{{ r.c2 }}</TableDataCell>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
-  <TestDocCard :code="ex[21][0]" :pug-code="ex[21][1]">
-    <CTable>
-      <CTableHead color="dark">
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in defaultRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+  <TestDocCard :htm="ex[21][0]" :pug="ex[21][1]">
+    <Table>
+      <TableHead color="dark">
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in defaultRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</TableDataCell>
           <template v-else>
-            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+            <TableDataCell>{{ r.c1 }}</TableDataCell>
+            <TableDataCell>{{ r.c2 }}</TableDataCell>
           </template>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h3 id="table-foot">Table foot</h3>
-  <TestDocCard :code="ex[22][0]" :pug-code="ex[22][1]">
-    <CTable>
-      <CTableHead color="light">
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in defaultRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</CTableDataCell>
+  <TestDocCard :htm="ex[22][0]" :pug="ex[22][1]">
+    <Table>
+      <TableHead color="light">
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in defaultRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell v-if="r.span" :colspan="r.span">{{ r.c1 }}</TableDataCell>
           <template v-else>
-            <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-            <CTableDataCell>{{ r.c2 }}</CTableDataCell>
+            <TableDataCell>{{ r.c1 }}</TableDataCell>
+            <TableDataCell>{{ r.c2 }}</TableDataCell>
           </template>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h3 id="captions">Captions</h3>
   <TestDocCard
     v-for="card in captionCards"
     :key="card.ex"
-    :code="ex[card.ex][0]"
-    :pug-code="ex[card.ex][1]"
+    :htm="ex[card.ex][0]"
+    :pug="ex[card.ex][1]"
   >
-    <CTable v-bind="card.props">
-      <CTableCaption>{{ c[12] }}</CTableCaption>
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="r in anatomyRows" :key="r.id">
-          <CTableHeaderCell scope="row">{{ r.id }}</CTableHeaderCell>
-          <CTableDataCell>{{ r.c1 }}</CTableDataCell>
-          <CTableDataCell>{{ r.c2 }}</CTableDataCell>
-          <CTableDataCell>{{ r.c3 }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+    <Table v-bind="card.props">
+      <TableCaption>{{ c[12] }}</TableCaption>
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell v-for="(col, i) in defaultHeadCols" :key="i" scope="col">{{ col }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="r in anatomyRows" :key="r.id">
+          <TableHeaderCell scope="row">{{ r.id }}</TableHeaderCell>
+          <TableDataCell>{{ r.c1 }}</TableDataCell>
+          <TableDataCell>{{ r.c2 }}</TableDataCell>
+          <TableDataCell>{{ r.c3 }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <h2 id="responsive-tables">Responsive tables</h2>
   <TestDocCard
     v-for="(r, idx) in responsiveBreakpoints"
     :key="idx"
-    :code="ex[25 + idx][0]"
-    :pug-code="ex[25 + idx][1]"
+    :htm="ex[25 + idx][0]"
+    :pug="ex[25 + idx][1]"
   >
-    <CTable :responsive="r">
-      <CTableHead>
-        <CTableRow>
-          <CTableHeaderCell scope="col">#</CTableHeaderCell>
-          <CTableHeaderCell v-for="n in 8" :key="n" scope="col">{{ c[10] }}</CTableHeaderCell>
-        </CTableRow>
-      </CTableHead>
-      <CTableBody>
-        <CTableRow v-for="row in 3" :key="row">
-          <CTableHeaderCell scope="row">{{ row }}</CTableHeaderCell>
-          <CTableDataCell v-for="cell in 8" :key="cell">{{ c[11] }}</CTableDataCell>
-        </CTableRow>
-      </CTableBody>
-    </CTable>
+    <Table :responsive="r">
+      <TableHead>
+        <TableRow>
+          <TableHeaderCell scope="col">#</TableHeaderCell>
+          <TableHeaderCell v-for="n in 8" :key="n" scope="col">{{ c[10] }}</TableHeaderCell>
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow v-for="row in 3" :key="row">
+          <TableHeaderCell scope="row">{{ row }}</TableHeaderCell>
+          <TableDataCell v-for="cell in 8" :key="cell">{{ c[11] }}</TableDataCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   </TestDocCard>
 
   <ApiTable :items="apiItems" />
@@ -313,24 +313,24 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CTable from '@/coreui/components/Table.vue'
-import CTableHead from '@/coreui/components/TableHead.vue'
-import CTableRow from '@/coreui/components/TableRow.vue'
-import CTableHeaderCell from '@/coreui/components/TableHeaderCell.vue'
-import CTableBody from '@/coreui/components/TableBody.vue'
-import CTableDataCell from '@/coreui/components/TableDataCell.vue'
-import CTableCaption from '@/coreui/components/TableCaption.vue'
+import Table from '@/coreui/components/Table.vue'
+import TableHead from '@/coreui/components/TableHead.vue'
+import TableRow from '@/coreui/components/TableRow.vue'
+import TableHeaderCell from '@/coreui/components/TableHeaderCell.vue'
+import TableBody from '@/coreui/components/TableBody.vue'
+import TableDataCell from '@/coreui/components/TableDataCell.vue'
+import TableCaption from '@/coreui/components/TableCaption.vue'
 
 const c = [
   'template',
-  'CTable',
-  'CTableHead',
-  'CTableRow',
-  'CTableHeaderCell',
-  'CTableBody',
-  'CTableDataCell',
-  'CTableCaption',
-  'CTableFoot',
+  'Table',
+  'TableHead',
+  'TableRow',
+  'TableHeaderCell',
+  'TableBody',
+  'TableDataCell',
+  'TableCaption',
+  'TableFoot',
   'Class',
   'Heading',
   'Cell',
@@ -346,7 +346,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const defaultHeadCols = ['#', c[9], c[10], c[10]]
 
 const defaultRows = [

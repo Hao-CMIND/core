@@ -1,17 +1,17 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div class="d-flex justify-content-around">
-      <CCard :style="c[9]">
-        <CCardImage orientation="top" :src="vueImg" />
-        <CCardBody>
-          <CCardTitle>{{ c[10] }}</CCardTitle>
-          <CCardText>{{ c[11] }}</CCardText>
-          <CButton color="primary" href="#">{{ c[12] }}</CButton>
-        </CCardBody>
-      </CCard>
-      <CCard :style="c[9]">
-        <CCardImage
+      <Card :style="c[9]">
+        <CardImage orientation="top" :src="vueImg" />
+        <CardBody>
+          <CardTitle>{{ c[10] }}</CardTitle>
+          <CardText>{{ c[11] }}</CardText>
+          <Button color="primary" href="#">{{ c[12] }}</Button>
+        </CardBody>
+      </Card>
+      <Card :style="c[9]">
+        <CardImage
           as="svg"
           orientation="top"
           width="100%"
@@ -22,61 +22,61 @@
           focusable="false"
         >
           <title>{{ c[13] }}</title><rect width="100%" height="100%" fill="#868e96"></rect>
-        </CCardImage>
-        <CCardBody>
-          <CCardTitle v-c-placeholder="{ animation: 'glow', xs: 7 }">
-            <CPlaceholder :xs="6" />
-          </CCardTitle>
-          <CCardText v-c-placeholder="{ animation: 'glow' }">
-            <CPlaceholder v-for="(x, i) in cardXs" :key="i" :xs="x" />
-          </CCardText>
-          <CButton
+        </CardImage>
+        <CardBody>
+          <CardTitle v-c-placeholder="{ animation: 'glow', xs: 7 }">
+            <Placeholder :xs="6" />
+          </CardTitle>
+          <CardText v-c-placeholder="{ animation: 'glow' }">
+            <Placeholder v-for="(x, i) in cardXs" :key="i" :xs="x" />
+          </CardText>
+          <Button
             v-c-placeholder="{ xs: 6 }"
             color="primary"
             aria-hidden="true"
             disabled
             href="#"
             tabindex="-1"
-          ></CButton>
-        </CCardBody>
-      </CCard>
+          ></Button>
+        </CardBody>
+      </Card>
     </div>
   </TestDocCard>
   <h2 id="how-it-works">How it works</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <p aria-hidden="true">
-      <CPlaceholder :xs="6" />
+      <Placeholder :xs="6" />
     </p>
-    <CButton
+    <Button
       v-c-placeholder="{ xs: 4 }"
       color="primary"
       aria-hidden="true"
       disabled
       href="#"
       tabindex="-1"
-    ></CButton>
+    ></Button>
   </TestDocCard>
   <h3 id="width">Width</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CPlaceholder :xs="6" />
-    <CPlaceholder class="w-75" />
-    <CPlaceholder style="width: 30%" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Placeholder :xs="6" />
+    <Placeholder class="w-75" />
+    <Placeholder style="width: 30%" />
   </TestDocCard>
   <h3 id="color">Color</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CPlaceholder :xs="12" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Placeholder :xs="12" />
 
-    <CPlaceholder v-for="color in colors" :key="color" :color="color" :xs="12" />
+    <Placeholder v-for="color in colors" :key="color" :color="color" :xs="12" />
   </TestDocCard>
   <h3 id="sizing">Sizing</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CPlaceholder v-for="(sz, i) in sizes" :key="i" :xs="12" :size="sz" />
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Placeholder v-for="(sz, i) in sizes" :key="i" :xs="12" :size="sz" />
   </TestDocCard>
   <h3 id="animation">Animation</h3>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CPlaceholder v-for="anim in anims" :key="anim" as="p" :animation="anim">
-      <CPlaceholder :xs="12" />
-    </CPlaceholder>
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Placeholder v-for="anim in anims" :key="anim" as="p" :animation="anim">
+      <Placeholder :xs="12" />
+    </Placeholder>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -85,13 +85,13 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import vueImg from '@/assets/vue.jpg'
-import CCard from '@/coreui/components/Card.vue'
-import CCardImage from '@/coreui/components/CardImage.vue'
-import CCardBody from '@/coreui/components/CardBody.vue'
-import CCardTitle from '@/coreui/components/CardTitle.vue'
-import CCardText from '@/coreui/components/CardText.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CPlaceholder from '@/coreui/components/Placeholder.vue'
+import Card from '@/coreui/components/Card.vue'
+import CardImage from '@/coreui/components/CardImage.vue'
+import CardBody from '@/coreui/components/CardBody.vue'
+import CardTitle from '@/coreui/components/CardTitle.vue'
+import CardText from '@/coreui/components/CardText.vue'
+import Button from '@/coreui/components/Button.vue'
+import Placeholder from '@/coreui/components/Placeholder.vue'
 import { vCPlaceholder } from '@/coreui/directives/vcPlaceholder.js'
 
 const cardXs = [7, 4, 4, 6, 8]
@@ -101,13 +101,13 @@ const anims = ['glow', 'wave']
 
 const c = [
   'template',
-  'CCard',
-  'CCardImage',
-  'CCardBody',
-  'CCardTitle',
-  'CCardText',
-  'CButton',
-  'CPlaceholder',
+  'Card',
+  'CardImage',
+  'CardBody',
+  'CardTitle',
+  'CardText',
+  'Button',
+  'Placeholder',
   'v-c-placeholder',
   'width: 18rem',
   'Card title',
@@ -125,7 +125,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[16](c.slice(1, 8), true), c[16]([c[7], c[6]]), c[16]([c[7]])]
 const s = Array(8).fill('')
 

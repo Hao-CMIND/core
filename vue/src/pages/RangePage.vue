@@ -1,19 +1,19 @@
 ﻿<template>
   <h2 id="overview">Overview</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CFormRange id="customRange1" :label="c[2]" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <FormRange id="customRange1" :label="c[2]" />
   </TestDocCard>
   <h2 id="disabled">Disabled</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CFormRange id="disabledRange" disabled :label="c[3]" />
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <FormRange id="disabledRange" disabled :label="c[3]" />
   </TestDocCard>
   <h2 id="min-and-max">Min and max</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CFormRange id="customRange2" :label="c[2]" :min="0" :max="5" :value="3" />
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <FormRange id="customRange2" :label="c[2]" :min="0" :max="5" :value="3" />
   </TestDocCard>
   <h2 id="steps">Steps</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CFormRange id="customRange3" :label="c[2]" :min="0" :max="5" :step="0.5" :value="3" />
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <FormRange id="customRange3" :label="c[2]" :min="0" :max="5" :step="0.5" :value="3" />
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -21,11 +21,11 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormRange from '@/coreui/components/FormRange.vue'
+import FormRange from '@/coreui/components/FormRange.vue'
 
 const c = [
   'template',
-  'CFormRange',
+  'FormRange',
   'Example range',
   'Disabled range',
   ':min="0" :max="5"',
@@ -34,7 +34,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[6]([c[1]])]
 
 const ex = [

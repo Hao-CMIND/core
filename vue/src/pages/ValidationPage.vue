@@ -1,43 +1,43 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CForm
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Form
       :class="c[45]"
       novalidate
       :validated="validatedCustom01"
       @submit="handleSubmitCustom01"
     >
-      <CCol v-for="item in topInputs[0]" :key="item.id" md="4">
-        <CFormInput
+      <Col v-for="item in topInputs[0]" :key="item.id" md="4">
+        <FormInput
           :id="item.id"
           :feedback-valid="c[13]"
           :label="item.label"
           required
           :value="item.value"
         />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationCustomUsername">{{ c[18] }}</CFormLabel>
-        <CInputGroup :class="c[46]">
-          <CInputGroupText :id="c[47]">@</CInputGroupText>
-          <CFormInput
+      </Col>
+      <Col md="4">
+        <FormLabel for="validationCustomUsername">{{ c[18] }}</FormLabel>
+        <InputGroup :class="c[46]">
+          <InputGroupText :id="c[47]">@</InputGroupText>
+          <FormInput
             id="validationCustomUsername"
             :aria-describedby="c[47]"
             :feedback-invalid="c[19]"
             required
           />
-        </CInputGroup>
-      </CCol>
-      <CCol md="6">
-        <CFormInput
+        </InputGroup>
+      </Col>
+      <Col md="6">
+        <FormInput
           id="validationCustom03"
           :feedback-invalid="c[20]"
           :label="c[21]"
           required
         />
-      </CCol>
-      <CCol md="3">
-        <CFormSelect
+      </Col>
+      <Col md="3">
+        <FormSelect
           id="validationCustom04"
           aria-describedby="validationCustom04Feedback"
           :feedback-invalid="c[22]"
@@ -46,64 +46,64 @@
         >
           <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
-        </CFormSelect>
-      </CCol>
-      <CCol md="3">
-        <CFormInput
+        </FormSelect>
+      </Col>
+      <Col md="3">
+        <FormInput
           id="validationCustom05"
           :feedback-invalid="c[25]"
           :label="c[26]"
           required
         />
-      </CCol>
-      <CCol xs="12">
-        <CFormCheck
+      </Col>
+      <Col xs="12">
+        <FormCheck
           id="invalidCheck"
           :feedback-invalid="c[27]"
           :label="c[28]"
           required
           type="checkbox"
         />
-      </CCol>
-      <CCol xs="12">
-        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
-      </CCol>
-    </CForm>
+      </Col>
+      <Col xs="12">
+        <Button color="primary" type="submit">{{ c[29] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <h2 id="browser-defaults">Browser defaults</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CForm class="row g-3" @submit.prevent>
-      <CCol v-for="item in topInputs[1]" :key="item.id" md="4">
-        <CFormInput
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Form class="row g-3" @submit.prevent>
+      <Col v-for="item in topInputs[1]" :key="item.id" md="4">
+        <FormInput
           :id="item.id"
           :feedback-valid="c[13]"
           :label="item.label"
           required
           :value="item.value"
         />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationDefaultUsername">{{ c[18] }}</CFormLabel>
-        <CInputGroup :class="c[46]">
-          <CInputGroupText :id="c[47]">@</CInputGroupText>
-          <CFormInput
+      </Col>
+      <Col md="4">
+        <FormLabel for="validationDefaultUsername">{{ c[18] }}</FormLabel>
+        <InputGroup :class="c[46]">
+          <InputGroupText :id="c[47]">@</InputGroupText>
+          <FormInput
             id="validationDefaultUsername"
             :aria-describedby="c[47]"
             :feedback-invalid="c[19]"
             required
           />
-        </CInputGroup>
-      </CCol>
-      <CCol md="6">
-        <CFormInput
+        </InputGroup>
+      </Col>
+      <Col md="6">
+        <FormInput
           id="validationDefault03"
           :feedback-invalid="c[20]"
           :label="c[21]"
           required
         />
-      </CCol>
-      <CCol md="3">
-        <CFormSelect
+      </Col>
+      <Col md="3">
+        <FormSelect
           id="validationDefault04"
           aria-describedby="validationDefault04Feedback"
           :feedback-invalid="c[22]"
@@ -112,35 +112,35 @@
         >
           <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
-        </CFormSelect>
-      </CCol>
-      <CCol md="3">
-        <CFormInput
+        </FormSelect>
+      </Col>
+      <Col md="3">
+        <FormInput
           id="validationDefault05"
           :feedback-invalid="c[25]"
           :label="c[26]"
           required
         />
-      </CCol>
-      <CCol xs="12">
-        <CFormCheck
+      </Col>
+      <Col xs="12">
+        <FormCheck
           id="invalidCheck"
           :feedback-invalid="c[27]"
           :label="c[28]"
           required
           type="checkbox"
         />
-      </CCol>
-      <CCol xs="12">
-        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
-      </CCol>
-    </CForm>
+      </Col>
+      <Col xs="12">
+        <Button color="primary" type="submit">{{ c[29] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <h2 id="custom-validation">Custom validation</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CForm :class="c[45]" @submit.prevent>
-      <CCol v-for="item in topInputs[2]" :key="item.id" md="4">
-        <CFormInput
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Form :class="c[45]" @submit.prevent>
+      <Col v-for="item in topInputs[2]" :key="item.id" md="4">
+        <FormInput
           :id="item.id"
           :feedback="c[13]"
           :label="item.label"
@@ -148,31 +148,31 @@
           valid
           :value="item.value"
         />
-      </CCol>
-      <CCol md="4">
-        <CFormLabel for="validationServerUsername">{{ c[18] }}</CFormLabel>
-        <CInputGroup :class="c[46]">
-          <CInputGroupText id="inputGroupPrepend03">@</CInputGroupText>
-          <CFormInput
+      </Col>
+      <Col md="4">
+        <FormLabel for="validationServerUsername">{{ c[18] }}</FormLabel>
+        <InputGroup :class="c[46]">
+          <InputGroupText id="inputGroupPrepend03">@</InputGroupText>
+          <FormInput
             id="validationServerUsername"
             aria-describedby="inputGroupPrepend03"
             :feedback="c[19]"
             invalid
             required
           />
-        </CInputGroup>
-      </CCol>
-      <CCol md="6">
-        <CFormInput
+        </InputGroup>
+      </Col>
+      <Col md="6">
+        <FormInput
           id="validationServer03"
           :feedback="c[20]"
           invalid
           :label="c[21]"
           required
         />
-      </CCol>
-      <CCol md="3">
-        <CFormSelect
+      </Col>
+      <Col md="3">
+        <FormSelect
           id="validationServer04"
           :feedback="c[20]"
           invalid
@@ -180,19 +180,19 @@
         >
           <option disabled>{{ c[24] }}</option>
           <option>...</option>
-        </CFormSelect>
-      </CCol>
-      <CCol md="3">
-        <CFormInput
+        </FormSelect>
+      </Col>
+      <Col md="3">
+        <FormInput
           id="validationServer05"
           :feedback="c[25]"
           invalid
           label="zip"
           required
         />
-      </CCol>
-      <CCol xs="12">
-        <CFormCheck
+      </Col>
+      <Col xs="12">
+        <FormCheck
           id="invalidCheck"
           :feedback-invalid="c[27]"
           invalid
@@ -200,17 +200,17 @@
           required
           type="checkbox"
         />
-      </CCol>
-      <CCol xs="12">
-        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
-      </CCol>
-    </CForm>
+      </Col>
+      <Col xs="12">
+        <Button color="primary" type="submit">{{ c[29] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <h2 id="supported-elements">Supported elements</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CForm :validated="true">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Form :validated="true">
       <div class="mb-3">
-        <CFormTextarea
+        <FormTextarea
           id="validationTextarea"
           :feedback-invalid="c[33]"
           :label="c[34]"
@@ -218,7 +218,7 @@
           required
         />
       </div>
-      <CFormCheck
+      <FormCheck
         v-for="chk in checkItems"
         :key="chk.id"
         :id="chk.id"
@@ -230,7 +230,7 @@
         required
       />
       <div class="mb-3">
-        <CFormSelect
+        <FormSelect
           :feedback-invalid="c[40]"
           :aria-label="c[41]"
           required
@@ -239,10 +239,10 @@
           <option v-for="opt in selectOpts" :key="opt.value" :value="opt.value">
             {{ opt.label }}
           </option>
-        </CFormSelect>
+        </FormSelect>
       </div>
       <div class="mb-3">
-        <CFormInput
+        <FormInput
           id="validationTextarea"
           type="file"
           :feedback-invalid="c[43]"
@@ -251,20 +251,20 @@
         />
       </div>
       <div class="mb-3">
-        <CButton type="submit" color="primary" disabled>{{ c[29] }}</CButton>
+        <Button type="submit" color="primary" disabled>{{ c[29] }}</Button>
       </div>
-    </CForm>
+    </Form>
   </TestDocCard>
   <h2 id="tooltips">Tooltips</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CForm
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Form
       :class="c[45]"
       novalidate
       :validated="validatedTooltip01"
       @submit="handleSubmitTooltip01"
     >
-      <CCol v-for="item in topInputs[3]" :key="item.id" md="4" :class="c[48]">
-        <CFormInput
+      <Col v-for="item in topInputs[3]" :key="item.id" md="4" :class="c[48]">
+        <FormInput
           :id="item.id"
           :feedback-valid="c[13]"
           :label="item.label"
@@ -272,22 +272,22 @@
           tooltip-feedback
           :value="item.value"
         />
-      </CCol>
-      <CCol md="4" :class="c[48]">
-        <CFormLabel for="validationTooltipUsername">{{ c[18] }}</CFormLabel>
-        <CInputGroup :class="c[46]">
-          <CInputGroupText :id="c[47]">@</CInputGroupText>
-          <CFormInput
+      </Col>
+      <Col md="4" :class="c[48]">
+        <FormLabel for="validationTooltipUsername">{{ c[18] }}</FormLabel>
+        <InputGroup :class="c[46]">
+          <InputGroupText :id="c[47]">@</InputGroupText>
+          <FormInput
             id="validationTooltipUsername"
             aria-describedby="inputGroupPrependFeedback"
             :feedback-invalid="c[19]"
             required
             tooltip-feedback
           />
-        </CInputGroup>
-      </CCol>
-      <CCol md="6" :class="c[48]">
-        <CFormInput
+        </InputGroup>
+      </Col>
+      <Col md="6" :class="c[48]">
+        <FormInput
           id="validationTooltip03"
           aria-describedby="validationTooltip03Feedback"
           :feedback-invalid="c[20]"
@@ -295,9 +295,9 @@
           required
           tooltip-feedback
         />
-      </CCol>
-      <CCol md="3" :class="c[48]">
-        <CFormSelect
+      </Col>
+      <Col md="3" :class="c[48]">
+        <FormSelect
           id="validationTooltip04"
           aria-describedby="validationTooltip04Feedback"
           :feedback-invalid="c[22]"
@@ -307,10 +307,10 @@
         >
           <option selected="" disabled="" value="">{{ c[24] }}</option>
           <option>...</option>
-        </CFormSelect>
-      </CCol>
-      <CCol md="3" :class="c[48]">
-        <CFormInput
+        </FormSelect>
+      </Col>
+      <Col md="3" :class="c[48]">
+        <FormInput
           id="validationTooltip05"
           aria-describedby="validationTooltip05Feedback"
           :feedback-invalid="c[25]"
@@ -318,11 +318,11 @@
           required
           tooltip-feedback
         />
-      </CCol>
-      <CCol xs="12" :class="c[48]">
-        <CButton color="primary" type="submit">{{ c[29] }}</CButton>
-      </CCol>
-    </CForm>
+      </Col>
+      <Col xs="12" :class="c[48]">
+        <Button color="primary" type="submit">{{ c[29] }}</Button>
+      </Col>
+    </Form>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -331,31 +331,31 @@
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
-import CForm from '@/coreui/components/Form.vue'
-import CCol from '@/coreui/components/Col.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CInputGroup from '@/coreui/components/InputGroup.vue'
-import CInputGroupText from '@/coreui/components/InputGroupText.vue'
-import CFormSelect from '@/coreui/components/FormSelect.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CFormTextarea from '@/coreui/components/FormTextarea.vue'
+import Form from '@/coreui/components/Form.vue'
+import Col from '@/coreui/components/Col.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import InputGroup from '@/coreui/components/InputGroup.vue'
+import InputGroupText from '@/coreui/components/InputGroupText.vue'
+import FormSelect from '@/coreui/components/FormSelect.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
+import Button from '@/coreui/components/Button.vue'
+import FormTextarea from '@/coreui/components/FormTextarea.vue'
 
 const c = [
   'template',
-  'CForm',
-  'CCol',
-  'CFormInput',
-  'CFormLabel',
-  'CInputGroup',
-  'CInputGroupText',
-  'CFormSelect',
-  'CFormCheck',
-  'CButton',
-  'CFormTextarea',
-  'CFormFeedback',
-  'CFormControlValidation',
+  'Form',
+  'Col',
+  'FormInput',
+  'FormLabel',
+  'InputGroup',
+  'InputGroupText',
+  'FormSelect',
+  'FormCheck',
+  'Button',
+  'FormTextarea',
+  'FormFeedback',
+  'FormControlValidation',
   'Looks good!',
   'First name',
   'Mark',
@@ -399,7 +399,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const topInputs = [
   [
     { id: 'validationCustom01', label: c[14], value: c[15] },

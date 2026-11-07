@@ -1,228 +1,228 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
   <h3 id="single-button">Single button</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CDropdown>
-      <CDropdownToggle color="primary">{{ c[17] }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Dropdown>
+      <DropdownToggle color="primary">{{ c[17] }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CDropdown color="secondary" toggler-text="Dropdown button">
-      <CDropdownToggle as="a" color="primary">{{ c[17] }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Dropdown color="secondary" toggler-text="Dropdown button">
+      <DropdownToggle as="a" color="primary">{{ c[17] }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CDropdown
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Dropdown
       v-for="item in colors"
       :key="item"
       :color="item"
       :toggler-text="item"
       variant="btn-group"
     >
-      <CDropdownToggle :color="item">{{ item }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+      <DropdownToggle :color="item">{{ item }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
   <h3 id="split-button">Split button</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CDropdown
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Dropdown
       v-for="item in colors"
       :key="item"
       :color="item"
       :toggler-text="item"
       variant="btn-group"
     >
-      <CButton :color="item">{{ item }}</CButton>
-      <CDropdownToggle :color="item" split>{{ item }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+      <Button :color="item">{{ item }}</Button>
+      <DropdownToggle :color="item" split>{{ item }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
   <h2 id="sizing">Sizing</h2>
   <TestDocCard
     v-for="(sz, i) in sizes"
     :key="sz.size"
-    :code="ex[4 + i][0]"
-    :pug-code="ex[4 + i][1]"
+    :htm="ex[4 + i][0]"
+    :pug="ex[4 + i][1]"
   >
-    <CDropdown v-for="split in [false, true]" :key="String(split)" variant="btn-group">
-      <CButton v-if="split" color="secondary" :size="sz.size">{{ sz.label }} split button</CButton>
-      <CDropdownToggle color="secondary" :size="sz.size" :split="split"
-        >{{ sz.label }} button</CDropdownToggle
+    <Dropdown v-for="split in [false, true]" :key="String(split)" variant="btn-group">
+      <Button v-if="split" color="secondary" :size="sz.size">{{ sz.label }} split button</Button>
+      <DropdownToggle color="secondary" :size="sz.size" :split="split"
+        >{{ sz.label }} button</DropdownToggle
       >
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        <DropdownDivider />
+        <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
   <h2 id="dark-dropdowns">Dark dropdowns</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CDropdown color="secondary" dark>
-      <CDropdownToggle color="primary">{{ c[17] }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Dropdown color="secondary" dark>
+      <DropdownToggle color="primary">{{ c[17] }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        <DropdownDivider />
+        <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CNavbar expand="lg" color-scheme="dark" class="bg-dark">
-      <CContainer fluid>
-        <CNavbarBrand href="#">Navbar</CNavbarBrand>
-        <CNavbarNav>
-          <CDropdown dark variant="nav-item">
-            <CDropdownToggle color="dark" :nav-link="false">{{ c[17] }}</CDropdownToggle>
-            <CDropdownMenu>
-              <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-              <CDropdownDivider />
-              <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
-        </CNavbarNav>
-      </CContainer>
-    </CNavbar>
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Navbar expand="lg" color-scheme="dark" class="bg-dark">
+      <Container fluid>
+        <NavbarBrand href="#">Navbar</NavbarBrand>
+        <NavbarNav>
+          <Dropdown dark variant="nav-item">
+            <DropdownToggle color="dark" :nav-link="false">{{ c[17] }}</DropdownToggle>
+            <DropdownMenu>
+              <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+              <DropdownDivider />
+              <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </NavbarNav>
+      </Container>
+    </Navbar>
   </TestDocCard>
   <h2 id="directions">Directions</h2>
   <template v-for="(d, i) in directions" :key="d.id">
     <h3 :id="d.id">{{ d.title }}</h3>
-    <TestDocCard :code="ex[8 + i][0]" :pug-code="ex[8 + i][1]">
-      <CDropdown color="secondary" :direction="d.dir">
-        <CDropdownToggle color="secondary">{{ d.label }}</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CDropdown v-if="d.splitBtn" color="secondary" :direction="d.dir">
-        <CButton color="secondary">{{ d.splitBtn }}</CButton>
-        <CDropdownToggle color="secondary" split :split-label="d.splitLabel" />
-        <CDropdownMenu>
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-          <CDropdownDivider />
-          <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CButtonGroup v-if="d.splitStart">
-        <CDropdown color="secondary" :direction="d.dir">
-          <CDropdownToggle color="secondary" split :split-label="d.splitLabel" />
-          <CDropdownMenu>
-            <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-            <CDropdownDivider />
-            <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-          </CDropdownMenu>
-        </CDropdown>
-        <CButton color="secondary">{{ d.splitStart }}</CButton>
-      </CButtonGroup>
+    <TestDocCard :htm="ex[8 + i][0]" :pug="ex[8 + i][1]">
+      <Dropdown color="secondary" :direction="d.dir">
+        <DropdownToggle color="secondary">{{ d.label }}</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+          <DropdownDivider />
+          <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <Dropdown v-if="d.splitBtn" color="secondary" :direction="d.dir">
+        <Button color="secondary">{{ d.splitBtn }}</Button>
+        <DropdownToggle color="secondary" split :split-label="d.splitLabel" />
+        <DropdownMenu>
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+          <DropdownDivider />
+          <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <ButtonGroup v-if="d.splitStart">
+        <Dropdown color="secondary" :direction="d.dir">
+          <DropdownToggle color="secondary" split :split-label="d.splitLabel" />
+          <DropdownMenu>
+            <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        <Button color="secondary">{{ d.splitStart }}</Button>
+      </ButtonGroup>
     </TestDocCard>
   </template>
   <h3 id="responsive-alignment">Responsive alignment</h3>
   <TestDocCard
     v-for="(al, i) in alignments"
     :key="al.attr"
-    :code="ex[13 + i][0]"
-    :pug-code="ex[13 + i][1]"
+    :htm="ex[13 + i][0]"
+    :pug="ex[13 + i][1]"
   >
-    <CDropdown color="secondary" :alignment="al.align">
-      <CDropdownToggle color="secondary">{{ al.label }}</CDropdownToggle>
-      <CDropdownMenu>
-        <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        <CDropdownDivider />
-        <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
-      </CDropdownMenu>
-    </CDropdown>
+    <Dropdown color="secondary" :alignment="al.align">
+      <DropdownToggle color="secondary">{{ al.label }}</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        <DropdownDivider />
+        <DropdownItem href="#">{{ c[18] }}</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
   </TestDocCard>
   <h2 id="menu-content">Menu content</h2>
   <h3 id="headers">Headers</h3>
-  <TestDocCard :code="ex[15][0]" :pug-code="ex[15][1]">
+  <TestDocCard :htm="ex[15][0]" :pug="ex[15][1]">
     <div class="dropdown-menu d-block position-static">
-      <CDropdownHeader>{{ c[19] }}</CDropdownHeader>
-      <CDropdownItem v-for="t in items.slice(0, 2)" :key="t" href="#">{{ t }}</CDropdownItem>
+      <DropdownHeader>{{ c[19] }}</DropdownHeader>
+      <DropdownItem v-for="t in items.slice(0, 2)" :key="t" href="#">{{ t }}</DropdownItem>
     </div>
   </TestDocCard>
   <h3 id="dividers">Dividers</h3>
-  <TestDocCard :code="ex[16][0]" :pug-code="ex[16][1]">
+  <TestDocCard :htm="ex[16][0]" :pug="ex[16][1]">
     <div class="dropdown-menu d-block position-static">
-      <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-      <CDropdownDivider />
-      <CDropdownItem href="#">{{ c[18] }}</CDropdownItem>
+      <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+      <DropdownDivider />
+      <DropdownItem href="#">{{ c[18] }}</DropdownItem>
     </div>
   </TestDocCard>
   <h3 id="text">Text</h3>
-  <TestDocCard :code="ex[17][0]" :pug-code="ex[17][1]">
+  <TestDocCard :htm="ex[17][0]" :pug="ex[17][1]">
     <div class="border rounded p-4 text-body-secondary" style="max-width: 200px">
       <p>{{ c[20] }}</p>
       <p class="mb-0">{{ c[21] }}</p>
     </div>
   </TestDocCard>
   <h3 id="forms">Forms</h3>
-  <TestDocCard :code="ex[18][0]" :pug-code="ex[18][1]">
+  <TestDocCard :htm="ex[18][0]" :pug="ex[18][1]">
     <div class="dropdown-menu d-block position-static" style="max-width: 320px">
-      <CForm class="px-4 py-4">
+      <Form class="px-4 py-4">
         <div v-for="f in formFields" :key="f.id" class="mb-3">
-          <CFormLabel :for="f.id">{{ f.label }}</CFormLabel>
-          <CFormInput :id="f.id" :type="f.type" :placeholder="f.placeholder" />
+          <FormLabel :for="f.id">{{ f.label }}</FormLabel>
+          <FormInput :id="f.id" :type="f.type" :placeholder="f.placeholder" />
         </div>
         <div class="mb-3">
-          <CFormCheck id="dropdownCheck" label="Remember me" />
+          <FormCheck id="dropdownCheck" label="Remember me" />
         </div>
-        <CButton color="primary" type="submit">Sign in</CButton>
-      </CForm>
-      <CDropdownDivider />
-      <CDropdownItem v-for="l in formLinks" :key="l" href="#">{{ l }}</CDropdownItem>
+        <Button color="primary" type="submit">Sign in</Button>
+      </Form>
+      <DropdownDivider />
+      <DropdownItem v-for="l in formLinks" :key="l" href="#">{{ l }}</DropdownItem>
     </div>
   </TestDocCard>
   <h2 id="dropdown-options">Dropdown options</h2>
-  <TestDocCard :code="ex[19][0]" :pug-code="ex[19][1]">
+  <TestDocCard :htm="ex[19][0]" :pug="ex[19][1]">
     <div class="d-flex gap-1">
-      <CDropdown :offset="[10, 20]">
-        <CDropdownToggle color="secondary">Offset</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CDropdown teleport>
-        <CDropdownToggle color="secondary" aria-controls="dropdownMenuInTeleport">
+      <Dropdown :offset="[10, 20]">
+        <DropdownToggle color="secondary">Offset</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <Dropdown teleport>
+        <DropdownToggle color="secondary" aria-controls="dropdownMenuInTeleport">
           Teleport
-        </CDropdownToggle>
-        <CDropdownMenu id="dropdownMenuInTeleport">
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
-      <CDropdown reference="parent">
-        <CButton color="secondary">Reference</CButton>
-        <CDropdownToggle color="secondary" split />
-        <CDropdownMenu>
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
+        </DropdownToggle>
+        <DropdownMenu id="dropdownMenuInTeleport">
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <Dropdown reference="parent">
+        <Button color="secondary">Reference</Button>
+        <DropdownToggle color="secondary" split />
+        <DropdownMenu>
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
     </div>
   </TestDocCard>
   <h3 id="auto-close-behavior">Auto close behavior</h3>
-  <TestDocCard :code="ex[20][0]" :pug-code="ex[20][1]">
+  <TestDocCard :htm="ex[20][0]" :pug="ex[20][1]">
     <div class="d-flex gap-1">
-      <CDropdown
+      <Dropdown
         v-for="ac in autoCloseItems"
         :key="ac.label"
         v-bind="ac.val !== undefined ? { autoClose: ac.val } : {}"
       >
-        <CDropdownToggle color="secondary">{{ ac.label }}</CDropdownToggle>
-        <CDropdownMenu>
-          <CDropdownItem v-for="t in items" :key="t" href="#">{{ t }}</CDropdownItem>
-        </CDropdownMenu>
-      </CDropdown>
+        <DropdownToggle color="secondary">{{ ac.label }}</DropdownToggle>
+        <DropdownMenu>
+          <DropdownItem v-for="t in items" :key="t" href="#">{{ t }}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -231,22 +231,22 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CDropdown from '@/coreui/components/Dropdown.vue'
-import CDropdownToggle from '@/coreui/components/DropdownToggle.vue'
-import CDropdownMenu from '@/coreui/components/DropdownMenu.vue'
-import CDropdownItem from '@/coreui/components/DropdownItem.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CDropdownDivider from '@/coreui/components/DropdownDivider.vue'
-import CNavbar from '@/coreui/components/Navbar.vue'
-import CContainer from '@/coreui/components/Container.vue'
-import CNavbarBrand from '@/coreui/components/NavbarBrand.vue'
-import CNavbarNav from '@/coreui/components/NavbarNav.vue'
-import CButtonGroup from '@/coreui/components/ButtonGroup.vue'
-import CDropdownHeader from '@/coreui/components/DropdownHeader.vue'
-import CForm from '@/coreui/components/Form.vue'
-import CFormLabel from '@/coreui/components/FormLabel.vue'
-import CFormInput from '@/coreui/components/FormInput.vue'
-import CFormCheck from '@/coreui/components/FormCheck.vue'
+import Dropdown from '@/coreui/components/Dropdown.vue'
+import DropdownToggle from '@/coreui/components/DropdownToggle.vue'
+import DropdownMenu from '@/coreui/components/DropdownMenu.vue'
+import DropdownItem from '@/coreui/components/DropdownItem.vue'
+import Button from '@/coreui/components/Button.vue'
+import DropdownDivider from '@/coreui/components/DropdownDivider.vue'
+import Navbar from '@/coreui/components/Navbar.vue'
+import Container from '@/coreui/components/Container.vue'
+import NavbarBrand from '@/coreui/components/NavbarBrand.vue'
+import NavbarNav from '@/coreui/components/NavbarNav.vue'
+import ButtonGroup from '@/coreui/components/ButtonGroup.vue'
+import DropdownHeader from '@/coreui/components/DropdownHeader.vue'
+import Form from '@/coreui/components/Form.vue'
+import FormLabel from '@/coreui/components/FormLabel.vue'
+import FormInput from '@/coreui/components/FormInput.vue'
+import FormCheck from '@/coreui/components/FormCheck.vue'
 
 const items = ['Action', 'Another action', 'Something else here']
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'danger']
@@ -347,22 +347,22 @@ const autoCloseItems = [
 
 const c = [
   'template',
-  'CDropdown',
-  'CDropdownToggle',
-  'CDropdownMenu',
-  'CDropdownItem',
-  'CDropdownDivider',
-  'CButton',
-  'CNavbar',
-  'CContainer',
-  'CNavbarBrand',
-  'CNavbarNav',
-  'CButtonGroup',
-  'CDropdownHeader',
-  'CForm',
-  'CFormLabel',
-  'CFormInput',
-  'CFormCheck',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  'Button',
+  'Navbar',
+  'Container',
+  'NavbarBrand',
+  'NavbarNav',
+  'ButtonGroup',
+  'DropdownHeader',
+  'Form',
+  'FormLabel',
+  'FormInput',
+  'FormCheck',
   'Dropdown Button',
   'Separated link',
   'Dropdown header',
@@ -380,7 +380,6 @@ const c = [
   (itemsStr, div = false, pad = '    ', attr = '') =>
     `${pad}${c[3]}${attr}${itemsStr}${div ? `\n${pad}  ${c[5]}\n${pad}  ${c[4]}(href="#") ${c[18]}` : ''}`
 ]
-
 const sc = [
   c[23]([c[1], c[2], c[3], c[4]]),
   c[23]([c[1], c[6], c[2], c[3], c[4]]),

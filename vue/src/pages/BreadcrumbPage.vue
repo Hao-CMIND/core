@@ -1,27 +1,27 @@
 ﻿<template>
   <h2 id="example">Example</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CBreadcrumb v-for="n in 3" :key="n">
-      <CBreadcrumbItem
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Breadcrumb v-for="n in 3" :key="n">
+      <BreadcrumbItem
         v-for="(label, i) in c[3].slice(0, n)"
         :key="label"
         :href="i < n - 1 ? '#' : undefined"
         :active="i === n - 1"
-        >{{ label }}</CBreadcrumbItem
+        >{{ label }}</BreadcrumbItem
       >
-    </CBreadcrumb>
+    </Breadcrumb>
   </TestDocCard>
   <h2 id="dividers">Dividers</h2>
-  <TestDocCard v-for="(divStyle, idx) in dividerCards" :key="idx" :code="ex[idx + 1][0]" :pug-code="ex[idx + 1][1]">
-    <CBreadcrumb :style="divStyle">
-      <CBreadcrumbItem
+  <TestDocCard v-for="(divStyle, idx) in dividerCards" :key="idx" :htm="ex[idx + 1][0]" :pug="ex[idx + 1][1]">
+    <Breadcrumb :style="divStyle">
+      <BreadcrumbItem
         v-for="(label, i) in c[3].slice(0, 2)"
         :key="label"
         :href="i === 0 ? '#' : undefined"
         :active="i === 1"
-        >{{ label }}</CBreadcrumbItem
+        >{{ label }}</BreadcrumbItem
       >
-    </CBreadcrumb>
+    </Breadcrumb>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -29,13 +29,13 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CBreadcrumb from '@/coreui/components/Breadcrumb.vue'
-import CBreadcrumbItem from '@/coreui/components/BreadcrumbItem.vue'
+import Breadcrumb from '@/coreui/components/Breadcrumb.vue'
+import BreadcrumbItem from '@/coreui/components/BreadcrumbItem.vue'
 
 const c = [
   'template',
-  'CBreadcrumb',
-  'CBreadcrumbItem',
+  'Breadcrumb',
+  'BreadcrumbItem',
   ['Home', 'Library', 'Data'],
   '--breadcrumb-divider',
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E")`,
@@ -44,7 +44,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 3
 const dividerStyle = {
   [c[4]]: c[5]

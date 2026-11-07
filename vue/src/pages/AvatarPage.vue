@@ -1,58 +1,58 @@
 ﻿<template>
   <h2 id="image-avatars">Image avatars</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CAvatar v-for="(src, i) in avatars" :key="i" :src="src" />
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Avatar v-for="(src, i) in avatars" :key="i" :src="src" />
   </TestDocCard>
   <h2 id="letter-avatars">Letter avatars</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CAvatar
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Avatar
       v-for="item in letterAvatars"
       :key="item.color"
       :color="item.color"
       :text-color="item.textColor"
-      >{{ c[2] }}</CAvatar
+      >{{ c[2] }}</Avatar
     >
   </TestDocCard>
   <h2 id="icons-avatars">Icons avatars</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CAvatar v-for="color in iconColors" :key="color" :color="color" :text-color="c[3]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Avatar v-for="color in iconColors" :key="color" :color="color" :text-color="c[3]">
       <svg id="cib-coreui-c" class="icon" viewBox="0 0 32 32">
         <path v-for="(d, i) in svgPaths" :key="i" :d="d"></path>
       </svg>
-    </CAvatar>
+    </Avatar>
   </TestDocCard>
   <h2 id="rounded-avatars">Rounded avatars</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CAvatar
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Avatar
       v-for="item in letterAvatars"
       :key="item.color"
       :color="item.color"
       :text-color="item.textColor"
       shape="rounded"
-      >{{ c[2] }}</CAvatar
+      >{{ c[2] }}</Avatar
     >
   </TestDocCard>
   <h2 id="square-avatars">Square avatars</h2>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CAvatar
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Avatar
       v-for="item in letterAvatars"
       :key="item.color"
       :color="item.color"
       :text-color="item.textColor"
       shape="rounded-0"
-      >{{ c[2] }}</CAvatar
+      >{{ c[2] }}</Avatar
     >
   </TestDocCard>
   <h2 id="sizes">Sizes</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CAvatar v-for="(size, i) in sizes" :key="i" color="secondary" :size="size">{{
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Avatar v-for="(size, i) in sizes" :key="i" color="secondary" :size="size">{{
       c[2]
-    }}</CAvatar>
+    }}</Avatar>
   </TestDocCard>
   <h2 id="avatars-with-status">Avatars with status</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CAvatar :src="avatar1" status="success" />
-    <CAvatar color="secondary" status="danger">{{ c[2] }}</CAvatar>
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Avatar :src="avatar1" status="success" />
+    <Avatar color="secondary" status="danger">{{ c[2] }}</Avatar>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -63,7 +63,7 @@ import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import avatar2 from '@/assets/2.jpg'
 import avatar3 from '@/assets/3.jpg'
-import CAvatar from '@/coreui/components/Avatar.vue'
+import Avatar from '@/coreui/components/Avatar.vue'
 
 const avatars = [avatar1, avatar2, avatar3]
 
@@ -84,7 +84,7 @@ const svgPaths = [
 
 const c = [
   'template',
-  'CAvatar',
+  'Avatar',
   'CUI',
   'white',
   (i) => `/assets/img/avatars/${i}.jpg`,
@@ -92,7 +92,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[5]([c[1]])]
 const s = Array(14).fill('')
 

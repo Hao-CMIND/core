@@ -1,13 +1,13 @@
 ﻿<template>
   <h2 id="examples">Examples</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
-    <CAlert v-for="color in colors" :key="color" :color="color">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
+    <Alert v-for="color in colors" :key="color" :color="color">
       {{ c[15](color) }}
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <h3 id="live-example">Live example</h3>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CAlert
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Alert
       color="primary"
       :visible="liveExampleVisible"
       dismissible
@@ -16,38 +16,38 @@
           liveExampleVisible = false
         }
       "
-      >{{ c[15](colors[0]) }}</CAlert
+      >{{ c[15](colors[0]) }}</Alert
     >
-    <CButton
+    <Button
       color="primary"
       @click="
         () => {
           liveExampleVisible = true
         }
       "
-      >{{ c[6] }}</CButton
+      >{{ c[6] }}</Button
     >
   </TestDocCard>
   <h3 id="link-color">Link color</h3>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CAlert v-for="color in colors" :key="color" :color="color">
-      {{ c[17](color) }}<CAlertLink href="#">{{ c[7] }}</CAlertLink
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Alert v-for="color in colors" :key="color" :color="color">
+      {{ c[17](color) }}<AlertLink href="#">{{ c[7] }}</AlertLink
       >{{ c[8] }}
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <h3 id="additional-content">Additional content</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
-    <CAlert color="success">
-      <CAlertHeading>{{ c[9] }}</CAlertHeading>
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
+    <Alert color="success">
+      <AlertHeading>{{ c[9] }}</AlertHeading>
 
       <p>{{ c[10] }}</p>
       <hr />
       <p class="mb-0">{{ c[11] }}</p>
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <h3 id="icons">Icons</h3>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CAlert color="primary" class="d-flex align-items-center">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Alert color="primary" class="d-flex align-items-center">
       <svg class="flex-shrink-0 me-2" width="24" height="24" viewBox="0 0 512 512">
         <rect
           v-for="(r, idx) in svgRects"
@@ -63,22 +63,22 @@
       </svg>
 
       <div>{{ c[18]('') }}</div>
-    </CAlert>
+    </Alert>
   </TestDocCard>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CAlert
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Alert
       v-for="item in iconAlerts"
       :key="item.color"
       :color="item.color"
       class="d-flex align-items-center"
     >
-      <CIcon :icon="item.icon" class="flex-shrink-0 me-2" width="24" height="24" />
+      <Icon :icon="item.icon" class="flex-shrink-0 me-2" width="24" height="24" />
       <div>{{ c[18](item.label) }}</div>
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <h3 id="solid">Solid</h3>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CAlert
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Alert
       v-for="color in colors"
       :key="color"
       :color="color"
@@ -86,13 +86,13 @@
       :class="color === 'light' ? 'text-high-emphasis' : undefined"
     >
       {{ c[16](color) }}
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <h3 id="dismissing">Dismissing</h3>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CAlert color="warning" dismissible @close="message">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Alert color="warning" dismissible @close="message">
       <strong>{{ c[14][0] }}</strong> {{ c[14][1] }}
-    </CAlert>
+    </Alert>
   </TestDocCard>
   <ApiTable :items="apiItems" />
 </template>
@@ -102,11 +102,11 @@ import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
 import { ref } from 'vue'
 import { cilBurn, cilCheckCircle, cilInfo, cilWarning } from '@coreui/icons'
-import CAlert from '@/coreui/components/Alert.vue'
-import CButton from '@/coreui/components/Button.vue'
-import CAlertLink from '@/coreui/components/AlertLink.vue'
-import CAlertHeading from '@/coreui/components/AlertHeading.vue'
-import CIcon from '@/coreui/components/Icon.vue'
+import Alert from '@/coreui/components/Alert.vue'
+import Button from '@/coreui/components/Button.vue'
+import AlertLink from '@/coreui/components/AlertLink.vue'
+import AlertHeading from '@/coreui/components/AlertHeading.vue'
+import Icon from '@/coreui/components/Icon.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
@@ -124,11 +124,11 @@ const iconAlerts = [
 
 const c = [
   'template',
-  'CAlert',
-  'CButton',
-  'CAlertLink',
-  'CAlertHeading',
-  'CIcon',
+  'Alert',
+  'Button',
+  'AlertLink',
+  'AlertHeading',
+  'Icon',
   'Show live alert',
   'an example link',
   '. Give it a click if you like.',
@@ -151,7 +151,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 2
 const liveExampleVisible = ref(false)
 

@@ -1,62 +1,62 @@
 ﻿<template>
   <h2 id="basic-chips">Basic chips</h2>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <div :class="c[5]">
-      <CChip v-for="color in basicColors" :key="color || c[6]" :color="color">
+      <Chip v-for="color in basicColors" :key="color || c[6]" :color="color">
         {{ color ? label(color) : c[6] }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="outline-chips">Outline chips</h2>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
     <div :class="c[5]">
-      <CChip v-for="color in basicColors" :key="color || c[6]" variant="outline" :color="color">
+      <Chip v-for="color in basicColors" :key="color || c[6]" variant="outline" :color="color">
         {{ color ? label(color) : c[6] }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="chips-with-icons">Chips with icons</h2>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
     <div :class="c[5]">
-      <CChip v-for="item in iconChips" :key="item.color" :color="item.color">
+      <Chip v-for="item in iconChips" :key="item.color" :color="item.color">
         <span class="chip-icon">
-          <CIcon :icon="item.icon" />
+          <Icon :icon="item.icon" />
         </span>
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="chips-with-avatars">Chips with avatars</h2>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <div :class="c[5]">
-      <CChip v-for="item in avatarChips" :key="item.color" :color="item.color">
-        <CAvatar v-if="item.src" :src="item.src" />
-        <CAvatar v-else :color="item.color" text-color="white">{{ item.initial }}</CAvatar>
+      <Chip v-for="item in avatarChips" :key="item.color" :color="item.color">
+        <Avatar v-if="item.src" :src="item.src" />
+        <Avatar v-else :color="item.color" text-color="white">{{ item.initial }}</Avatar>
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="variants">Variants</h2>
-  <TestDocCard v-for="(v, idx) in [undefined, 'outline']" :key="idx" :code="ex[4 + idx][0]" :pug-code="ex[4 + idx][1]">
+  <TestDocCard v-for="(v, idx) in [undefined, 'outline']" :key="idx" :htm="ex[4 + idx][0]" :pug="ex[4 + idx][1]">
     <div class="d-flex flex-wrap gap-1">
       <template v-for="color in colors" :key="color">
-        <CChip :variant="v" :color="color" clickable>{{ label(color) }} chip</CChip>
-        <CChip :variant="v" :color="color" active>{{ label(color) }} chip</CChip>
+        <Chip :variant="v" :color="color" clickable>{{ label(color) }} chip</Chip>
+        <Chip :variant="v" :color="color" active>{{ label(color) }} chip</Chip>
       </template>
     </div>
   </TestDocCard>
   <h2 id="sizes">Sizes</h2>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
     <div class="d-flex gap-2 align-items-center flex-wrap">
-      <CChip v-for="item in sizeChips" :key="item.text" :size="item.size" color="primary">
+      <Chip v-for="item in sizeChips" :key="item.text" :size="item.size" color="primary">
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="active-state">Active state</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
     <div :class="c[5]">
-      <CChip
+      <Chip
         v-for="item in activeChips"
         :key="item.text"
         :variant="item.variant"
@@ -64,23 +64,23 @@
         :active="item.active"
       >
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="interactive-chips">Interactive chips</h2>
   <h3 id="clickable">Clickable</h3>
-  <TestDocCard :code="ex[8][0]" :pug-code="ex[8][1]">
+  <TestDocCard :htm="ex[8][0]" :pug="ex[8][1]">
     <div :class="c[5]">
-      <CChip v-for="item in clickableChips" :key="item.color" clickable :color="item.color">
+      <Chip v-for="item in clickableChips" :key="item.color" clickable :color="item.color">
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h3 id="selectable">Selectable</h3>
-  <TestDocCard :code="ex[9][0]" :pug-code="ex[9][1]">
+  <TestDocCard :htm="ex[9][0]" :pug="ex[9][1]">
     <div>
       <div class="d-flex gap-2 flex-wrap mb-3">
-        <CChip
+        <Chip
           v-for="(chip, index) in chips"
           :key="index"
           selectable
@@ -89,17 +89,17 @@
           @selected-change="(selected) => (chip.selected = selected)"
         >
           {{ chip.label }}
-        </CChip>
+        </Chip>
       </div>
 
       <p class="text-muted small">Selected: {{ selectedChips.join(', ') || 'None' }}</p>
     </div>
   </TestDocCard>
   <h2 id="remove-button">Remove button</h2>
-  <TestDocCard :code="ex[10][0]" :pug-code="ex[10][1]">
+  <TestDocCard :htm="ex[10][0]" :pug="ex[10][1]">
     <div>
       <div :class="c[5]">
-        <CChip
+        <Chip
           v-for="(tag, index) in tags"
           :key="index"
           removable
@@ -107,29 +107,29 @@
           @remove="removeTag(index)"
         >
           {{ tag }}
-        </CChip>
+        </Chip>
       </div>
 
-      <CButton v-if="tags.length === 0" size="sm" color="secondary" class="mt-3" @click="resetTags">
+      <Button v-if="tags.length === 0" size="sm" color="secondary" class="mt-3" @click="resetTags">
         {{ c[7] }}
-      </CButton>
+      </Button>
     </div>
   </TestDocCard>
   <h3 id="custom-remove-icon">Custom remove icon</h3>
-  <TestDocCard :code="ex[11][0]" :pug-code="ex[11][1]">
+  <TestDocCard :htm="ex[11][0]" :pug="ex[11][1]">
     <div :class="c[5]">
-      <CChip removable color="primary">
+      <Chip removable color="primary">
         <template #removeIcon>
-          <CIcon :icon="cilTrash" />
+          <Icon :icon="cilTrash" />
         </template>
         {{ c[8] }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <h2 id="disabled-state">Disabled state</h2>
-  <TestDocCard :code="ex[12][0]" :pug-code="ex[12][1]">
+  <TestDocCard :htm="ex[12][0]" :pug="ex[12][1]">
     <div :class="c[5]">
-      <CChip
+      <Chip
         v-for="item in disabledChips"
         :key="item.text"
         disabled
@@ -138,7 +138,7 @@
         :color="item.color"
       >
         {{ item.text }}
-      </CChip>
+      </Chip>
     </div>
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -150,10 +150,10 @@ import ApiTable from '@/components/ApiTable.vue'
 import avatar1 from '@/assets/1.jpg'
 import { ref, computed } from 'vue'
 import { cilUser, cilCheckCircle, cilXCircle, cilWarning, cilTrash } from '@coreui/icons'
-import CChip from '@/coreui/components/Chip.vue'
-import CIcon from '@/coreui/components/Icon.vue'
-import CAvatar from '@/coreui/components/Avatar.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Chip from '@/coreui/components/Chip.vue'
+import Icon from '@/coreui/components/Icon.vue'
+import Avatar from '@/coreui/components/Avatar.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 const basicColors = [undefined, ...colors.slice(0, 6)]
@@ -199,10 +199,10 @@ const disabledChips = [
 
 const c = [
   'template',
-  'CChip',
-  'CIcon',
-  'CAvatar',
-  'CButton',
+  'Chip',
+  'Icon',
+  'Avatar',
+  'Button',
   'd-flex gap-2 flex-wrap',
   'Default',
   'Reset Tags',
@@ -214,7 +214,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 // example 10
 const chips = ref([
   { label: 'Option 1', selected: false },

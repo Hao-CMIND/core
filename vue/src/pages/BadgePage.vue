@@ -1,67 +1,67 @@
 ﻿<template>
   <h2 id="example">Example</h2>
   <h3 id="basic-usage">Basic usage</h3>
-  <TestDocCard :code="ex[0][0]" :pug-code="ex[0][1]">
+  <TestDocCard :htm="ex[0][0]" :pug="ex[0][1]">
     <component :is="`h${n}`" v-for="n in 6" :key="n">
-      {{ c[3] }}<CBadge color="secondary">{{ c[4] }}</CBadge>
+      {{ c[3] }}<Badge color="secondary">{{ c[4] }}</Badge>
     </component>
   </TestDocCard>
-  <TestDocCard :code="ex[1][0]" :pug-code="ex[1][1]">
-    <CButton color="primary"> {{ c[5] }} <CBadge color="secondary">4</CBadge> </CButton>
+  <TestDocCard :htm="ex[1][0]" :pug="ex[1][1]">
+    <Button color="primary"> {{ c[5] }} <Badge color="secondary">4</Badge> </Button>
   </TestDocCard>
-  <TestDocCard :code="ex[2][0]" :pug-code="ex[2][1]">
-    <CButton color="primary">
-      {{ c[6] }} <CBadge color="secondary">9</CBadge>
+  <TestDocCard :htm="ex[2][0]" :pug="ex[2][1]">
+    <Button color="primary">
+      {{ c[6] }} <Badge color="secondary">9</Badge>
       <span class="visually-hidden">{{ c[7] }}</span>
-    </CButton>
+    </Button>
   </TestDocCard>
   <h3 id="positioned">Positioned</h3>
-  <TestDocCard :code="ex[3][0]" :pug-code="ex[3][1]">
+  <TestDocCard :htm="ex[3][0]" :pug="ex[3][1]">
     <template v-for="(pos, i) in positions" :key="pos">
       <br v-if="i === 2" />
-      <CButton color="primary" :class="['position-relative', i % 2 ? 'ms-1' : '']">
+      <Button color="primary" :class="['position-relative', i % 2 ? 'ms-1' : '']">
         {{ c[6] }}
-        <CBadge color="danger" :position="pos" shape="rounded-pill">
+        <Badge color="danger" :position="pos" shape="rounded-pill">
           99+ <span class="visually-hidden">{{ c[7] }}</span>
-        </CBadge>
-      </CButton>
+        </Badge>
+      </Button>
     </template>
   </TestDocCard>
-  <TestDocCard :code="ex[4][0]" :pug-code="ex[4][1]">
-    <CButton color="primary" class="position-relative">
+  <TestDocCard :htm="ex[4][0]" :pug="ex[4][1]">
+    <Button color="primary" class="position-relative">
       {{ c[6] }}
-      <CBadge
+      <Badge
         class="border border-light p-2"
         color="danger"
         position="top-end"
         shape="rounded-circle"
       >
         <span class="visually-hidden">{{ c[8] }}</span>
-      </CBadge>
-    </CButton>
+      </Badge>
+    </Button>
   </TestDocCard>
   <h2 id="contextual-variations">Contextual variations</h2>
-  <TestDocCard :code="ex[5][0]" :pug-code="ex[5][1]">
-    <CBadge
+  <TestDocCard :htm="ex[5][0]" :pug="ex[5][1]">
+    <Badge
       v-for="color in colors"
       :key="color"
       :color="color === 'light' ? undefined : color"
       :text-bg-color="color === 'light' ? color : undefined"
-      >{{ color }}</CBadge
+      >{{ color }}</Badge
     >
   </TestDocCard>
-  <TestDocCard :code="ex[6][0]" :pug-code="ex[6][1]">
-    <CBadge v-for="color in colors" :key="color" :text-bg-color="color">{{ color }}</CBadge>
+  <TestDocCard :htm="ex[6][0]" :pug="ex[6][1]">
+    <Badge v-for="color in colors" :key="color" :text-bg-color="color">{{ color }}</Badge>
   </TestDocCard>
   <h2 id="pill-badges">Pill badges</h2>
-  <TestDocCard :code="ex[7][0]" :pug-code="ex[7][1]">
-    <CBadge
+  <TestDocCard :htm="ex[7][0]" :pug="ex[7][1]">
+    <Badge
       v-for="color in colors"
       :key="color"
       :color="color === 'light' ? undefined : color"
       :text-bg-color="color === 'light' ? color : undefined"
       shape="rounded-pill"
-      >{{ color }}</CBadge
+      >{{ color }}</Badge
     >
   </TestDocCard>
   <ApiTable :items="apiItems" />
@@ -70,16 +70,16 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CBadge from '@/coreui/components/Badge.vue'
-import CButton from '@/coreui/components/Button.vue'
+import Badge from '@/coreui/components/Badge.vue'
+import Button from '@/coreui/components/Button.vue'
 
 const positions = ['top-start', 'top-end', 'bottom-start', 'bottom-end']
 const colors = ['primary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
 const c = [
   'template',
-  'CBadge',
-  'CButton',
+  'Badge',
+  'Button',
   'Example heading ',
   'New',
   'Notifications',
@@ -90,7 +90,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sc = [c[9]([c[1]]), c[9]([c[2], c[1]])]
 const s = Array(10).fill('')
 

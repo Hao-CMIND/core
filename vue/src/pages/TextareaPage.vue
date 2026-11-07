@@ -1,8 +1,8 @@
 ﻿<template>
   <template v-for="(item, idx) in sections" :key="item.id">
     <h2 :id="item.id">{{ item.title }}</h2>
-    <TestDocCard :code="ex[idx][0]" :pug-code="ex[idx][1]">
-      <CFormTextarea v-bind="item.props"></CFormTextarea>
+    <TestDocCard :htm="ex[idx][0]" :pug="ex[idx][1]">
+      <FormTextarea v-bind="item.props"></FormTextarea>
     </TestDocCard>
   </template>
   <ApiTable :items="apiItems" />
@@ -11,14 +11,14 @@
 <script setup>
 import TestDocCard from '@/components/TestDocCard.vue'
 import ApiTable from '@/components/ApiTable.vue'
-import CFormTextarea from '@/coreui/components/FormTextarea.vue'
+import FormTextarea from '@/coreui/components/FormTextarea.vue'
 
 const c = [
   'template',
-  'CFormTextarea',
-  'CFormLabel',
-  'CFormText',
-  'CFormFeedback',
+  'FormTextarea',
+  'FormLabel',
+  'FormText',
+  'FormFeedback',
   'exampleFormControlTextarea1',
   'Example textarea',
   'Must be 8-20 words long.',
@@ -31,7 +31,6 @@ const c = [
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
 ]
-
 const sections = [
   {
     id: 'example',

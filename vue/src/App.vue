@@ -50,7 +50,7 @@
           v-for="item in filteredRoutes"
           :key="item.path"
           class="nav-item"
-          :data-kw="item.meta.kw"
+          :data-kw="tocData[item.path]?.kw"
         >
           <CButtonGroup class="w-100">
             <router-link
@@ -60,7 +60,7 @@
                 active: currentPath === item.path
               }"
             >
-              {{ item.meta.title }}
+              {{ tocData[item.path]?.title || item.name }}
             </router-link>
             <button
               v-if="showToc(item)"
@@ -163,11 +163,13 @@ const tocOpen = ref(true)
 const filteredRoutes = computed(() => {
   if (!searchQuery.value.trim()) return allRoutes
   const q = searchQuery.value.trim().toLowerCase()
-  return allRoutes.filter(
-    r =>
-      r.meta.title.toLowerCase().includes(q) ||
-      (r.meta.kw || '').toLowerCase().includes(q)
-  )
+  return allRoutes.filter(r => {
+    const info = tocData[r.path]
+    return (
+      (info?.title || '').toLowerCase().includes(q) ||
+      (info?.kw || '').toLowerCase().includes(q)
+    )
+  })
 })
 const currentPath = computed(() => route.path)
 const showToc = item =>
