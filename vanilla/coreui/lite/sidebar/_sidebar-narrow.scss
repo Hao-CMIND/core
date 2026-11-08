@@ -4,25 +4,42 @@
 @use "sidebar" as *;
 
 .sidebar-narrow {
-  // scss-docs-start sidebar-narrow-css-vars
-  --#{$prefix}sidebar-narrow-width: #{$sidebar-narrow-width};
-  --#{$prefix}sidebar-padding-x: #{$sidebar-narrow-padding-x};
-  // scss-docs-end sidebar-narrow-css-vars
-
   @include media-breakpoint-up($mobile-breakpoint) {
-    flex: 0 0 var(--#{$prefix}sidebar-narrow-width);
-    width: var(--#{$prefix}sidebar-narrow-width);
-    padding-bottom: var(--#{$prefix}sidebar-toggler-height);
+    flex: 0 0 $sidebar-narrow-width;
+    width: $sidebar-narrow-width;
+    padding-bottom: $sidebar-toggler-height;
     overflow: visible;
+
+    &.hide {
+      &:not(.sidebar-end) {
+        margin-inline-start: -$sidebar-narrow-width;
+      }
+      &.sidebar-end {
+        margin-inline-end: -$sidebar-narrow-width;
+      }
+    }
+
+    &.sidebar-overlaid {
+      &:not(.sidebar-end) {
+        margin-inline-start: -$sidebar-narrow-width;
+      }
+      &.sidebar-end {
+        margin-inline-end: -$sidebar-narrow-width;
+      }
+    }
 
     .sidebar-header {
       justify-content: center;
       padding-inline: 0;
     }
 
-    .sidebar-nav {
-      --#{$prefix}sidebar-nav-link-padding-x: #{$sidebar-narrow-nav-link-padding-x};
-      --#{$prefix}sidebar-nav-link-padding-y: #{$sidebar-narrow-nav-link-padding-y};
+    .sidebar-body,
+    .sidebar-footer {
+      padding-inline: $sidebar-narrow-padding-x;
+    }
+
+    .sidebar-nav .nav-link {
+      padding: $sidebar-narrow-nav-link-padding-y $sidebar-narrow-nav-link-padding-x;
     }
 
     .nav-link {
@@ -30,7 +47,7 @@
     }
 
     .nav-icon {
-      flex: 0 0 calc(var(--#{$prefix}sidebar-narrow-width) - (var(--#{$prefix}sidebar-nav-padding-x) * 2) - (var(--#{$prefix}sidebar-nav-link-padding-x) * 2)); // stylelint-disable-line function-disallowed-list
+      flex: 0 0 calc(#{$sidebar-narrow-width} - (#{$sidebar-nav-padding-x} * 2) - (#{$sidebar-narrow-nav-link-padding-x} * 2)); // stylelint-disable-line function-disallowed-list
     }
 
     .nav-label,
@@ -61,10 +78,6 @@
 }
 
 .sidebar-narrow-unfoldable {
-  // scss-docs-start sidebar-narrow-unfoldable-css-vars
-  --#{$prefix}sidebar-narrow-unfoldable-box-shadow: #{$sidebar-narrow-unfoldable-box-shadow};
-  // scss-docs-end sidebar-narrow-unfoldable-css-vars
-
   .d-sidebar-narrow-unfoldable-none {
     display: none !important // stylelint-disable-line declaration-no-important
   }
@@ -76,7 +89,7 @@
   }
 
   &:hover {
-    box-shadow: var(--#{$prefix}sidebar-narrow-unfoldable-box-shadow);
+    box-shadow: $sidebar-narrow-unfoldable-box-shadow;
 
     .sidebar-toggler::before {
       @include ltr-rtl("transform", rotate(-180deg), null, rotate(0deg));
