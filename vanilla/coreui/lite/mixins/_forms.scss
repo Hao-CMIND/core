@@ -23,6 +23,123 @@
   }
 }
 
+@mixin form-validation-base-selector() {
+  .was-validated #{if(sass(&): "&"; else: "")}:valid,
+  #{if(sass(&): "&"; else: "")}.is-valid,
+  .was-validated #{if(sass(&): "&"; else: "")}:invalid,
+  #{if(sass(&): "&"; else: "")}.is-invalid {
+    @content;
+  }
+}
+
+@mixin form-validation-base() {
+  .form-control {
+    @include form-validation-base-selector() {
+      border-color: var(--#{$prefix}form-feedback-border-color);
+
+      @if $enable-validation-icons {
+        padding-inline-end: $input-height-inner;
+        background-image: var(--#{$prefix}form-feedback-icon);
+        background-repeat: no-repeat;
+        @include ltr-rtl-value-only("background-position", right $input-height-inner-quarter center, left $input-height-inner-quarter center);
+        background-size: $input-height-inner-half $input-height-inner-half;
+      }
+
+      &:focus {
+        border-color: var(--#{$prefix}form-feedback-border-color);
+        @if $enable-shadows {
+          @include box-shadow($input-box-shadow, var(--#{$prefix}form-feedback-focus-shadow));
+        } @else {
+          // Avoid using mixin so we can pass custom focus shadow properly
+          box-shadow: var(--#{$prefix}form-feedback-focus-shadow);
+        }
+      }
+    }
+  }
+
+  .form-otp-control {
+    @include form-validation-base-selector() {
+      border-color: var(--#{$prefix}form-feedback-border-color);
+
+      &:focus {
+        border-color: var(--#{$prefix}form-feedback-border-color);
+        @if $enable-shadows {
+          @include box-shadow($input-box-shadow, var(--#{$prefix}form-feedback-focus-shadow));
+        } @else {
+          // Avoid using mixin so we can pass custom focus shadow properly
+          box-shadow: var(--#{$prefix}form-feedback-focus-shadow);
+        }
+      }
+    }
+  }
+
+  .form-password .form-control {
+    @include form-validation-base-selector() {
+      @if $enable-validation-icons {
+        background-image: none;
+      }
+    }
+  }
+
+  // stylelint-disable-next-line selector-no-qualifying-type
+  textarea.form-control {
+    @include form-validation-base-selector() {
+      @if $enable-validation-icons {
+        padding-inline-end: $input-height-inner;
+        @include ltr-rtl-value-only("background-position", top $input-height-inner-quarter right $input-height-inner-quarter, top $input-height-inner-quarter left $input-height-inner-quarter);
+      }
+    }
+  }
+
+  .form-select {
+    @include form-validation-base-selector() {
+      border-color: var(--#{$prefix}form-feedback-border-color);
+
+      @if $enable-validation-icons {
+        &:not([multiple]):not([size]),
+        &:not([multiple])[size="1"] {
+          --#{$prefix}form-select-bg-icon: var(--#{$prefix}form-feedback-icon);
+          padding-inline-end: $form-select-feedback-icon-padding-end;
+          @include ltr-rtl-value-only("background-position", #{$form-select-bg-position, $form-select-feedback-icon-position});
+          background-size: $form-select-bg-size, $form-select-feedback-icon-size;
+        }
+      }
+
+      &:focus {
+        border-color: var(--#{$prefix}form-feedback-border-color);
+        @if $enable-shadows {
+          @include box-shadow($form-select-box-shadow, var(--#{$prefix}form-feedback-focus-shadow));
+        } @else {
+          // Avoid using mixin so we can pass custom focus shadow properly
+          box-shadow: var(--#{$prefix}form-feedback-focus-shadow);
+        }
+      }
+    }
+  }
+
+  .form-control-color {
+    @include form-validation-base-selector() {
+      @if $enable-validation-icons {
+        width: add($form-color-width, $input-height-inner);
+      }
+    }
+  }
+
+  .form-check-input {
+    @include form-validation-base-selector() {
+      border-color: var(--#{$prefix}form-feedback-border-color);
+
+      &:checked {
+        background-color: var(--#{$prefix}form-feedback-color);
+      }
+
+      &:focus {
+        box-shadow: var(--#{$prefix}form-feedback-focus-shadow);
+      }
+    }
+  }
+}
+
 @mixin form-validation-state(
   $state,
   $color,
@@ -61,122 +178,31 @@
     ~ .#{$state}-tooltip {
       display: block;
     }
-  }
 
-  .form-control {
-    @include form-validation-state-selector($state) {
-      border-color: $border-color;
-
-      @if $enable-validation-icons {
-        padding-inline-end: $input-height-inner;
-        background-image: escape-svg($icon);
-        background-repeat: no-repeat;
-        @include ltr-rtl-value-only("background-position", right $input-height-inner-quarter center, left $input-height-inner-quarter center);
-        background-size: $input-height-inner-half $input-height-inner-half;
-      }
-
-      &:focus {
-        border-color: $border-color;
-        @if $enable-shadows {
-          @include box-shadow($input-box-shadow, $focus-box-shadow);
-        } @else {
-          // Avoid using mixin so we can pass custom focus shadow properly
-          box-shadow: $focus-box-shadow;
-        }
-      }
-    }
-  }
-
-  .form-otp-control {
-    @include form-validation-state-selector($state) {
-      border-color: $border-color;
-
-      &:focus {
-        border-color: $border-color;
-        @if $enable-shadows {
-          @include box-shadow($input-box-shadow, $focus-box-shadow);
-        } @else {
-          // Avoid using mixin so we can pass custom focus shadow properly
-          box-shadow: $focus-box-shadow;
-        }
-      }
+    --#{$prefix}form-feedback-color: #{$color};
+    --#{$prefix}form-feedback-border-color: #{$border-color};
+    --#{$prefix}form-feedback-focus-shadow: #{$focus-box-shadow};
+    @if $enable-validation-icons {
+      --#{$prefix}form-feedback-icon: #{escape-svg($icon)};
     }
   }
 
   .form-password .form-control {
     @include form-validation-state-selector($state) {
-
-      @if $enable-validation-icons {
-        background-image: none;
-      }
-
       ~ .form-password-action .form-password-action-icon {
         background-color: $border-color;
       }
     }
   }
 
-  // stylelint-disable-next-line selector-no-qualifying-type
-  textarea.form-control {
-    @include form-validation-state-selector($state) {
-      @if $enable-validation-icons {
-        padding-inline-end: $input-height-inner;
-        @include ltr-rtl-value-only("background-position", top $input-height-inner-quarter right $input-height-inner-quarter, top $input-height-inner-quarter left $input-height-inner-quarter);
-      }
-    }
-  }
-
-  .form-select {
-    @include form-validation-state-selector($state) {
-      border-color: $border-color;
-
-      @if $enable-validation-icons {
-        &:not([multiple]):not([size]),
-        &:not([multiple])[size="1"] {
-          --#{$prefix}form-select-bg-icon: #{escape-svg($icon)};
-          padding-inline-end: $form-select-feedback-icon-padding-end;
-          @include ltr-rtl-value-only("background-position", #{$form-select-bg-position, $form-select-feedback-icon-position});
-          background-size: $form-select-bg-size, $form-select-feedback-icon-size;
-        }
-      }
-
-      &:focus {
-        border-color: $border-color;
-        @if $enable-shadows {
-          @include box-shadow($form-select-box-shadow, $focus-box-shadow);
-        } @else {
-          // Avoid using mixin so we can pass custom focus shadow properly
-          box-shadow: $focus-box-shadow;
-        }
-      }
-    }
-  }
-
-  .form-control-color {
-    @include form-validation-state-selector($state) {
-      @if $enable-validation-icons {
-        width: add($form-color-width, $input-height-inner);
-      }
-    }
-  }
-
   .form-check-input {
     @include form-validation-state-selector($state) {
-      border-color: $border-color;
-
-      &:checked {
-        background-color: $color;
-      }
-
-      &:focus {
-        box-shadow: $focus-box-shadow;
-      }
-
       ~ .form-check-label {
         color: $color;
       }
     }
   }
+
   .form-check-inline .form-check-input {
     ~ .#{$state}-feedback {
       margin-inline-start: .5em;
