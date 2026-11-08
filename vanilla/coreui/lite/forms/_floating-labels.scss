@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../mixins/border-radius" as *;
 @use "../mixins/transition" as *;
 @use "../variables" as *;
@@ -22,7 +23,7 @@
     height: 100%; // allow textareas
     padding: $form-floating-padding-y $form-floating-padding-x;
     overflow: hidden;
-    color: rgba(var(--#{$prefix}body-color-rgb), #{$form-floating-label-opacity});
+    color: rgba(map.get($root, "body-color"), $form-floating-label-opacity);
     text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;

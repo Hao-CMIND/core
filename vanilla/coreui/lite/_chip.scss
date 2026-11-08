@@ -11,7 +11,7 @@ $chip-font-weight:           $font-weight-normal !default;
 $chip-height:                1.75rem !default;
 $chip-padding-x:             .625rem !default;
 $chip-gap:                   .3125rem !default;
-$chip-border-radius:         var(--#{$prefix}border-radius-pill) !default;
+$chip-border-radius:         $border-radius-pill !default;
 $chip-icon-size:             1rem !default;
 $chip-img-size:              1.25rem !default;
 $chip-img-border-radius:     50% !default;
@@ -20,9 +20,9 @@ $chip-remove-opacity:        .65 !default;
 $chip-remove-hover-opacity:  1 !default;
 $chip-transition:            background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out, color .15s ease-in-out !default;
 
-$chip-color:                 var(--#{$prefix}body-color) !default;
-$chip-bg:                    var(--#{$prefix}secondary-bg) !default;
-$chip-border-width:          var(--#{$prefix}border-width) !default;
+$chip-color:                 map.get($root, "body-color") !default;
+$chip-bg:                    map.get($root, "secondary-bg") !default;
+$chip-border-width:          $border-width !default;
 $chip-border-color:          transparent !default;
 
 $chip-active-color:          rgba($white, .87) !default;
@@ -30,7 +30,7 @@ $chip-active-bg:             var(--#{$prefix}primary) !default;
 $chip-active-border-color:   transparent !default;
 
 $chip-hover-color:           $chip-color !default;
-$chip-hover-bg:              color-mix(in srgb, var(--#{$prefix}secondary-bg) 95%, #000) !default;
+$chip-hover-bg:              color-mix(in srgb, map.get($root, "secondary-bg") 95%, #000) !default;
 $chip-hover-border-color:    transparent !default;
 
 $chip-font-size-sm:          .75rem !default;
@@ -126,12 +126,12 @@ $chip-remove-size-lg:        1.25rem !default;
 
 .chip-outline {
   // scss-docs-start chip-outline-css-vars
-  --#{$prefix}chip-color: var(--#{$prefix}color, var(--#{$prefix}body-color));
+  --#{$prefix}chip-color: var(--#{$prefix}color, #{map.get($root, "body-color")});
   --#{$prefix}chip-bg: transparent;
-  --#{$prefix}chip-border-color: var(--#{$prefix}color, var(--#{$prefix}border-color));
+  --#{$prefix}chip-border-color: var(--#{$prefix}color, #{map.get($root, "border-color")});
   --#{$prefix}chip-hover-bg: var(--#{$prefix}bg-subtle, #{$chip-hover-bg});
   --#{$prefix}chip-hover-color: var(--#{$prefix}text-emphasis, #{$chip-color});
-  --#{$prefix}chip-hover-border-color: var(--#{$prefix}color, var(--#{$prefix}border-color));
+  --#{$prefix}chip-hover-border-color: var(--#{$prefix}color, #{map.get($root, "border-color")});
   --#{$prefix}chip-active-bg: var(--#{$prefix}color, #{$chip-active-bg});
   --#{$prefix}chip-active-color: var(--#{$prefix}contrast, #{$chip-active-color});
   // scss-docs-end chip-outline-css-vars
@@ -269,7 +269,7 @@ $chip-remove-size-lg:        1.25rem !default;
     --#{$prefix}color-rgb: var(--#{$prefix}#{$state}-rgb);
     --#{$prefix}contrast: var(--#{$prefix}#{$state}-contrast);
     --#{$prefix}text-emphasis: var(--#{$prefix}#{$state}-text-emphasis);
-    --#{$prefix}focus-ring-color: rgba(var(--#{$prefix}#{$state}-rgb), var(--#{$prefix}focus-ring-opacity));
+    --#{$prefix}focus-ring-color: rgba(var(--#{$prefix}#{$state}-rgb), #{$focus-ring-opacity});
   }
 }
 // scss-docs-end chip-modifiers

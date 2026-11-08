@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../variables" as *;
 
 // Gradients
@@ -7,7 +8,7 @@
   background-color: $color;
 
   @if $enable-gradients {
-    background-image: var(--#{$prefix}gradient);
+    background-image: map.get($root, "gradient");
   }
 }
 // scss-docs-end gradient-bg-mixin

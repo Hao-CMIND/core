@@ -82,9 +82,9 @@ $utilities: map.merge(
       property: box-shadow,
       class: shadow,
       values: (
-        null: var(--#{$prefix}box-shadow),
-        sm: var(--#{$prefix}box-shadow-sm),
-        lg: var(--#{$prefix}box-shadow-lg),
+        null: map.get($root, "box-shadow"),
+        sm: map.get($root, "box-shadow-sm"),
+        lg: $box-shadow-lg,
         none: none,
       )
     ),
@@ -142,14 +142,14 @@ $utilities: map.merge(
     "border": (
       property: border,
       values: (
-        null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+        null: $border-width $border-style map.get($root, "border-color"),
         0: 0,
       ),
     ),
     "border-top": (
       property: border-top,
       values: (
-        null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+        null: $border-width $border-style map.get($root, "border-color"),
         0: 0,
       )
     ),
@@ -157,14 +157,14 @@ $utilities: map.merge(
       property: border-inline-end,
       class: border-end,
       values: (
-        null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+        null: $border-width $border-style map.get($root, "border-color"),
         0: 0,
       ),
     ),
     "border-bottom": (
       property: border-bottom,
       values: (
-        null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+        null: $border-width $border-style map.get($root, "border-color"),
         0: 0,
       )
     ),
@@ -172,7 +172,7 @@ $utilities: map.merge(
       property: border-inline-start,
       class: border-start,
       values: (
-        null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+        null: $border-width $border-style map.get($root, "border-color"),
         0: 0,
       ),
     ),
@@ -559,7 +559,7 @@ $utilities: map.merge(
     "font-family": (
       property: font-family,
       class: font,
-      values: (monospace: var(--#{$prefix}font-monospace))
+      values: (monospace: map.get($root, "font-monospace"))
     ),
     "font-size": (
       rfs: true,
@@ -640,19 +640,19 @@ $utilities: map.merge(
       values: map.merge(
         $utilities-text-colors,
         (
-          "muted": var(--#{$prefix}secondary-color), // deprecated
+          "muted": map.get($root, "secondary-color"), // deprecated
           "black-50": rgba($black, .5), // deprecated
           "white-50": rgba($white, .5), // deprecated
-          "body-secondary": var(--#{$prefix}secondary-color),
-          "body-tertiary": var(--#{$prefix}tertiary-color),
-          "body-emphasis": var(--#{$prefix}emphasis-color),
+          "body-secondary": map.get($root, "secondary-color"),
+          "body-tertiary": map.get($root, "tertiary-color"),
+          "body-emphasis": map.get($root, "emphasis-color"),
           "reset": inherit,
-          "high-emphasis-inverse": var(--#{$prefix}high-emphasis-inverse), // deprecated
-          "medium-emphasis-inverse": var(--#{$prefix}medium-emphasis-inverse), // deprecated
-          "disabled-inverse": var(--#{$prefix}disabled-inverse), // deprecated
-          "high-emphasis": var(--#{$prefix}high-emphasis), // deprecated
-          "medium-emphasis": var(--#{$prefix}medium-emphasis), // deprecated
-          "disabled": var(--#{$prefix}disabled)
+          "high-emphasis-inverse": $high-emphasis-inverse, // deprecated
+          "medium-emphasis-inverse": $medium-emphasis-inverse, // deprecated
+          "disabled-inverse": $disabled-inverse, // deprecated
+          "high-emphasis": $high-emphasis, // deprecated
+          "medium-emphasis": $medium-emphasis, // deprecated
+          "disabled": $disabled
         )
       )
     ),
@@ -704,7 +704,7 @@ $utilities: map.merge(
       values: map.merge(
         $utilities-links-underline,
         (
-          null: rgba(var(--#{$prefix}link-color-rgb), var(--#{$prefix}link-underline-opacity, 1)),
+          null: rgba(#{to-rgb($link-color)}, var(--#{$prefix}link-underline-opacity, 1)),
         )
       )
     ),
@@ -734,8 +734,8 @@ $utilities: map.merge(
         $utilities-bg-colors,
         (
           "transparent": transparent,
-          "body-secondary": rgba(var(--#{$prefix}secondary-bg-rgb), var(--#{$prefix}bg-opacity)),
-          "body-tertiary": rgba(var(--#{$prefix}tertiary-bg-rgb), var(--#{$prefix}bg-opacity)),
+          "body-secondary": rgba(#{to-rgb(map.get($root, "secondary-bg"))}, var(--#{$prefix}bg-opacity)),
+          "body-tertiary": rgba(#{to-rgb(map.get($root, "tertiary-bg"))}, var(--#{$prefix}bg-opacity)),
         )
       )
     ),
@@ -761,7 +761,7 @@ $utilities: map.merge(
     "gradient": (
       property: background-image,
       class: bg,
-      values: (gradient: var(--#{$prefix}gradient))
+      values: (gradient: map.get($root, "gradient"))
     ),
     // scss-docs-start utils-interaction
     "user-select": (
@@ -779,75 +779,75 @@ $utilities: map.merge(
       property: border-radius,
       class: rounded,
       values: (
-        null: var(--#{$prefix}border-radius),
+        null: $border-radius,
         0: 0,
-        1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius),
-        3: var(--#{$prefix}border-radius-lg),
-        4: var(--#{$prefix}border-radius-xl),
-        5: var(--#{$prefix}border-radius-xxl),
+        1: $border-radius-sm,
+        2: $border-radius,
+        3: $border-radius-lg,
+        4: $border-radius-xl,
+        5: $border-radius-xxl,
         circle: 50%,
-        pill: var(--#{$prefix}border-radius-pill)
+        pill: $border-radius-pill
       )
     ),
     "rounded-top": (
       property: border-top-left-radius border-top-right-radius,
       class: rounded-top,
       values: (
-        null: var(--#{$prefix}border-radius),
+        null: $border-radius,
         0: 0,
-        1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius),
-        3: var(--#{$prefix}border-radius-lg),
-        4: var(--#{$prefix}border-radius-xl),
-        5: var(--#{$prefix}border-radius-xxl),
+        1: $border-radius-sm,
+        2: $border-radius,
+        3: $border-radius-lg,
+        4: $border-radius-xl,
+        5: $border-radius-xxl,
         circle: 50%,
-        pill: var(--#{$prefix}border-radius-pill)
+        pill: $border-radius-pill
       )
     ),
     "rounded-end": (
       property: border-start-end-radius border-end-end-radius,
       class: rounded-end,
       values: (
-        null: var(--#{$prefix}border-radius),
+        null: $border-radius,
         0: 0,
-        1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius),
-        3: var(--#{$prefix}border-radius-lg),
-        4: var(--#{$prefix}border-radius-xl),
-        5: var(--#{$prefix}border-radius-xxl),
+        1: $border-radius-sm,
+        2: $border-radius,
+        3: $border-radius-lg,
+        4: $border-radius-xl,
+        5: $border-radius-xxl,
         circle: 50%,
-        pill: var(--#{$prefix}border-radius-pill)
+        pill: $border-radius-pill
       )
     ),
     "rounded-bottom": (
       property: border-bottom-right-radius border-bottom-left-radius,
       class: rounded-bottom,
       values: (
-        null: var(--#{$prefix}border-radius),
+        null: $border-radius,
         0: 0,
-        1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius),
-        3: var(--#{$prefix}border-radius-lg),
-        4: var(--#{$prefix}border-radius-xl),
-        5: var(--#{$prefix}border-radius-xxl),
+        1: $border-radius-sm,
+        2: $border-radius,
+        3: $border-radius-lg,
+        4: $border-radius-xl,
+        5: $border-radius-xxl,
         circle: 50%,
-        pill: var(--#{$prefix}border-radius-pill)
+        pill: $border-radius-pill
       )
     ),
     "rounded-start": (
       property: border-end-start-radius border-start-start-radius,
       class: rounded-start,
       values: (
-        null: var(--#{$prefix}border-radius),
+        null: $border-radius,
         0: 0,
-        1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius),
-        3: var(--#{$prefix}border-radius-lg),
-        4: var(--#{$prefix}border-radius-xl),
-        5: var(--#{$prefix}border-radius-xxl),
+        1: $border-radius-sm,
+        2: $border-radius,
+        3: $border-radius-lg,
+        4: $border-radius-xl,
+        5: $border-radius-xxl,
         circle: 50%,
-        pill: var(--#{$prefix}border-radius-pill)
+        pill: $border-radius-pill
       )
     ),
     // scss-docs-end utils-border-radius

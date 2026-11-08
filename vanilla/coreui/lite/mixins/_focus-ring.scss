@@ -5,5 +5,5 @@
     --#{$prefix}focus-ring-color: #{$color};
   }
   outline: 0;
-  box-shadow: 0 0 var(--#{$prefix}focus-ring-blur) var(--#{$prefix}focus-ring-width) var(--#{$prefix}focus-ring-color);
+  box-shadow: 0 0 var(--#{$prefix}focus-ring-blur, #{$focus-ring-blur}) var(--#{$prefix}focus-ring-width, #{$focus-ring-width}) var(--#{$prefix}focus-ring-color, #{$focus-ring-color});
 }

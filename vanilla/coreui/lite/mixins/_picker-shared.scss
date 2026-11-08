@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../variables" as *;
 @use "border-radius" as *;
 @use "box-shadow" as *;
@@ -25,11 +26,11 @@
   width: 1.25rem;
 
   &::before {
-    background-color: var(--#{$prefix}tertiary-color);
+    background-color: map.get($root, "tertiary-color");
   }
 
   &:hover::before {
-    background-color: var(--#{$prefix}body-color);
+    background-color: map.get($root, "body-color");
   }
 }
 
@@ -38,11 +39,11 @@
   z-index: 1000;
   display: none;
   width: min-content;
-  background-color: var(--#{$prefix}body-bg);
+  background-color: map.get($root, "body-bg");
   background-clip: padding-box;
-  border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
-  @include border-radius(var(--#{$prefix}border-radius));
-  @include box-shadow(var(--#{$prefix}box-shadow));
+  border: $border-width solid map.get($root, "border-color");
+  @include border-radius($border-radius);
+  @include box-shadow(map.get($root, "box-shadow"));
   @include elevation(4);
 }
 
@@ -50,7 +51,7 @@
   display: flex;
   justify-content: flex-end;
   padding: .5rem;
-  border-top: 1px solid var(--#{$prefix}border-color);
+  border-top: 1px solid map.get($root, "border-color");
 
   .btn + .btn {
     margin-inline-start: .5rem;
@@ -60,17 +61,17 @@
 %picker-input-base {
   position: relative;
   padding: 0;
-  font-family: var(--#{$prefix}body-font-family);
+  font-family: $font-family-base;
   @include font-size(1rem);
   font-weight: 400;
   line-height: 1.5;
-  color: var(--#{$prefix}body-color);
+  color: map.get($root, "body-color");
   appearance: none;
   background: transparent;
   border: 0;
 
   &:disabled {
-    color: var(--#{$prefix}secondary-color);
+    color: map.get($root, "secondary-color");
   }
 
   &:focus {
@@ -79,12 +80,12 @@
   }
 
   &::placeholder {
-    color: var(--#{$prefix}secondary-color);
+    color: map.get($root, "secondary-color");
     opacity: 1;
   }
 
   &.hover {
-    color: var(--#{$prefix}secondary-color);
+    color: map.get($root, "secondary-color");
   }
 }
 // scss-docs-end picker-shared-placeholders

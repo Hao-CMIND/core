@@ -139,7 +139,7 @@
   line-height: 1;
   color: var(--#{$prefix}navbar-color);
   background-color: transparent; // remove default button style
-  border: var(--#{$prefix}border-width) solid $navbar-light-toggler-border-color; // remove default button style
+  border: $border-width solid $navbar-light-toggler-border-color; // remove default button style
   @include border-radius($navbar-toggler-border-radius);
   @include transition($navbar-toggler-transition);
 

@@ -1,3 +1,4 @@
+@use "sass:map";
 @use 'mixins/border-radius' as *;
 @use 'vendor/rfs' as *;
 @use 'variables' as *;
@@ -31,13 +32,15 @@
 // scss-docs-start reboot-body-rules
 body {
   margin: 0; // 1
-  font-family: var(--#{$prefix}body-font-family);
-  @include font-size(var(--#{$prefix}body-font-size));
-  font-weight: var(--#{$prefix}body-font-weight);
-  line-height: var(--#{$prefix}body-line-height);
-  color: var(--#{$prefix}body-color);
-  text-align: var(--#{$prefix}body-text-align);
-  background-color: var(--#{$prefix}body-bg); // 2
+  font-family: $font-family-base;
+  @include font-size($font-size-base);
+  font-weight: $font-weight-base;
+  line-height: $line-height-base;
+  color: map.get($root, "body-color");
+  @if $body-text-align != null {
+    text-align: $body-text-align;
+  }
+  background-color: map.get($root, "body-bg"); // 2
   -webkit-text-size-adjust: 100%; // 3
   -webkit-tap-highlight-color: rgba($black, 0); // 4
 }
@@ -64,7 +67,7 @@ hr {
   font-style: $headings-font-style;
   font-weight: $headings-font-weight;
   line-height: $headings-line-height;
-  color: var(--#{$prefix}heading-color);
+  color: $headings-color;
 }
 
 h1 {
@@ -170,8 +173,8 @@ small {
 
 mark {
   padding: $mark-padding;
-  color: var(--#{$prefix}highlight-color);
-  background-color: var(--#{$prefix}highlight-bg);
+  color: $mark-color;
+  background-color: $mark-bg;
 } // Sub and Sup
 //
 // Prevent `sub` and `sup` elements from affecting the line height in
@@ -193,11 +196,11 @@ sup {
 } // Links
 
 a {
-  color: rgba(var(--#{$prefix}link-color-rgb), var(--#{$prefix}link-opacity, 1));
+  color: rgba(#{to-rgb($link-color)}, var(--#{$prefix}link-opacity, 1));
   text-decoration: $link-decoration;
 
   &:hover {
-    --#{$prefix}link-color-rgb: var(--#{$prefix}link-hover-color-rgb);
+    color: rgba(#{to-rgb($link-hover-color)}, var(--#{$prefix}link-opacity, 1));
     text-decoration: $link-hover-decoration;
   }
 }
@@ -232,7 +235,7 @@ pre {
   margin-bottom: 1rem; // 2
   overflow: auto; // 3
   @include font-size($code-font-size);
-  color: var(--#{$prefix}pre-color, $pre-color);
+  color: $pre-color;
 
   // Account for some code outputs that place code tags in pre tags
   code {
@@ -244,7 +247,7 @@ pre {
 
 code {
   @include font-size($code-font-size);
-  color: var(--#{$prefix}code-color);
+  color: $code-color;
   word-wrap: break-word;
 
   // Streamline the style when inside anchors to avoid broken underline and more
@@ -256,8 +259,8 @@ code {
 kbd {
   padding: $kbd-padding-y $kbd-padding-x;
   @include font-size($kbd-font-size);
-  color: var(--#{$prefix}kbd-color, $kbd-color);
-  background-color: var(--#{$prefix}kbd-bg, $kbd-bg);
+  color: $kbd-color;
+  background-color: $kbd-bg;
   @include border-radius($border-radius-sm);
 
   kbd {
@@ -288,7 +291,7 @@ table {
 caption {
   padding-top: $table-cell-padding-y;
   padding-bottom: $table-cell-padding-y;
-  color: var(--#{$prefix}table-caption-color, $table-caption-color);
+  color: $table-caption-color;
   text-align: start;
 }
 

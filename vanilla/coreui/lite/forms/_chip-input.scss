@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../mixins/border-radius" as *;
 @use "../mixins/box-shadow" as *;
 @use "../mixins/focus-ring" as *;
@@ -10,11 +11,11 @@ $chip-input-min-height:        $input-height !default;
 $chip-input-padding-y:         .25rem !default;
 $chip-input-padding-x:         .75rem !default;
 $chip-input-font-size:         $input-font-size !default;
-$chip-input-bg:                var(--#{$prefix}body-bg) !default;
-$chip-input-color:             var(--#{$prefix}body-color) !default;
-$chip-input-border-width:      var(--#{$prefix}border-width) !default;
-$chip-input-border-color:      var(--#{$prefix}border-color) !default;
-$chip-input-border-radius:     var(--#{$prefix}border-radius) !default;
+$chip-input-bg:                map.get($root, "body-bg") !default;
+$chip-input-color:             map.get($root, "body-color") !default;
+$chip-input-border-width:      $border-width !default;
+$chip-input-border-color:      map.get($root, "border-color") !default;
+$chip-input-border-radius:     $border-radius !default;
 $chip-input-gap:               .375rem !default;
 $chip-input-transition:        $input-transition !default;
 
@@ -22,14 +23,14 @@ $chip-input-min-height-sm:     $input-height-sm !default;
 $chip-input-padding-y-sm:      .125rem !default;
 $chip-input-padding-x-sm:      .5rem !default;
 $chip-input-font-size-sm:      $input-font-size-sm !default;
-$chip-input-border-radius-sm:  var(--#{$prefix}border-radius-sm) !default;
+$chip-input-border-radius-sm:  $border-radius-sm !default;
 $chip-input-gap-sm:            .125rem !default;
 
 $chip-input-min-height-lg:     $input-height-lg !default;
 $chip-input-padding-y-lg:      .375rem !default;
 $chip-input-padding-x-lg:      1rem !default;
 $chip-input-font-size-lg:      $input-font-size-lg !default;
-$chip-input-border-radius-lg:  var(--#{$prefix}border-radius-lg) !default;
+$chip-input-border-radius-lg:  $border-radius-lg !default;
 $chip-input-gap-lg:            .5rem !default;
 // scss-docs-end chip-input-variables
 
