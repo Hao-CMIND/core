@@ -1,5 +1,6 @@
 @use "functions/escape-svg" as *;
 @use "mixins/border-radius" as *;
+@use "mixins/picker-shared" as *;
 @use "mixins/box-shadow" as *;
 @use "mixins/elevation" as *;
 @use "mixins/transition" as *;
@@ -96,70 +97,26 @@
 }
 
 .time-picker-input {
-  position: relative;
+  @extend %picker-input-base;
   flex: 1 1 auto;
   width: 1%;
   min-width: 0;
-  padding: 0;
-  font-family: $time-picker-font-family;
-  @include font-size($time-picker-font-size);
-  font-weight: $time-picker-font-weight;
-  line-height: $time-picker-line-height;
-  color: $time-picker-color;
-  appearance: none;
-  background: transparent;
-  border: 0;
 
   .time-picker.show & {
     color: $time-picker-focus-color;
-  }
-
-  &:disabled {
-    color: $time-picker-disabled-color;
-  }
-
-  &:focus {
-    z-index: 5;
-    outline: 0;
-  }
-
-  &::placeholder {
-    color: $time-picker-placeholder-color;
-    opacity: 1;
-  }
-
-  &.hover {
-    color: $time-picker-placeholder-color;
   }
 }
 
 .time-picker-cleaner,
 .time-picker-indicator {
-  position: relative;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    content: "";
-  }
+  @extend %picker-icon-base;
 }
 
 .time-picker-cleaner {
-  display: none;
-  width: $time-picker-cleaner-width;
+  @extend %picker-cleaner-base;
 
   &::before {
-    background-color: $time-picker-cleaner-icon-color;
     mask: escape-svg($time-picker-cleaner-icon) center / #{$time-picker-cleaner-icon-size} no-repeat;
-  }
-
-  &:hover::before {
-    background-color: $time-picker-cleaner-icon-hover-color;
   }
 }
 
@@ -180,16 +137,7 @@
 }
 
 .time-picker-dropdown {
-  position: absolute;
-  z-index: $time-picker-zindex;
-  display: none;
-  width: min-content;
-  background-color: $time-picker-dropdown-bg;
-  background-clip: padding-box;
-  border: $time-picker-dropdown-border-width solid $time-picker-dropdown-border-color;
-  @include border-radius($time-picker-dropdown-border-radius);
-  @include box-shadow($time-picker-dropdown-box-shadow);
-  @include elevation(4);
+  @extend %picker-dropdown-base;
 
   .time-picker.show &,
   &.show {
@@ -239,14 +187,7 @@
 }
 
 .time-picker-footer {
-  display: flex;
-  justify-content: flex-end;
-  padding: $time-picker-footer-padding;
-  border-top: $time-picker-footer-border-width solid $time-picker-footer-border-color;
-
-  .btn + .btn {
-    margin-inline-start: .5rem;
-  }
+  @extend %picker-footer-base;
 }
 
 .time-picker-roll {
