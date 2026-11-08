@@ -86,3 +86,9 @@
   }
   @return $result;
 }
+
+@function round-percentage($number, $decimals: 5) {
+  $multiplier: 100000;
+  $pct: $number * 100;
+  @return math.div(math.round($pct * $multiplier), $multiplier) * 1%;
+}

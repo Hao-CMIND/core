@@ -1,14 +1,33 @@
 @use "sass:color";
+@use "sass:math";
+@use "sass:meta";
+
+// Round color channels to integers (RGB) and at most 2 decimal places (alpha)
+@function round-color($color) {
+  @if meta.type-of($color) != color {
+    @return $color;
+  }
+  $r: math.round(color.channel($color, "red", $space: rgb));
+  $g: math.round(color.channel($color, "green", $space: rgb));
+  $b: math.round(color.channel($color, "blue", $space: rgb));
+  $a: color.channel($color, "alpha", $space: rgb);
+  @if $a == 1 {
+    @return rgb($r, $g, $b);
+  } @else {
+    $a-rounded: math.div(math.round($a * 100), 100);
+    @return rgba($r, $g, $b, $a-rounded);
+  }
+}
 
 // scss-docs-start color-functions
 // Tint a color: mix a color with white
 @function tint-color($color, $weight) {
-  @return color.mix(white, $color, $weight);
+  @return round-color(color.mix(white, $color, $weight));
 }
 
 // Shade a color: mix a color with black
 @function shade-color($color, $weight) {
-  @return color.mix(black, $color, $weight);
+  @return round-color(color.mix(black, $color, $weight));
 }
 
 // Shade the color if the weight is positive, else tint it
