@@ -3,6 +3,7 @@
 @use "mixins/chip" as *;
 @use "mixins/focus-ring" as *;
 @use "mixins/transition" as *;
+@use "maps" as *;
 @use "variables" as *;
 
 // scss-docs-start chip-variables
@@ -26,7 +27,7 @@ $chip-border-width:          $border-width !default;
 $chip-border-color:          transparent !default;
 
 $chip-active-color:          rgba($white, .87) !default;
-$chip-active-bg:             var(--#{$prefix}primary) !default;
+$chip-active-bg:             $primary !default;
 $chip-active-border-color:   transparent !default;
 
 $chip-hover-color:           $chip-color !default;
@@ -262,14 +263,14 @@ $chip-remove-size-lg:        1.25rem !default;
 }
 
 // scss-docs-start chip-modifiers
-@each $state in map.keys($theme-colors) {
+@each $state, $color in $theme-colors {
   .chip-#{$state} {
-    --#{$prefix}bg-subtle: var(--#{$prefix}#{$state}-bg-subtle);
-    --#{$prefix}color: var(--#{$prefix}#{$state});
-    --#{$prefix}color-rgb: var(--#{$prefix}#{$state}-rgb);
-    --#{$prefix}contrast: var(--#{$prefix}#{$state}-contrast);
-    --#{$prefix}text-emphasis: var(--#{$prefix}#{$state}-text-emphasis);
-    --#{$prefix}focus-ring-color: rgba(var(--#{$prefix}#{$state}-rgb), #{$focus-ring-opacity});
+    --#{$prefix}bg-subtle: #{map.get($theme-colors-bg-subtle, $state)};
+    --#{$prefix}color: #{$color};
+    --#{$prefix}color-rgb: #{map.get($theme-colors-rgb, $state)};
+    --#{$prefix}contrast: #{map.get($theme-colors-contrast, $state)};
+    --#{$prefix}text-emphasis: #{map.get($theme-colors-text, $state)};
+    --#{$prefix}focus-ring-color: rgba(#{map.get($theme-colors-rgb, $state)}, #{$focus-ring-opacity});
   }
 }
 // scss-docs-end chip-modifiers

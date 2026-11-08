@@ -669,7 +669,7 @@ $box-shadow-inset:            inset 0 1px 2px rgba($black, .075) !default;
 // scss-docs-end box-shadow-variables
 
 $component-active-color:      rgba($white, .87) !default;
-$component-active-bg:         var(--#{$prefix}primary) !default;
+$component-active-bg:         $primary !default;
 
 // scss-docs-start focus-ring-variables
 $focus-ring-width:      .25rem !default;
@@ -1313,16 +1313,16 @@ $form-validation-states: (
     "color": $form-valid-color,
     "icon": $form-feedback-icon-valid,
     "tooltip-color": #fff,
-    "tooltip-bg-color": var(--#{$prefix}success),
-    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}success-rgb), $input-btn-focus-color-opacity),
+    "tooltip-bg-color": $success,
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba($success, $input-btn-focus-color-opacity),
     "border-color": $form-valid-border-color,
   ),
   "invalid": (
     "color": $form-invalid-color,
     "icon": $form-feedback-icon-invalid,
     "tooltip-color": #fff,
-    "tooltip-bg-color": var(--#{$prefix}danger),
-    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}danger-rgb), $input-btn-focus-color-opacity),
+    "tooltip-bg-color": $danger,
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba($danger, $input-btn-focus-color-opacity),
     "border-color": $form-invalid-border-color,
   )
 ) !default;
@@ -1391,7 +1391,7 @@ $nav-underline-border-border-width:         .125rem !default;
 $nav-underline-border-link-padding-y:       .5rem !default;
 $nav-underline-border-link-padding-x:       .5rem !default;
 $nav-underline-border-link-color:           map.get($root, "secondary-color") !default;
-$nav-underline-border-link-active-color:    var(--#{$prefix}primary) !default;
+$nav-underline-border-link-active-color:    $primary !default;
 $nav-underline-border-link-disabled-color:  map.get($root, "tertiary-color") !default;
 
 $nav-enclosed-padding:                   .125rem !default;
@@ -1591,10 +1591,10 @@ $accordion-body-padding-x:                $accordion-padding-x !default;
 $accordion-button-padding-y:              $accordion-padding-y !default;
 $accordion-button-padding-x:              $accordion-padding-x !default;
 $accordion-button-color:                  map.get($root, "body-color") !default;
-$accordion-button-bg:                     var(--#{$prefix}accordion-bg) !default;
+$accordion-button-bg:                     $accordion-bg !default;
 $accordion-transition:                    $btn-transition, border-radius .15s ease !default;
-$accordion-button-active-bg:              var(--#{$prefix}primary-bg-subtle) !default;
-$accordion-button-active-color:           var(--#{$prefix}primary-text-emphasis) !default;
+$accordion-button-active-bg:              $primary-bg-subtle !default;
+$accordion-button-active-color:           $primary-text-emphasis !default;
 
 // fusv-disable
 $accordion-button-focus-border-color:     $input-focus-border-color !default; // Deprecated in v5.0.0
@@ -1846,7 +1846,7 @@ $progress-bg:                       map.get($root, "secondary-bg") !default;
 $progress-border-radius:            $border-radius !default;
 $progress-box-shadow:               map.get($root, "box-shadow-inset") !default;
 $progress-bar-color:                $white !default;
-$progress-bar-bg:                   var(--#{$prefix}primary) !default;
+$progress-bar-bg:                   $primary !default;
 $progress-bar-animation-timing:     1s linear infinite !default;
 $progress-bar-transition:           width .6s ease !default;
 
@@ -2306,7 +2306,7 @@ $calendar-nav-btn-focus-box-shadow:          $focus-ring-box-shadow !default;
 
 $calendar-nav-date-font-weight:              600 !default;
 $calendar-nav-date-color:                    map.get($root, "body-color") !default;
-$calendar-nav-date-hover-color:              var(--#{$prefix}primary) !default;
+$calendar-nav-date-hover-color:              $primary !default;
 
 $calendar-nav-icon-width:                    1rem !default;
 $calendar-nav-icon-height:                   1rem !default;
@@ -2328,13 +2328,13 @@ $calendar-cell-disabled-color:               map.get($root, "tertiary-color") !d
 $calendar-cell-focus-box-shadow:             $focus-ring-box-shadow !default;
 
 $calendar-cell-selected-color:               $white !default;
-$calendar-cell-selected-bg:                  var(--#{$prefix}primary) !default;
+$calendar-cell-selected-bg:                  $primary !default;
 
-$calendar-cell-range-bg:                     rgba(var(--#{$prefix}primary-rgb), .125) !default;
-$calendar-cell-range-hover-bg:               rgba(var(--#{$prefix}primary-rgb), .25) !default;
-$calendar-cell-range-hover-border-color:     var(--#{$prefix}primary) !default;
+$calendar-cell-range-bg:                     rgba($primary, .125) !default;
+$calendar-cell-range-hover-bg:               rgba($primary, .25) !default;
+$calendar-cell-range-hover-border-color:     $primary !default;
 
-$calendar-cell-today-color:                  var(--#{$prefix}danger) !default;
+$calendar-cell-today-color:                  $danger !default;
 
 $calendar-cell-week-number-font-weight:      600 !default;
 $calendar-cell-week-number-color:            map.get($root, "secondary-color") !default;
@@ -2688,9 +2688,9 @@ $time-picker-roll-cell-width:                 3rem !default;
 $time-picker-roll-cell-height:                2rem !default;
 $time-picker-roll-cell-hover-color:           map.get($root, "body-color") !default;
 $time-picker-roll-cell-hover-bg:              map.get($root, "tertiary-bg") !default;
-$time-picker-roll-cell-selected-color:        var(--#{$prefix}white) !default;
-$time-picker-roll-cell-selected-bg:           var(--#{$prefix}primary) !default;
-$time-picker-roll-cell-selected-hover-color:  var(--#{$prefix}white) !default;
+$time-picker-roll-cell-selected-color:        $white !default;
+$time-picker-roll-cell-selected-bg:           $primary !default;
+$time-picker-roll-cell-selected-hover-color:  $white !default;
 $time-picker-roll-cell-selected-hover-bg:     light-dark(color.scale($primary, $lightness: -20%), color.scale($primary, $saturation: -10%, $lightness: -10%)) !default; // stylelint-disable-line scss/at-function-named-arguments
 
 $time-picker-inline-select-font-size:       $form-select-font-size-sm !default;
@@ -2709,8 +2709,8 @@ $range-slider-track-bg:                    map.get($root, "secondary-bg") !defau
 $range-slider-track-border-radius:         1rem !default;
 $range-slider-track-box-shadow:            map.get($root, "box-shadow-inset") !default;
 
-$range-slider-track-in-range-bg:           rgba(var(--#{$prefix}primary-rgb), .5) !default;
-$range-slider-disabled-track-in-range-bg:  rgba(var(--#{$prefix}secondary-rgb), .375) !default;
+$range-slider-track-in-range-bg:           rgba($primary, .5) !default;
+$range-slider-disabled-track-in-range-bg:  rgba($secondary, .375) !default;
 
 $range-slider-label-padding-y:             0 !default;
 $range-slider-label-padding-x:             0 !default;
@@ -2725,7 +2725,7 @@ $range-slider-thumb-border-radius:         1rem !default;
 $range-slider-thumb-box-shadow:            0 .1rem .25rem rgba($black, .1) !default;
 $range-slider-thumb-focus-box-shadow:      0 0 0 1px $body-bg, $input-focus-box-shadow !default;
 $range-slider-thumb-active-bg:             tint-color($primary, 70%) !default;
-$range-slider-thumb-disabled-bg:           rgba(var(--#{$prefix}secondary-rgb), 1) !default;
+$range-slider-thumb-disabled-bg:           $secondary !default;
 $range-slider-thumb-transition:            background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
 
 $range-slider-tooltip-max-width:           200px !default;
@@ -2756,7 +2756,7 @@ $rating-item-height:           1.25rem !default;
 $rating-item-height-lg:        1.5rem !default;
 $rating-item-color:            map.get($root, "tertiary-color") !default;
 $rating-item-scale-transform:  scale(1.2) !default;
-$rating-item-active-color:     var(--#{$prefix}warning) !default;
+$rating-item-active-color:     $warning !default;
 $rating-item-icon:             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M470.935,194.043,333.8,171.757,270.227,48.22a16,16,0,0,0-28.454,0L178.2,171.757,41.065,194.043A16,16,0,0,0,32.273,221.1l97.845,98.636L108.936,457.051a16,16,0,0,0,23.02,16.724L256,411.2l124.044,62.576a16,16,0,0,0,23.02-16.724L381.882,319.74,479.727,221.1A16,16,0,0,0,470.935,194.043Z'%3E%3C/path%3E%3C/svg%3E") !default;
 // scss-docs-end rating-variables
 
@@ -2771,29 +2771,29 @@ $stepper-step-button-complete-color:            map.get($root, "secondary-color"
 $stepper-step-button-disabled-color:            map.get($root, "secondary-color") !default;
 $stepper-step-indicator-width:                  2rem !default;
 $stepper-step-indicator-height:                 2rem !default;
-$stepper-step-indicator-color:                  var(--#{$prefix}secondary) !default;
+$stepper-step-indicator-color:                  $secondary !default;
 $stepper-step-indicator-bg:                     transparent !default;
 $stepper-step-indicator-border-width:           $border-width !default;
 $stepper-step-indicator-border-color:           map.get($root, "border-color") !default;
 $stepper-step-indicator-transition:             color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
-$stepper-step-indicator-active-color:           var(--#{$prefix}primary) !default;
-$stepper-step-indicator-active-bg:              rgba(var(--#{$prefix}primary-rgb), .05) !default;
-$stepper-step-indicator-active-border-color:    var(--#{$prefix}primary) !default;
-$stepper-step-indicator-complete-color:         var(--#{$prefix}white) !default;
-$stepper-step-indicator-complete-bg:            var(--#{$prefix}primary) !default;
-$stepper-step-indicator-complete-border-color:  var(--#{$prefix}primary) !default;
-$stepper-step-indicator-disabled-color:         var(--#{$prefix}secondary) !default;
+$stepper-step-indicator-active-color:           $primary !default;
+$stepper-step-indicator-active-bg:              rgba($primary, .05) !default;
+$stepper-step-indicator-active-border-color:    $primary !default;
+$stepper-step-indicator-complete-color:         $white !default;
+$stepper-step-indicator-complete-bg:            $primary !default;
+$stepper-step-indicator-complete-border-color:  $primary !default;
+$stepper-step-indicator-disabled-color:         $secondary !default;
 $stepper-step-indicator-disabled-bg:            transparent !default;
 $stepper-step-indicator-disabled-border-color:  map.get($root, "border-color") !default;
 $stepper-step-indicator-focus-box-shadow:       $focus-ring-box-shadow !default;
 $stepper-step-indicator-icon:                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpolygon fill='var(--ci-primary-color, currentColor)' points='200.359 382.269 61.057 251.673 82.943 228.327 199.641 337.731 428.686 108.687 451.314 131.313 200.359 382.269' class='ci-primary'/%3E%3C/svg%3E") !default;
-$stepper-step-indicator-icon-color:             var(--#{$prefix}white) !default;
+$stepper-step-indicator-icon-color:             $white !default;
 $stepper-step-indicator-icon-size:              1rem !default;
 
 $stepper-step-connector-height:                 .125rem !default;
 $stepper-step-connector-gap:                    1rem !default;
 $stepper-step-connector-bg:                     map.get($root, "secondary-bg") !default;
-$stepper-step-connector-complete-bg:            var(--#{$prefix}primary) !default;
+$stepper-step-connector-complete-bg:            $primary !default;
 $stepper-step-connector-transition:             background-color .15s ease-in-out !default;
 
 $stepper-step-content-transition:               height .3s ease-in-out !default;

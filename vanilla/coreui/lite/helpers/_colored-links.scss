@@ -7,9 +7,9 @@
 @each $color, $value in $theme-colors {
   .link-#{$color} {
     // stylelint-disable-next-line scss/at-function-named-arguments
-    color: rgba(var(--#{$prefix}#{$color}-rgb), var(--#{$prefix}link-opacity, 1)) if(sass($enable-important-utilities): !important);
+    color: rgba(#{to-rgb($value)}, var(--#{$prefix}link-opacity, 1)) if(sass($enable-important-utilities): !important);
     // stylelint-disable-next-line scss/at-function-named-arguments
-    text-decoration-color: rgba(var(--#{$prefix}#{$color}-rgb), var(--#{$prefix}link-underline-opacity, 1)) if(sass($enable-important-utilities): !important);
+    text-decoration-color: rgba(#{to-rgb($value)}, var(--#{$prefix}link-underline-opacity, 1)) if(sass($enable-important-utilities): !important);
 
     @if $link-shade-percentage != 0 {
       &:hover,

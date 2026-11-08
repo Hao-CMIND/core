@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "mixins/border-radius" as *;
+@use "maps" as *;
 @use "variables" as *;
 
 //
@@ -49,12 +50,12 @@
 // Generate contextual modifier classes for colorizing the alert.
 @each $state in map.keys($theme-colors) {
   .alert-#{$state} {
-    color: var(--#{$prefix}#{$state}-text-emphasis);
-    background-color: var(--#{$prefix}#{$state}-bg-subtle);
-    border-color: var(--#{$prefix}#{$state}-border-subtle);
+    color: map.get($theme-colors-text, $state);
+    background-color: map.get($theme-colors-bg-subtle, $state);
+    border-color: map.get($theme-colors-border-subtle, $state);
 
     .alert-link {
-      color: var(--#{$prefix}#{$state}-text-emphasis);
+      color: map.get($theme-colors-text, $state);
     }
   }
 }
