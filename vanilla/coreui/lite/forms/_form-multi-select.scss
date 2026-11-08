@@ -8,135 +8,41 @@
 
 .form-multi-select,
 *:not(.form-multi-select) > .form-multi-select-dropdown {
-  // scss-docs-start form-multi-select-css-vars
-  --#{$prefix}form-multi-select-zindex: #{$form-multi-select-zindex};
-  --#{$prefix}form-multi-select-font-family: #{$form-multi-select-font-family};
-  --#{$prefix}form-multi-select-font-size: #{$form-multi-select-font-size};
-  --#{$prefix}form-multi-select-font-weight: #{$form-multi-select-font-weight};
-  --#{$prefix}form-multi-select-line-height: #{$form-multi-select-line-height};
-  --#{$prefix}form-multi-select-color: #{$form-multi-select-color};
-  --#{$prefix}form-multi-select-bg: #{$form-multi-select-bg};
-  --#{$prefix}form-multi-select-box-shadow: #{$form-multi-select-box-shadow};
-  --#{$prefix}form-multi-select-border-width: #{$form-multi-select-border-width};
-  --#{$prefix}form-multi-select-border-color: #{$form-multi-select-border-color};
-  --#{$prefix}form-multi-select-border-radius: #{$form-multi-select-border-radius};
-  --#{$prefix}form-multi-select-disabled-color: #{$form-multi-select-disabled-color};
-  --#{$prefix}form-multi-select-disabled-bg: #{$form-multi-select-disabled-bg};
-  --#{$prefix}form-multi-select-disabled-border-color: #{$form-multi-select-disabled-border-color};
-  --#{$prefix}form-multi-select-focus-color: #{$form-multi-select-focus-color};
-  --#{$prefix}form-multi-select-focus-bg: #{$form-multi-select-focus-bg};
-  --#{$prefix}form-multi-select-focus-border-color: #{$form-multi-select-focus-border-color};
-  --#{$prefix}form-multi-select-focus-box-shadow: #{$form-multi-select-focus-box-shadow};
-  --#{$prefix}form-multi-select-placeholder-color: #{$form-multi-select-placeholder-color};
-  --#{$prefix}form-multi-select-selection-padding-y: #{$form-multi-select-selection-padding-y};
-  --#{$prefix}form-multi-select-selection-padding-x: #{$form-multi-select-selection-padding-x};
-  --#{$prefix}form-multi-select-cleaner-width: #{$form-multi-select-cleaner-width};
-  --#{$prefix}form-multi-select-cleaner-height: #{$form-multi-select-cleaner-height};
-  --#{$prefix}form-multi-select-cleaner-padding-y: #{$form-multi-select-cleaner-padding-y};
-  --#{$prefix}form-multi-select-cleaner-padding-x: #{$form-multi-select-cleaner-padding-x};
-  --#{$prefix}form-multi-select-cleaner-icon: #{escape-svg($form-multi-select-cleaner-icon)};
-  --#{$prefix}form-multi-select-cleaner-icon-color: #{$form-multi-select-cleaner-icon-color};
-  --#{$prefix}form-multi-select-cleaner-icon-hover-color: #{$form-multi-select-cleaner-icon-hover-color};
-  --#{$prefix}form-multi-select-cleaner-icon-size: #{$form-multi-select-cleaner-icon-size};
-  --#{$prefix}form-multi-select-indicator-width: #{$form-multi-select-indicator-width};
-  --#{$prefix}form-multi-select-indicator-height: #{$form-multi-select-indicator-height};
-  --#{$prefix}form-multi-select-indicator-padding-y: #{$form-multi-select-indicator-padding-y};
-  --#{$prefix}form-multi-select-indicator-padding-x: #{$form-multi-select-indicator-padding-x};
-  --#{$prefix}form-multi-select-indicator-icon: #{escape-svg($form-multi-select-indicator-icon)};
-  --#{$prefix}form-multi-select-indicator-icon-color: #{$form-multi-select-indicator-icon-color};
-  --#{$prefix}form-multi-select-indicator-icon-hover-color: #{$form-multi-select-indicator-icon-hover-color};
-  --#{$prefix}form-multi-select-indicator-icon-size: #{$form-multi-select-indicator-icon-size};
-  --#{$prefix}form-multi-select-select-all-padding-y: #{$form-multi-select-select-all-padding-y};
-  --#{$prefix}form-multi-select-select-all-padding-x: #{$form-multi-select-select-all-padding-x};
-  --#{$prefix}form-multi-select-select-all-color: #{$form-multi-select-select-all-color};
-  --#{$prefix}form-multi-select-select-all-bg: #{$form-multi-select-select-all-bg};
-  --#{$prefix}form-multi-select-select-all-border-width: #{$form-multi-select-select-all-border-width};
-  --#{$prefix}form-multi-select-select-all-border-color: #{$form-multi-select-select-all-border-color};
-  --#{$prefix}form-multi-select-select-all-border-radius: #{$form-multi-select-select-all-border-radius};
-  --#{$prefix}form-multi-select-select-all-hover-color: #{$form-multi-select-select-all-hover-color};
-  --#{$prefix}form-multi-select-select-all-hover-bg: #{$form-multi-select-select-all-hover-bg};
-  --#{$prefix}form-multi-select-dropdown-header-padding-y: #{$form-multi-select-dropdown-header-padding-y};
-  --#{$prefix}form-multi-select-dropdown-header-padding-x: #{$form-multi-select-dropdown-header-padding-x};
-  --#{$prefix}form-multi-select-dropdown-header-border-width: #{$form-multi-select-dropdown-header-border-width};
-  --#{$prefix}form-multi-select-dropdown-header-border-color: #{$form-multi-select-dropdown-header-border-color};
-  --#{$prefix}form-multi-select-dropdown-min-width: #{$form-multi-select-dropdown-min-width};
-  --#{$prefix}form-multi-select-dropdown-bg: #{$form-multi-select-dropdown-bg};
-  --#{$prefix}form-multi-select-dropdown-border-width: #{$form-multi-select-dropdown-border-width};
-  --#{$prefix}form-multi-select-dropdown-border-color: #{$form-multi-select-dropdown-border-color};
-  --#{$prefix}form-multi-select-dropdown-border-radius: #{$form-multi-select-dropdown-border-radius};
-  --#{$prefix}form-multi-select-dropdown-box-shadow: #{$form-multi-select-dropdown-box-shadow};
-  --#{$prefix}form-multi-select-options-gap: #{$form-multi-select-options-gap};
-  --#{$prefix}form-multi-select-options-padding-y: #{$form-multi-select-options-padding-y};
-  --#{$prefix}form-multi-select-options-padding-x: #{$form-multi-select-options-padding-x};
-  --#{$prefix}form-multi-select-options-font-size: #{$form-multi-select-options-font-size};
-  --#{$prefix}form-multi-select-options-font-weight: #{$form-multi-select-options-font-weight};
-  --#{$prefix}form-multi-select-options-color: #{$form-multi-select-options-color};
-  --#{$prefix}form-multi-select-optgroup-label-padding-y: #{$form-multi-select-optgroup-label-padding-y};
-  --#{$prefix}form-multi-select-optgroup-label-padding-x: #{$form-multi-select-optgroup-label-padding-x};
-  --#{$prefix}form-multi-select-optgroup-label-border-radius: #{$form-multi-select-optgroup-label-border-radius};
-  --#{$prefix}form-multi-select-optgroup-label-font-size: #{$form-multi-select-optgroup-label-font-size};
-  --#{$prefix}form-multi-select-optgroup-label-font-weight: #{$form-multi-select-optgroup-label-font-weight};
-  --#{$prefix}form-multi-select-optgroup-label-color: #{$form-multi-select-optgroup-label-color};
-  --#{$prefix}form-multi-select-optgroup-label-text-transform: #{$form-multi-select-optgroup-label-text-transform};
-  --#{$prefix}form-multi-select-option-padding-y: #{$form-multi-select-option-padding-y};
-  --#{$prefix}form-multi-select-option-padding-x: #{$form-multi-select-option-padding-x};
-  --#{$prefix}form-multi-select-option-margin-y: #{$form-multi-select-option-margin-y};
-  --#{$prefix}form-multi-select-option-margin-x: #{$form-multi-select-option-margin-x};
-  --#{$prefix}form-multi-select-option-border-width: #{$form-multi-select-option-border-width};
-  --#{$prefix}form-multi-select-option-border-color: #{$form-multi-select-option-border-color};
-  --#{$prefix}form-multi-select-option-border-radius: #{$form-multi-select-option-border-radius};
-  --#{$prefix}form-multi-select-option-box-shadow: #{$form-multi-select-option-box-shadow};
-  --#{$prefix}form-multi-select-option-hover-color: #{$form-multi-select-option-hover-color};
-  --#{$prefix}form-multi-select-option-hover-bg: #{$form-multi-select-option-hover-bg};
-  --#{$prefix}form-multi-select-option-focus-box-shadow: #{$form-multi-select-option-focus-box-shadow};
-  --#{$prefix}form-multi-select-option-disabled-color: #{$form-multi-select-option-disabled-color};
-  --#{$prefix}form-multi-select-option-indicator-width: #{$form-multi-select-option-indicator-width};
-  --#{$prefix}form-multi-select-option-indicator-bg: #{$form-multi-select-option-indicator-bg};
-  --#{$prefix}form-multi-select-option-indicator-border: #{$form-multi-select-option-indicator-border};
-  --#{$prefix}form-multi-select-option-indicator-border-radius: #{$form-multi-select-option-indicator-border-radius};
-  --#{$prefix}form-multi-select-option-selected-bg: #{$form-multi-select-option-selected-bg};
-  --#{$prefix}form-multi-select-option-selected-indicator-bg: #{$form-multi-select-option-selected-indicator-bg};
-  --#{$prefix}form-multi-select-option-selected-indicator-bg-image: #{escape-svg($form-multi-select-option-selected-indicator-bg-image)};
-  --#{$prefix}form-multi-select-option-selected-indicator-border-color: #{$form-multi-select-option-selected-indicator-border-color};
-  --#{$prefix}form-multi-select-option-indeterminate-indicator-bg: #{$form-multi-select-option-indeterminate-indicator-bg};
-  --#{$prefix}form-multi-select-option-indeterminate-indicator-bg-image: #{escape-svg($form-multi-select-option-indeterminate-indicator-bg-image)};
-  --#{$prefix}form-multi-select-option-indeterminate-indicator-border-color: #{$form-multi-select-option-indeterminate-indicator-border-color};
-  --#{$prefix}form-multi-select-tag-padding-y: #{$form-multi-select-tag-padding-y};
-  --#{$prefix}form-multi-select-tag-padding-x: #{$form-multi-select-tag-padding-x};
-  --#{$prefix}form-multi-select-tag-bg: #{$form-multi-select-tag-bg};
-  --#{$prefix}form-multi-select-tag-border-width: #{$form-multi-select-tag-border-width};
-  --#{$prefix}form-multi-select-tag-border-color: #{$form-multi-select-tag-border-color};
-  --#{$prefix}form-multi-select-tag-border-radius: #{$form-multi-select-tag-border-radius};
-  --#{$prefix}form-multi-select-tag-delete-width: #{$form-multi-select-tag-delete-width};
-  --#{$prefix}form-multi-select-tag-delete-height: #{$form-multi-select-tag-delete-height};
-  --#{$prefix}form-multi-select-tag-delete-icon: #{escape-svg($form-multi-select-tag-delete-icon)};
-  --#{$prefix}form-multi-select-tag-delete-icon-color: #{$form-multi-select-tag-delete-icon-color};
-  --#{$prefix}form-multi-select-tag-delete-icon-hover-color: #{$form-multi-select-tag-delete-icon-hover-color};
-  --#{$prefix}form-multi-select-tag-delete-icon-size: #{$form-multi-select-tag-delete-icon-size};
-  --#{$prefix}form-multi-select-selection-tags-gap: #{$form-multi-select-selection-tags-gap};
-  --#{$prefix}form-multi-select-selection-tags-padding-y: #{$form-multi-select-selection-tags-padding-y};
-  --#{$prefix}form-multi-select-selection-tags-padding-x: #{$form-multi-select-selection-tags-padding-x};
-  // scss-docs-end form-multi-select-css-vars
-
+  
   position: relative;
 
   .was-validated .form-multi-select:has(> select:invalid),
   &.is-invalid {
     $focus-box-shadow: 0 0 $input-btn-focus-blur $input-focus-width rgba($form-multi-select-invalid-border-color, $input-btn-focus-color-opacity);
 
-    --#{$prefix}form-multi-select-border-color: #{$form-multi-select-invalid-border-color};
-    --#{$prefix}form-multi-select-focus-border-color: #{$form-multi-select-invalid-border-color};
-    --#{$prefix}form-multi-select-focus-box-shadow: #{$focus-box-shadow} !important; // stylelint-disable-line declaration-no-important
+    .form-multi-select-input-group {
+      border-color: $form-multi-select-invalid-border-color;
+    }
 
+    &.show .form-multi-select-input-group,
+    &:has(> select:focus) .form-multi-select-input-group,
+    .form-multi-select-input-group:has(*:focus),
+    .form-multi-select-input-group:focus {
+      border-color: $form-multi-select-invalid-border-color;
+      box-shadow: $focus-box-shadow !important; // stylelint-disable-line declaration-no-important
+    }
   }
 
   .was-validated .form-multi-select:has(> select:valid),
   &.is-valid {
     $focus-box-shadow: 0 0 $input-btn-focus-blur $input-focus-width rgba($form-multi-select-valid-border-color, $input-btn-focus-color-opacity);
 
-    --#{$prefix}form-multi-select-border-color: #{$form-multi-select-valid-border-color};
-    --#{$prefix}form-multi-select-focus-border-color: #{$form-multi-select-valid-border-color};
-    --#{$prefix}form-multi-select-focus-box-shadow: #{$focus-box-shadow} !important; // stylelint-disable-line declaration-no-important
+    .form-multi-select-input-group {
+      border-color: $form-multi-select-valid-border-color;
+    }
+
+    &.show .form-multi-select-input-group,
+    &:has(> select:focus) .form-multi-select-input-group,
+    .form-multi-select-input-group:has(*:focus),
+    .form-multi-select-input-group:focus {
+      border-color: $form-multi-select-valid-border-color;
+      box-shadow: $focus-box-shadow !important; // stylelint-disable-line declaration-no-important
+    }
   }
 }
 
@@ -162,23 +68,23 @@ select.form-multi-select,
   flex-wrap: wrap;
   align-items: stretch;
   width: 100%;
-  font-family: var(--#{$prefix}form-multi-select-font-family);
-  @include font-size(var(--#{$prefix}form-multi-select-font-size));
-  font-weight: var(--#{$prefix}form-multi-select-font-weight);
-  line-height: var(--#{$prefix}form-multi-select-line-height);
-  color: var(--#{$prefix}form-multi-select-color);
-  background-color: var(--#{$prefix}form-multi-select-bg);
+  font-family: $form-multi-select-font-family;
+  @include font-size($form-multi-select-font-size);
+  font-weight: $form-multi-select-font-weight;
+  line-height: $form-multi-select-line-height;
+  color: $form-multi-select-color;
+  background-color: $form-multi-select-bg;
   background-clip: padding-box;
-  border: var(--#{$prefix}form-multi-select-border-width) solid var(--#{$prefix}form-multi-select-border-color);
-  @include border-radius(var(--#{$prefix}form-multi-select-border-radius));
+  border: $form-multi-select-border-width solid $form-multi-select-border-color;
+  @include border-radius($form-multi-select-border-radius);
 
   .form-multi-select & {
     @include transition($input-transition);
   }
 
   .form-multi-select.disabled & {
-    color: var(--#{$prefix}form-multi-select-disabled-color);
-    background-color: var(--#{$prefix}form-multi-select-disabled-bg);
+    color: $form-multi-select-disabled-color;
+    background-color: $form-multi-select-disabled-bg;
     border-color: $input-disabled-border-color;
   }
 
@@ -186,14 +92,14 @@ select.form-multi-select,
   .form-multi-select:has(> select:focus) &,
   &:has(*:focus),
   &:focus {
-    color: var(--#{$prefix}form-multi-select-focus-color);
-    background-color: var(--#{$prefix}form-multi-select-focus-bg);
-    border-color: var(--#{$prefix}form-multi-select-focus-border-color);
+    color: $form-multi-select-focus-color;
+    background-color: $form-multi-select-focus-bg;
+    border-color: $form-multi-select-focus-border-color;
     outline: 0;
     @if $enable-shadows {
-      box-shadow: var(--#{$prefix}form-multi-select-box-shadow), var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-box-shadow, $form-multi-select-focus-box-shadow;
     } @else {
-      box-shadow: var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-focus-box-shadow;
     }
   }
 }
@@ -205,13 +111,13 @@ select.form-multi-select,
   flex-wrap: wrap;
   width: 1%;
   min-width: 0;
-  padding: var(--#{$prefix}form-multi-select-selection-padding-y) var(--#{$prefix}form-multi-select-selection-padding-x);
+  padding: $form-multi-select-selection-padding-y $form-multi-select-selection-padding-x;
 }
 
 .form-multi-select-selection-tags {
-  gap: var(--#{$prefix}form-multi-select-selection-tags-gap);
+  gap: $form-multi-select-selection-tags-gap;
   align-content: center;
-  padding: var(--#{$prefix}form-multi-select-selection-tags-padding-y) var(--#{$prefix}form-multi-select-selection-tags-padding-x);
+  padding: $form-multi-select-selection-tags-padding-y $form-multi-select-selection-tags-padding-x;
 }
 
 .form-multi-select-search {
@@ -227,7 +133,7 @@ select.form-multi-select,
   }
 
   &::placeholder {
-    color: var(--#{$prefix}form-multi-select-placeholder-color);
+    color: $form-multi-select-placeholder-color;
     opacity: 1;
   }
 
@@ -237,23 +143,23 @@ select.form-multi-select,
   }
 
   .form-multi-select-selection-tags & {
-    padding-inline-start: calc(var(--#{$prefix}form-multi-select-selection-padding-x) - .25rem); // stylelint-disable-line function-disallowed-list
+    padding-inline-start: calc(#{$form-multi-select-selection-padding-x} - .25rem); // stylelint-disable-line function-disallowed-list
   }
 }
 
 .form-multi-select-placeholder {
-  color: var(--#{$prefix}form-multi-select-placeholder-color);
+  color: $form-multi-select-placeholder-color;
 
   .form-multi-select-selection-tags & {
-    padding: calc(var(--#{$prefix}form-multi-select-selection-padding-y) - .25rem) calc(var(--#{$prefix}form-multi-select-selection-padding-x) - .25rem); // stylelint-disable-line function-disallowed-list
+    padding: calc(#{$form-multi-select-selection-padding-y} - .25rem) calc(#{$form-multi-select-selection-padding-x} - .25rem); // stylelint-disable-line function-disallowed-list
   }
 }
 
 .form-multi-select-buttons {
   display: flex;
   align-items: center;
-  min-height: calc(2 * var(--#{$prefix}form-multi-select-selection-padding-y) + calc(var(--#{$prefix}form-multi-select-font-size) * var(--#{$prefix}form-multi-select-line-height)));  // stylelint-disable-line function-disallowed-list
-  padding: 0 var(--#{$prefix}form-multi-select-selection-padding-y);
+  min-height: calc(2 * #{$form-multi-select-selection-padding-y} + calc(#{$form-multi-select-font-size} * #{$form-multi-select-line-height}));  // stylelint-disable-line function-disallowed-list
+  padding: 0 $form-multi-select-selection-padding-y;
 }
 
 .form-multi-select-cleaner,
@@ -284,35 +190,35 @@ select.form-multi-select,
 }
 
 .form-multi-select-cleaner {
-  width: var(--#{$prefix}form-multi-select-cleaner-width);
-  height: var(--#{$prefix}form-multi-select-cleaner-height);
-  padding: var(--#{$prefix}form-multi-select-cleaner-padding-y) var(--#{$prefix}form-multi-select-cleaner-padding-x);
+  width: $form-multi-select-cleaner-width;
+  height: $form-multi-select-cleaner-height;
+  padding: $form-multi-select-cleaner-padding-y $form-multi-select-cleaner-padding-x;
 
   &::before {
-    background-color: var(--#{$prefix}form-multi-select-cleaner-icon-color);
-    mask: var(--#{$prefix}form-multi-select-cleaner-icon) center / var(--#{$prefix}form-multi-select-cleaner-icon-size) no-repeat;
+    background-color: $form-multi-select-cleaner-icon-color;
+    mask: escape-svg($form-multi-select-cleaner-icon) center / #{$form-multi-select-cleaner-icon-size} no-repeat;
   }
 
   &:focus::before,
   &:hover::before {
-    background-color: var(--#{$prefix}form-multi-select-cleaner-icon-hover-color);
+    background-color: $form-multi-select-cleaner-icon-hover-color;
   }
 }
 
 .form-multi-select-indicator {
-  width: var(--#{$prefix}form-multi-select-indicator-width);
-  height: var(--#{$prefix}form-multi-select-indicator-height);
-  padding: var(--#{$prefix}form-multi-select-indicator-padding-y) var(--#{$prefix}form-multi-select-indicator-padding-x);
+  width: $form-multi-select-indicator-width;
+  height: $form-multi-select-indicator-height;
+  padding: $form-multi-select-indicator-padding-y $form-multi-select-indicator-padding-x;
   @include transition(transform .15s ease-in-out);
 
   &::before {
-    background-color: var(--#{$prefix}form-multi-select-indicator-icon-color);
-    mask: var(--#{$prefix}form-multi-select-indicator-icon) center / var(--#{$prefix}form-multi-select-indicator-icon-size) no-repeat;
+    background-color: $form-multi-select-indicator-icon-color;
+    mask: escape-svg($form-multi-select-indicator-icon) center / #{$form-multi-select-indicator-icon-size} no-repeat;
   }
 
   &:focus::before,
   &:hover::before {
-    background-color: var(--#{$prefix}form-multi-select-indicator-icon-hover-color);
+    background-color: $form-multi-select-indicator-icon-hover-color;
   }
 
   .form-multi-select.show & {
@@ -323,19 +229,19 @@ select.form-multi-select,
 .form-multi-select-tag {
   display: flex;
   align-items: center;
-  padding: var(--#{$prefix}form-multi-select-tag-padding-y) var(--#{$prefix}form-multi-select-tag-padding-x);
-  background-color: var(--#{$prefix}form-multi-select-tag-bg);
-  border: var(--#{$prefix}form-multi-select-tag-border-width) solid var(--#{$prefix}form-multi-select-tag-border-color);
-  @include border-radius(var(--#{$prefix}form-multi-select-tag-border-radius));
+  padding: $form-multi-select-tag-padding-y $form-multi-select-tag-padding-x;
+  background-color: $form-multi-select-tag-bg;
+  border: $form-multi-select-tag-border-width solid $form-multi-select-tag-border-color;
+  @include border-radius($form-multi-select-tag-border-radius);
 }
 
 .form-multi-select-tag-delete {
   position: relative;
   z-index: 2;
   box-sizing: content-box;
-  width: var(--#{$prefix}form-multi-select-tag-delete-width);
-  height: var(--#{$prefix}form-multi-select-tag-delete-height);
-  padding: var(--#{$prefix}form-multi-select-tag-delete-padding-y) var(--#{$prefix}form-multi-select-tag-delete-padding-x);
+  width: $form-multi-select-tag-delete-width;
+  height: $form-multi-select-tag-delete-height;
+  padding: 0;
   margin-inline-start: $spacer * .5;
   background-color: transparent;
   border: 0;
@@ -347,26 +253,26 @@ select.form-multi-select,
     width: 100%;
     height: 100%;
     content: "";
-    background-color: var(--#{$prefix}form-multi-select-tag-delete-icon-color);
-    mask: var(--#{$prefix}form-multi-select-tag-delete-icon) center / var(--#{$prefix}form-multi-select-tag-delete-icon-size) no-repeat;
+    background-color: $form-multi-select-tag-delete-icon-color;
+    mask: escape-svg($form-multi-select-tag-delete-icon) center / #{$form-multi-select-tag-delete-icon-size} no-repeat;
   }
 
   &:focus::before,
   &:hover::before {
-    background-color: var(--#{$prefix}form-multi-select-tag-delete-icon-hover-color);
+    background-color: $form-multi-select-tag-delete-icon-hover-color;
   }
 }
 
 .form-multi-select-dropdown {
   position: absolute;
-  z-index: var(--#{$prefix}form-multi-select-zindex);
+  z-index: $form-multi-select-zindex;
   display: none; // none by default, but block on "open" of the menu
-  min-width: var(--#{$prefix}form-multi-select-dropdown-min-width);
-  background-color: var(--#{$prefix}form-multi-select-dropdown-bg);
+  min-width: $form-multi-select-dropdown-min-width;
+  background-color: $form-multi-select-dropdown-bg;
   background-clip: padding-box;
-  border: var(--#{$prefix}form-multi-select-dropdown-border-width) solid var(--#{$prefix}form-multi-select-dropdown-border-color);
-  @include border-radius(var(--#{$prefix}form-multi-select-dropdown-border-radius));
-  @include box-shadow(var(--#{$prefix}form-multi-select-dropdown-box-shadow));
+  border: $form-multi-select-dropdown-border-width solid $form-multi-select-dropdown-border-color;
+  @include border-radius($form-multi-select-dropdown-border-radius);
+  @include box-shadow($form-multi-select-dropdown-box-shadow);
   @include elevation(4);
 
   .form-multi-select.show &,
@@ -376,23 +282,23 @@ select.form-multi-select,
 }
 
 .form-multi-select-dropdown-header {
-  padding: var(--#{$prefix}form-multi-select-dropdown-header-padding-y) var(--#{$prefix}form-multi-select-dropdown-header-padding-x);
-  border-bottom: var(--#{$prefix}form-multi-select-dropdown-header-border-width) solid var(--#{$prefix}form-multi-select-dropdown-header-border-color);
+  padding: $form-multi-select-dropdown-header-padding-y $form-multi-select-dropdown-header-padding-x;
+  border-bottom: $form-multi-select-dropdown-header-border-width solid $form-multi-select-dropdown-header-border-color;
 }
 
 .form-multi-select-all {
   display: block;
   width: 100%;
-  padding: var(--#{$prefix}form-multi-select-select-all-padding-y) var(--#{$prefix}form-multi-select-select-all-padding-x);
-  color: var(--#{$prefix}form-multi-select-select-all-color);
+  padding: $form-multi-select-select-all-padding-y $form-multi-select-select-all-padding-x;
+  color: $form-multi-select-select-all-color;
   text-align: start;
-  background-color: var(--#{$prefix}form-multi-select-select-all-bg);
-  border: var(--#{$prefix}form-multi-select-select-all-border-width) solid var(--#{$prefix}form-multi-select-select-all-border-color);
-  @include border-radius(var(--#{$prefix}form-multi-select-select-all-border-radius));
+  background-color: $form-multi-select-select-all-bg;
+  border: $form-multi-select-select-all-border-width solid $form-multi-select-select-all-border-color;
+  @include border-radius($form-multi-select-select-all-border-radius);
 
   &:hover {
-    color: var(--#{$prefix}form-multi-select-select-all-hover-color);
-    background-color: var(--#{$prefix}form-multi-select-select-all-hover-bg);
+    color: $form-multi-select-select-all-hover-color;
+    background-color: $form-multi-select-select-all-hover-bg;
   }
 
   &:focus-visible {
@@ -400,9 +306,9 @@ select.form-multi-select,
     border-color: var(--#{$prefix}input-focus-border-color, $input-focus-border-color);
     outline: 0;
     @if $enable-shadows {
-      box-shadow: var(--#{$prefix}form-multi-select-box-shadow), var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-box-shadow, $form-multi-select-focus-box-shadow;
     } @else {
-      box-shadow: var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-focus-box-shadow;
     }
   }
 }
@@ -410,27 +316,27 @@ select.form-multi-select,
 .form-multi-select-options {
   display: flex;
   flex-direction: column;
-  gap: var(--#{$prefix}form-multi-select-options-gap);
-  padding: var(--#{$prefix}form-multi-select-options-padding-y) var(--#{$prefix}form-multi-select-options-padding-x);
-  font-size: var(--#{$prefix}form-multi-select-options-font-size);
-  font-weight: var(--#{$prefix}form-multi-select-options-font-weight);
-  color: var(--#{$prefix}form-multi-select-options-color);
+  gap: $form-multi-select-options-gap;
+  padding: $form-multi-select-options-padding-y $form-multi-select-options-padding-x;
+  font-size: $form-multi-select-options-font-size;
+  font-weight: $form-multi-select-options-font-weight;
+  color: $form-multi-select-options-color;
 }
 
 .form-multi-select-option {
   position: relative;
   z-index: 2;
-  padding: var(--#{$prefix}form-multi-select-option-padding-y) var(--#{$prefix}form-multi-select-option-padding-x);
-  margin: var(--#{$prefix}form-multi-select-option-margin-y) var(--#{$prefix}form-multi-select-option-margin-x);
+  padding: $form-multi-select-option-padding-y $form-multi-select-option-padding-x;
+  margin: $form-multi-select-option-margin-y $form-multi-select-option-margin-x;
   cursor: pointer;
-  border: var(--#{$prefix}form-multi-select-option-border-width) solid var(--#{$prefix}form-multi-select-option-border-color);
-  @include border-radius(var(--#{$prefix}form-multi-select-option-border-radius), 0);
+  border: $form-multi-select-option-border-width solid $form-multi-select-option-border-color;
+  @include border-radius($form-multi-select-option-border-radius, 0);
 
   &:hover,
   &:focus {
-    color: var(--#{$prefix}form-multi-select-option-hover-color);
+    color: $form-multi-select-option-hover-color;
     text-decoration: none;
-    background-color: var(--#{$prefix}form-multi-select-option-hover-bg);
+    background-color: $form-multi-select-option-hover-bg;
   }
 
   &:focus-visible {
@@ -438,46 +344,51 @@ select.form-multi-select,
     border-color: var(--#{$prefix}input-focus-border-color, $input-focus-border-color);
     outline: 0;
     @if $enable-shadows {
-      box-shadow: var(--#{$prefix}form-multi-select-box-shadow), var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-box-shadow, $form-multi-select-focus-box-shadow;
     } @else {
-      box-shadow: var(--#{$prefix}form-multi-select-focus-box-shadow);
+      box-shadow: $form-multi-select-focus-box-shadow;
     }
   }
 
   &.disabled {
-    color: var(--#{$prefix}form-multi-select-option-disabled-color);
+    color: $form-multi-select-option-disabled-color;
     pointer-events: none;
     background-color: transparent;
   }
 
   &.form-multi-selected {
-    background-color: var(--#{$prefix}form-multi-select-option-selected-bg);
+    background-color: $form-multi-select-option-selected-bg;
   }
 }
 
 .form-multi-select-optgroup {
   display: flex;
   flex-direction: column;
-  gap: var(--#{$prefix}form-multi-select-options-gap);
+  gap: $form-multi-select-options-gap;
 }
 
 .form-multi-select-optgroup-label {
-  padding: var(--#{$prefix}form-multi-select-optgroup-label-padding-y) var(--#{$prefix}form-multi-select-optgroup-label-padding-x);
-  font-size: var(--#{$prefix}form-multi-select-optgroup-label-font-size);
-  font-weight: var(--#{$prefix}form-multi-select-optgroup-label-font-weight);
-  color: var(--#{$prefix}form-multi-select-optgroup-label-color);
-  text-transform: var(--#{$prefix}form-multi-select-optgroup-label-text-transform);
-  @include border-radius(var(--#{$prefix}form-multi-select-optgroup-label-border-radius), 0);
+  padding: $form-multi-select-optgroup-label-padding-y $form-multi-select-optgroup-label-padding-x;
+  font-size: $form-multi-select-optgroup-label-font-size;
+  font-weight: $form-multi-select-optgroup-label-font-weight;
+  color: $form-multi-select-optgroup-label-color;
+  text-transform: $form-multi-select-optgroup-label-text-transform;
+  @include border-radius($form-multi-select-optgroup-label-border-radius, 0);
 
   &.form-multi-select-optgroup-label-with-checkbox {
     // The group label uses a reduced font-size, so keep the indicator sized
     // against the base options font-size to match the option checkboxes.
-    --#{$prefix}form-multi-select-option-indicator-width: var(--#{$prefix}form-multi-select-options-font-size);
     cursor: pointer;
+    padding-inline-start: calc(#{$form-multi-select-option-padding-x} + #{$form-multi-select-options-font-size});
+
+    &::before {
+      width: $form-multi-select-options-font-size;
+      height: $form-multi-select-options-font-size;
+    }
 
     &:focus,
     &:hover {
-      background-color: var(--#{$prefix}form-multi-select-option-hover-bg);
+      background-color: $form-multi-select-option-hover-bg;
     }
 
     &:focus-visible {
@@ -485,9 +396,9 @@ select.form-multi-select,
       border-color: var(--#{$prefix}input-focus-border-color, $input-focus-border-color);
       outline: 0;
       @if $enable-shadows {
-        box-shadow: var(--#{$prefix}form-multi-select-box-shadow), var(--#{$prefix}form-multi-select-focus-box-shadow);
+        box-shadow: $form-multi-select-box-shadow, $form-multi-select-focus-box-shadow;
       } @else {
-        box-shadow: var(--#{$prefix}form-multi-select-focus-box-shadow);
+        box-shadow: $form-multi-select-focus-box-shadow;
       }
     }
   }
@@ -497,65 +408,91 @@ select.form-multi-select,
 .form-multi-select-option-with-checkbox,
 .form-multi-select-optgroup-label-with-checkbox {
   position: relative;
-  padding-inline-start: calc(var(--#{$prefix}form-multi-select-option-padding-x) + var(--#{$prefix}form-multi-select-option-indicator-width)); // stylelint-disable-line function-disallowed-list
+  padding-inline-start: calc(#{$form-multi-select-option-padding-x} + #{$form-multi-select-option-indicator-width}); // stylelint-disable-line function-disallowed-list
 
   &::before {
     position: absolute;
-    inset-inline-start: calc(var(--#{$prefix}form-multi-select-option-padding-x) * .5); // stylelint-disable-line function-disallowed-list
+    inset-inline-start: calc(#{$form-multi-select-option-padding-x} * .5); // stylelint-disable-line function-disallowed-list
     top: 50%;
     display: block;
-    width: var(--#{$prefix}form-multi-select-option-indicator-width);
-    height: var(--#{$prefix}form-multi-select-option-indicator-width);
+    width: $form-multi-select-option-indicator-width;
+    height: $form-multi-select-option-indicator-width;
     pointer-events: none;
     content: "";
-    background-color: var(--#{$prefix}form-multi-select-option-indicator-bg);
+    background-color: $form-multi-select-option-indicator-bg;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    border: var(--#{$prefix}form-multi-select-option-indicator-border);
+    border: $form-multi-select-option-indicator-border;
     transform: translateY(-50%);
-    @include border-radius(var(--#{$prefix}form-multi-select-option-indicator-border-radius));
+    @include border-radius($form-multi-select-option-indicator-border-radius);
   }
 
   &.form-multi-selected::before {
-    background-color: var(--#{$prefix}form-multi-select-option-selected-indicator-bg);
-    background-image: var(--#{$prefix}form-multi-select-option-selected-indicator-bg-image);
-    border-color: var(--#{$prefix}form-multi-select-option-selected-indicator-border-color);
+    background-color: $form-multi-select-option-selected-indicator-bg;
+    background-image: escape-svg($form-multi-select-option-selected-indicator-bg-image);
+    border-color: $form-multi-select-option-selected-indicator-border-color;
   }
 
   &.form-multi-select-indeterminate::before {
-    background-color: var(--#{$prefix}form-multi-select-option-indeterminate-indicator-bg);
-    background-image: var(--#{$prefix}form-multi-select-option-indeterminate-indicator-bg-image);
-    border-color: var(--#{$prefix}form-multi-select-option-indeterminate-indicator-border-color);
+    background-color: $form-multi-select-option-indeterminate-indicator-bg;
+    background-image: escape-svg($form-multi-select-option-indeterminate-indicator-bg-image);
+    border-color: $form-multi-select-option-indeterminate-indicator-border-color;
   }
 }
 
 .form-multi-select-options-empty {
-  padding: var(--#{$prefix}form-multi-select-option-padding-y) var(--#{$prefix}form-multi-select-option-padding-x);
+  padding: $form-multi-select-option-padding-y $form-multi-select-option-padding-x;
 }
 
 .form-multi-select-sm {
-  --#{$prefix}form-multi-select-selection-padding-y: #{$form-multi-select-selection-padding-y-sm};
-  --#{$prefix}form-multi-select-selection-padding-x: #{$form-multi-select-selection-padding-x-sm};
-  --#{$prefix}form-multi-select-font-size: #{$form-multi-select-font-size-sm};
-  --#{$prefix}form-multi-select-border-radius: #{$form-multi-select-border-radius-sm};
-  --#{$prefix}form-multi-select-tag-padding-y: #{$form-multi-select-tag-padding-y-sm};
-  --#{$prefix}form-multi-select-tag-padding-x: #{$form-multi-select-tag-padding-x-sm};
-  --#{$prefix}form-multi-select-tag-border-radius: #{$form-multi-select-tag-border-radius-sm};
-  --#{$prefix}form-multi-select-selection-tags-gap: #{$form-multi-select-selection-tags-gap-sm};
-  --#{$prefix}form-multi-select-selection-tags-padding-y: #{$form-multi-select-selection-tags-padding-y-sm};
-  --#{$prefix}form-multi-select-selection-tags-padding-x: #{$form-multi-select-selection-tags-padding-x-sm};
+  .form-multi-select-input-group {
+    @include font-size($form-multi-select-font-size-sm);
+    @include border-radius($form-multi-select-border-radius-sm);
+  }
+
+  .form-multi-select-selection {
+    padding: $form-multi-select-selection-padding-y-sm $form-multi-select-selection-padding-x-sm;
+  }
+
+  .form-multi-select-selection-cleaner-indicator-container {
+    padding: 0 $form-multi-select-selection-padding-y-sm;
+    min-height: calc(2 * #{$form-multi-select-selection-padding-y-sm} + calc(#{$form-multi-select-font-size-sm} * #{$form-multi-select-line-height}));
+  }
+
+  .form-multi-select-selection-tags {
+    gap: $form-multi-select-selection-tags-gap-sm;
+    padding: $form-multi-select-selection-tags-padding-y-sm $form-multi-select-selection-tags-padding-x-sm;
+  }
+
+  .form-multi-select-tag {
+    padding: $form-multi-select-tag-padding-y-sm $form-multi-select-tag-padding-x-sm;
+    @include border-radius($form-multi-select-tag-border-radius-sm);
+  }
 }
 
 .form-multi-select-lg {
-  --#{$prefix}form-multi-select-selection-padding-y: #{$form-multi-select-selection-padding-y-lg};
-  --#{$prefix}form-multi-select-selection-padding-x: #{$form-multi-select-selection-padding-x-lg};
-  --#{$prefix}form-multi-select-font-size: #{$form-multi-select-font-size-lg};
-  --#{$prefix}form-multi-select-border-radius: #{$form-multi-select-border-radius-lg};
-  --#{$prefix}form-multi-select-tag-padding-y: #{$form-multi-select-tag-padding-y-lg};
-  --#{$prefix}form-multi-select-tag-padding-x: #{$form-multi-select-tag-padding-x-lg};
-  --#{$prefix}form-multi-select-tag-border-radius: #{$form-multi-select-tag-border-radius-lg};
-  --#{$prefix}form-multi-select-selection-tags-gap: #{$form-multi-select-selection-tags-gap-lg};
-  --#{$prefix}form-multi-select-selection-tags-padding-y: #{$form-multi-select-selection-tags-padding-y-lg};
-  --#{$prefix}form-multi-select-selection-tags-padding-x: #{$form-multi-select-selection-tags-padding-x-lg};
+  .form-multi-select-input-group {
+    @include font-size($form-multi-select-font-size-lg);
+    @include border-radius($form-multi-select-border-radius-lg);
+  }
+
+  .form-multi-select-selection {
+    padding: $form-multi-select-selection-padding-y-lg $form-multi-select-selection-padding-x-lg;
+  }
+
+  .form-multi-select-selection-cleaner-indicator-container {
+    padding: 0 $form-multi-select-selection-padding-y-lg;
+    min-height: calc(2 * #{$form-multi-select-selection-padding-y-lg} + calc(#{$form-multi-select-font-size-lg} * #{$form-multi-select-line-height}));
+  }
+
+  .form-multi-select-selection-tags {
+    gap: $form-multi-select-selection-tags-gap-lg;
+    padding: $form-multi-select-selection-tags-padding-y-lg $form-multi-select-selection-tags-padding-x-lg;
+  }
+
+  .form-multi-select-tag {
+    padding: $form-multi-select-tag-padding-y-lg $form-multi-select-tag-padding-x-lg;
+    @include border-radius($form-multi-select-tag-border-radius-lg);
+  }
 }
