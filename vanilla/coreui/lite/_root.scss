@@ -9,8 +9,7 @@
 @use "variables" as *;
 @use "variables-dark" as *;
 
-:root,
-[data#{$data-infix}theme="light"] {
+:root {
   // Note: Custom variable values only support SassScript inside `#{}`.
 
   // Colors
@@ -97,23 +96,6 @@
   --#{$prefix}tertiary-bg-rgb: #{to-rgb($body-tertiary-bg)};
   --#{$prefix}tertiary-bg-translucent: #{color-translucent($body-tertiary-bg)};
 
-  --#{$prefix}body-color-dark: #{$body-color-dark};
-  --#{$prefix}body-color-rgb-dark: #{to-rgb($body-color-dark)};
-  --#{$prefix}body-bg-dark: #{$body-bg-dark};
-  --#{$prefix}body-bg-rgb-dark: #{to-rgb($body-bg-dark)};
-
-  --#{$prefix}emphasis-color-dark: #{$body-emphasis-color-dark};
-  --#{$prefix}emphasis-color-rgb-dark: #{to-rgb($body-emphasis-color-dark)};
-
-  --#{$prefix}secondary-color-dark: #{$body-secondary-color-dark};
-  --#{$prefix}secondary-color-rgb-dark: #{to-rgb($body-secondary-color-dark)};
-  --#{$prefix}secondary-bg-dark: #{$body-secondary-bg-dark};
-  --#{$prefix}secondary-bg-rgb-dark: #{to-rgb($body-secondary-bg-dark)};
-
-  --#{$prefix}tertiary-color-dark: #{$body-tertiary-color-dark};
-  --#{$prefix}tertiary-color-rgb-dark: #{to-rgb($body-tertiary-color-dark)};
-  --#{$prefix}tertiary-bg-dark: #{$body-tertiary-bg-dark};
-  --#{$prefix}tertiary-bg-rgb-dark: #{to-rgb($body-tertiary-bg-dark)};
 
   --#{$prefix}high-emphasis: #{$high-emphasis}; // Deprecated in v5.0.0
   --#{$prefix}medium-emphasis: #{$medium-emphasis}; // Deprecated in v5.0.0
@@ -152,7 +134,6 @@
   --#{$prefix}border-radius-lg: #{$border-radius-lg};
   --#{$prefix}border-radius-xl: #{$border-radius-xl};
   --#{$prefix}border-radius-xxl: #{$border-radius-xxl};
-  --#{$prefix}border-radius-2xl: var(--#{$prefix}border-radius-xxl); // Deprecated in v5.0.0 for consistency
   --#{$prefix}border-radius-pill: #{$border-radius-pill};
   // scss-docs-end root-border-var
 
