@@ -28,17 +28,17 @@
 // One-off special link helper as a bridge until v6
 .link-body-emphasis {
   // stylelint-disable-next-line scss/at-function-named-arguments
-  color: rgba(#{to-rgb(map.get($root, "emphasis-color"))}, var(--#{$prefix}link-opacity, 1)) if(sass($enable-important-utilities): !important);
+  color: rgba(#{to-rgb($body-emphasis-color)}, var(--#{$prefix}link-opacity, 1)) if(sass($enable-important-utilities): !important);
   // stylelint-disable-next-line scss/at-function-named-arguments
-  text-decoration-color: rgba(#{to-rgb(map.get($root, "emphasis-color"))}, var(--#{$prefix}link-underline-opacity, 1)) if(sass($enable-important-utilities): !important);
+  text-decoration-color: rgba(#{to-rgb($body-emphasis-color)}, var(--#{$prefix}link-underline-opacity, 1)) if(sass($enable-important-utilities): !important);
 
   @if $link-shade-percentage != 0 {
     &:hover,
     &:focus {
       // stylelint-disable-next-line scss/at-function-named-arguments
-      color: rgba(#{to-rgb(map.get($root, "emphasis-color"))}, var(--#{$prefix}link-opacity, .75)) if(sass($enable-important-utilities): !important);
+      color: rgba(#{to-rgb($body-emphasis-color)}, var(--#{$prefix}link-opacity, .75)) if(sass($enable-important-utilities): !important);
       // stylelint-disable-next-line scss/at-function-named-arguments
-      text-decoration-color: rgba(#{to-rgb(map.get($root, "emphasis-color"))}, var(--#{$prefix}link-underline-opacity, .75)) if(sass($enable-important-utilities): !important);
+      text-decoration-color: rgba(#{to-rgb($body-emphasis-color)}, var(--#{$prefix}link-underline-opacity, .75)) if(sass($enable-important-utilities): !important);
     }
   }
 }

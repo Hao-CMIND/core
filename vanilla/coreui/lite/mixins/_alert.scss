@@ -12,7 +12,7 @@
   --#{$prefix}alert-link-color: #{shade-color($color, 20%)};
 
   @if $enable-gradients {
-    background-image: map.get($root, "gradient");
+    background-image: $gradient;
   }
 
   .alert-link {

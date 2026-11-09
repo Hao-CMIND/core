@@ -187,9 +187,9 @@
     --#{$prefix}list-group-color: #{map.get($theme-colors-text, $state)};
     --#{$prefix}list-group-bg: #{map.get($theme-colors-bg-subtle, $state)};
     --#{$prefix}list-group-border-color: #{map.get($theme-colors-border-subtle, $state)};
-    --#{$prefix}list-group-action-hover-color: #{map.get($root, "emphasis-color")};
+    --#{$prefix}list-group-action-hover-color: #{$body-emphasis-color};
     --#{$prefix}list-group-action-hover-bg: #{map.get($theme-colors-border-subtle, $state)};
-    --#{$prefix}list-group-action-active-color: #{map.get($root, "emphasis-color")};
+    --#{$prefix}list-group-action-active-color: #{$body-emphasis-color};
     --#{$prefix}list-group-action-active-bg: #{map.get($theme-colors-border-subtle, $state)};
     --#{$prefix}list-group-active-color: #{map.get($theme-colors-bg-subtle, $state)};
     --#{$prefix}list-group-active-bg: #{map.get($theme-colors-text, $state)};

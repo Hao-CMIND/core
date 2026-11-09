@@ -31,9 +31,9 @@ $search-button-key-width:           1.5rem !default;
 $search-button-key-height:          1.5rem !default;
 $search-button-key-padding-inline:  .25rem !default;
 $search-button-key-font-size:       .75rem !default;
-$search-button-key-bg:              map.get($root, "tertiary-bg") !default;
+$search-button-key-bg:              $body-tertiary-bg !default;
 $search-button-key-border-radius:   $border-radius-sm !default;
-$search-button-key-active-bg:       map.get($root, "secondary-bg") !default;
+$search-button-key-active-bg:       $body-secondary-bg !default;
 
 $search-button-placeholder-margin-inline:  .55rem 2rem !default;
 // scss-docs-end search-button-variables

@@ -82,8 +82,8 @@ $utilities: map.merge(
       property: box-shadow,
       class: shadow,
       values: (
-        null: map.get($root, "box-shadow"),
-        sm: map.get($root, "box-shadow-sm"),
+        null: $box-shadow,
+        sm: $box-shadow-sm,
         lg: $box-shadow-lg,
         none: none,
       )
@@ -142,14 +142,14 @@ $utilities: map.merge(
     "border": (
       property: border,
       values: (
-        null: $border-width $border-style map.get($root, "border-color"),
+        null: $border-width $border-style $border-color,
         0: 0,
       ),
     ),
     "border-top": (
       property: border-top,
       values: (
-        null: $border-width $border-style map.get($root, "border-color"),
+        null: $border-width $border-style $border-color,
         0: 0,
       )
     ),
@@ -157,14 +157,14 @@ $utilities: map.merge(
       property: border-inline-end,
       class: border-end,
       values: (
-        null: $border-width $border-style map.get($root, "border-color"),
+        null: $border-width $border-style $border-color,
         0: 0,
       ),
     ),
     "border-bottom": (
       property: border-bottom,
       values: (
-        null: $border-width $border-style map.get($root, "border-color"),
+        null: $border-width $border-style $border-color,
         0: 0,
       )
     ),
@@ -172,7 +172,7 @@ $utilities: map.merge(
       property: border-inline-start,
       class: border-start,
       values: (
-        null: $border-width $border-style map.get($root, "border-color"),
+        null: $border-width $border-style $border-color,
         0: 0,
       ),
     ),
@@ -559,7 +559,7 @@ $utilities: map.merge(
     "font-family": (
       property: font-family,
       class: font,
-      values: (monospace: map.get($root, "font-monospace"))
+      values: (monospace: $font-family-monospace)
     ),
     "font-size": (
       rfs: true,
@@ -640,12 +640,12 @@ $utilities: map.merge(
       values: map.merge(
         $utilities-text-colors,
         (
-          "muted": map.get($root, "secondary-color"), // deprecated
+          "muted": $body-secondary-color, // deprecated
           "black-50": rgba($black, .5), // deprecated
           "white-50": rgba($white, .5), // deprecated
-          "body-secondary": map.get($root, "secondary-color"),
-          "body-tertiary": map.get($root, "tertiary-color"),
-          "body-emphasis": map.get($root, "emphasis-color"),
+          "body-secondary": $body-secondary-color,
+          "body-tertiary": $body-tertiary-color,
+          "body-emphasis": $body-emphasis-color,
           "reset": inherit,
           "high-emphasis-inverse": $high-emphasis-inverse, // deprecated
           "medium-emphasis-inverse": $medium-emphasis-inverse, // deprecated
@@ -734,8 +734,8 @@ $utilities: map.merge(
         $utilities-bg-colors,
         (
           "transparent": transparent,
-          "body-secondary": rgba(#{to-rgb(map.get($root, "secondary-bg"))}, var(--#{$prefix}bg-opacity)),
-          "body-tertiary": rgba(#{to-rgb(map.get($root, "tertiary-bg"))}, var(--#{$prefix}bg-opacity)),
+          "body-secondary": rgba(#{to-rgb($body-secondary-bg)}, var(--#{$prefix}bg-opacity)),
+          "body-tertiary": rgba(#{to-rgb($body-tertiary-bg)}, var(--#{$prefix}bg-opacity)),
         )
       )
     ),
@@ -761,7 +761,7 @@ $utilities: map.merge(
     "gradient": (
       property: background-image,
       class: bg,
-      values: (gradient: map.get($root, "gradient"))
+      values: (gradient: $gradient)
     ),
     // scss-docs-start utils-interaction
     "user-select": (

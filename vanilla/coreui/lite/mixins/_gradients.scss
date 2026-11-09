@@ -8,7 +8,7 @@
   background-color: $color;
 
   @if $enable-gradients {
-    background-image: map.get($root, "gradient");
+    background-image: $gradient;
   }
 }
 // scss-docs-end gradient-bg-mixin

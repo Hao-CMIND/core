@@ -4,9 +4,9 @@
 
 @function rgba-css-var($prefix, $identifier, $target) {
   @if $identifier == "body" and $target == "bg" {
-    @return rgba(#{to-rgb(map.get($root, "body-bg"))}, var(--#{$prefix}#{$target}-opacity));
+    @return rgba(#{to-rgb($body-bg)}, var(--#{$prefix}#{$target}-opacity));
   } @else if $identifier == "body" and $target == "text" {
-    @return rgba(#{to-rgb(map.get($root, "body-color"))}, var(--#{$prefix}#{$target}-opacity));
+    @return rgba(#{to-rgb($body-color)}, var(--#{$prefix}#{$target}-opacity));
   } @else if $identifier == "black" {
     @return rgba(#{to-rgb($black)}, var(--#{$prefix}#{$target}-opacity));
   } @else if $identifier == "white" {

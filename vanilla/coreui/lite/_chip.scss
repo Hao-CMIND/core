@@ -21,8 +21,8 @@ $chip-remove-opacity:        .65 !default;
 $chip-remove-hover-opacity:  1 !default;
 $chip-transition:            background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out, color .15s ease-in-out !default;
 
-$chip-color:                 map.get($root, "body-color") !default;
-$chip-bg:                    map.get($root, "secondary-bg") !default;
+$chip-color:                 $body-color !default;
+$chip-bg:                    $body-secondary-bg !default;
 $chip-border-width:          $border-width !default;
 $chip-border-color:          transparent !default;
 
@@ -31,7 +31,7 @@ $chip-active-bg:             $primary !default;
 $chip-active-border-color:   transparent !default;
 
 $chip-hover-color:           $chip-color !default;
-$chip-hover-bg:              color-mix(in srgb, map.get($root, "secondary-bg") 95%, #000) !default;
+$chip-hover-bg:              color-mix(in srgb, $body-secondary-bg 95%, #000) !default;
 $chip-hover-border-color:    transparent !default;
 
 $chip-font-size-sm:          .75rem !default;
