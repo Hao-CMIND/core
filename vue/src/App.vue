@@ -225,6 +225,16 @@ const navigateOffset = offset => {
 }
 </script>
 <style>
+body{
+  --light-rgb: 243, 244, 247;
+  --dark-rgb: 33, 38, 49;
+  --secondary-rgb: 107, 119, 133;
+  --white-rgb: 255, 255, 255;
+  --border-radius: 0.375rem;
+  --sidebar-nav-link-border-radius: 0.375rem;
+  --border-width: 1px;
+  --border-style: solid;
+}
 
 .doc-page > :is(h2, h3, h4, h5, h6) {
   margin-top: 2rem;
