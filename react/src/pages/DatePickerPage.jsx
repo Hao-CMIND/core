@@ -41,7 +41,7 @@ const c = [
       : `${c[0]}(date="${date}" ${attrs})`
     return [
       `  <div className="${c[1]}">\n    <div className="${c[2][0]}">\n      <${c[0]} ${a1} />\n    </div>\n    <div className="${c[2][1]}">\n      ${h2}\n    </div>\n  </div>`,
-      `  div.${c[1]}\n    div.${c[2][0].replaceAll(' ', '.')}\n      ${c[0]}(${a1})\n    div.${c[2][1].replaceAll(' ', '.')}\n      ${p2}`
+      `  .${c[1]}\n    .${c[2][0].replaceAll(' ', '.')}\n      ${c[0]}(${a1})\n    .${c[2][1].replaceAll(' ', '.')}\n      ${p2}`
     ]
   },
   (attrs = '', col = c[4], rtl = false) => {
@@ -54,12 +54,12 @@ const c = [
       : `${c[0]}${attrs ? `(${attrs})` : ''}`
     return [
       `  <div className="${c[1]}"${rtl ? ' dir="rtl"' : ''}>\n    <div className="${col}">\n      ${hInner}\n    </div>\n  </div>`,
-      `  div.${c[1]}${rtl ? '(dir="rtl")' : ''}\n    div.${col}\n      ${pInner}`
+      `  .${c[1]}${rtl ? '(dir="rtl")' : ''}\n    .${col}\n      ${pInner}`
     ]
   },
   (col, c1h, c2h, c1p = c1h, c2p = c2h) => [
     `  <div className="${c[1]}">\n    <div className="${col}">\n      <${c[0]}\n        ${c1h.join('\n        ')}\n      />\n    </div>\n    <div className="${col}">\n      <${c[0]}\n        ${c2h.join('\n        ')}\n      />\n    </div>\n  </div>`,
-    `  div.${c[1]}\n    div.${col}\n      ${c[0]}(\n        ${c1p.join('\n        ')}\n      )\n    div.${col}\n      ${c[0]}(\n        ${c2p.join('\n        ')}\n      )`
+    `  .${c[1]}\n    .${col}\n      ${c[0]}(\n        ${c1p.join('\n        ')}\n      )\n    .${col}\n      ${c[0]}(\n        ${c2p.join('\n        ')}\n      )`
   ],
   (fmt) => `inputDateParse={(date) => parse(date, '${fmt}', new Date())}`,
   (fmt) => `inputDateFormat={(date) => format(new Date(date), '${fmt}')}`,
@@ -251,7 +251,7 @@ const ex = [
   c[19](c[6], `label="${c[5]}" locale="${c[3]}"`),
   [
     `  <div className="row mb-3">\n    <div className="${c[7]}">\n      <${c[0]} date={vDate} onDateChange={setVDate} label="${c[5]}" locale="${c[3]}" />\n    </div>\n  </div>\n  <div>{vDate && vDate.toLocaleDateString([], options)}</div>`,
-    `  div.row.mb-3\n    div.${c[7]}\n      ${c[0]}(date=vDate onDateChange=setVDate label="${c[5]}" locale="${c[3]}")\n  div {vDate && vDate.toLocaleDateString([], options)}`
+    `  .row.mb-3\n    .${c[7]}\n      ${c[0]}(date=vDate onDateChange=setVDate label="${c[5]}" locale="${c[3]}")\n  div {vDate && vDate.toLocaleDateString([], options)}`
   ],
   c[19]('2023/03/15 02:22:13 PM', [`locale="${c[3]}"`, 'timepicker']),
   c[19](c[6], [`footer`, `locale="${c[3]}"`]),
@@ -261,13 +261,13 @@ const ex = [
   c[19]('2022', [`label="Year Picker"`, `locale="${c[3]}"`, `selectionType="year"`]),
   [
     `  <div className="row mb-4">\n    <div className="${c[7]}">\n      <${c[0]} locale="${c[3]}" size="lg" />\n    </div>\n  </div>\n  <div className="${c[1]}">\n    <div className="${c[4]}">\n      <${c[0]} locale="${c[3]}" size="sm" />\n    </div>\n  </div>`,
-    `  div.row.mb-4\n    div.${c[7]}\n      ${c[0]}(locale="${c[3]}" size="lg")\n  div.${c[1]}\n    div.${c[4]}\n      ${c[0]}(locale="${c[3]}" size="sm")`
+    `  .row.mb-4\n    .${c[7]}\n      ${c[0]}(locale="${c[3]}" size="lg")\n  .${c[1]}\n    .${c[4]}\n      ${c[0]}(locale="${c[3]}" size="sm")`
   ],
   c[20](`disabled locale="${c[3]}"`),
   c[20](`inputReadOnly locale="${c[3]}"`),
   [
     `  <div className="${c[1]}">\n    <div className="col-sm-6 mb-3 mb-sm-0">\n      <${c[0]} label="With preview (default)" locale="${c[3]}" />\n    </div>\n    <div className="col-sm-6">\n      <${c[0]} label="Without preview" locale="${c[3]}" previewDateOnHover={false} />\n    </div>\n  </div>`,
-    `  div.${c[1]}\n    div.col-sm-6.mb-3.mb-sm-0\n      ${c[0]}(label="With preview (default)" locale="${c[3]}")\n    div.col-sm-6\n      ${c[0]}(label="Without preview" locale="${c[3]}" previewDateOnHover={false})`
+    `  .${c[1]}\n    .col-sm-6.mb-3.mb-sm-0\n      ${c[0]}(label="With preview (default)" locale="${c[3]}")\n    .col-sm-6\n      ${c[0]}(label="Without preview" locale="${c[3]}" previewDateOnHover={false})`
   ],
   c[20]([
     'calendarDate={calendarDate}',

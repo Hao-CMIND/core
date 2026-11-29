@@ -67,7 +67,7 @@ const ex = [
   // 1: vModel
   [
     `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(2)\n\n  return (\n    <>\n      <${c[0]} value={selected} onChange={setSelected} />\n      <div className="mt-3">${c[4]}{selected}</div>\n    </>\n  )\n}`,
-    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(2)\n\n  return pug\`\n    ${c[0]}(value=selected, onChange=setSelected)\n    div.mt-3 ${c[4]}#{selected}\n  \`\n}`,
+    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(2)\n\n  return pug\`\n    ${c[0]}(value=selected, onChange=setSelected)\n    .mt-3 ${c[4]}#{selected}\n  \`\n}`,
   ],
   // 2: Allow clear
   [
@@ -77,7 +77,7 @@ const ex = [
   // 3: Resettable
   [
     `${sc[2]}\n\nexport const Example = () => {\n  const [currentValue, setCurrentValue] = useState(3)\n\n  return (\n    <div className="d-flex align-items-center">\n      <${c[0]} value={currentValue} onChange={setCurrentValue} />\n      <${c[1]} className="ms-3" color="primary" onClick={() => setCurrentValue(null)}>\n        ${c[5]}\n      </${c[1]}>\n    </div>\n  )\n}`,
-    `${sc[2]}\n\nexport const Example = () => {\n  const [currentValue, setCurrentValue] = useState(3)\n\n  return pug\`\n    div.d-flex.align-items-center\n      ${c[0]}(value=currentValue, onChange=setCurrentValue)\n      ${c[1]}.ms-3(color="primary", onClick=() => setCurrentValue(null)) ${c[5]}\n  \`\n}`,
+    `${sc[2]}\n\nexport const Example = () => {\n  const [currentValue, setCurrentValue] = useState(3)\n\n  return pug\`\n    .d-flex.align-items-center\n      ${c[0]}(value=currentValue, onChange=setCurrentValue)\n      ${c[1]}.ms-3(color="primary", onClick=() => setCurrentValue(null)) ${c[5]}\n  \`\n}`,
   ],
   // 4: Read only
   [
@@ -137,7 +137,7 @@ const ex = [
   // 15: Custom feedback
   [
     `${sc[6]}\n\nexport const Example = () => {\n  const RATING_LABELS = ['Very bad', 'Bad', 'Meh', 'Good', 'Very good']\n  const [currentValue, setCurrentValue] = useState(3)\n  const [label, setLabel] = useState(RATING_LABELS[2])\n\n  const handleChange = (value) => {\n    if (value) {\n      setCurrentValue(value)\n      setLabel(RATING_LABELS[value - 1])\n    }\n  }\n\n  const handleHover = (value) => {\n    if (value) {\n      setLabel(RATING_LABELS[value - 1])\n    } else {\n      setLabel(RATING_LABELS[currentValue - 1])\n    }\n  }\n\n  return (\n    <div className="d-flex align-items-center">\n      <div className="text-body-secondary me-3">{currentValue} / 5</div>\n      <${c[0]}\n        className="d-inline-flex"\n        onChange={handleChange}\n        onHover={handleHover}\n        value={currentValue}\n      />\n      {label && (\n        <${c[3]} className="ms-3" color="dark">\n          {label}\n        </${c[3]}>\n      )}\n    </div>\n  )\n}`,
-    `${sc[6]}\n\nexport const Example = () => {\n  const RATING_LABELS = ['Very bad', 'Bad', 'Meh', 'Good', 'Very good']\n  const [currentValue, setCurrentValue] = useState(3)\n  const [label, setLabel] = useState(RATING_LABELS[2])\n\n  const handleChange = (value) => {\n    if (value) {\n      setCurrentValue(value)\n      setLabel(RATING_LABELS[value - 1])\n    }\n  }\n\n  const handleHover = (value) => {\n    if (value) {\n      setLabel(RATING_LABELS[value - 1])\n    } else {\n      setLabel(RATING_LABELS[currentValue - 1])\n    }\n  }\n\n  return pug\`\n    div.d-flex.align-items-center\n      div.text-body-secondary.me-3 #{currentValue} / 5\n      ${c[0]}.d-inline-flex(\n        onChange=handleChange,\n        onHover=handleHover,\n        value=currentValue\n      )\n      if label\n        ${c[3]}.ms-3(color="dark") #{label}\n  \`\n}`,
+    `${sc[6]}\n\nexport const Example = () => {\n  const RATING_LABELS = ['Very bad', 'Bad', 'Meh', 'Good', 'Very good']\n  const [currentValue, setCurrentValue] = useState(3)\n  const [label, setLabel] = useState(RATING_LABELS[2])\n\n  const handleChange = (value) => {\n    if (value) {\n      setCurrentValue(value)\n      setLabel(RATING_LABELS[value - 1])\n    }\n  }\n\n  const handleHover = (value) => {\n    if (value) {\n      setLabel(RATING_LABELS[value - 1])\n    } else {\n      setLabel(RATING_LABELS[currentValue - 1])\n    }\n  }\n\n  return pug\`\n    .d-flex.align-items-center\n      .text-body-secondary.me-3 #{currentValue} / 5\n      ${c[0]}.d-inline-flex(\n        onChange=handleChange,\n        onHover=handleHover,\n        value=currentValue\n      )\n      if label\n        ${c[3]}.ms-3(color="dark") #{label}\n  \`\n}`,
   ],
 ]
 

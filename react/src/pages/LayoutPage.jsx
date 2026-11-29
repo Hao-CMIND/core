@@ -282,7 +282,7 @@ const ex = [
       legend.col-form-label.col-sm-2.pt-0 Radios
       ${c[3]}(sm=10)${s[7]}
     ${c[2]}.mb-3
-      div.col-sm-10.offset-sm-2
+      .col-sm-10.offset-sm-2
         ${c[8]}#gridCheck1(type="checkbox" label="Example checkbox")
     ${c[9]}(color="primary" type="submit") ${c[20]}`,
     2

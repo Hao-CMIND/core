@@ -114,7 +114,7 @@ export const CollapseExample = () => {
 | **模組引用** | `import React from 'react'` | `import React from 'react'` | 維持原生 ES Module |
 | **元件導出** | `export const App = () => (...)` | `export const App = () => pug\`...\`` | 以箭頭函式傳回 Pug 樣板 |
 | **原生標籤** | `<div>內容</div>` | `div 內容` | 縮排決定階層，無閉合標籤 |
-| **CSS 類別** | `<div className="col-6 bg-light" />` | `div.col-6.bg-light` | 自動轉譯為 `className` |
+| **CSS 類別** | `<div className="col-6 bg-light" />` | `.col-6.bg-light` | 自動轉譯為 `className` |
 | **元素 ID** | `<input id="inputEmail" />` | `input#inputEmail` | CSS Selector 簡寫 |
 | **自訂元件** | `<CButton color="primary">` | `CButton(color="primary")` | 首字母大寫識別為 React 元件 |
 | **傳遞 Props** | `<CCol xs={6} md={4} />` | `CCol(xs=6, md=4)` | 括號內傳遞 Props（可帶逗號或空格） |

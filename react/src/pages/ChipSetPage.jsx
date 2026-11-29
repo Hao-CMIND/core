@@ -36,17 +36,17 @@ const ex = [
   // 1: Selectable chips
   [
     `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return (\n    <div>\n      <${c[0]}\n        selectable\n        chips={['Design', 'Development', 'Marketing', 'Sales']}\n        selected={selected}\n        onSelect={setSelected}\n      />\n      <div className="${c[6]}">Selected: {selected.join(', ') || 'None'}</div>\n    </div>\n  )\n}`,
-    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        selectable,\n        chips=['Design', 'Development', 'Marketing', 'Sales'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      div.${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
+    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        selectable,\n        chips=['Design', 'Development', 'Marketing', 'Sales'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      .${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
   ],
   // 2: Single selection
   [
     `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Small'])\n\n  return (\n    <div>\n      <${c[0]}\n        selectable\n        selectionMode="single"\n        chips={['Small', 'Medium', 'Large']}\n        selected={selected}\n        onSelect={setSelected}\n      />\n      <div className="${c[6]}">Selected: {selected.join(', ') || 'None'}</div>\n    </div>\n  )\n}`,
-    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Small'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        selectable,\n        selectionMode="single",\n        chips=['Small', 'Medium', 'Large'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      div.${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
+    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Small'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        selectable,\n        selectionMode="single",\n        chips=['Small', 'Medium', 'Large'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      .${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
   ],
   // 3: Filter chips
   [
     `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return (\n    <div>\n      <${c[0]}\n        filter\n        chips={['Design', 'Development', 'Marketing', 'Sales']}\n        selected={selected}\n        onSelect={setSelected}\n      />\n      <div className="${c[6]}">Selected: {selected.join(', ') || 'None'}</div>\n    </div>\n  )\n}`,
-    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        filter,\n        chips=['Design', 'Development', 'Marketing', 'Sales'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      div.${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
+    `${sc[1]}\n\nexport const Example = () => {\n  const [selected, setSelected] = useState(['Development', 'Sales'])\n\n  return pug\`\n    div\n      ${c[0]}(\n        filter,\n        chips=['Design', 'Development', 'Marketing', 'Sales'],\n        selected=selected,\n        onSelect=setSelected\n      )\n      .${c[6].replace(/ /g, '.')} Selected: #{selected.join(', ') || 'None'}\n  \`\n}`,
   ],
   // 4: Removable chips
   [

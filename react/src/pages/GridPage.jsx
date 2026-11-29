@@ -39,7 +39,7 @@ const c = [
   (pAttr, inner) => `      ${c[1]}${pAttr}${inner}`,
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
   (body, script) => `${script}\n\nexport const Example = () => (\n  <div className="${c[3]}">\n    <${c[0]}>\n${body}\n    </${c[0]}>\n  </div>\n)`,
-  (body, script) => `${script}\n\nexport const Example = () => pug\`\n  div.${c[3]}\n    ${c[0]}\n${body}\n\``
+  (body, script) => `${script}\n\nexport const Example = () => pug\`\n  .${c[3]}\n    ${c[0]}\n${body}\n\``
 ]
 
 const sc = [c[14]([c[0], c[1], c[2]]), c[14]([c[0], c[2], c[1]])]
@@ -76,7 +76,7 @@ const ex = [
   [s[6].slice(1), s[7].slice(1), 0],
   [
     `    <div className="${c[7]}">\n      <${c[2]} xs lg={2}>${c[11](1, 3)}</${c[2]}>\n      <${c[2]} md="auto">${c[6]}</${c[2]}>\n      <${c[2]} xs lg={2}>${c[11](3, 3)}</${c[2]}>\n    </div>\n${c[12]('', `\n      <${c[2]}>${c[11](1, 3)}</${c[2]}>\n      <${c[2]} md="auto">${c[6]}</${c[2]}>\n      <${c[2]} xs lg={2}>${c[11](3, 3)}</${c[2]}>`)}`,
-    `    div.${c[7].replaceAll(' ', '.')}\n      ${c[2]}(xs, lg=2) ${c[11](1, 3)}\n      ${c[2]}(md="auto") ${c[6]}\n      ${c[2]}(xs, lg=2) ${c[11](3, 3)}\n${c[13]('', `\n      ${c[2]} ${c[11](1, 3)}\n      ${c[2]}(md="auto") ${c[6]}\n      ${c[2]}(xs, lg=2) ${c[11](3, 3)}`)}`,
+    `    .${c[7].replaceAll(' ', '.')}\n      ${c[2]}(xs, lg=2) ${c[11](1, 3)}\n      ${c[2]}(md="auto") ${c[6]}\n      ${c[2]}(xs, lg=2) ${c[11](3, 3)}\n${c[13]('', `\n      ${c[2]} ${c[11](1, 3)}\n      ${c[2]}(md="auto") ${c[6]}\n      ${c[2]}(xs, lg=2) ${c[11](3, 3)}`)}`,
     1
   ],
   [

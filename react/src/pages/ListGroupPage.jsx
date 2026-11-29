@@ -107,7 +107,7 @@ for (const b of badgeItems) {
   s[15] += `\n    ${c[1]}.d-flex.justify-content-between.align-items-center ${b.text}\n      ${c[2]}(color="primary", shape="rounded-pill") ${b.count}`
 
   s[24] += `\n    <${c[1]} as="li" className="d-flex justify-content-between align-items-start">\n      <div className="ms-2 me-auto">\n        <div className="fw-bold">Subheading</div>\n        ${b.text}\n      </div>\n      <${c[2]} color="primary" shape="rounded-pill">${b.count}</${c[2]}>\n    </${c[1]}>`
-  s[25] += `\n    ${c[1]}.d-flex.justify-content-between.align-items-start(as="li")\n      div.ms-2.me-auto\n        div.fw-bold Subheading\n        | ${b.text}\n      ${c[2]}(color="primary", shape="rounded-pill") ${b.count}`
+  s[25] += `\n    ${c[1]}.d-flex.justify-content-between.align-items-start(as="li")\n      .ms-2.me-auto\n        .fw-bold Subheading\n        | ${b.text}\n      ${c[2]}(color="primary", shape="rounded-pill") ${b.count}`
 }
 
 for (const active of [true, false, false]) {
@@ -115,7 +115,7 @@ for (const active of [true, false, false]) {
   const secAttr = active ? '' : ` className="${c[10]}"`
   const secPug = active ? '' : `.${c[10]}`
   s[16] += `\n    <${c[1]} as="a" href="#"${actAttr}>\n      <div className="${c[5]}">\n        <h5 className="mb-1">${c[6]}</h5>\n        <small${secAttr}>${c[7]}</small>\n      </div>\n      <p className="mb-1">\n        ${c[8][0]}\n        ${c[8][1]}\n      </p>\n      <small${secAttr}>${c[9]}</small>\n    </${c[1]}>`
-  s[17] += `\n    ${c[1]}(as="a", href="#"${actAttr})\n      div.d-flex.w-100.justify-content-between\n        h5.mb-1 ${c[6]}\n        small${secPug} ${c[7]}\n      p.mb-1 ${c[8][0]} ${c[8][1]}\n      small${secPug} ${c[9]}`
+  s[17] += `\n    ${c[1]}(as="a", href="#"${actAttr})\n      .d-flex.w-100.justify-content-between\n        h5.mb-1 ${c[6]}\n        small${secPug} ${c[7]}\n      p.mb-1 ${c[8][0]} ${c[8][1]}\n      small${secPug} ${c[9]}`
 }
 
 for (const item of checkItems) {

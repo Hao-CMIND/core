@@ -330,7 +330,7 @@ const ex = [
   [...c[61](2), 13, '[visible, setVisible] = useState(true)'],
   [
     `  <${c[4]}\n    id="navbarToggleExternalContent"\n    visible={visibleExternalContent}\n    data-theme="dark"\n  >\n    <div className="bg-dark p-4">\n      <h5 className="text-body-emphasis h4">${c[47]}</h5>\n      <span className="text-body-secondary">${c[48]}</span>\n    </div>\n  </${c[4]}>\n  <${c[0]} colorScheme="dark" className="bg-dark">\n    <${c[1]} fluid>\n      <${c[3]}\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[34]}"\n        onClick={() => setVisibleExternalContent(!visibleExternalContent)}\n      />\n    </${c[1]}>\n  </${c[0]}>`,
-    `  ${c[4]}#navbarToggleExternalContent(visible=visibleExternalContent data-theme="dark")\n    div.bg-dark.p-4\n      h5.text-body-emphasis.h4 ${c[47]}\n      span.text-body-secondary ${c[48]}\n  ${c[0]}.bg-dark(colorScheme="dark")\n    ${c[1]}(fluid)\n      ${c[3]}(\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[34]}"\n        onClick=() => setVisibleExternalContent(!visibleExternalContent)\n      )`,
+    `  ${c[4]}#navbarToggleExternalContent(visible=visibleExternalContent data-theme="dark")\n    .bg-dark.p-4\n      h5.text-body-emphasis.h4 ${c[47]}\n      span.text-body-secondary ${c[48]}\n  ${c[0]}.bg-dark(colorScheme="dark")\n    ${c[1]}(fluid)\n      ${c[3]}(\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[34]}"\n        onClick=() => setVisibleExternalContent(!visibleExternalContent)\n      )`,
     14,
     '[visibleExternalContent, setVisibleExternalContent] = useState(false)'
   ],

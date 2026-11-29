@@ -35,7 +35,7 @@ const c = [
   (body, script) => `${script}\n\nexport const Example = () => {\n  return pug\`\n${body}\n  \`\n}`,
   (attrs = '', scIdx = 0, rtl = false) => [
     `  <div className="row"${rtl ? ' dir="rtl"' : ''}>\n    <div className="${c[12]}">\n      <${c[0]}${attrs ? (attrs.startsWith('\n') ? `${attrs}/>` : ` ${attrs} />`) : ' />'}\n    </div>\n  </div>`,
-    `  div.row${rtl ? '(dir="rtl")' : ''}\n    div.${c[12]}\n      ${c[0]}${attrs ? `(${attrs})` : ''}`,
+    `  .row${rtl ? '(dir="rtl")' : ''}\n    .${c[12]}\n      ${c[0]}${attrs ? `(${attrs})` : ''}`,
     scIdx
   ],
   (col1, col2, a1, a2, scIdx = 0) => {
@@ -43,7 +43,7 @@ const c = [
     const toPug = (a) => `${c[0]}(${a.trim()})`
     return [
       `  <div className="row">\n    <div className="${col1}">\n      ${toHtml(a1)}\n    </div>\n    <div className="${col2}">\n      ${toHtml(a2)}\n    </div>\n  </div>`,
-      `  div.row\n    div.${col1.replaceAll(' ', '.')}\n      ${toPug(a1)}\n    div.${col2.replaceAll(' ', '.')}\n      ${toPug(a2)}`,
+      `  .row\n    .${col1.replaceAll(' ', '.')}\n      ${toPug(a1)}\n    .${col2.replaceAll(' ', '.')}\n      ${toPug(a2)}`,
       scIdx
     ]
   },
@@ -270,7 +270,7 @@ const sc = [
 
 const s = [
   `\n  <div className="row mb-4">\n    <div className="${c[13]}">\n      <${c[0]} locale="${c[2]}" size="lg" />\n    </div>\n  </div>\n  <div className="row">\n    <div className="${c[12]}">\n      <${c[0]} locale="${c[2]}" size="sm" />\n    </div>\n  </div>`,
-  `  div.row.mb-4\n    div.${c[13]}\n      ${c[0]}(locale="${c[2]}" size="lg")\n  div.row\n    div.${c[12]}\n      ${c[0]}(locale="${c[2]}" size="sm")`
+  `  .row.mb-4\n    .${c[13]}\n      ${c[0]}(locale="${c[2]}" size="lg")\n  .row\n    .${c[12]}\n      ${c[0]}(locale="${c[2]}" size="sm")`
 ]
 
 const ex = [
@@ -282,7 +282,7 @@ const ex = [
   ),
   [
     `  <div className="row mb-3">\n    <div className="${c[13]}">\n      <${c[0]}\n        startDate={vStartDate}\n        endDate={vEndDate}\n        onStartDateChange={setVStartDate}\n        onEndDateChange={setVEndDate}\n        label="${c[1]}"\n        locale="${c[2]}"\n      />\n    </div>\n  </div>\n  <div>\n    {vStartDate && vStartDate.toLocaleDateString([], options)} -\n    {vEndDate && vEndDate.toLocaleDateString([], options)}\n  </div>`,
-    `  div.row.mb-3\n    div.${c[13]}\n      ${c[0]}(\n        startDate=vStartDate\n        endDate=vEndDate\n        onStartDateChange=setVStartDate\n        onEndDateChange=setVEndDate\n        label="${c[1]}"\n        locale="${c[2]}"\n      )\n  div {vStartDate && vStartDate.toLocaleDateString([], options)} - {vEndDate && vEndDate.toLocaleDateString([], options)}`,
+    `  .row.mb-3\n    .${c[13]}\n      ${c[0]}(\n        startDate=vStartDate\n        endDate=vEndDate\n        onStartDateChange=setVStartDate\n        onEndDateChange=setVEndDate\n        label="${c[1]}"\n        locale="${c[2]}"\n      )\n  div {vStartDate && vStartDate.toLocaleDateString([], options)} - {vEndDate && vEndDate.toLocaleDateString([], options)}`,
     1
   ],
   c[23](

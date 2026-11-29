@@ -405,14 +405,14 @@ const ex = [
       </div>
     </${c[0]}>`,
     `    ${c[0]}(validated, onSubmit=(e) => e.preventDefault())
-      div.mb-3
+      .mb-3
         ${c[9]}#validationTextarea(feedbackInvalid="${c[32]}", label="${c[33]}", placeholder="${c[34]}", required)${s[9]}
-      div.mb-3
+      .mb-3
         ${c[6]}(feedbackInvalid="${c[39]}", aria-label="${c[40]}", required)
           option(value="") ${c[41]}${s[11]}
-      div.mb-3
+      .mb-3
         ${c[2]}#validationFile(type="file", feedbackInvalid="${c[42]}", aria-label="${c[43]}", required)
-      div.mb-3
+      .mb-3
         ${c[8]}(type="submit", color="primary", disabled) ${c[28]}`,
     3,
     false,

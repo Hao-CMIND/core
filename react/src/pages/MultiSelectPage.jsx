@@ -419,7 +419,7 @@ const ex = [
       placeholder="${c[10]}",
       search,
       headerTemplate=(state, actions) => (
-        div.d-flex.flex-wrap.gap-2
+        .d-flex.flex-wrap.gap-2
           ${c[2]}(size="sm", color="primary", disabled=state.selected >= state.total, onClick=() => actions.selectAll()) Select all (#{state.total})
           ${c[2]}(size="sm", color="secondary", disabled=state.filtered === state.filteredSelected, onClick=() => actions.selectFiltered()) Select filtered (#{state.filtered})
           ${c[2]}(size="sm", color="secondary", variant="outline", disabled=state.filteredSelected === 0, onClick=() => actions.deselectFiltered()) Deselect filtered (#{state.filteredSelected})
@@ -464,7 +464,7 @@ const ex = [
           options=countries,
           optionsStyle="text",
           optionsTemplate=(option) => (
-            div.d-flex
+            .d-flex
               ${c[5]}.me-3(icon=flags[option.value], size="xl")
               |  #{option.label}
           )
@@ -474,7 +474,7 @@ const ex = [
           label="${c[12]}",
           options=cities,
           optionsGroupsTemplate=(option) => (
-            div.d-flex.align-items-center
+            .d-flex.align-items-center
               ${c[5]}.me-3(icon=flags[option.code], size="xl")
               |  #{option.label}
           )
@@ -518,7 +518,7 @@ const ex = [
           optionsStyle="text",
           onChange=(country) => setCities(country.length ? country[0].cities : []),
           optionsTemplate=(option) => (
-            div.d-flex
+            .d-flex
               ${c[5]}.me-3(icon=flags[option.value], size="xl")
               |  #{option.label}
           )

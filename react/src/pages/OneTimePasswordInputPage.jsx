@@ -97,7 +97,7 @@ for (let g = 0; g < groups.length; g++) {
 }
 
 const sepHtml = (ch) => `${c[13](3, 8)}\n        <div className="${c[11]}">${ch}</div>\n`
-const sepPug = (ch) => `${c[14](3, 8)}\n        div.${c[11].replaceAll(' ', '.')} ${ch}\n`
+const sepPug = (ch) => `${c[14](3, 8)}\n        .${c[11].replaceAll(' ', '.')} ${ch}\n`
 
 const ex = [
   [
@@ -110,11 +110,11 @@ ${c[13](6, 10)}
       {value && <div className="text-body-secondary small">${c[4]}{value}</div>}
     </${c[0]}>`,
     `    ${c[0]}(onSubmit=(e) => e.preventDefault())
-      div.mb-3
+      .mb-3
         ${c[1]}#basicOTP(label="${c[3]}", name="otp", onChange=setValue)
 ${c[14](6, 10)}
       if value
-        div.text-body-secondary.small ${c[4]}#{value}`,
+        .text-body-secondary.small ${c[4]}#{value}`,
     0,
     false,
     "const [value, setValue] = useState('')"
@@ -147,10 +147,10 @@ ${c[13](6, 10)}
       </div>
     </${c[0]}>`,
     `    ${c[0]}(onSubmit=(e) => e.preventDefault())
-      div.mb-3
+      .mb-3
         ${c[1]}#prefilledOTPModel(label="${c[5]}", name="otp1", value=value, onChange=setValue)
 ${c[14](6, 10)}
-      div.mb-3
+      .mb-3
         ${c[1]}#prefilledOTPValue(label="${c[6]}", name="otp2", value=valueWithProp, onChange=setValueWithProp)
 ${c[14](6, 10)}`,
     2,
@@ -180,7 +180,7 @@ ${c[13](6, 8)}
     `    ${c[0]}(onSubmit=handleSubmit)
       ${c[1]}(label="${c[7]}", autoSubmit, value=otpValue, onChange=setOtpValue, onComplete=onComplete)
 ${c[14](6, 8)}
-      div.mt-2
+      .mt-2
         if submitted
           small.text-success #{'${c[8]}'}#{otpValue}
         else
@@ -205,10 +205,10 @@ ${sepHtml('•')}${sepHtml('•')}${c[13](3, 8)}
 ${c[13](4, 8)}
       </${c[1]}>
     </div>`,
-    `    div.mb-3
+    `    .mb-3
       ${c[1]}(label="${c[10][0]}")
 ${sepPug('-')}${c[14](3, 8)}
-    div.mb-3
+    .mb-3
       ${c[1]}(label="${c[10][1]}")
 ${sepPug('•')}${sepPug('•')}${c[14](3, 8)}
     div

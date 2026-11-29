@@ -59,7 +59,7 @@ ${toastPad}      focusable="false",
 ${toastPad}      role="img"
 ${toastPad}    )
 ${toastPad}      rect(width="100%", height="100%", fill="${c[11]}")
-${toastPad}    div.fw-bold.me-auto ${c[6]}
+${toastPad}    .fw-bold.me-auto ${c[6]}
 ${toastPad}    small ${c[7]}
 ${toastPad}  ${c[2]} ${c[8]}`,
   (toastOpenH, closeAttrH = '') => `  <${c[0]} autohide={false} visible={true} className="${toastOpenH}">
@@ -69,7 +69,7 @@ ${toastPad}  ${c[2]} ${c[8]}`,
     </div>
   </${c[0]}>`,
   (toastOpenP, closeAttrP = '') => `  ${c[0]}(autohide=false, visible=true, className="${toastOpenP}")
-    div.d-flex
+    .d-flex
       ${c[2]} ${c[8]}
       ${c[4]}.me-2.m-auto${closeAttrP}`,
   (list, reactImports = 'React', extra = '') =>
@@ -112,7 +112,7 @@ const ex = [
       sc[4],
     ),
     c[23](
-      `  ${c[0]}(autohide=false, visible=true, className="${c[13]}")\n    ${c[2]}\n      | ${c[8]}\n      div.mt-2.pt-2.border-top\n        ${c[5]}(type="button", color="primary", size="sm") ${c[15]}\n        ${c[4]}.ms-1(as=${c[5]}, color="secondary", size="sm") ${c[16]}`,
+      `  ${c[0]}(autohide=false, visible=true, className="${c[13]}")\n    ${c[2]}\n      | ${c[8]}\n      .mt-2.pt-2.border-top\n        ${c[5]}(type="button", color="primary", size="sm") ${c[15]}\n        ${c[4]}.ms-1(as=${c[5]}, color="secondary", size="sm") ${c[16]}`,
       sc[4],
     ),
   ],

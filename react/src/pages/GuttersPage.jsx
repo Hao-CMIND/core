@@ -37,14 +37,14 @@ const pCls = c[3].replaceAll(' ', '.')
 for (let i = 1; i <= 10; i++) {
   if (i <= 2) {
     s[0] += `\n      <${c[2]}>\n        <div className="${c[3]}">${c[4]}</div>\n      </${c[2]}>`
-    s[1] += `\n      ${c[2]}\n        div.${pCls} ${c[4]}`
+    s[1] += `\n      ${c[2]}\n        .${pCls} ${c[4]}`
   }
   if (i <= 4) {
     s[2] += `\n      <${c[2]} xs={{ span: 6 }}>\n        <div className="${c[3]}">${c[4]}</div>\n      </${c[2]}>`
-    s[3] += `\n      ${c[2]}(xs={ span: 6 })\n        div.${pCls} ${c[4]}`
+    s[3] += `\n      ${c[2]}(xs={ span: 6 })\n        .${pCls} ${c[4]}`
   }
   s[4] += `\n      <${c[2]}>\n        <div className="${c[3]}">${c[7]}</div>\n      </${c[2]}>`
-  s[5] += `\n      ${c[2]}\n        div.${pCls} ${c[7]}`
+  s[5] += `\n      ${c[2]}\n        .${pCls} ${c[7]}`
 }
 
 const ex = [
@@ -64,7 +64,7 @@ const ex = [
       <${c[2]} xs={6} md={4}>${c[10]}</${c[2]}>
     </${c[1]}>
   </div>`,
-    `  div.${c[8]}
+    `  .${c[8]}
     ${c[1]}(xs={ gutter: 0 })
       ${c[2]}(sm=6, md=8) ${c[9]}
       ${c[2]}(xs=6, md=4) ${c[10]}`,

@@ -27,7 +27,7 @@ const c = [
   (hAttr, colClass = c[5], dirAttr = '') =>
     `  <div className="${c[4]}"${dirAttr}>\n    <div className="${colClass}">\n      <${c[0]}${hAttr} />\n    </div>\n  </div>`,
   (pAttr, colPug = `.${c[5]}`, dirPug = '') =>
-    `  div.${c[4]}${dirPug}\n    div${colPug}\n      ${c[0]}${pAttr}`
+    `  .${c[4]}${dirPug}\n    div${colPug}\n      ${c[0]}${pAttr}`
 ]
 
 const ex1Items = [
@@ -98,7 +98,7 @@ for (const item of ex1Items) {
 for (const item of sizingItems) {
   const attr = `locale="${c[2]}" size="${item.size}"`
   s[2] += `\n  <div className="${c[4]}">\n    <div className="${item.colClass}">\n      <${c[0]} ${attr} />\n    </div>\n  </div>`
-  s[3] += `\n  div.${c[4]}\n    div${item.colPug}\n      ${c[0]}(${attr})`
+  s[3] += `\n  .${c[4]}\n    div${item.colPug}\n      ${c[0]}(${attr})`
 }
 
 for (const item of ex6Items) {
@@ -123,10 +123,10 @@ for (const group of localeGroups) {
 }
 
 const ex = [
-  [`  <div className="${c[4]}">${s[0]}\n  </div>`, `  div.${c[4]}${s[1]}`, 0],
+  [`  <div className="${c[4]}">${s[0]}\n  </div>`, `  .${c[4]}${s[1]}`, 0],
   [
     `  <div className="row mb-3">\n    <div className="col-lg-6">\n      <${c[0]} time={vTime} onTimeChange={(val, localeStr) => setVTime(localeStr || val || '')} label="${c[1]}" locale="${c[2]}" />\n    </div>\n  </div>\n  <div>{vTime}</div>`,
-    `  div.row.mb-3\n    div.col-lg-6\n      ${c[0]}(time=vTime onTimeChange=(val, localeStr) => setVTime(localeStr || val || '') label="${c[1]}" locale="${c[2]}")\n  div {vTime}`,
+    `  .row.mb-3\n    .col-lg-6\n      ${c[0]}(time=vTime onTimeChange=(val, localeStr) => setVTime(localeStr || val || '') label="${c[1]}" locale="${c[2]}")\n  div {vTime}`,
     1
   ],
   [s[2].slice(1), s[3].slice(1), 0],
@@ -134,10 +134,10 @@ const ex = [
     const attr = `${item.attr} locale="${c[2]}"`
     return [c[15](` ${attr}`), c[16](`(${attr})`), 0]
   }),
-  [`  <div className="${c[4]}">${s[4]}\n  </div>`, `  div.${c[4]}${s[5]}`, 0],
+  [`  <div className="${c[4]}">${s[4]}\n  </div>`, `  .${c[4]}${s[5]}`, 0],
   [
     `  <div className="${c[4]}">\n    <div className="${c[7]}">\n      <${c[0]}\n        locale="${c[2]}"\n        hours={[1, 3, 5, 7]}\n        minutes={[0, 15, 30, 45]}\n        seconds={(s) => s < 20}\n      />\n    </div>\n  </div>`,
-    `  div.${c[4]}\n    div.col-sm-6.col-lg-5\n      ${c[0]}(\n        locale="${c[2]}"\n        hours=[1, 3, 5, 7]\n        minutes=[0, 15, 30, 45]\n        seconds=(s) => s < 20\n      )`,
+    `  .${c[4]}\n    .col-sm-6.col-lg-5\n      ${c[0]}(\n        locale="${c[2]}"\n        hours=[1, 3, 5, 7]\n        minutes=[0, 15, 30, 45]\n        seconds=(s) => s < 20\n      )`,
     0
   ],
   ...localeEx

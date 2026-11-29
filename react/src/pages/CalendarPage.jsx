@@ -22,11 +22,11 @@ const c = [
   (post = '', pre = '', dir = '') =>
     `  <div className="${c[1]}"${dir ? ` ${dir}` : ''}>\n    <${c[0]}${pre ? ` ${pre}` : ''} className="${c[2]}"${post ? ` ${post}` : ''} />\n  </div>`,
   (attrs = '', dir = '') =>
-    `  div.d-flex.justify-content-center${dir ? `(${dir})` : ''}\n    ${c[0]}.border.rounded${attrs ? `(${attrs})` : ''}`,
+    `  .d-flex.justify-content-center${dir ? `(${dir})` : ''}\n    ${c[0]}.border.rounded${attrs ? `(${attrs})` : ''}`,
   (pre, post) =>
     `  <div className="${c[1]}">\n    <${c[0]}\n${pre ? `${pre}\n` : ''}      className="${c[2]}"\n${post}\n    />\n  </div>`,
   (pre, post) =>
-    `  div.d-flex.justify-content-center\n    ${c[0]}.border.rounded(\n${pre ? `${pre}\n` : ''}${post}\n    )`,
+    `  .d-flex.justify-content-center\n    ${c[0]}.border.rounded(\n${pre ? `${pre}\n` : ''}${post}\n    )`,
   (extra = '', pre = '') =>
     `import React from 'react'${pre ? `\n${pre}` : ''}\nimport { ${c[0]} } from '@coreui/react'${extra ? `\n\n${extra}` : ''}`,
   (body, script) => `${script}\n\nexport const Example = () => (\n${body}\n)`,
@@ -264,7 +264,7 @@ const ex = [
       }}
     />
   </div>`,
-    `  div.d-flex.justify-content-center
+    `  .d-flex.justify-content-center
     Calendar.border.rounded(
       calendarDate=calendarDate
       calendars=2

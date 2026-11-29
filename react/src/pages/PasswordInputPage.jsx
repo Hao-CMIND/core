@@ -92,9 +92,9 @@ const ex = [
       </div>
     </${c[0]}>`,
     `    ${c[0]}
-      div.mb-3
+      .mb-3
         ${c[1]}(label="${c[2][0]}", placeholder="${c[3]}")
-      div.mb-3
+      .mb-3
         ${c[1]}(label="${c[2][1]}", placeholder="${c[3]}", value="${c[4]}")
       div
         ${c[1]}(label="${c[2][2]}", placeholder="${c[3]}", value=password, onChange=(e) => setPassword(e.target.value))`,

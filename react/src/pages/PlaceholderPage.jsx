@@ -109,7 +109,7 @@ ${c[12](6, 8)}
       </${c[2]}>
     </${c[0]}>
   </div>`,
-    `  div.d-flex.justify-content-around
+    `  .d-flex.justify-content-around
     ${c[0]}(style={ width: '18rem' })
       ${c[1]}(orientation="top", src="/assets/img/vue.jpg")
       ${c[2]}

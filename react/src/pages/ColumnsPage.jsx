@@ -101,7 +101,7 @@ const c = [
   (body, flex = false) =>
     `  <div className="${flex ? c[6] : c[5]}">\n    <${c[0]}>\n${body}\n    </${c[0]}>\n  </div>`,
   (body, flex = false) =>
-    `  div.${(flex ? c[6] : c[5]).replaceAll(' ', '.')}\n    ${c[0]}\n${body}`,
+    `  .${(flex ? c[6] : c[5]).replaceAll(' ', '.')}\n    ${c[0]}\n${body}`,
   (list) => `import React from 'react'\nimport { ${list.join(', ')} } from '@coreui/react'`,
   (body, script) => `${script}\n\nexport const Example = () => (\n${body}\n)`,
   (body, script) => `${script}\n\nexport const Example = () => pug\`\n${body}\n\``
@@ -133,7 +133,7 @@ for (const [idx, b] of breaks.entries()) {
   const colH = `\n        <${c[2]} xs={6} sm={${b.sm}}>${txt}</${c[2]}>`.repeat(2)
   const colP = `\n        ${c[2]}(xs=6, sm=${b.sm}) ${txt}`.repeat(2)
   s[6 + idx * 2] = `      <${c[1]}>${colH}\n        <div className="${b.cls}"></div>${colH}\n      </${c[1]}>`
-  s[7 + idx * 2] = `      ${c[1]}${colP}\n        div.${b.cls.replaceAll(' ', '.')}${colP}`
+  s[7 + idx * 2] = `      ${c[1]}${colP}\n        .${b.cls.replaceAll(' ', '.')}${colP}`
 }
 
 for (const [idx, list] of orders.entries()) {

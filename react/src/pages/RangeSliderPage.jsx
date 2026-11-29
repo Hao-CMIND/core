@@ -109,7 +109,7 @@ const ex = [
       vModelDecl
     ),
     c[12](
-      `    ${c[0]}(\n      value=selected,\n      onChange=setSelected,\n      ${c[5]}\n    )\n    div.mt-3 ${c[2]}#{Array.isArray(selected) ? \`[\${selected.join(', ')}]\` : selected}`,
+      `    ${c[0]}(\n      value=selected,\n      onChange=setSelected,\n      ${c[5]}\n    )\n    .mt-3 ${c[2]}#{Array.isArray(selected) ? \`[\${selected.join(', ')}]\` : selected}`,
       sc[1],
       vModelDecl
     )
@@ -121,7 +121,7 @@ const ex = [
   [c[11](s[0].slice(1), sc[0], true), c[12](s[1].slice(1), sc[0])],
   [
     c[11](`    <div className="d-flex">${s[2]}\n    </div>`, sc[0]),
-    c[12](`    div.d-flex${s[3]}`, sc[0])
+    c[12](`    .d-flex${s[3]}`, sc[0])
   ],
   [c[11](s[4].slice(1), sc[0], true), c[12](s[5].slice(1), sc[0])],
   [c[11](s[6].slice(1), sc[0], true), c[12](s[7].slice(1), sc[0])],

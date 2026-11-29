@@ -151,35 +151,35 @@ for (const item of disabledChips) {
 
 const variantEx = (hVar, pVar) => [
   `  <div className="d-flex flex-wrap gap-1">\n    {colors.map((color) => (\n      <React.Fragment key={color}>\n        <${c[0]}${hVar} color={color} clickable>{label(color)} chip</${c[0]}>\n        <${c[0]}${hVar} color={color} active>{label(color)} chip</${c[0]}>\n      </React.Fragment>\n    ))}\n  </div>`,
-  `  div.d-flex.flex-wrap.gap-1\n    each color in colors\n      ${c[0]}(key=color + "-1"${pVar}, color=color, clickable) #{label(color)} chip\n      ${c[0]}(key=color + "-2"${pVar}, color=color, active) #{label(color)} chip`,
+  `  .d-flex.flex-wrap.gap-1\n    each color in colors\n      ${c[0]}(key=color + "-1"${pVar}, color=color, clickable) #{label(color)} chip\n      ${c[0]}(key=color + "-2"${pVar}, color=color, active) #{label(color)} chip`,
 ]
 
 const ex = [
-  [c[9](`  <div className="${c[4]}">${s[0]}\n  </div>`, sc[0]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[1]}`, sc[0])],
-  [c[9](`  <div className="${c[4]}">${s[2]}\n  </div>`, sc[0]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[3]}`, sc[0])],
-  [c[9](`  <div className="${c[4]}">${s[4]}\n  </div>`, sc[1]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[5]}`, sc[1])],
-  [c[9](`  <div className="${c[4]}">${s[6]}\n  </div>`, sc[2]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[7]}`, sc[2])],
+  [c[9](`  <div className="${c[4]}">${s[0]}\n  </div>`, sc[0]), c[10](`  .${c[4].replace(/ /g, '.')}${s[1]}`, sc[0])],
+  [c[9](`  <div className="${c[4]}">${s[2]}\n  </div>`, sc[0]), c[10](`  .${c[4].replace(/ /g, '.')}${s[3]}`, sc[0])],
+  [c[9](`  <div className="${c[4]}">${s[4]}\n  </div>`, sc[1]), c[10](`  .${c[4].replace(/ /g, '.')}${s[5]}`, sc[1])],
+  [c[9](`  <div className="${c[4]}">${s[6]}\n  </div>`, sc[2]), c[10](`  .${c[4].replace(/ /g, '.')}${s[7]}`, sc[2])],
   [c[9](variantEx('', '')[0], sc[3]), c[10](variantEx('', '')[1], sc[3])],
   [c[9](variantEx(' variant="outline"', ', variant="outline"')[0], sc[3]), c[10](variantEx(' variant="outline"', ', variant="outline"')[1], sc[3])],
   [
     c[9](`  <div className="d-flex gap-2 align-items-center flex-wrap">${s[8]}\n  </div>`, sc[0]),
-    c[10](`  div.d-flex.gap-2.align-items-center.flex-wrap${s[9]}`, sc[0]),
+    c[10](`  .d-flex.gap-2.align-items-center.flex-wrap${s[9]}`, sc[0]),
   ],
-  [c[9](`  <div className="${c[4]}">${s[10]}\n  </div>`, sc[0]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[11]}`, sc[0])],
-  [c[9](`  <div className="${c[4]}">${s[12]}\n  </div>`, sc[0]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[13]}`, sc[0])],
+  [c[9](`  <div className="${c[4]}">${s[10]}\n  </div>`, sc[0]), c[10](`  .${c[4].replace(/ /g, '.')}${s[11]}`, sc[0])],
+  [c[9](`  <div className="${c[4]}">${s[12]}\n  </div>`, sc[0]), c[10](`  .${c[4].replace(/ /g, '.')}${s[13]}`, sc[0])],
   [
     `${sc[4]}\n\nexport const Example = () => {\n  const [chips, setChips] = useState([\n    { label: 'Option 1', selected: false },\n    { label: 'Option 2', selected: false },\n    { label: 'Option 3', selected: false },\n    { label: 'Option 4', selected: false },\n  ])\n\n  const toggleChip = (index) => {\n    setChips((prev) =>\n      prev.map((item, i) => (i === index ? { ...item, selected: !item.selected } : item))\n    )\n  }\n\n  const selectedChips = chips.filter((item) => item.selected).map((item) => item.label)\n\n  return (\n    <div>\n      <div className="d-flex gap-2 flex-wrap mb-3">\n        {chips.map((chip, index) => (\n          <${c[0]}\n            key={chip.label}\n            selectable\n            selected={chip.selected}\n            color="primary"\n            onSelectedChange={() => toggleChip(index)}\n          >\n            {chip.label}\n          </${c[0]}>\n        ))}\n      </div>\n      <p className="text-muted small">Selected: {selectedChips.join(', ') || 'None'}</p>\n    </div>\n  )\n}`,
-    `${sc[4]}\n\nexport const Example = () => {\n  const [chips, setChips] = useState([\n    { label: 'Option 1', selected: false },\n    { label: 'Option 2', selected: false },\n    { label: 'Option 3', selected: false },\n    { label: 'Option 4', selected: false },\n  ])\n\n  const toggleChip = (index) => {\n    setChips((prev) =>\n      prev.map((item, i) => (i === index ? { ...item, selected: !item.selected } : item))\n    )\n  }\n\n  const selectedChips = chips.filter((item) => item.selected).map((item) => item.label)\n\n  return pug\`\n    div\n      div.d-flex.gap-2.flex-wrap.mb-3\n        each chip, index in chips\n          ${c[0]}(\n            key=chip.label,\n            selectable,\n            selected=chip.selected,\n            color="primary",\n            onSelectedChange=() => toggleChip(index)\n          )= chip.label\n      p.text-muted.small Selected: #{selectedChips.join(', ') || 'None'}\n  \`\n}`,
+    `${sc[4]}\n\nexport const Example = () => {\n  const [chips, setChips] = useState([\n    { label: 'Option 1', selected: false },\n    { label: 'Option 2', selected: false },\n    { label: 'Option 3', selected: false },\n    { label: 'Option 4', selected: false },\n  ])\n\n  const toggleChip = (index) => {\n    setChips((prev) =>\n      prev.map((item, i) => (i === index ? { ...item, selected: !item.selected } : item))\n    )\n  }\n\n  const selectedChips = chips.filter((item) => item.selected).map((item) => item.label)\n\n  return pug\`\n    div\n      .d-flex.gap-2.flex-wrap.mb-3\n        each chip, index in chips\n          ${c[0]}(\n            key=chip.label,\n            selectable,\n            selected=chip.selected,\n            color="primary",\n            onSelectedChange=() => toggleChip(index)\n          )= chip.label\n      p.text-muted.small Selected: #{selectedChips.join(', ') || 'None'}\n  \`\n}`,
   ],
   [
     `${sc[5]}\n\nexport const Example = () => {\n  const initialTags = ['React.js', 'TypeScript', 'CoreUI', 'Components']\n  const [tags, setTags] = useState(initialTags)\n\n  const removeTag = (index) => {\n    setTags((prev) => prev.filter((_, i) => i !== index))\n  }\n\n  const resetTags = () => {\n    setTags(initialTags)\n  }\n\n  return (\n    <div>\n      <div className="d-flex gap-2 flex-wrap">\n        {tags.map((tag, index) => (\n          <${c[0]}\n            key={tag}\n            removable\n            color="primary"\n            onRemove={() => removeTag(index)}\n          >\n            {tag}\n          </${c[0]}>\n        ))}\n      </div>\n      {tags.length === 0 && (\n        <${c[3]} size="sm" color="secondary" className="mt-3" onClick={resetTags}>\n          ${c[6]}\n        </${c[3]}>\n      )}\n    </div>\n  )\n}`,
-    `${sc[5]}\n\nexport const Example = () => {\n  const initialTags = ['React.js', 'TypeScript', 'CoreUI', 'Components']\n  const [tags, setTags] = useState(initialTags)\n\n  const removeTag = (index) => {\n    setTags((prev) => prev.filter((_, i) => i !== index))\n  }\n\n  const resetTags = () => {\n    setTags(initialTags)\n  }\n\n  return pug\`\n    div\n      div.d-flex.gap-2.flex-wrap\n        each tag, index in tags\n          ${c[0]}(\n            key=tag,\n            removable,\n            color="primary",\n            onRemove=() => removeTag(index)\n          )= tag\n      if tags.length === 0\n        ${c[3]}.mt-3(size="sm", color="secondary", onClick=resetTags) ${c[6]}\n  \`\n}`,
+    `${sc[5]}\n\nexport const Example = () => {\n  const initialTags = ['React.js', 'TypeScript', 'CoreUI', 'Components']\n  const [tags, setTags] = useState(initialTags)\n\n  const removeTag = (index) => {\n    setTags((prev) => prev.filter((_, i) => i !== index))\n  }\n\n  const resetTags = () => {\n    setTags(initialTags)\n  }\n\n  return pug\`\n    div\n      .d-flex.gap-2.flex-wrap\n        each tag, index in tags\n          ${c[0]}(\n            key=tag,\n            removable,\n            color="primary",\n            onRemove=() => removeTag(index)\n          )= tag\n      if tags.length === 0\n        ${c[3]}.mt-3(size="sm", color="secondary", onClick=resetTags) ${c[6]}\n  \`\n}`,
   ],
   [
     c[9](`  <div className="${c[4]}">\n    <${c[0]} removable color="primary" removeIcon={<${c[1]} icon={cilTrash} />}>\n      ${c[7]}\n    </${c[0]}>\n  </div>`, sc[6]),
-    c[10](`  div.${c[4].replace(/ /g, '.')}\n    ${c[0]}(removable, color="primary", removeIcon=pug\`${c[1]}(icon=cilTrash)\`) ${c[7]}`, sc[6]),
+    c[10](`  .${c[4].replace(/ /g, '.')}\n    ${c[0]}(removable, color="primary", removeIcon=pug\`${c[1]}(icon=cilTrash)\`) ${c[7]}`, sc[6]),
   ],
-  [c[9](`  <div className="${c[4]}">${s[14]}\n  </div>`, sc[0]), c[10](`  div.${c[4].replace(/ /g, '.')}${s[15]}`, sc[0])],
+  [c[9](`  <div className="${c[4]}">${s[14]}\n  </div>`, sc[0]), c[10](`  .${c[4].replace(/ /g, '.')}${s[15]}`, sc[0])],
 ]
 
 const apiItems = [

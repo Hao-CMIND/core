@@ -182,7 +182,7 @@ for (const { placeholder, size } of sizes) {
 
 for (const col of customCols) {
   const hHead = `label="${col.label}"\n        options={${col.optName}}\n        placeholder="${col.placeholder}"\n        showHints\n        ${col.slot}={(option) => (\n          <div className="${col.cls}">\n            <${c[3]} className="me-3" icon={flags[option.${col.key}]} size="xl" />\n            {option.label}\n          </div>\n        )}`
-  const pHead = `label="${col.label}", options=${col.optName}, placeholder="${col.placeholder}", showHints, ${col.slot}=(option) => (\n        div.${col.cls.replaceAll(' ', '.')}\n          ${c[3]}.me-3(icon=flags[option.${col.key}], size="xl")\n          |  #{option.label}\n      )`
+  const pHead = `label="${col.label}", options=${col.optName}, placeholder="${col.placeholder}", showHints, ${col.slot}=(option) => (\n        .${col.cls.replaceAll(' ', '.')}\n          ${c[3]}.me-3(icon=flags[option.${col.key}], size="xl")\n          |  #{option.label}\n      )`
   s[8] += `\n    <${c[2]} md={6}>\n      <${c[0]}\n        ${hHead}\n      />\n    </${c[2]}>`
   s[9] += `\n    ${c[2]}(md=6)\n      ${c[0]}(\n        ${pHead}\n      )`
 }
@@ -293,7 +293,7 @@ const ex = [
   ),
   [
     `${c[15](ex9Attrs)}\n    {customValue && (\n      <div className="mt-3">\n        <strong>${c[13][9]}</strong> {customValue}\n      </div>\n    )}`,
-    `${c[16](ex9PugAttrs)}\n    if customValue\n      div.mt-3\n        strong ${c[13][9]}\n        |  #{customValue}`,
+    `${c[16](ex9PugAttrs)}\n    if customValue\n      .mt-3\n        strong ${c[13][9]}\n        |  #{customValue}`,
     3,
     'const [selectedValue, setSelectedValue] = useState(null)\n  const [customValue, setCustomValue] = useState(\'\')'
   ],
