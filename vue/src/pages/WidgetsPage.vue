@@ -201,7 +201,7 @@ const ex = [
     ),
     c[18](
       ':sm="6" :xl="3"',
-      `      ${c[3]}.bg-primary.text-white\n        ${c[4]}.d-flex.justify-content-between\n          div\n            div.fs-4.fw-semibold 26,140\n            div.text-white-50.small 活躍會員\n          span.badge.bg-white.text-primary +12.5%`
+      `      ${c[3]}.bg-primary.text-white\n        ${c[4]}.d-flex.justify-content-between\n          div\n            .fs-4.fw-semibold 26,140\n            .text-white-50.small 活躍會員\n          span.badge.bg-white.text-primary +12.5%`
     ),
     0
   ],

@@ -65,7 +65,7 @@ alignGroups.forEach(({ cls, aligns }, idx) => {
     p += `\n    ${c[6](attr)}`
   }
   s[idx * 2] = `  <div class="${cls}">${h}\n  </div>`
-  s[idx * 2 + 1] = `  div.${cls}${p}`
+  s[idx * 2 + 1] = `  .${cls}${p}`
 })
 
 const ex = [

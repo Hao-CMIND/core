@@ -236,7 +236,7 @@ for (const [idx, cls, darkAttr, lines] of [
       </${c[5]}>
     </${c[1]}>
   </div>`
-  s[idx * 2 + 1] = `  div.docs-example-offcanvas.${cls.replaceAll(' ', '.')}
+  s[idx * 2 + 1] = `  .docs-example-offcanvas.${cls.replaceAll(' ', '.')}
     ${c[1]}(:backdrop="false"${darkAttr} placement="start" :visible="true")
       ${c[2]}
         ${c[3]} ${c[8]}

@@ -218,7 +218,7 @@ for (const active of [true, false, false]) {
   const secAttr = active ? '' : ` class="${c[11]}"`
   const secPug = active ? '' : `.${c[11]}`
   s[16] += `\n    <${c[2]} as="a" href="#"${actAttr}>\n      <div class="${c[6]}">\n        <h5 class="mb-1">${c[7]}</h5>\n        <small${secAttr}>${c[8]}</small>\n      </div>\n      <p class="mb-1">\n        ${c[9][0]}\n        ${c[9][1]}\n      </p>\n      <small${secAttr}>${c[10]}</small>\n    </${c[2]}>`
-  s[17] += `\n    ${c[2]}(as="a" href="#"${actAttr})\n      div.d-flex.w-100.justify-content-between\n        h5.mb-1 ${c[7]}\n        small${secPug} ${c[8]}\n      p.mb-1 ${c[9][0]} ${c[9][1]}\n      small${secPug} ${c[10]}`
+  s[17] += `\n    ${c[2]}(as="a" href="#"${actAttr})\n      .d-flex.w-100.justify-content-between\n        h5.mb-1 ${c[7]}\n        small${secPug} ${c[8]}\n      p.mb-1 ${c[9][0]} ${c[9][1]}\n      small${secPug} ${c[10]}`
 }
 
 for (const item of checkItems) {

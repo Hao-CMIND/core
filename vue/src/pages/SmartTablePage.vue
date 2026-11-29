@@ -1388,7 +1388,7 @@ const p1 = `  ${c[1]}(
           hover: true,
         }\`
   )
-    template(#statusHeader="{ label }") {{ label }} 
+    template(#statusHeader="{ label }") {{ label }}
       ${c[6]}(content="${c[10]}" placement="top")
         template(#toggler="{ id, on }")
           ${c[7]}.ms-2.text-body-tertiary(:id="id" :icon="cilInfo" v-on="on")
@@ -1411,7 +1411,7 @@ const p1 = `  ${c[1]}(
         ) {{ details.includes(item.id) ? 'Hide' : 'Show' }}
     template(#details="{ item }")
       ${c[5]}(:visible="details.includes(item.id)")
-        div.p-3
+        .p-3
           h4 {{ item.name }}
           p.text-body-secondary User since: {{ item.registered }}
           ${c[4]}(size="sm" color="info") ${c[13]}

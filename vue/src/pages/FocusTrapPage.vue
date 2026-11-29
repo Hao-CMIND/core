@@ -839,7 +839,7 @@ for (const ph of trapInputs) {
 
 for (const f of modalFields) {
   s[2] += `\n        <div class="mb-3">\n          <${c[8]} for="${f.id}">${f.label}</${c[8]}>\n          <${c[9]} id="${f.id}" placeholder="${f.ph}" />\n        </div>`
-  s[3] += `\n        div.mb-3\n          ${c[8]}(for="${f.id}") ${f.label}\n          ${c[9]}#${f.id}(placeholder="${f.ph}")`
+  s[3] += `\n        .mb-3\n          ${c[8]}(for="${f.id}") ${f.label}\n          ${c[9]}#${f.id}(placeholder="${f.ph}")`
 }
 
 for (let n = 1; n <= 3; n++) {
@@ -875,17 +875,17 @@ for (const [idx, card] of focusCards.entries()) {
           </div>
         </div>
       </div>`
-  s[9] += `\n      div.col-md-6
-        div.card
-          div.card-header
+  s[9] += `\n      .col-md-6
+        .card
+          .card-header
             strong ${card.title} ({{ ${card.flagExpr} }})
-          div.card-body
+          .card-body
             ${c[1]}(:active="${card.activeExpr}" :focus-first-element="${card.first}")
-              div.border.p-3(tabindex="-1")
+              .border.p-3(tabindex="-1")
                 p ${card.desc}
-                div.mb-2
+                .mb-2
                   ${c[9]}(placeholder="${card.ph}")
-                div.mb-2
+                .mb-2
                   ${c[24]}(rows="2" placeholder="Textarea")
                 ${c[2]}(color="success") Submit`
 }
@@ -916,21 +916,21 @@ for (const [idx, card] of restoreCards.entries()) {
           </div>
         </div>
       </div>`
-  s[11] += `\n      div.col-md-6
-        div.card
-          div.card-header
+  s[11] += `\n      .col-md-6
+        .card
+          .card-header
             strong ${card.title}
-          div.card-body
+          .card-body
             ${c[1]}(
               :active="${card.activeExpr}"
               :restore-focus="${card.restore}"
               @deactivate="onDeactivate"
             )
-              div.border.p-3
+              .border.p-3
                 p ${card.desc}
-                div.mb-2
+                .mb-2
                   ${c[9]}(placeholder="Type here...")
-                div.d-flex.gap-2
+                .d-flex.gap-2
                   ${c[2]}(color="success" size="sm") Save
                   ${c[2]}(color="danger" size="sm" @click="deactivateTrap") Close`
 }
@@ -946,7 +946,7 @@ for (const f of eventFields) {
                     @focus="logEvent('${f.log}')"
                   />
                 </div>`
-  s[13] += `\n                div.mb-3
+  s[13] += `\n                .mb-3
                   ${c[8]}(for="${f.id}") ${f.label}
                   ${c[9]}#${f.id}(
                     v-model="formData.${f.id}"${t}
@@ -969,7 +969,7 @@ for (const chk of stateChecks) {
                 @change="updateTrapStates"
               />
             </div>`
-  s[17] += `\n            div.mb-3
+  s[17] += `\n            .mb-3
               ${c[25]}#${chk.id}(
                 v-model="${chk.model}"
                 label="${chk.label}"
@@ -983,7 +983,7 @@ for (const st of trapStatuses) {
                 ${st.label}: {{ ${st.expr} ? 'Active' : 'Inactive' }}
               </${c[27]}>
             </div>`
-  s[19] += `\n            div.mb-2
+  s[19] += `\n            .mb-2
               ${c[27]}(:color="${st.expr} ? 'success' : 'secondary'") ${st.label}: {{ ${st.expr} ? 'Active' : 'Inactive' }}`
 }
 
@@ -1019,14 +1019,14 @@ const ex = [
       <${c[2]} color="warning">Outside Button</${c[2]}>
     </div>`,
     `    ${c[2]}(color="primary" @click="trapActive = !trapActive") {{ trapActive ? 'Deactivate' : 'Activate' }} ${c[28]}
-    div.mt-3.p-3.border.rounded
+    .mt-3.p-3.border.rounded
       ${c[1]}(:active="trapActive")
-        div.p-3.bg-light.border.rounded
+        .p-3.bg-light.border.rounded
           h5 ${c[29]}
           p ${c[30]}
-          div.d-flex.gap-2${s[1]}
+          .d-flex.gap-2${s[1]}
             ${c[2]}(color="secondary") Button
-    div.mt-3.p-3.border.rounded
+    .mt-3.p-3.border.rounded
       h5 ${c[31]}
       p ${c[32]}
       input.form-control.mb-2(type="text" placeholder="Outside input")
@@ -1098,11 +1098,11 @@ const ex = [
         ${c[1]}(:active="true")
           div
             ${c[13]} Search Options
-            div.px-3.py-2
+            .px-3.py-2
               ${c[9]}(size="sm" placeholder="Search items..." @keydown.escape="closeDropdown")
             ${c[15]}${s[5]}
             ${c[15]}
-            div.px-3.py-2
+            .px-3.py-2
               ${c[2]}.me-2(size="sm" color="primary") Apply
               ${c[2]}(size="sm" color="secondary" @click="closeDropdown") Cancel`,
     2
@@ -1143,10 +1143,10 @@ const ex = [
         ${c[20]}.text-reset(@click="offcanvasVisible = false")
       ${c[19]}
         p ${c[37]} ${c[38]}
-        div.mb-3
+        .mb-3
           ${c[9]}(placeholder="Search navigation...")
         ${c[21]}(variant="pills" orientation="vertical")${s[7]}
-        div.mt-4
+        .mt-4
           ${c[2]}.me-2(color="primary" size="sm") Quick Action
           ${c[2]}(color="secondary" variant="outline" size="sm") Help`,
     3
@@ -1169,14 +1169,14 @@ const ex = [
 
     <div class="row">\n${s[8]}
     </div>`,
-    `    div.mb-3
+    `    .mb-3
       ${c[2]}.me-2(color="primary" @click="activateTrap(true)") Focus First Element
       ${c[2]}.me-2(color="secondary" @click="activateTrap(false)") Focus Container
       ${c[2]}(color="danger" @click="deactivateTrap") Deactivate
-    div.alert.alert-info
+    .alert.alert-info
       strong Instructions:
       |  ${c[39]} ${c[40]}
-    div.row${s[9]}`,
+    .row${s[9]}`,
     4
   ],
   [
@@ -1204,17 +1204,17 @@ const ex = [
     <div v-if="lastEvent" class="alert alert-success mt-3">
       <strong>Last Event:</strong> {{ lastEvent }}
     </div>`,
-    `    div.mb-3
+    `    .mb-3
       p
         strong Instructions:
         |  ${c[41].join(' ')}
-    div.row.mb-4
-      div.col
+    .row.mb-4
+      .col
         ${c[2]}#trigger-btn-1.me-2(color="primary" @click="activateTrap(true)") Activate with Restore Focus
         ${c[2]}#trigger-btn-2.me-2(color="secondary" @click="activateTrap(false)") Activate without Restore Focus
         ${c[2]}#trigger-btn-3(color="info") Another Focusable Button
-    div.row${s[11]}
-    div.alert.alert-success.mt-3(v-if="lastEvent")
+    .row${s[11]}
+    .alert.alert-success.mt-3(v-if="lastEvent")
       strong Last Event:
       |  {{ lastEvent }}`,
     5
@@ -1281,40 +1281,40 @@ const ex = [
         </div>
       </div>
     </div>`,
-    `    div.mb-3
+    `    .mb-3
       ${c[2]}.me-2(color="primary" @click="trapActive = !trapActive") {{ trapActive ? 'Deactivate' : 'Activate' }} ${c[28]}
       ${c[2]}(color="secondary" @click="clearLog") Clear Log
-    div.row
-      div.col-md-8
-        div.card
-          div.card-header
+    .row
+      .col-md-8
+        .card
+          .card-header
             strong ${c[28]} with Event Handling
-          div.card-body
+          .card-body
             ${c[1]}(
               :active="trapActive"
               :restore-focus="true"
               @activate="onActivate"
               @deactivate="onDeactivate"
             )
-              div.border.p-3.bg-light
+              .border.p-3.bg-light
                 h5 Interactive Content
                 p This area demonstrates focus trap event handling.${s[13]}
-                div.mb-3
+                .mb-3
                   ${c[25]}#subscribe(
                     v-model="formData.subscribe"
                     label="Subscribe to newsletter"
                     @change="logEvent('Checkbox toggled: ' + formData.subscribe)"
                   )
-                div.d-flex.gap-2
+                .d-flex.gap-2
                   ${c[2]}(color="success" @click="handleSubmit") Submit
                   ${c[2]}(color="secondary" @click="handleCancel") Cancel
-      div.col-md-4
-        div.card
-          div.card-header
+      .col-md-4
+        .card
+          .card-header
             strong Event Log
-          div.card-body(style="height: 300px; overflow-y: auto")
-            div.text-muted(v-if="eventLog.length === 0") No events logged yet.
-            div.small.mb-1.p-2.border-bottom(v-for="(event, index) in eventLog" :key="index")
+          .card-body(style="height: 300px; overflow-y: auto")
+            .text-muted(v-if="eventLog.length === 0") No events logged yet.
+            .small.mb-1.p-2.border-bottom(v-for="(event, index) in eventLog" :key="index")
               strong {{ event.timestamp }}:
               |  {{ event.message }}`,
     6
@@ -1440,60 +1440,60 @@ const ex = [
         </div>
       </div>
     </div>`,
-    `    div.mb-4
+    `    .mb-4
       h5 Conditional ${c[28]} Demo
       p.text-muted ${c[42]} ${c[43]}
-    div.row.mb-4
-      div.col-md-6
-        div.card
-          div.card-header
+    .row.mb-4
+      .col-md-6
+        .card
+          .card-header
             strong Application State
-          div.card-body
-            div.mb-3
+          .card-body
+            .mb-3
               ${c[8]} User Role
               ${c[26]}(v-model="userRole" @change="updateTrapStates")${s[15]}${s[17]}
-      div.col-md-6
-        div.card
-          div.card-header
+      .col-md-6
+        .card
+          .card-header
             strong ${c[28]} Status
-          div.card-body${s[19]}
-    div.row
+          .card-body${s[19]}
+    .row
       // Main Panel
-      div.col-md-8
-        div.card
-          div.card-header.d-flex.justify-content-between.align-items-center
+      .col-md-8
+        .card
+          .card-header.d-flex.justify-content-between.align-items-center
             strong Main Content Panel
             small.text-muted Trap Active: {{ mainPanelTrapActive }}
-          div.card-body
+          .card-body
             ${c[1]}(:active="mainPanelTrapActive")
-              div.border.p-3(:class="{ 'border-success': mainPanelTrapActive }")
+              .border.p-3(:class="{ 'border-success': mainPanelTrapActive }")
                 h6 Content Editor
-                div.mb-3
+                .mb-3
                   ${c[9]}(placeholder="Document title..." :disabled="!isEditingMode")
-                div.mb-3
+                .mb-3
                   ${c[24]}(rows="4" placeholder="Document content..." :disabled="!isEditingMode")
-                div.d-flex.gap-2
+                .d-flex.gap-2
                   ${c[2]}(color="primary" size="sm" :disabled="!isEditingMode") Save
                   ${c[2]}(color="secondary" size="sm" :disabled="!isEditingMode") Preview
       // Sidebar
-      div.col-md-4
-        div.card.mb-3
-          div.card-header.d-flex.justify-content-between.align-items-center
+      .col-md-4
+        .card.mb-3
+          .card-header.d-flex.justify-content-between.align-items-center
             strong Sidebar Navigation
             small.text-muted Trap Active: {{ sidebarTrapActive }}
-          div.card-body
+          .card-body
             ${c[1]}(:active="sidebarTrapActive")
-              div.border.p-2(:class="{ 'border-success': sidebarTrapActive }")
+              .border.p-2(:class="{ 'border-success': sidebarTrapActive }")
                 ${c[21]}(variant="pills" orientation="vertical")${s[21]}
         // Toolbar
-        div.card
-          div.card-header.d-flex.justify-content-between.align-items-center
+        .card
+          .card-header.d-flex.justify-content-between.align-items-center
             strong Quick Actions
             small.text-muted Trap Active: {{ toolbarTrapActive }}
-          div.card-body
+          .card-body
             ${c[1]}(:active="toolbarTrapActive")
-              div.border.p-2(:class="{ 'border-success': toolbarTrapActive }")
-                div.d-grid.gap-2
+              .border.p-2(:class="{ 'border-success': toolbarTrapActive }")
+                .d-grid.gap-2
                   ${c[2]}(color="primary" variant="outline" size="sm" :disabled="userRole === 'guest'") New Document
                   ${c[2]}(color="secondary" variant="outline" size="sm") Help
                   ${c[2]}(color="info" variant="outline" size="sm" :disabled="userRole === 'guest'") Keyboard Shortcuts`,

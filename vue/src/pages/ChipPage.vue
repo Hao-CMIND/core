@@ -208,7 +208,7 @@ const c = [
   'Reset Tags',
   'Custom icon',
   (body) => `  <div class="d-flex gap-2 flex-wrap">${body}\n  </div>`,
-  (body) => `  div.d-flex.gap-2.flex-wrap${body}`,
+  (body) => `  .d-flex.gap-2.flex-wrap${body}`,
   (list, after = '', before = '') =>
     `<script setup>\n${before ? `${before}\n` : ''}import { ${list.join(', ')} } from '@coreui/vue'${after ? `\n${after}` : ''}\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
@@ -321,7 +321,7 @@ for (const item of disabledChips) {
 
 const variantEx = (hVar, pVar) => [
   `  <div class="d-flex flex-wrap gap-1">\n    <${c[0]} v-for="color in colors" :key="color">\n      <${c[1]}${hVar} :color="color" clickable>{{ label(color) }} chip</${c[1]}>\n      <${c[1]}${hVar} :color="color" active>{{ label(color) }} chip</${c[1]}>\n    </${c[0]}>\n  </div>`,
-  `  div.d-flex.flex-wrap.gap-1\n    ${c[0]}(v-for="color in colors" :key="color")\n      ${c[1]}(${pVar}:color="color" clickable) {{ label(color) }} chip\n      ${c[1]}(${pVar}:color="color" active) {{ label(color) }} chip`,
+  `  .d-flex.flex-wrap.gap-1\n    ${c[0]}(v-for="color in colors" :key="color")\n      ${c[1]}(${pVar}:color="color" clickable) {{ label(color) }} chip\n      ${c[1]}(${pVar}:color="color" active) {{ label(color) }} chip`,
   3
 ]
 
@@ -334,19 +334,19 @@ const ex = [
   variantEx(' variant="outline"', 'variant="outline" '),
   [
     `  <div class="d-flex gap-2 align-items-center flex-wrap">${s[8]}\n  </div>`,
-    `  div.d-flex.gap-2.align-items-center.flex-wrap${s[9]}`,
+    `  .d-flex.gap-2.align-items-center.flex-wrap${s[9]}`,
     0
   ],
   [c[9](s[10]), c[10](s[11]), 0],
   [c[9](s[12]), c[10](s[13]), 0],
   [
     `  <div>\n    <div class="d-flex gap-2 flex-wrap mb-3">\n      <${c[1]}\n        v-for="(chip, index) in chips"\n        :key="index"\n        selectable\n        :selected="chip.selected"\n        color="primary"\n        @selected-change="(selected) => (chip.selected = selected)"\n      >\n        {{ chip.label }}\n      </${c[1]}>\n    </div>\n\n    <p class="text-muted small">Selected: {{ selectedChips.join(', ') || 'None' }}</p>\n  </div>`,
-    `  div\n    div.d-flex.gap-2.flex-wrap.mb-3\n      ${c[1]}(\n        v-for="(chip, index) in chips"\n        :key="index"\n        selectable\n        :selected="chip.selected"\n        color="primary"\n        @selected-change="(selected) => (chip.selected = selected)"\n      ) {{ chip.label }}\n    p.text-muted.small Selected: {{ selectedChips.join(', ') || 'None' }}`,
+    `  div\n    .d-flex.gap-2.flex-wrap.mb-3\n      ${c[1]}(\n        v-for="(chip, index) in chips"\n        :key="index"\n        selectable\n        :selected="chip.selected"\n        color="primary"\n        @selected-change="(selected) => (chip.selected = selected)"\n      ) {{ chip.label }}\n    p.text-muted.small Selected: {{ selectedChips.join(', ') || 'None' }}`,
     4
   ],
   [
     `  <div>\n    <div class="d-flex gap-2 flex-wrap">\n      <${c[1]}\n        v-for="(tag, index) in tags"\n        :key="index"\n        removable\n        color="primary"\n        @remove="removeTag(index)"\n      >\n        {{ tag }}\n      </${c[1]}>\n    </div>\n\n    <${c[4]} v-if="tags.length === 0" size="sm" color="secondary" class="mt-3" @click="resetTags">\n      ${c[7]}\n    </${c[4]}>\n  </div>`,
-    `  div\n    div.d-flex.gap-2.flex-wrap\n      ${c[1]}(\n        v-for="(tag, index) in tags"\n        :key="index"\n        removable\n        color="primary"\n        @remove="removeTag(index)"\n      ) {{ tag }}\n    ${c[4]}.mt-3(v-if="tags.length === 0" size="sm" color="secondary" @click="resetTags") ${c[7]}`,
+    `  div\n    .d-flex.gap-2.flex-wrap\n      ${c[1]}(\n        v-for="(tag, index) in tags"\n        :key="index"\n        removable\n        color="primary"\n        @remove="removeTag(index)"\n      ) {{ tag }}\n    ${c[4]}.mt-3(v-if="tags.length === 0" size="sm" color="secondary" @click="resetTags") ${c[7]}`,
     5
   ],
   [

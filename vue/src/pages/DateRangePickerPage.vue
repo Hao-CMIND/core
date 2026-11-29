@@ -222,7 +222,7 @@ const c = [
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`,
   (attrs = '', scIdx = 0, rtl = false) => [
     `  <div class="row"${rtl ? ' dir="rtl"' : ''}>\n    <div class="${c[13]}">\n      <${c[1]}${attrs ? (attrs.startsWith('\n') ? `${attrs}/>` : ` ${attrs} />`) : ' />'}\n    </div>\n  </div>`,
-    `  div.row${rtl ? '(dir="rtl")' : ''}\n    div.${c[13]}\n      ${c[1]}${attrs ? `(${attrs})` : ''}`,
+    `  .row${rtl ? '(dir="rtl")' : ''}\n    .${c[13]}\n      ${c[1]}${attrs ? `(${attrs})` : ''}`,
     scIdx
   ],
   (col1, col2, a1, a2, scIdx = 0) => {
@@ -231,7 +231,7 @@ const c = [
       `${c[1]}(${a.replace(/="\n([\s\S]*?)\n        "/g, (_, b) => `=\`\n${b.replace(/^/gm, '    ')}\n            \``)})`
     return [
       `  <div class="row">\n    <div class="${col1}">\n      ${toHtml(a1)}\n    </div>\n    <div class="${col2}">\n      ${toHtml(a2)}\n    </div>\n  </div>`,
-      `  div.row\n    div.${col1.replaceAll(' ', '.')}\n      ${toPug(a1)}\n    div.${col2.replaceAll(' ', '.')}\n      ${toPug(a2)}`,
+      `  .row\n    .${col1.replaceAll(' ', '.')}\n      ${toPug(a1)}\n    .${col2.replaceAll(' ', '.')}\n      ${toPug(a2)}`,
       scIdx
     ]
   },
@@ -466,7 +466,7 @@ const s = Array(2).fill('')
 
 for (const { rowCls, colCls, size } of sizingItems) {
   s[0] += `\n  <div class="row${rowCls}">\n    <div class="${colCls}">\n      <${c[1]} locale="${c[3]}" size="${size}" />\n    </div>\n  </div>`
-  s[1] += `\n  div.row${rowCls.replace(' ', '.')}\n    div.${colCls}\n      ${c[1]}(locale="${c[3]}" size="${size}")`
+  s[1] += `\n  .row${rowCls.replace(' ', '.')}\n    .${colCls}\n      ${c[1]}(locale="${c[3]}" size="${size}")`
 }
 
 const ex = [
@@ -478,7 +478,7 @@ const ex = [
   ),
   [
     `  <div class="row mb-3">\n    <div class="${c[14]}">\n      <${c[1]}\n        v-model:start-date="vStartDate"\n        v-model:end-date="vEndDate"\n        label="${c[2]}"\n        locale="${c[3]}"\n      />\n    </div>\n  </div>\n  <div>\n    {{ vStartDate && vStartDate.toLocaleDateString([], options) }} -\n    {{ vEndDate && vEndDate.toLocaleDateString([], options) }}\n  </div>`,
-    `  div.row.mb-3\n    div.${c[14]}\n      ${c[1]}(\n        v-model:start-date="vStartDate"\n        v-model:end-date="vEndDate"\n        label="${c[2]}"\n        locale="${c[3]}"\n      )\n  div {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}`,
+    `  .row.mb-3\n    .${c[14]}\n      ${c[1]}(\n        v-model:start-date="vStartDate"\n        v-model:end-date="vEndDate"\n        label="${c[2]}"\n        locale="${c[3]}"\n      )\n  div {{ vStartDate && vStartDate.toLocaleDateString([], options) }} - {{ vEndDate && vEndDate.toLocaleDateString([], options) }}`,
     1
   ],
   c[22](

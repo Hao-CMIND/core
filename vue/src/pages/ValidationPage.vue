@@ -722,14 +722,14 @@ const ex = [
     </div>
   </${c[1]}>`,
     `  ${c[1]}(:validated="true")
-    div.mb-3
+    .mb-3
       ${c[10]}#validationTextarea(feedback-invalid="${c[33]}" label="${c[34]}" placeholder="${c[35]}" required)${s[9]}
-    div.mb-3
+    .mb-3
       ${c[7]}(feedback-invalid="${c[40]}" aria-label="${c[41]}" required)
         option(selected="" value="") ${c[42]}${s[11]}
-    div.mb-3
+    .mb-3
       ${c[3]}#validationTextarea(type="file" feedback-invalid="${c[43]}" aria-label="${c[44]}" required)
-    div.mb-3
+    .mb-3
       ${c[9]}(type="submit" color="primary" disabled) ${c[29]}`,
     2
   ],

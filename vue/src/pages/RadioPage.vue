@@ -272,7 +272,7 @@ const ex = [
 const apiItems = [
   {
     name: c[1],
-    note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled、style 等）套用在 <input>；class 例外，會套在外層容器（有 label 時為 div.form-check，hitArea 為 full 時為 <label>），沒有 label 或使用 button 時 class 不會生效。',
+    note: '此元件設定 inheritAttrs: false，其餘屬性（name、disabled、style 等）套用在 <input>；class 例外，會套在外層容器（有 label 時為 .form-check，hitArea 為 full 時為 <label>），沒有 label 或使用 button 時 class 不會生效。',
     props: [
       {
         name: 'button',
@@ -314,7 +314,7 @@ const apiItems = [
         default: 'false',
         desc: '標示為無效狀態，容器與 input 加上 is-invalid class。'
       },
-      { name: 'label', type: 'string', desc: '標籤文字；有 label 時才會以 div.form-check 包住 input 與標籤。' },
+      { name: 'label', type: 'string', desc: '標籤文字；有 label 時才會以 .form-check 包住 input 與標籤。' },
       {
         name: 'reverse',
         type: 'boolean',

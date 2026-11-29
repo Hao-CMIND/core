@@ -97,7 +97,7 @@ const c = [
   (hAttr, colClass = c[6], dirAttr = '') =>
     `  <div class="${c[5]}"${dirAttr}>\n    <div class="${colClass}">\n      <${c[1]}${hAttr} />\n    </div>\n  </div>`,
   (pAttr, colPug = `.${c[6]}`, dirPug = '') =>
-    `  div.${c[5]}${dirPug}\n    div${colPug}\n      ${c[1]}${pAttr}`
+    `  .${c[5]}${dirPug}\n    div${colPug}\n      ${c[1]}${pAttr}`
 ]
 // example 2
 const vTime = ref(c[4])
@@ -170,7 +170,7 @@ for (const item of ex1Items) {
 for (const item of sizingItems) {
   const attr = `locale="${c[3]}" size="${item.size}"`
   s[2] += `\n  <div class="${c[5]}">\n    <div class="${item.colClass}">\n      <${c[1]} ${attr} />\n    </div>\n  </div>`
-  s[3] += `\n  div.${c[5]}\n    div${item.colPug}\n      ${c[1]}(${attr})`
+  s[3] += `\n  .${c[5]}\n    div${item.colPug}\n      ${c[1]}(${attr})`
 }
 
 for (const item of ex6Items) {
@@ -195,10 +195,10 @@ for (const group of localeGroups) {
 }
 
 const ex = [
-  [`  <div class="${c[5]}">${s[0]}\n  </div>`, `  div.${c[5]}${s[1]}`, 0],
+  [`  <div class="${c[5]}">${s[0]}\n  </div>`, `  .${c[5]}${s[1]}`, 0],
   [
     `  <div class="row mb-3">\n    <div class="col-lg-6">\n      <${c[1]} v-model:time="vTime" label="${c[2]}" locale="${c[3]}" />\n    </div>\n  </div>\n  <div>{{ vTime }}</div>`,
-    `  div.row.mb-3\n    div.col-lg-6\n      ${c[1]}(v-model:time="vTime" label="${c[2]}" locale="${c[3]}")\n  div {{ vTime }}`,
+    `  .row.mb-3\n    .col-lg-6\n      ${c[1]}(v-model:time="vTime" label="${c[2]}" locale="${c[3]}")\n  div {{ vTime }}`,
     1
   ],
   [s[2].slice(1), s[3].slice(1), 0],
@@ -206,10 +206,10 @@ const ex = [
     const attr = `${item.attr} locale="${c[3]}"`
     return [c[14](` ${attr}`), c[15](`(${attr})`), 0]
   }),
-  [`  <div class="${c[5]}">${s[4]}\n  </div>`, `  div.${c[5]}${s[5]}`, 0],
+  [`  <div class="${c[5]}">${s[4]}\n  </div>`, `  .${c[5]}${s[5]}`, 0],
   [
     `  <div class="${c[5]}">\n    <div class="${c[8]}">\n      <${c[1]}\n        locale="${c[3]}"\n        :hours="[1, 3, 5, 7]"\n        :minutes="[0, 15, 30, 45]"\n        :seconds="(s) => s < 20"\n      />\n    </div>\n  </div>`,
-    `  div.${c[5]}\n    div.col-sm-6.col-lg-5\n      ${c[1]}(\n        locale="${c[3]}"\n        :hours="[1, 3, 5, 7]"\n        :minutes="[0, 15, 30, 45]"\n        :seconds="(s) => s < 20"\n      )`,
+    `  .${c[5]}\n    .col-sm-6.col-lg-5\n      ${c[1]}(\n        locale="${c[3]}"\n        :hours="[1, 3, 5, 7]"\n        :minutes="[0, 15, 30, 45]"\n        :seconds="(s) => s < 20"\n      )`,
     0
   ],
   ...localeEx

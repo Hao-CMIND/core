@@ -188,7 +188,7 @@ const c = [
       : `${c[1]}(date="${date}" ${attrs})`
     return [
       `  <div class="${c[2]}">\n    <div class="${c[3][0]}">\n      <${c[1]} ${a1} />\n    </div>\n    <div class="${c[3][1]}">\n      ${h2}\n    </div>\n  </div>`,
-      `  div.${c[2]}\n    div.${c[3][0].replaceAll(' ', '.')}\n      ${c[1]}(${a1})\n    div.${c[3][1].replaceAll(' ', '.')}\n      ${p2}`
+      `  .${c[2]}\n    .${c[3][0].replaceAll(' ', '.')}\n      ${c[1]}(${a1})\n    .${c[3][1].replaceAll(' ', '.')}\n      ${p2}`
     ]
   },
   (attrs = '', col = c[5], rtl = false) => {
@@ -201,12 +201,12 @@ const c = [
       : `${c[1]}${attrs ? `(${attrs})` : ''}`
     return [
       `  <div class="${c[2]}"${rtl ? ' dir="rtl"' : ''}>\n    <div class="${col}">\n      ${hInner}\n    </div>\n  </div>`,
-      `  div.${c[2]}${rtl ? '(dir="rtl")' : ''}\n    div.${col}\n      ${pInner}`
+      `  .${c[2]}${rtl ? '(dir="rtl")' : ''}\n    .${col}\n      ${pInner}`
     ]
   },
   (col, c1h, c2h, c1p = c1h, c2p = c2h) => [
     `  <div class="${c[2]}">\n    <div class="${col}">\n      <${c[1]}\n        ${c1h.join('\n        ')}\n      />\n    </div>\n    <div class="${col}">\n      <${c[1]}\n        ${c2h.join('\n        ')}\n      />\n    </div>\n  </div>`,
-    `  div.${c[2]}\n    div.${col}\n      ${c[1]}(\n        ${c1p.join('\n        ')}\n      )\n    div.${col}\n      ${c[1]}(\n        ${c2p.join('\n        ')}\n      )`
+    `  .${c[2]}\n    .${col}\n      ${c[1]}(\n        ${c1p.join('\n        ')}\n      )\n    .${col}\n      ${c[1]}(\n        ${c2p.join('\n        ')}\n      )`
   ],
   (fmt) => `:input-date-parse="(date) => parse(date, '${fmt}', new Date())"`,
   (fmt) => `:input-date-format="(date) => format(new Date(date), '${fmt}')"`,
@@ -409,13 +409,13 @@ const s = Array(4).fill('')
 
 for (const { row, col, size } of sizes) {
   s[0] += `\n  <div class="${row}">\n    <div class="${col}">\n      <${c[1]} locale="${c[4]}" size="${size}" />\n    </div>\n  </div>`
-  s[1] += `\n  div.${row.replace(' ', '.')}\n    div.${col}\n      ${c[1]}(locale="${c[4]}" size="${size}")`
+  s[1] += `\n  .${row.replace(' ', '.')}\n    .${col}\n      ${c[1]}(locale="${c[4]}" size="${size}")`
 }
 
 for (const { col, label, preview } of previews) {
   const attr = `label="${label}" locale="${c[4]}"${preview === false ? ' :preview-date-on-hover="false"' : ''}`
   s[2] += `\n    <div class="${col}">\n      <${c[1]} ${attr} />\n    </div>`
-  s[3] += `\n    div.${col.replaceAll(' ', '.')}\n      ${c[1]}(${attr})`
+  s[3] += `\n    .${col.replaceAll(' ', '.')}\n      ${c[1]}(${attr})`
 }
 
 const ex23Base = [
@@ -431,7 +431,7 @@ const ex = [
   [...c[18](c[7], `label="${c[6]}" locale="${c[4]}"`), 0],
   [
     `  <div class="row mb-3">\n    <div class="${c[8]}">\n      <${c[1]} v-model:date="vDate" label="${c[6]}" locale="${c[4]}" />\n    </div>\n  </div>\n  <div>{{ vDate && vDate.toLocaleDateString([], options) }}</div>`,
-    `  div.row.mb-3\n    div.${c[8]}\n      ${c[1]}(v-model:date="vDate" label="${c[6]}" locale="${c[4]}")\n  div {{ vDate && vDate.toLocaleDateString([], options) }}`,
+    `  .row.mb-3\n    .${c[8]}\n      ${c[1]}(v-model:date="vDate" label="${c[6]}" locale="${c[4]}")\n  div {{ vDate && vDate.toLocaleDateString([], options) }}`,
     1
   ],
   [...c[18]('2023/03/15 02:22:13 PM', `locale="${c[4]}" timepicker`), 0],
@@ -443,7 +443,7 @@ const ex = [
   [s[0].slice(1), s[1].slice(1), 0],
   [...c[19](`disabled locale="${c[4]}"`), 0],
   [...c[19](`input-read-only locale="${c[4]}"`), 0],
-  [`  <div class="${c[2]}">${s[2]}\n  </div>`, `  div.${c[2]}${s[3]}`, 0],
+  [`  <div class="${c[2]}">${s[2]}\n  </div>`, `  .${c[2]}${s[3]}`, 0],
   [
     ...c[19]([
       ':calendar-date="calendarDate"',

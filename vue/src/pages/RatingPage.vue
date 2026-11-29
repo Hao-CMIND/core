@@ -217,13 +217,13 @@ const ex = [
   c[10](),
   [
     `  <${c[1]} v-model="selected" />\n  <div class="mt-3">${c[5]}{{ selected }}</div>`,
-    `  ${c[1]}(v-model="selected")\n  div.mt-3 ${c[5]}{{ selected }}`,
+    `  ${c[1]}(v-model="selected")\n  .mt-3 ${c[5]}{{ selected }}`,
     1
   ],
   c[10]('allow-clear'),
   [
     `  <div class="d-flex align-items-center">\n    <${c[1]} :value="currentValue" @change="(value) => setCurrentValue(value)" />\n    <${c[2]} class="ms-3" color="primary" @click="setCurrentValue(null)">${c[6]}</${c[2]}>\n  </div>`,
-    `  div.d-flex.align-items-center\n    ${c[1]}(:value="currentValue" @change="(value) => setCurrentValue(value)")\n    ${c[2]}.ms-3(color="primary" @click="setCurrentValue(null)") ${c[6]}`,
+    `  .d-flex.align-items-center\n    ${c[1]}(:value="currentValue" @change="(value) => setCurrentValue(value)")\n    ${c[2]}.ms-3(color="primary" @click="setCurrentValue(null)") ${c[6]}`,
     2
   ],
   c[10]('read-only'),
@@ -251,7 +251,7 @@ const ex = [
   ],
   [
     `  <div class="d-flex align-items-center">\n    <div class="text-body-secondary me-3">{{ currentValue }} / 5</div>\n    <${c[1]}\n      class="d-inline-flex"\n      :value="currentValue"\n      @change="(value) => setCurrentValue(value)"\n      @hover="(value) => setLabel(value ? labels[value] : labels[currentValue])"\n    />\n    <${c[4]} v-if="label" class="ms-3" color="dark">{{ label }}</${c[4]}>\n  </div>`,
-    `  div.d-flex.align-items-center\n    div.text-body-secondary.me-3 {{ currentValue }} / 5\n    ${c[1]}.d-inline-flex(\n      :value="currentValue"\n      @change="(value) => setCurrentValue(value)"\n      @hover="(value) => setLabel(value ? labels[value] : labels[currentValue])"\n    )\n    ${c[4]}.ms-3(v-if="label" color="dark") {{ label }}`,
+    `  .d-flex.align-items-center\n    .text-body-secondary.me-3 {{ currentValue }} / 5\n    ${c[1]}.d-inline-flex(\n      :value="currentValue"\n      @change="(value) => setCurrentValue(value)"\n      @hover="(value) => setLabel(value ? labels[value] : labels[currentValue])"\n    )\n    ${c[4]}.ms-3(v-if="label" color="dark") {{ label }}`,
     6
   ]
 ].map(([h, p, i]) => [c[14](h, sc[i]), c[15](p, sc[i])])

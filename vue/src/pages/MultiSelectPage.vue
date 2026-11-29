@@ -632,7 +632,7 @@ const ex = [
   </${c[1]}>`,
     `  ${c[1]}(:options="options" placeholder="${c[11]}" search)
     ${c[0]}(#header="{ state, actions }")
-      div.d-flex.flex-wrap.gap-2
+      .d-flex.flex-wrap.gap-2
         ${c[3]}(size="sm" color="primary" :disabled="state.selected >= state.total" @click="actions.selectAll()") Select all ({{ state.total }})
         ${c[3]}(size="sm" color="secondary" :disabled="state.filtered === state.filteredSelected" @click="actions.selectFiltered()") Select filtered ({{ state.filtered }})
         ${c[3]}(size="sm" color="secondary" variant="outline" :disabled="state.filteredSelected === 0" @click="actions.deselectFiltered()") Deselect filtered ({{ state.filteredSelected }})
@@ -665,13 +665,13 @@ const ex = [
     ${c[5]}(:md="6")
       ${c[1]}(label="${c[12]}" :options="countries" options-style="text")
         ${c[0]}(#options="{ option }")
-          div.d-flex
+          .d-flex
             ${c[6]}.me-3(:icon="flags[option.value]" size="xl")
             |  {{ option.label }}
     ${c[5]}(:md="6")
       ${c[1]}(label="${c[13]}" :options="cities")
         ${c[0]}(#options-groups="{ option }")
-          div.d-flex.align-items-center
+          .d-flex.align-items-center
             ${c[6]}.me-3(:icon="flags[option.code]" size="xl")
             |  {{ option.label }}`,
     5
@@ -707,7 +707,7 @@ const ex = [
     ${c[5]}(:md="6")
       ${c[1]}(label="${c[12]}" :multiple="false" :options="countries2" options-style="text" @change="(country) => setCities(country.length ? country[0].cities : [])")
         ${c[0]}(#options="{ option }")
-          div.d-flex
+          .d-flex
             ${c[6]}.me-3(:icon="flags[option.value]" size="xl")
             |  {{ option.label }}
     ${c[5]}(:md="6")

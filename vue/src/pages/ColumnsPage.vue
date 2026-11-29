@@ -212,7 +212,7 @@ const c = [
   (body, flex = false) =>
     `  <div class="${flex ? c[7] : c[6]}">\n    <${c[1]}>\n${body}\n    </${c[1]}>\n  </div>`,
   (body, flex = false) =>
-    `  div.${(flex ? c[7] : c[6]).replace(' ', '.')}\n    ${c[1]}\n${body}`,
+    `  .${(flex ? c[7] : c[6]).replace(' ', '.')}\n    ${c[1]}\n${body}`,
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
   (body, script) => `<${c[0]} lang="pug">\n${body}\n</${c[0]}>\n\n${script}`
@@ -241,7 +241,7 @@ for (const [idx, b] of breaks.entries()) {
   const colH = `\n        <${c[3]} xs="6" sm="${b.sm}">${txt}</${c[3]}>`.repeat(2)
   const colP = `\n        ${c[3]}(xs="6" sm="${b.sm}") ${txt}`.repeat(2)
   s[6 + idx * 2] = `      <${c[2]}>${colH}\n        <div class="${b.cls}"></div>${colH}\n      </${c[2]}>`
-  s[7 + idx * 2] = `      ${c[2]}${colP}\n        div.${b.cls.replaceAll(' ', '.')}${colP}`
+  s[7 + idx * 2] = `      ${c[2]}${colP}\n        .${b.cls.replaceAll(' ', '.')}${colP}`
 }
 
 for (const [idx, list] of orders.entries()) {

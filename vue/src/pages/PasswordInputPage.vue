@@ -118,9 +118,9 @@ const ex = [
     </div>
   </${c[1]}>`,
     `  ${c[1]}
-    div.mb-3
+    .mb-3
       ${c[2]}(label="${c[3][0]}" placeholder="${c[4]}")
-    div.mb-3
+    .mb-3
       ${c[2]}(label="${c[3][1]}" placeholder="${c[4]}" value="${c[5]}")
     div
       ${c[2]}(v-model="password" label="${c[3][2]}" placeholder="${c[4]}")`,

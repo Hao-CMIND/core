@@ -294,7 +294,7 @@ for (let g = 0; g < groups.length; g++) {
 }
 
 const sepHtml = (ch) => `${c[14](3, 6)}\n      <div class="${c[12]}">${ch}</div>\n`
-const sepPug = (ch) => `${c[15](3, 6)}\n      div.${c[12].replaceAll(' ', '.')} ${ch}\n`
+const sepPug = (ch) => `${c[15](3, 6)}\n      .${c[12].replaceAll(' ', '.')} ${ch}\n`
 
 const ex = [
   [
@@ -307,10 +307,10 @@ ${c[14](6, 8)}
     <div v-if="value" class="text-body-secondary small">${c[5]}{{ value }}</div>
   </${c[1]}>`,
     `  ${c[1]}
-    div.mb-3
+    .mb-3
       ${c[2]}#basicOTP(v-model="value" label="${c[4]}" name="otp")
 ${c[15](6, 8)}
-    div.text-body-secondary.small(v-if="value") ${c[5]}{{ value }}`,
+    .text-body-secondary.small(v-if="value") ${c[5]}{{ value }}`,
     0
   ],
   [s[0].slice(1), s[1].slice(1), 1],
@@ -340,10 +340,10 @@ ${c[14](6, 8)}
     </div>
   </${c[1]}>`,
     `  ${c[1]}
-    div.mb-3
+    .mb-3
       ${c[2]}#prefilledOTPModel(v-model="value" label="${c[6]}" name="otp1")
 ${c[15](6, 8)}
-    div.mb-3
+    .mb-3
       ${c[2]}#prefilledOTPValue(label="${c[7]}" name="otp2" :value="valueWithProp" @change="handleChange")
 ${c[15](6, 8)}`,
     2
@@ -367,7 +367,7 @@ ${c[14](6, 6)}
     `  form(@submit.prevent="handleSubmit")
     ${c[2]}(v-model="otpValue" label="${c[8]}" :auto-submit="true" @complete="onComplete")
 ${c[15](6, 6)}
-    div.mt-2
+    .mt-2
       small.text-success(v-if="submitted")
         | ${c[9]}
         | {{ otpValue }}
@@ -390,10 +390,10 @@ ${sepHtml('•')}${sepHtml('•')}${c[14](3, 6)}
 ${c[14](4, 6)}
     </${c[2]}>
   </div>`,
-    `  div.mb-3
+    `  .mb-3
     ${c[2]}(label="${c[11][0]}")
 ${sepPug('-')}${c[15](3, 6)}
-  div.mb-3
+  .mb-3
     ${c[2]}(label="${c[11][1]}")
 ${sepPug('•')}${sepPug('•')}${c[15](3, 6)}
   div
@@ -424,7 +424,7 @@ ${c[15](4, 4)}`,
 const apiItems = [
   {
     name: c[2],
-    note: 'inheritAttrs: false：額外的屬性（含 class、style、aria-describedby 等）會套用到內部的 div.form-otp 容器，而非單一 input。需在 default slot 內放置多個 COneTimePasswordInput（本身沒有自訂 props，屬性直接落在 input 上），每個對應一個字元輸入框；COneTimePassword 會統一設定這些輸入框的 id、name、placeholder、disabled、readonly、required、aria-label 等（子元件自行設定的值優先或與之合併）。label、text、feedback 相關 props 由內部的 CFormControlWrapper 處理。',
+    note: 'inheritAttrs: false：額外的屬性（含 class、style、aria-describedby 等）會套用到內部的 .form-otp 容器，而非單一 input。需在 default slot 內放置多個 COneTimePasswordInput（本身沒有自訂 props，屬性直接落在 input 上），每個對應一個字元輸入框；COneTimePassword 會統一設定這些輸入框的 id、name、placeholder、disabled、readonly、required、aria-label 等（子元件自行設定的值優先或與之合併）。label、text、feedback 相關 props 由內部的 CFormControlWrapper 處理。',
     props: [
       {
         name: 'ariaLabel',

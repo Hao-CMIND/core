@@ -679,7 +679,7 @@ const ex = [
   [...c[62](2), 13],
   [
     `  <${c[5]}\n    id="navbarToggleExternalContent"\n    :visible="visibleExternalContent"\n    data-theme="dark"\n  >\n    <div class="bg-dark p-4">\n      <h5 class="text-body-emphasis h4">${c[48]}</h5>\n      <span class="text-body-secondary">${c[49]}</span>\n    </div>\n  </${c[5]}>\n  <${c[1]} color-scheme="dark" class="bg-dark">\n    <${c[2]} fluid>\n      <${c[4]}\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[35]}"\n        @click="visibleExternalContent = !visibleExternalContent"\n      />\n    </${c[2]}>\n  </${c[1]}>`,
-    `  ${c[5]}#navbarToggleExternalContent(:visible="visibleExternalContent" data-theme="dark")\n    div.bg-dark.p-4\n      h5.text-body-emphasis.h4 ${c[48]}\n      span.text-body-secondary ${c[49]}\n  ${c[1]}.bg-dark(color-scheme="dark")\n    ${c[2]}(fluid)\n      ${c[4]}(\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[35]}"\n        @click="visibleExternalContent = !visibleExternalContent"\n      )`,
+    `  ${c[5]}#navbarToggleExternalContent(:visible="visibleExternalContent" data-theme="dark")\n    .bg-dark.p-4\n      h5.text-body-emphasis.h4 ${c[48]}\n      span.text-body-secondary ${c[49]}\n  ${c[1]}.bg-dark(color-scheme="dark")\n    ${c[2]}(fluid)\n      ${c[4]}(\n        aria-controls="navbarToggleExternalContent"\n        aria-label="${c[35]}"\n        @click="visibleExternalContent = !visibleExternalContent"\n      )`,
     14
   ],
   [...c[61](), 15],

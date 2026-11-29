@@ -71,11 +71,11 @@ const c = [
   (post = '', pre = '', dir = '') =>
     `  <div class="${c[2]}"${dir ? ` ${dir}` : ''}>\n    <${c[1]}${pre ? ` ${pre}` : ''} class="${c[3]}"${post ? ` ${post}` : ''} />\n  </div>`,
   (attrs = '', dir = '') =>
-    `  div.d-flex.justify-content-center${dir ? `(${dir})` : ''}\n    ${c[1]}.border.rounded${attrs ? `(${attrs})` : ''}`,
+    `  .d-flex.justify-content-center${dir ? `(${dir})` : ''}\n    ${c[1]}.border.rounded${attrs ? `(${attrs})` : ''}`,
   (pre, post) =>
     `  <div class="${c[2]}">\n    <${c[1]}\n${pre ? `${pre}\n` : ''}      class="${c[3]}"\n${post}\n    />\n  </div>`,
   (pre, post) =>
-    `  div.d-flex.justify-content-center\n    ${c[1]}.border.rounded(\n${pre ? `${pre}\n` : ''}${post}\n    )`,
+    `  .d-flex.justify-content-center\n    ${c[1]}.border.rounded(\n${pre ? `${pre}\n` : ''}${post}\n    )`,
   (extra = '', pre = '') =>
     `<script setup>${pre ? `\n${pre}` : ''}\nimport { ${c[1]} } from '@coreui/vue-pro'${extra ? `\n\n${extra}` : ''}\n<\/script>`,
   (body, script) => `<${c[0]}>\n${body}\n</${c[0]}>\n\n${script}`,
@@ -420,7 +420,7 @@ for (const { name, labelExpr, rangeExpr } of cellSlots) {
         </div>
       </${c[0]}>`
   s[1] += `\n      ${c[0]}(#${name}="{ date, isSelected }")
-        div.${c[8]}
+        .${c[8]}
           div {{ ${labelExpr} }}
           small(:class="isSelected ? '${c[5]}' : '${c[6]}'" style="${c[7]}")
             | {{
@@ -490,10 +490,10 @@ const ex = [
       </${c[0]}>${s[0]}
     </${c[1]}>
   </div>`,
-    `  div.d-flex.justify-content-center
+    `  .d-flex.justify-content-center
     ${c[1]}.border.rounded(:calendar-date="calendarDate" ${c[9]} ${c[10]} :max-date="new Date(2025, 11, 31)" :min-date="new Date(2022, 0, 1)" range @calendar-date-change="handleCalendarDateChange")
       ${c[0]}(#dayCell="{ date, isInCurrentMonth, isSelected }")
-        div.${c[8]}
+        .${c[8]}
           div {{ date.toLocaleDateString('${c[4]}', { day: '2-digit' }) }}
           small(
             :class=\`

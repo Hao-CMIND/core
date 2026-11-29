@@ -420,7 +420,7 @@ const ex = [
     `  ${c[2]}(@submit.prevent="handleSubmit")
     ${c[1]}(v-model="tags" name="tags" label="Tags" placeholder="${c[20]}")
     ${c[3]}.mt-2(type="submit" color="primary") ${c[21]}
-    div.mt-2.text-success(v-if="submitted")
+    .mt-2.text-success(v-if="submitted")
       small ${c[22]}{{ submittedTags }}`,
     11
   ],
@@ -450,7 +450,7 @@ const ex = [
       @add="onAdd"
       @remove="onRemove"
     )
-    div.mt-3.p-3.bg-light.rounded(v-if="events.length")
+    .mt-3.p-3.bg-light.rounded(v-if="events.length")
       h6 ${c[24]}
       ul.list-unstyled.small.mb-0
         li(v-for="(event, index) in events.slice(-5)" :key="index")
@@ -465,7 +465,7 @@ const ex = [
   </div>`,
     `  div
     ${c[1]}(v-model="tags" placeholder="${c[7]}")
-    div.${c[6].replace(' ', '.')} ${c[34]("{{ tags.join(', ') || '(empty)' }}")}`,
+    .${c[6].replace(' ', '.')} ${c[34]("{{ tags.join(', ') || '(empty)' }}")}`,
     13
   ],
   [
@@ -483,7 +483,7 @@ const ex = [
       placeholder="${c[25]}"
       @change="handleChange"
     )
-    div.${c[6].replace(' ', '.')} ${c[35](`{{ lastChange || '${c[26]}' }}`)}`,
+    .${c[6].replace(' ', '.')} ${c[35](`{{ lastChange || '${c[26]}' }}`)}`,
     14
   ],
   [
@@ -536,7 +536,7 @@ const ex = [
 const apiItems = [
   {
     name: c[1],
-    note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素 div.chip-input 上。label 為元件自己渲染的 label（不是 CFormControlWrapper），沒有 text、feedback 等 props。',
+    note: '未宣告 inheritAttrs: false，其餘屬性（含 class）會落在根元素 .chip-input 上。label 為元件自己渲染的 label（不是 CFormControlWrapper），沒有 text、feedback 等 props。',
     props: [
       {
         name: 'chipClassName',
@@ -637,7 +637,7 @@ const apiItems = [
       }
     ],
     exposed: [
-      { name: 'rootRef', type: 'HTMLElement | undefined', desc: '根元素 div.chip-input 的 DOM 元素。' },
+      { name: 'rootRef', type: 'HTMLElement | undefined', desc: '根元素 .chip-input 的 DOM 元素。' },
       { name: 'inputRef', type: 'HTMLInputElement | undefined', desc: '文字輸入框的 DOM 元素，可用來呼叫 focus()。' }
     ]
   }

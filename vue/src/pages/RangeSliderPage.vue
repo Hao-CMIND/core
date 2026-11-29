@@ -192,12 +192,12 @@ const ex = [
   [`  <${c[1]} :value="[25, 75]" ${c[5]} />`, `  ${c[1]}(:value="[25, 75]" ${c[5]})`, 0],
   [
     `  <${c[1]} v-model="selected" ${c[5]} />\n  <div class="mt-3">${c[3]}{{ selected }}</div>`,
-    `  ${c[1]}(v-model="selected" ${c[5]})\n  div.mt-3 ${c[3]}{{ selected }}`,
+    `  ${c[1]}(v-model="selected" ${c[5]})\n  .mt-3 ${c[3]}{{ selected }}`,
     1
   ],
   [`  <${c[1]} :value="50" />`, `  ${c[1]}(:value="50")`, 0],
   [s[0].slice(1), s[1].slice(1), 0],
-  [`  <div class="d-flex">${s[2]}\n  </div>`, `  div.d-flex${s[3]}`, 0],
+  [`  <div class="d-flex">${s[2]}\n  </div>`, `  .d-flex${s[3]}`, 0],
   [s[4].slice(1), s[5].slice(1), 0],
   [s[6].slice(1), s[7].slice(1), 0],
   [s[8].slice(1), s[9].slice(1), 0],

@@ -251,9 +251,9 @@ for (const row of toggleRows) {
     pLnk += `\n    ${c[1]}(${colPug}as="a"${hrefAttr} role="button" toggle${t.attr}) ${lTxt}`
   }
   s[16] += `\n  <div class="${row.cls}">${hBtn}\n  </div>`
-  s[17] += `\n  div.${pCls}${pBtn}`
+  s[17] += `\n  .${pCls}${pBtn}`
   s[18] += `\n  <div class="${row.cls}">${hLnk}\n  </div>`
-  s[19] += `\n  div.${pCls}${pLnk}`
+  s[19] += `\n  .${pCls}${pLnk}`
 }
 
 const ex = [
@@ -290,7 +290,7 @@ const ex = [
     const fP = firstCls ? `.${firstCls}` : ''
     return [
       `  <div class="${cls}">\n    <${c[1]} color="primary"${fH}>${c[3]}</${c[1]}>\n    <${c[1]} color="primary">${c[3]}</${c[1]}>\n  </div>`,
-      `  div.${pCls}\n    ${c[1]}${fP}(color="primary") ${c[3]}\n    ${c[1]}(color="primary") ${c[3]}`,
+      `  .${pCls}\n    ${c[1]}${fP}(color="primary") ${c[3]}\n    ${c[1]}(color="primary") ${c[3]}`,
       0
     ]
   }),

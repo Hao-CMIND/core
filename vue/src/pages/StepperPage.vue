@@ -311,7 +311,7 @@ for (const [wIdx, [extraProp, extraEvent, formMode, rIdx]] of wizConfigs.entries
 
   s[4 + wIdx * 2] = `  <div>\n    <${c[1]}\n${attrs}\n    >\n${stepsH}\n    </${c[1]}>\n    <div v-if="finish">${c[21]}</div>\n\n    <div class="d-flex gap-2 mt-4">\n      <${c[2]} v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()">\n        ${c[22]}\n      </${c[2]}>\n      <${c[2]}\n        v-if="!finish && currentStep < steps.length"\n        color="primary"\n        @click="stepperRef?.next()"\n      >\n        ${c[23]}\n      </${c[2]}>\n      <${c[2]}\n        v-if="!finish && currentStep === steps.length"\n        color="primary"\n        @click="stepperRef?.finish()"\n      >\n        ${c[24]}\n      </${c[2]}>\n      <${c[2]} v-if="finish" color="danger" @click="stepperRef?.reset()"> ${c[25]} </${c[2]}>\n    </div>\n  </div>`
 
-  s[5 + wIdx * 2] = `  div\n    ${c[1]}(\n${attrs}\n    )\n${stepsP}\n    div(v-if="finish") ${c[21]}\n    div.d-flex.gap-2.mt-4\n      ${c[2]}(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") ${c[22]}\n      ${c[2]}(\n        v-if="!finish && currentStep < steps.length"\n        color="primary"\n        @click="stepperRef?.next()"\n      ) ${c[23]}\n      ${c[2]}(\n        v-if="!finish && currentStep === steps.length"\n        color="primary"\n        @click="stepperRef?.finish()"\n      ) ${c[24]}\n      ${c[2]}(v-if="finish" color="danger" @click="stepperRef?.reset()") ${c[25]}`
+  s[5 + wIdx * 2] = `  div\n    ${c[1]}(\n${attrs}\n    )\n${stepsP}\n    div(v-if="finish") ${c[21]}\n    .d-flex.gap-2.mt-4\n      ${c[2]}(v-if="!finish && currentStep > 1" color="secondary" @click="stepperRef?.prev()") ${c[22]}\n      ${c[2]}(\n        v-if="!finish && currentStep < steps.length"\n        color="primary"\n        @click="stepperRef?.next()"\n      ) ${c[23]}\n      ${c[2]}(\n        v-if="!finish && currentStep === steps.length"\n        color="primary"\n        @click="stepperRef?.finish()"\n      ) ${c[24]}\n      ${c[2]}(v-if="finish" color="danger" @click="stepperRef?.reset()") ${c[25]}`
 }
 
 const ex = [
@@ -337,7 +337,7 @@ const ex = [
 const apiItems = [
   {
     name: c[1],
-    note: 'inheritAttrs: false：額外的屬性（含 class、style）會套用到最外層的 div.stepper。',
+    note: 'inheritAttrs: false：額外的屬性（含 class、style）會套用到最外層的 .stepper。',
     props: [
       {
         name: 'activeStepNumber',

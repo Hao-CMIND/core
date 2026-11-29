@@ -186,7 +186,7 @@ ${pad}  ${c[3]} ${c[9]}`,
     </div>
   </${c[1]}>`,
   (toastOpenP, closeAttrP = '') => `  ${c[1]}${toastOpenP}
-    div.d-flex
+    .d-flex
       ${c[3]} ${c[9]}
       ${c[5]}.me-2.m-auto${closeAttrP}`,
   (list, extra = '') =>
@@ -243,7 +243,7 @@ const ex = [
   [c[22](`:autohide="false" class="${c[14]}"`), c[23](`.${c[14]}(:autohide="false" visible)`), 3],
   [
     `  <${c[1]} :autohide="false" class="${c[14]}" visible>\n    <${c[3]}>\n      ${c[9]}\n      <div class="mt-2 pt-2 border-top">\n        <${c[6]} type="button" color="primary" size="sm"> ${c[18]} </${c[6]}>\n        <${c[5]} as="${c[6]}" color="secondary" size="sm" class="ms-1">${c[19]}</${c[5]}>\n      </div>\n    </${c[3]}>\n  </${c[1]}>`,
-    `  ${c[1]}.${c[14]}(:autohide="false" visible)\n    ${c[3]} ${c[9]} \n      div.mt-2.pt-2.border-top\n        ${c[6]}(type="button" color="primary" size="sm") ${c[18]}\n        ${c[5]}.ms-1(as="${c[6]}" color="secondary" size="sm") ${c[19]}`,
+    `  ${c[1]}.${c[14]}(:autohide="false" visible)\n    ${c[3]} ${c[9]} \n      .mt-2.pt-2.border-top\n        ${c[6]}(type="button" color="primary" size="sm") ${c[18]}\n        ${c[5]}.ms-1(as="${c[6]}" color="secondary" size="sm") ${c[19]}`,
     4
   ],
   [

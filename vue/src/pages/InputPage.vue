@@ -186,9 +186,9 @@ for (const { id1, id2, label, type, value, placeholder, plain } of plainTextItem
   const attr1 = plain ? ` value="${value}" readonly plain-text` : ''
   const attr2 = plain ? ` value="${value}" readonly plain-text` : ` placeholder="${placeholder}"`
   s[4] += `\n  <${c[3]} class="mb-3">\n    <${c[4]} for="${id1}" class="col-sm-2 col-form-label">${label}</${c[4]}>\n    <div class="col-sm-10">\n      <${c[1]} id="${id1}" type="${type}"${attr1} />\n    </div>\n  </${c[3]}>`
-  s[5] += `\n  ${c[3]}.mb-3\n    ${c[4]}.col-sm-2.col-form-label(for="${id1}") ${label}\n    div.col-sm-10\n      ${c[1]}#${id1}(type="${type}"${attr1})`
+  s[5] += `\n  ${c[3]}.mb-3\n    ${c[4]}.col-sm-2.col-form-label(for="${id1}") ${label}\n    .col-sm-10\n      ${c[1]}#${id1}(type="${type}"${attr1})`
   s[6] += `\n    <div class="col-auto">\n      <${c[4]} for="${id2}" class="visually-hidden">${label}</${c[4]}>\n      <${c[1]} id="${id2}" type="${type}"${attr2} />\n    </div>`
-  s[7] += `\n    div.col-auto\n      ${c[4]}.visually-hidden(for="${id2}") ${label}\n      ${c[1]}#${id2}(type="${type}"${attr2})`
+  s[7] += `\n    .col-auto\n      ${c[4]}.visually-hidden(for="${id2}") ${label}\n      ${c[1]}#${id2}(type="${type}"${attr2})`
 }
 
 for (let i = 0; i < fileItems.length; i++) {
@@ -217,7 +217,7 @@ const ex = [
   [s[4].slice(1), s[5].slice(1), 2],
   [
     `  <${c[2]} class="row g-3">${s[6]}\n    <div class="col-auto">\n      <${c[5]} type="submit" color="primary" class="mb-3">${c[19]}</${c[5]}>\n    </div>\n  </${c[2]}>`,
-    `  ${c[2]}.row.g-3${s[7]}\n    div.col-auto\n      ${c[5]}.mb-3(type="submit" color="primary") ${c[19]}`,
+    `  ${c[2]}.row.g-3${s[7]}\n    .col-auto\n      ${c[5]}.mb-3(type="submit" color="primary") ${c[19]}`,
     3
   ],
   [s[8].slice(1), s[9].slice(1), 1],

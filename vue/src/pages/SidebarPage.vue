@@ -587,7 +587,7 @@ ${isEx3 ? `${c[46](true, 'd-sidebar-narrow-none')}\n${c[46](false, 'd-sidebar-na
         |  ${c[25]}
       ${c[10]}(href="#")
         ${c[18]}(custom-class-name="nav-icon" :icon="cilSpeedometer")
-        |  ${c[26]} 
+        |  ${c[26]}
         ${c[2]}(color="primary ms-auto") NEW
       ${c[9]}${isEx3 ? '(visible)' : ''}
         ${c[0]}(#togglerContent)
@@ -598,7 +598,7 @@ ${isEx3 ? `${c[46](true, 'd-sidebar-narrow-none')}\n${c[46](false, 'd-sidebar-na
         |  ${c[29]}
       ${c[10]}(href="${c[31]}")
         ${c[18]}(custom-class-name="nav-icon" :icon="cilLayers")
-        |  Try CoreUI 
+        |  Try CoreUI
         strong PRO`
   ],
   (pad, iconOrBullet, label) =>
@@ -650,7 +650,7 @@ const s = Array(18).fill('')
 
 for (const item of dropdownItems) {
   s[0] += `\n            <${c[6]} href="#">\n              <div class="d-flex align-items-center gap-2">\n                <${c[18]} :icon="${item.iconName}" />\n                ${item.text}\n              </div>\n            </${c[6]}>`
-  s[1] += `\n            ${c[6]}(href="#")\n              div.d-flex.align-items-center.gap-2\n                ${c[18]}(:icon="${item.iconName}")\n                |  ${item.text}`
+  s[1] += `\n            ${c[6]}(href="#")\n              .d-flex.align-items-center.gap-2\n                ${c[18]}(:icon="${item.iconName}")\n                |  ${item.text}`
 }
 
 for (const item of narrowItems) {
@@ -832,7 +832,7 @@ ${c[46](false, 'd-sidebar-narrow', '  ')}
           |  ${c[25]}
         ${c[10]}(href="#")
           ${c[18]}(custom-class-name="nav-icon" :icon="cilSpeedometer")
-          |  ${c[26]} 
+          |  ${c[26]}
           ${c[2]}(color="primary ms-auto") NEW
         ${c[9]}(compact visible)
 ${c[52]('          ', `${c[18]}(custom-class-name="nav-icon" :icon="cilPuzzle")`, c[27])}
@@ -851,20 +851,20 @@ ${c[52]('            ', `span.nav-icon\n                span.nav-icon-bullet`, c
         ${c[4]}.w-100(direction="dropup")
           ${c[8]}.w-100.d-flex.gap-2.p-1.align-items-center(:caret="false" variant="ghost")
             ${c[1]}(shape="rounded" size="md" src="${c[34]}")
-            div.small.text-start.d-sidebar-narrow-none
-              div.fw-semibold ${c[32]}
+            .small.text-start.d-sidebar-narrow-none
+              .fw-semibold ${c[32]}
               div ${c[33]}
             ${c[18]}.nav-icon.ms-auto.d-sidebar-narrow-none(:icon="cilOptions")
           ${c[7]}.w-100
-            div.d-flex.gap-2.px-2
+            .d-flex.gap-2.px-2
               ${c[1]}(shape="rounded" size="md" src="${c[34]}")
-              div.small.text-start
-                div.fw-semibold ${c[32]}
+              .small.text-start
+                .fw-semibold ${c[32]}
                 div ${c[33]}
             ${c[5]}${s[1]}
             ${c[5]}
             ${c[6]}(href="#")
-              div.d-flex.align-items-center.gap-2
+              .d-flex.align-items-center.gap-2
                 ${c[18]}(:icon="cilAccountLogout")
                 |  Logout`,
     0

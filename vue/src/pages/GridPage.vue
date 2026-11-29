@@ -149,7 +149,7 @@ const c = [
   (list) => `<script setup>\nimport { ${list.join(', ')} } from '@coreui/vue'\n<\/script>`,
   (body, script) =>
     `<${c[0]}>\n  <div class="${c[4]}">\n    <${c[1]}>\n${body}\n    </${c[1]}>\n  </div>\n</${c[0]}>\n\n${script}`,
-  (body, script) => `<${c[0]} lang="pug">\n  div.${c[4]}\n    ${c[1]}\n${body}\n</${c[0]}>\n\n${script}`
+  (body, script) => `<${c[0]} lang="pug">\n  .${c[4]}\n    ${c[1]}\n${body}\n</${c[0]}>\n\n${script}`
 ]
 const sc = [c[15]([c[1], c[2], c[3]]), c[15]([c[1], c[3], c[2]])]
 
@@ -193,7 +193,7 @@ const ex = [
         <${c[3]} xs lg="2"> ${c[12](3, 3)} </${c[3]}>
       </div>
 ${c[13]('', `\n        <${c[3]}> ${c[12](1, 3)} </${c[3]}>\n        <${c[3]} md="auto"> ${c[7]} </${c[3]}>\n        <${c[3]} xs lg="2"> ${c[12](3, 3)} </${c[3]}>`)}`,
-    `      div.${c[8].replace(' ', '.')}
+    `      .${c[8].replace(' ', '.')}
         ${c[3]}(xs lg="2") ${c[12](1, 3)}
         ${c[3]}(md="auto") ${c[7]}
         ${c[3]}(xs lg="2") ${c[12](3, 3)}

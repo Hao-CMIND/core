@@ -363,7 +363,7 @@ const customCols = [
     placeholder: 'Select country',
     slot: 'options',
     cls: 'd-flex',
-    pugCls: 'div.d-flex',
+    pugCls: '.d-flex',
     key: 'value',
     multilinePug: true
   },
@@ -374,7 +374,7 @@ const customCols = [
     placeholder: 'Select city',
     slot: 'options-groups',
     cls: 'd-flex align-items-center',
-    pugCls: 'div.d-flex.align-items-center',
+    pugCls: '.d-flex.align-items-center',
     key: 'code',
     multilinePug: false
   }
@@ -504,7 +504,7 @@ const ex = [
   ),
   [
     `${c[16](ex9Attrs)}\n  <div v-if="customValue" class="mt-3">\n    <strong>${c[14][9]}</strong> {{ customValue }}\n  </div>`,
-    `${c[17](ex9Attrs)}\n  div.mt-3(v-if="customValue")\n    strong ${c[14][9]}\n    |  {{ customValue }}`,
+    `${c[17](ex9Attrs)}\n  .mt-3(v-if="customValue")\n    strong ${c[14][9]}\n    |  {{ customValue }}`,
     3
   ],
   c[18](

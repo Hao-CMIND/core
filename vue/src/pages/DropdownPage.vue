@@ -413,7 +413,7 @@ for (const [idx, t] of items.entries()) {
 
 for (const f of formFields) {
   s[10] += `\n      <div class="mb-3">\n        <${c[14]} for="${f.id}">${f.label}</${c[14]}>\n        <${c[15]} id="${f.id}" type="${f.type}" placeholder="${f.placeholder}" />\n      </div>`
-  s[11] += `\n      div.mb-3\n        ${c[14]}(for="${f.id}") ${f.label}\n        ${c[15]}#${f.id}(type="${f.type}" placeholder="${f.placeholder}")`
+  s[11] += `\n      .mb-3\n        ${c[14]}(for="${f.id}") ${f.label}\n        ${c[15]}#${f.id}(type="${f.type}" placeholder="${f.placeholder}")`
 }
 
 for (const ac of autoCloseItems) {
@@ -478,30 +478,30 @@ const ex = [
   ]),
   [
     `  <div class="dropdown-menu">\n    <${c[12]}>${c[19]}</${c[12]}>${s[8]}\n  </div>`,
-    `  div.dropdown-menu\n    ${c[12]} ${c[19]}${s[9]}`,
+    `  .dropdown-menu\n    ${c[12]} ${c[19]}${s[9]}`,
     6
   ],
   [
     `  <div class="dropdown-menu">${s[0]}\n    <${c[5]} />\n    <${c[4]} href="#">${c[18]}</${c[4]}>\n  </div>`,
-    `  div.dropdown-menu${s[1]}\n    ${c[5]}\n    ${c[4]}(href="#") ${c[18]}`,
+    `  .dropdown-menu${s[1]}\n    ${c[5]}\n    ${c[4]}(href="#") ${c[18]}`,
     7
   ],
   [
     `  <div class="border rounded p-4 text-body-secondary" style="max-width: 200px">\n    <p>${c[20]}</p>\n    <p class="mb-0">${c[21]}</p>\n  </div>`,
-    `  div.border.rounded.p-4.text-body-secondary(style="max-width: 200px")\n    p ${c[20]}\n    p.mb-0 ${c[21]}`,
+    `  .border.rounded.p-4.text-body-secondary(style="max-width: 200px")\n    p ${c[20]}\n    p.mb-0 ${c[21]}`,
     8
   ],
   [
     `  <div class="dropdown-menu">\n    <${c[13]} class="px-4 py-4">${s[10]}\n      <div class="mb-3">\n        <${c[16]} id="dropdownCheck" label="Remember me" />\n      </div>\n      <${c[6]} color="primary" type="submit">Sign in</${c[6]}>\n    </${c[13]}>\n    <${c[5]} />\n    <${c[4]} href="#">${formLinks[0]}</${c[4]}>\n    <${c[4]} href="#">${formLinks[1]}</${c[4]}>\n  </div>`,
-    `  div.dropdown-menu\n    ${c[13]}.px-4.py-4${s[11]}\n      div.mb-3\n        ${c[16]}#dropdownCheck(label="Remember me")\n      ${c[6]}(color="primary" type="submit") Sign in\n    ${c[5]}\n    ${c[4]}(href="#") ${formLinks[0]}\n    ${c[4]}(href="#") ${formLinks[1]}`,
+    `  .dropdown-menu\n    ${c[13]}.px-4.py-4${s[11]}\n      .mb-3\n        ${c[16]}#dropdownCheck(label="Remember me")\n      ${c[6]}(color="primary" type="submit") Sign in\n    ${c[5]}\n    ${c[4]}(href="#") ${formLinks[0]}\n    ${c[4]}(href="#") ${formLinks[1]}`,
     9
   ],
   [
     `  <div class="d-flex gap-1">\n    <${c[1]} :offset="[10, 20]">\n      <${c[2]} color="secondary">Offset</${c[2]}>\n${c[26](s[4], false, '      ')}\n    </${c[1]}>\n    <${c[1]} teleport>\n      <${c[2]} color="secondary" aria-controls="dropdownMenuInTeleport">\n        Teleport\n      </${c[2]}>\n${c[26](s[4], false, '      ', ' id="dropdownMenuInTeleport"')}\n    </${c[1]}>\n    <${c[1]} reference="parent">\n      <${c[6]} color="secondary">Reference</${c[6]}>\n      <${c[2]} color="secondary" split />\n${c[26](s[4], false, '      ')}\n    </${c[1]}>\n  </div>`,
-    `  div.d-flex.gap-1\n    ${c[1]}(:offset="[10, 20]")\n      ${c[2]}(color="secondary") Offset\n${c[27](s[5], false, '      ')}\n    ${c[1]}(teleport)\n      ${c[2]}(color="secondary" aria-controls="dropdownMenuInTeleport") Teleport\n${c[27](s[5], false, '      ', '#dropdownMenuInTeleport')}\n    ${c[1]}(reference="parent")\n      ${c[6]}(color="secondary") Reference\n      ${c[2]}(color="secondary" split)\n${c[27](s[5], false, '      ')}`,
+    `  .d-flex.gap-1\n    ${c[1]}(:offset="[10, 20]")\n      ${c[2]}(color="secondary") Offset\n${c[27](s[5], false, '      ')}\n    ${c[1]}(teleport)\n      ${c[2]}(color="secondary" aria-controls="dropdownMenuInTeleport") Teleport\n${c[27](s[5], false, '      ', '#dropdownMenuInTeleport')}\n    ${c[1]}(reference="parent")\n      ${c[6]}(color="secondary") Reference\n      ${c[2]}(color="secondary" split)\n${c[27](s[5], false, '      ')}`,
     10
   ],
-  [`  <div class="d-flex gap-1">${s[12]}\n  </div>`, `  div.d-flex.gap-1${s[13]}`, 0]
+  [`  <div class="d-flex gap-1">${s[12]}\n  </div>`, `  .d-flex.gap-1${s[13]}`, 0]
 ].map(([h, p, i]) => [c[24](h, sc[i]), c[25](p, sc[i])])
 
 // ---- API ----
