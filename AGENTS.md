@@ -1,38 +1,34 @@
-# Vue 開發與驗證規範
+# SCSS Lite 開發與驗證規範
 
-## 開發伺服器
+## 範圍
 
-- 專案路徑：`D:\coreUI`
-- 開發指令：`npm run react`
-- 開始正式開發前，確認 Vite 開發伺服器已啟動。
-- 開發期間維持同一個伺服器，不要每次修改都重新啟動。
-- 若已經有運作中的開發伺服器，不要重複啟動。
+- 專案路徑：`vanilla/coreui/lite`（`vanilla/coreui/scss` 原始檔保持完全不動，僅作對照參考用，不得修改）。
+- 對應規範文件：`vanilla/coreui/lite/css-size-optimization.md`——所有修改內容、CONVERT/KEEP 判斷結論、執行順序皆以該文件為準，不得自行重新判斷或擴大範圍。
+- 本規範僅適用於 `vanilla/coreui/lite` 的容量優化修改，不涉及 `react/src`、`vue/src`。
 
-## 即時錯誤檢查
+## 修改原則
 
-- 優先透過 Codex Integrated Terminal 查看 Vite 輸出。
-- 每次修改 Vue 或 JavaScript 後，優先使用 HMR 驗證。
-- 發現 Terminal 中有新的編譯錯誤時，先修正再繼續。
-- 若需要判斷瀏覽器執行期錯誤，應另外檢查瀏覽器 Console。
-- 不要把伺服器啟動成功視為所有功能皆通過測試。
+- 不得刪減任何 class 或選擇器。
+- 不使用 cssnano、lightningcss、purgecss 等後處理壓縮套件，僅透過 SCSS 原始碼調整縮小編譯後容量。
+- 修改前先確認 `css-size-optimization.md` 第5章對應檔案的判斷結論（CONVERT/KEEP），同一檔案內標記 KEEP 的變數不得一併移除。
+- 修改一律在 `vanilla/coreui/lite` 進行，不得回頭修改 `vanilla/coreui/scss` 原始檔。
 
-## Build 規範
+## 編譯與驗證
 
-- 日常修改不需要執行完整 Production Build。
-- 不要在每次修改檔案後執行 `npm run build`。
-- 優先使用既有 Vite 開發伺服器驗證修改。
-- 涉及建置設定、套件更新或正式交付時，再執行完整 Build。
-- 必要時可執行單獨的 lint、typecheck 或相關測試。
-
-## Git Commit
-
-- 完成開發任務並通過適用的驗證後，依既有 Git Commit 規範提交。
-- 不需要為了建立 Commit 額外執行完整 Build。
-- 若仍有已知錯誤，應先修正或回報，不得宣稱驗證通過。
+- **不安裝 `sass` 套件、不使用 `npx sass` 等 CLI 編譯**。編譯由使用者在 VS Code 開啟 Sass watch（Live Sass Compiler）負責，監看 `vanilla/coreui/lite/coreui.scss`，輸出到 `dist/css/coreui.css`。
+- 每次修改後，確認 `dist/css/coreui.css` 已因 watch 自動重新編譯（檔案異動時間、或請使用者確認已存檔觸發編譯），再對照確認：
+  - 檔案位元組數是否如預期縮小。
+  - 用修改前後兩版 `dist/css/coreui.css` 做規則層級差異比對（selector、最終計算值），確認除了 `css-size-optimization.md` 第4章數值精度規則允許的四捨五入差異外，沒有其他非預期變化。
+- 不需要為了驗證額外執行 `npm run react`/`npm run vue` 的 Production Build。
 
 ## Phase 交接限制
 
-- 在使用者確認 Claude Phase 並授權正式開發前，不需要啟動開發伺服器。
+- 在使用者確認所有裁決項目並明確授權開始開發前，不得修改 `vanilla/coreui/lite` 任何檔案。
+
+## 多 Subagent 協作時的 Commit 規則
+
+- 多個 subagent 平行或分批處理不同檔案時，**實際的 `git commit` 一律由 main agent 執行**，subagent 本身不得呼叫 git 指令，避免多個 agent 同時操作 git 造成衝突或競爭。
+- 每個 subagent 完成一項獨立任務（例如一個檔案的 CONVERT 修改並通過驗證）後，main agent 立即依下方「Git Commit 規範」建立一筆 Commit，不等其他 subagent 一併完成再彙整提交。
 
 # Git Commit 規範
 
@@ -46,8 +42,10 @@
   | ------------- | ------------------ |
   | `react-pages` | `react/src/` |
   | `vue-pages`   | `vue/src/`         |
+  | `scss-lite`   | `vanilla/coreui/lite/`（**僅限 `.scss` 檔案**） |
 
 - 只允許自動提交「目前分支」對應範圍內的異動；範圍以外（含其他分支的資料夾與 `react/md/`）一律不得自動加入或提交。
+- **`scss-lite` 分支限定**：目前只允許提交 `.scss` 檔案，任何非 `.scss` 檔案（如 `.md` 文件、`.css` 編譯檔等）一律不得自動加入或提交。
 - 目前分支不在上表中時，不自動 Commit，並回報使用者。
 - 若本次修改的檔案不屬於目前分支的允許範圍，不得自動切換分支，應停止並回報「請切換到 <對應分支>」。
 - 不得自動提交 `.ai-handoff/` 中的 Claude 工作紀錄。
@@ -84,9 +82,17 @@
 
 只允許暫存指定範圍：
 
-```powershell
-git add -A -- <允許範圍>
-```
+- 若在 `scss-lite` 分支，目前僅允許暫存 `.scss` 檔案，嚴禁暫存 `.md`（如 `css-size-optimization.md`）或其他非 `.scss` 檔案：
+  ```powershell
+  # 優先暫存本次任務實際修改的特定 .scss 檔案，例如：
+  git add <修改的 .scss 檔案路徑>
+  # 或使用萬用字元暫存 .scss（注意排除 .md 與其他副檔名）：
+  git add -A -- "vanilla/coreui/lite/*.scss" "vanilla/coreui/lite/**/*.scss"
+  ```
+- 其他分支則依允許範圍暫存：
+  ```powershell
+  git add -A -- <允許範圍>
+  ```
 
 Commit 前必須執行：
 
@@ -94,9 +100,9 @@ Commit 前必須執行：
 git diff --cached --name-only
 ```
 
-確認所有 Staged Files 都符合允許的提交範圍。
+確認所有 Staged Files 都符合允許的提交範圍（在 `scss-lite` 分支上，必須確認**全部為 `.scss` 檔案**，嚴禁包含任何 `.md`、`.css` 或其他非 `.scss` 檔案）。
 
-如果發現其他範圍的 Staged Changes，停止提交並回報，不得擅自清除或提交。
+如果發現其他範圍或非 `.scss` 檔案的 Staged Changes，停止提交並回報，不得擅自清除或提交。
 
 確認後自動執行：
 
@@ -154,6 +160,7 @@ Commit Hash:
 
 ## 禁止事項
 
+- 在 `scss-lite` 分支上，不得提交任何非 `.scss` 檔案（如 `.md` 文件、`.css` 編譯檔等）。
 - 不得使用不帶路徑限制的 `git add .` 或 `git add -A`。
 - 不得使用 `git commit -a`。
 - 不得自動提交不相關的 Staged Changes。
@@ -163,7 +170,7 @@ Commit Hash:
 
 ## Claude 交接期間的例外
 
-目前正在進行 Claude Code → Codex 交接。
+目前正在進行 Claude Code → Gemini 交接。
 
 在使用者確認全部 Phase 規劃，以及回答 Claude 最後尚未確認的問題之前：
 
