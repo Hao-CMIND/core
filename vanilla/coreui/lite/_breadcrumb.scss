@@ -1,0 +1,39 @@
+@use "functions/escape-svg" as *;
+@use "mixins/border-radius" as *;
+@use "mixins/ltr-rtl" as *;
+@use "vendor/rfs" as *;
+@use "variables" as *;
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  padding: $breadcrumb-padding-y $breadcrumb-padding-x;
+  margin-bottom: $breadcrumb-margin-bottom;
+  @include font-size($breadcrumb-font-size);
+  list-style: none;
+  background-color: $breadcrumb-bg;
+  @include border-radius($breadcrumb-border-radius);
+}
+
+.breadcrumb-item {
+  // The separator between breadcrumbs (by default, a forward-slash: "/")
+  + .breadcrumb-item {
+    padding-inline-start: $breadcrumb-item-padding-x;
+
+    &::before {
+      float: inline-start; // Suppress inline spacings and underlining of the separator
+      padding-inline-end: $breadcrumb-item-padding-x;
+      color: $breadcrumb-divider-color;
+      @include ltr-rtl(
+        "content",
+        escape-svg($breadcrumb-divider),
+        null,
+        escape-svg($breadcrumb-divider-flipped)
+      );
+    }
+  }
+
+  &.active {
+    color: $breadcrumb-active-color;
+  }
+}

@@ -1,0 +1,59 @@
+@use "sass:map";
+@use "mixins/border-radius" as *;
+@use "mixins/transition" as *;
+@use "variables" as *;
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $avatar-width;
+  height: $avatar-height;
+  font-size: $avatar-font-size;
+  vertical-align: middle;
+  @include border-radius($avatar-border-radius);
+  @include transition($avatar-transition);
+}
+
+.avatar-img {
+  width: 100%;
+  height: auto;
+  @include border-radius($avatar-border-radius);
+}
+
+.avatar-status {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: block;
+  width: $avatar-status-width;
+  height: $avatar-status-height;
+  border: 1px solid $white;
+  @include border-radius($avatar-status-border-radius);
+}
+
+@each $size, $map in $avatar-sizes {
+  .avatar-#{$size} {
+    width: map.get($map, "width");
+    height: map.get($map, "height");
+    font-size: map.get($map, "font-size");
+
+    .avatar-status {
+      width: map.get($map, "status-width");
+      height: map.get($map, "status-height");
+    }
+  }
+}
+
+.avatars-stack {
+  display: flex;
+
+  .avatar {
+    margin-inline-end: calc(-.4 * #{$avatar-width}); // stylelint-disable-line function-disallowed-list
+
+    &:hover {
+      margin-inline-end: 0;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+@use "../variables" as *;
+
+@mixin focus-ring($color: $focus-ring-color) {
+  outline: 0;
+  box-shadow: 0 0 $focus-ring-blur $focus-ring-width $color;
+}

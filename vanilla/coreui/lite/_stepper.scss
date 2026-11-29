@@ -1,0 +1,178 @@
+@use "variables" as *;
+@use "mixins/border-radius" as *;
+@use "mixins/transition" as *;
+
+.stepper {
+  // All custom property declarations converted to Sass variables
+}
+
+.stepper-steps {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: $stepper-steps-gap;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.stepper-step {
+  position: relative;
+  display: flex;
+  gap: $stepper-step-gap;
+  align-items: center;
+
+  &:not(:last-child) {
+    flex: 1;
+
+    &.vertical {
+      flex: 1 1 0;
+    }
+  }
+
+  &.vertical {
+    position: relative;
+    flex: 0 0 auto;
+    align-items: start;
+
+    .stepper-step-button {
+      flex-direction: column;
+      align-items: center;
+      width: $stepper-step-button-width;
+    }
+
+    .stepper-step-connector {
+      position: absolute;
+      inset-inline-start: calc((#{$stepper-step-button-width} / 2) + (#{$stepper-step-indicator-width} / 2) + #{$stepper-steps-gap}); // stylelint-disable-line function-disallowed-list
+      top: calc(#{$stepper-step-indicator-height} / 2); // stylelint-disable-line function-disallowed-list
+      width: calc(100% - #{$stepper-step-indicator-width} + #{$stepper-steps-gap} - (#{$stepper-steps-gap} * 2)); // stylelint-disable-line function-disallowed-list
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.stepper-step-button {
+  display: flex;
+  gap: $stepper-step-gap;
+  align-items: center;
+  padding: 0;
+  color: $stepper-step-button-color;
+  background: transparent;
+  border: 0;
+
+  &.active {
+    color: $stepper-step-button-active-color;
+
+    .stepper-step-indicator {
+      color: $stepper-step-indicator-active-color;
+      background: $stepper-step-indicator-active-bg;
+      border-color: $stepper-step-indicator-active-border-color;
+    }
+  }
+
+  &:disabled {
+    color: $stepper-step-button-disabled-color;
+
+    .stepper-step-indicator {
+      color: $stepper-step-indicator-disabled-color;
+      background: $stepper-step-indicator-disabled-bg;
+      border-color: $stepper-step-indicator-disabled-border-color;
+    }
+  }
+
+  &.complete {
+    color: $stepper-step-button-complete-color;
+
+    .stepper-step-indicator {
+      color: $stepper-step-indicator-complete-color;
+      background: $stepper-step-indicator-complete-bg;
+      border-color: $stepper-step-indicator-complete-border-color;
+    }
+
+    .stepper-step-indicator-text {
+      display: none;
+    }
+
+    ~ .stepper-step-connector {
+      background: $stepper-step-connector-complete-bg;
+    }
+  }
+
+  &:not(.complete) .stepper-step-indicator-icon{
+    display: none;
+  }
+
+  &:focus {
+    outline: 0;
+
+    .stepper-step-indicator {
+      box-shadow: $stepper-step-indicator-focus-box-shadow;
+    }
+  }
+}
+
+.stepper-step-indicator {
+  display: flex;
+  flex: 0 0 $stepper-step-indicator-width;
+  align-items: center;
+  justify-content: center;
+  width: $stepper-step-indicator-width;
+  height: $stepper-step-indicator-height;
+  color: $stepper-step-indicator-color;
+  background: $stepper-step-indicator-bg;
+  border: $stepper-step-indicator-border-width solid $stepper-step-indicator-border-color;
+  @include border-radius(50em);
+  @include transition($stepper-step-indicator-transition);
+}
+
+.stepper-step-indicator-icon {
+  display: block;
+  width: $stepper-step-indicator-icon-size;
+  height: $stepper-step-indicator-icon-size;
+  background-color: $stepper-step-indicator-icon-color;
+  mask: $stepper-step-indicator-icon center / #{$stepper-step-indicator-icon-size} no-repeat;
+}
+
+.stepper-step-connector {
+  flex: 1;
+  height: $stepper-step-connector-height;
+  background: $stepper-step-connector-bg;
+  @include transition($stepper-step-connector-transition);
+}
+
+.stepper-pane:not(.show) {
+  display: none;
+}
+
+.stepper-vertical {
+  display: flex;
+  flex-direction: column;
+
+  .stepper-steps {
+    display: block;
+  }
+
+  .stepper-step {
+    position: relative;
+    display: block;
+    &:not(:last-child) {
+      min-height: calc(#{$stepper-step-indicator-height} * 2); // stylelint-disable-line function-disallowed-list
+    }
+  }
+
+  .stepper-step-connector {
+    position: absolute;
+    inset-inline-start: calc(#{$stepper-step-indicator-width} / 2); // stylelint-disable-line function-disallowed-list
+    top: calc(#{$stepper-step-indicator-height} + #{$stepper-steps-gap}); // stylelint-disable-line function-disallowed-list
+    width: $stepper-step-connector-height;
+    height: calc(100% - #{$stepper-step-indicator-height} - #{$stepper-step-connector-gap}); // stylelint-disable-line function-disallowed-list
+    transform: translateX(-50%);
+  }
+
+  .stepper-step-content {
+    padding-inline-start: calc(#{$stepper-step-indicator-width} + (#{$stepper-step-connector-gap} / 2)); // stylelint-disable-line function-disallowed-list
+    @include transition($stepper-step-content-transition);
+  }
+
+  .stepper-step .stepper-step-button:not(.active) ~ .stepper-step-content:not(.collapsing):not(.collapse) {
+    display: none;
+  }
+}

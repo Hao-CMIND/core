@@ -1,0 +1,94 @@
+@use "sass:map";
+@use "../mixins/border-radius" as *;
+@use "../mixins/box-shadow" as *;
+@use "../mixins/focus-ring" as *;
+@use "../mixins/transition" as *;
+@use "../vendor/rfs" as *;
+@use "../variables" as *;
+
+// scss-docs-start chip-input-variables
+$chip-input-min-height:        $input-height !default;
+$chip-input-padding-y:         .25rem !default;
+$chip-input-padding-x:         .75rem !default;
+$chip-input-font-size:         $input-font-size !default;
+$chip-input-bg:                $body-bg !default;
+$chip-input-color:             $body-color !default;
+$chip-input-border-width:      $border-width !default;
+$chip-input-border-color:      $border-color !default;
+$chip-input-border-radius:     $border-radius !default;
+$chip-input-gap:               .375rem !default;
+$chip-input-transition:        $input-transition !default;
+
+$chip-input-min-height-sm:     $input-height-sm !default;
+$chip-input-padding-y-sm:      .125rem !default;
+$chip-input-padding-x-sm:      .5rem !default;
+$chip-input-font-size-sm:      $input-font-size-sm !default;
+$chip-input-border-radius-sm:  $border-radius-sm !default;
+$chip-input-gap-sm:            .125rem !default;
+
+$chip-input-min-height-lg:     $input-height-lg !default;
+$chip-input-padding-y-lg:      .375rem !default;
+$chip-input-padding-x-lg:      1rem !default;
+$chip-input-font-size-lg:      $input-font-size-lg !default;
+$chip-input-border-radius-lg:  $border-radius-lg !default;
+$chip-input-gap-lg:            .5rem !default;
+// scss-docs-end chip-input-variables
+
+.chip-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $chip-input-gap;
+  align-items: center;
+  min-height: $chip-input-min-height;
+  padding: $chip-input-padding-y $chip-input-padding-x;
+  @include font-size($chip-input-font-size);
+  color: $chip-input-color;
+  background-color: $chip-input-bg;
+  border: $chip-input-border-width solid $chip-input-border-color;
+  @include border-radius($chip-input-border-radius, 0);
+  @include transition($chip-input-transition);
+
+  // Focus state when ghost input is focused
+  &:focus-within {
+    border-color: $input-focus-border-color;
+    @include focus-ring();
+  }
+
+  // Disabled state
+  &.disabled {
+    background-color: $input-disabled-bg;
+    opacity: 1;
+
+    > .chip {
+      opacity: .65;
+
+      .chip-dismiss {
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.chip-input-field {
+  flex: 1 1 auto;
+  margin: 0;
+  border: 0;
+  outline: 0;
+}
+
+// Sizing variants
+.chip-input-lg {
+  min-height: $chip-input-min-height-lg;
+  padding: $chip-input-padding-y-lg $chip-input-padding-x-lg;
+  @include font-size($chip-input-font-size-lg);
+  @include border-radius($chip-input-border-radius-lg, 0);
+  gap: $chip-input-gap-lg;
+}
+
+.chip-input-sm {
+  min-height: $chip-input-min-height-sm;
+  padding: $chip-input-padding-y-sm $chip-input-padding-x-sm;
+  @include font-size($chip-input-font-size-sm);
+  @include border-radius($chip-input-border-radius-sm, 0);
+  gap: $chip-input-gap-sm;
+}
