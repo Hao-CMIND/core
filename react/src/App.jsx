@@ -5,7 +5,7 @@
  * 以及頂部功能列與主內容區 (Main Content with Outlet)
  */
 import React, { useState, useMemo, useRef } from 'react'
-import { useLocation, useNavigate, Link, Outlet } from 'react-router'
+import { useLocation, Link, Outlet } from 'react-router'
 import { docRoutes } from './router/index.jsx'
 import { tocData } from './data/tocData.js'
 import { useSyntaxMode } from './context/SyntaxModeContext.jsx'
@@ -20,7 +20,6 @@ import { CNavLink } from './coreui/components/NavLink.jsx'
 
 export function App() {
   const location = useLocation()
-  const navigate = useNavigate()
   const { syntaxMode, setSyntaxMode } = useSyntaxMode()
   const allRoutes = docRoutes
 
@@ -94,13 +93,17 @@ export function App() {
     return isMatch && currentTocItems.length > 0
   }
 
-  // 上一個 / 下一個 頁面導航
-  const navigateOffset = (offset) => {
-    const nextIdx = currentIndex + offset
-    if (nextIdx >= 0 && nextIdx < allRoutes.length) {
-      navigate(allRoutes[nextIdx].path)
-    }
-  }
+  // 上一個 / 下一個 頁面路徑與元件下載 slug
+  const prevPath =
+    currentIndex > 0 ? allRoutes[currentIndex - 1].path : null
+  const nextPath =
+    currentIndex >= 0 && currentIndex < allRoutes.length - 1
+      ? allRoutes[currentIndex + 1].path
+      : null
+  const currentSlug =
+    allRoutes[currentIndex]?.path
+      .replace(/^\/+/, '')
+      .replace(/^react\/?/, '') || ''
 
   return (
     <>
@@ -260,22 +263,44 @@ export function App() {
         <header className="navbar main-header">
           <h1 className="main-title fs-4">{currentTitle}</h1>
           <div className="d-flex gap-2">
-            <button
-              className="btn btn-sm btn-outline-secondary"
-              disabled={currentIndex <= 0}
-              onClick={() => navigateOffset(-1)}
+            <Link
+              to={prevPath || currentPath}
+              className={`btn btn-sm btn-outline-secondary${!prevPath ? ' disabled' : ''}`}
+              aria-disabled={!prevPath ? 'true' : undefined}
+              tabIndex={!prevPath ? -1 : undefined}
+              onClick={(e) => {
+                if (!prevPath) e.preventDefault()
+              }}
             >
               ← 上一個
-            </button>
-            <button
-              className="btn btn-sm btn-outline-secondary"
-              disabled={
-                currentIndex === -1 || currentIndex >= allRoutes.length - 1
-              }
-              onClick={() => navigateOffset(1)}
+            </Link>
+            <Link
+              to={nextPath || currentPath}
+              className={`btn btn-sm btn-outline-secondary${!nextPath ? ' disabled' : ''}`}
+              aria-disabled={!nextPath ? 'true' : undefined}
+              tabIndex={!nextPath ? -1 : undefined}
+              onClick={(e) => {
+                if (!nextPath) e.preventDefault()
+              }}
             >
               下一個 →
-            </button>
+            </Link>
+            <a
+              href={
+                currentSlug
+                  ? `${import.meta.env.BASE_URL}download/${currentSlug}.zip`
+                  : undefined
+              }
+              download={currentSlug ? `${currentSlug}.zip` : undefined}
+              className={`btn btn-sm btn-outline-secondary${!currentSlug ? ' disabled' : ''}`}
+              aria-disabled={!currentSlug ? 'true' : undefined}
+              tabIndex={!currentSlug ? -1 : undefined}
+              onClick={(e) => {
+                if (!currentSlug) e.preventDefault()
+              }}
+            >
+              下載元件
+            </a>
           </div>
         </header>
 

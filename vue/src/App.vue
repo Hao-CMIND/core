@@ -112,20 +112,37 @@
         {{ currentTitle }}
       </h1>
       <div class="d-flex gap-2">
-        <button
+        <router-link
+          :to="prevRoute || currentPath"
           class="btn btn-sm btn-outline-secondary"
-          :disabled="currentIndex <= 0"
-          @click="navigateOffset(-1)"
+          :class="{ disabled: !prevRoute }"
+          :aria-disabled="!prevRoute ? 'true' : undefined"
+          :tabindex="!prevRoute ? -1 : undefined"
+          @click="!prevRoute && $event.preventDefault()"
         >
           ← 上一個
-        </button>
-        <button
+        </router-link>
+        <router-link
+          :to="nextRoute || currentPath"
           class="btn btn-sm btn-outline-secondary"
-          :disabled="currentIndex >= allRoutes.length - 1"
-          @click="navigateOffset(1)"
+          :class="{ disabled: !nextRoute }"
+          :aria-disabled="!nextRoute ? 'true' : undefined"
+          :tabindex="!nextRoute ? -1 : undefined"
+          @click="!nextRoute && $event.preventDefault()"
         >
           下一個 →
-        </button>
+        </router-link>
+        <a
+          :href="downloadHref"
+          :download="currentSlug ? `${currentSlug}.zip` : undefined"
+          class="btn btn-sm btn-outline-secondary"
+          :class="{ disabled: !currentSlug }"
+          :aria-disabled="!currentSlug ? 'true' : undefined"
+          :tabindex="!currentSlug ? -1 : undefined"
+          @click="!currentSlug && $event.preventDefault()"
+        >
+          下載元件
+        </a>
       </div>
     </header>
     <div class="content-body doc-page">
@@ -142,7 +159,7 @@
 </template>
 <script setup>
 import { ref, computed, watch, onErrorCaptured } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { docRoutes } from './router/index.js'
 import { tocData } from './data/tocData.js'
 import { useSyntaxMode } from './composables/useSyntaxMode.js'
@@ -154,7 +171,6 @@ import CNav from '@/coreui/components/Nav.vue'
 import CNavItem from '@/coreui/components/NavItem.vue'
 import CNavLink from '@/coreui/components/NavLink.vue'
 const route = useRoute()
-const router = useRouter()
 const { syntaxMode, setSyntaxMode } = useSyntaxMode()
 const allRoutes = docRoutes
 const searchQuery = ref('')
@@ -217,12 +233,22 @@ watch(
     }
   }
 )
-const navigateOffset = offset => {
-  const nextIdx = currentIndex.value + offset
-  if (nextIdx >= 0 && nextIdx < allRoutes.length) {
-    router.push(allRoutes[nextIdx].path)
-  }
-}
+const prevRoute = computed(() =>
+  currentIndex.value > 0 ? allRoutes[currentIndex.value - 1].path : null
+)
+const nextRoute = computed(() =>
+  currentIndex.value >= 0 && currentIndex.value < allRoutes.length - 1
+    ? allRoutes[currentIndex.value + 1].path
+    : null
+)
+const currentSlug = computed(
+  () => allRoutes[currentIndex.value]?.path.replace(/^\/+/, '') || ''
+)
+const downloadHref = computed(() =>
+  currentSlug.value
+    ? `${import.meta.env.BASE_URL}download/${currentSlug.value}.zip`
+    : undefined
+)
 </script>
 <style>
 body{
