@@ -1,0 +1,450 @@
+/**
+ * 按鈕群組組件文檔與實體驗證頁面 (ButtonGroupPage)
+ * 遵循 doc-page-rules：以 c 變數減少重複文字、TestDocCard 範例展示、支援 JSX 與 PUG 雙語法、ApiTable
+ */
+import React from 'react'
+import TestDocCard from '@/components/TestDocCard.jsx'
+import ApiTable from '@/components/ApiTable.jsx'
+import { ButtonGroup } from '@/coreui/components/ButtonGroup.jsx'
+import { Button } from '@/coreui/components/Button.jsx'
+import { FormCheck } from '@/coreui/components/FormCheck.jsx'
+import { ButtonToolbar } from '@/coreui/components/ButtonToolbar.jsx'
+import { InputGroup } from '@/coreui/components/InputGroup.jsx'
+import { InputGroupText } from '@/coreui/components/InputGroupText.jsx'
+import { FormInput } from '@/coreui/components/FormInput.jsx'
+import { Dropdown } from '@/coreui/components/Dropdown.jsx'
+import { DropdownToggle } from '@/coreui/components/DropdownToggle.jsx'
+import { DropdownMenu } from '@/coreui/components/DropdownMenu.jsx'
+import { DropdownItem } from '@/coreui/components/DropdownItem.jsx'
+import { DropdownDivider } from '@/coreui/components/DropdownDivider.jsx'
+
+const dirs = ['Left', 'Middle', 'Right']
+const mixedColors = ['danger', 'warning', 'success']
+const links = [
+  { label: 'Active link', active: true },
+  { label: 'Link', active: false },
+  { label: 'Link', active: false }
+]
+const toolbarGroups = [
+  { label: 'First group', color: 'primary', items: [1, 2, 3, 4] },
+  { label: 'Second group', color: 'secondary', items: [5, 6, 7] },
+  { label: 'Third group', color: 'info', items: [8] }
+]
+const toolbarConfigs = [
+  { cls: 'mb-3', role: 'toolbar' },
+  { cls: 'justify-content-between', role: 'group' }
+]
+const sizeGroups = [
+  { size: 'lg', label: 'Large button group' },
+  { size: undefined, label: 'Default button group' },
+  { size: 'sm', label: 'Small button group' }
+]
+const ddItems = ['Action', 'Another action', 'Something else here']
+const verticalMix = [0, 0, 1, 0, 0, 1, 1, 1]
+
+const c = [
+  'ButtonGroup',
+  'Button',
+  'FormCheck',
+  'ButtonToolbar',
+  'InputGroup',
+  'InputGroupText',
+  'FormInput',
+  'Dropdown',
+  'DropdownToggle',
+  'DropdownMenu',
+  'DropdownItem',
+  'DropdownDivider',
+  [
+    'Basic example',
+    'Basic mixed styles example',
+    'Basic outlined example',
+    'Basic checkbox toggle button group',
+    'Toolbar with button groups',
+    'Button group with nested dropdown',
+    'Vertical button group'
+  ],
+  'Input group example',
+  'Dropdown',
+  'Separated link',
+  'Button',
+  (list) => `import React from 'react'\nimport {\n  ${list.join(',\n  ')},\n} from '@coreui/react'`,
+  (body, script, isFragment = false) =>
+    isFragment
+      ? `${script}\n\nexport const Example = () => (\n  <>\n${body}\n  </>\n)`
+      : `${script}\n\nexport const Example = () => (\n${body}\n)`,
+  (body, script) => `${script}\n\nexport const Example = () => pug\`\n${body}\n\``
+]
+
+const sc = [
+  c[17]([c[0], c[1]]),
+  c[17]([c[0], c[2]]),
+  c[17]([c[3], c[0], c[1]]),
+  c[17]([c[3], c[0], c[1], c[4], c[5], c[6]]),
+  c[17]([c[0], c[1], c[7], c[8], c[9], c[10], c[11]])
+]
+
+const s = Array(26).fill('')
+
+for (let i = 0; i < dirs.length; i++) {
+  const d = dirs[i]
+  s[0] += `\n    <${c[1]} color="primary">${d}</${c[1]}>`
+  s[1] += `\n    ${c[1]}(color="primary") ${d}`
+
+  s[2] += `\n    <${c[1]} color="${mixedColors[i]}">${d}</${c[1]}>`
+  s[3] += `\n    ${c[1]}(color="${mixedColors[i]}") ${d}`
+
+  s[4] += `\n    <${c[1]} color="primary" variant="outline">${d}</${c[1]}>`
+  s[5] += `\n    ${c[1]}(color="primary", variant="outline") ${d}`
+}
+
+for (const { label, active } of links) {
+  const act = active ? ' active' : ''
+  const actPug = active ? ', active' : ''
+  s[6] += `\n    <${c[1]} href="#" color="primary"${act}>${label}</${c[1]}>`
+  s[7] += `\n    ${c[1]}(href="#", color="primary"${actPug}) ${label}`
+}
+
+for (let n = 1; n <= 3; n++) {
+  s[8] += `\n    <${c[2]}\n      button={{ color: 'primary', variant: 'outline' }}\n      id="btncheck${n}"\n      autoComplete="off"\n      label="Checkbox ${n}"\n    />`
+  s[9] += `\n    ${c[2]}(\n      button={ color: 'primary', variant: 'outline' }\n      id="btncheck${n}"\n      autoComplete="off"\n      label="Checkbox ${n}"\n    )`
+
+  const chk = n === 1 ? '\n      defaultChecked' : ''
+  const chkPug = n === 1 ? '\n      defaultChecked' : ''
+  s[10] += `\n    <${c[2]}\n      type="radio"\n      button={{ color: 'primary', variant: 'outline' }}\n      name="btnradio"\n      id="btnradio${n}"\n      autoComplete="off"\n      label="Radio ${n}"${chk}\n    />`
+  s[11] += `\n    ${c[2]}(\n      type="radio"\n      button={ color: 'primary', variant: 'outline' }\n      name="btnradio"\n      id="btnradio${n}"\n      autoComplete="off"\n      label="Radio ${n}"${chkPug}\n    )`
+
+  s[12] += `\n    <${c[2]}\n      type="radio"\n      button={{ color: 'danger', variant: 'outline' }}\n      name="vbtnradio"\n      id="vbtnradio${n}"\n      autoComplete="off"\n      label="Radio ${n}"${chk}\n    />`
+  s[13] += `\n    ${c[2]}(\n      type="radio"\n      button={ color: 'danger', variant: 'outline' }\n      name="vbtnradio"\n      id="vbtnradio${n}"\n      autoComplete="off"\n      label="Radio ${n}"${chkPug}\n    )`
+}
+
+for (const { label, color, items } of toolbarGroups) {
+  let bh = ''
+  let bp = ''
+  for (const n of items) {
+    bh += `\n      <${c[1]} color="${color}">${n}</${c[1]}>`
+    bp += `\n      ${c[1]}(color="${color}") ${n}`
+  }
+  s[14] += `\n    <${c[0]} className="me-2" role="group" aria-label="${label}">${bh}\n    </${c[0]}>`
+  s[15] += `\n    ${c[0]}.me-2(role="group", aria-label="${label}")${bp}`
+}
+
+for (let n = 1; n <= 4; n++) {
+  s[16] += `\n      <${c[1]} color="secondary" variant="outline">${n}</${c[1]}>`
+  s[17] += `\n      ${c[1]}(color="secondary", variant="outline") ${n}`
+}
+
+for (let i = 0; i < sizeGroups.length; i++) {
+  const { size, label } = sizeGroups[i]
+  const szH = size ? ` size="${size}"` : ''
+  const szP = size ? `size="${size}", ` : ''
+  if (i > 0) {
+    s[18] += '\n    <br />\n'
+    s[19] += '\n  br\n'
+  }
+  s[18] += `    <${c[0]}${szH} role="group" aria-label="${label}">${s[4]}\n    </${c[0]}>`
+  s[19] += `  ${c[0]}(${szP}role="group", aria-label="${label}")${s[5]}`
+}
+
+for (const item of ddItems) {
+  s[20] += `\n        <${c[10]} href="#">${item}</${c[10]}>`
+  s[21] += `\n        ${c[10]}(href="#") ${item}`
+}
+
+const ddHtml = `\n    <${c[7]} variant="btn-group">\n      <${c[8]} color="primary">${c[14]}</${c[8]}>\n      <${c[9]}>${s[20]}\n        <${c[11]} />\n        <${c[10]} href="#">${c[15]}</${c[10]}>\n      </${c[9]}>\n    </${c[7]}>`
+const ddPug = `\n    ${c[7]}(variant="btn-group")\n      ${c[8]}(color="primary") ${c[14]}\n      ${c[9]}${s[21]}\n        ${c[11]}\n        ${c[10]}(href="#") ${c[15]}`
+
+for (let n = 1; n <= 7; n++) {
+  s[22] += `\n    <${c[1]} color="primary">${c[16]}</${c[1]}>`
+  s[23] += `\n    ${c[1]}(color="primary") ${c[16]}`
+}
+
+for (const isDd of verticalMix) {
+  s[24] += isDd ? ddHtml : `\n    <${c[1]} color="primary">${c[16]}</${c[1]}>`
+  s[25] += isDd ? ddPug : `\n    ${c[1]}(color="primary") ${c[16]}`
+}
+
+const tbInnerHtml = `\n    <${c[0]} className="me-2" role="group" aria-label="${toolbarGroups[0].label}">${s[16]}\n    </${c[0]}>\n    <${c[4]}>\n      <${c[5]}>@</${c[5]}>\n      <${c[6]}\n        placeholder="${c[13]}"\n        aria-label="${c[13]}"\n        aria-describedby="btnGroupAddon"\n      />\n    </${c[4]}>`
+const tbInnerPug = `\n    ${c[0]}.me-2(role="group", aria-label="${toolbarGroups[0].label}")${s[17]}\n    ${c[4]}\n      ${c[5]} @\n      ${c[6]}(placeholder="${c[13]}", aria-label="${c[13]}", aria-describedby="btnGroupAddon")`
+
+const ex = [
+  [`  <${c[0]} role="group" aria-label="${c[12][0]}">${s[0]}\n  </${c[0]}>`, `  ${c[0]}(role="group", aria-label="${c[12][0]}")${s[1]}`, 0, false],
+  [`  <${c[0]}>${s[6]}\n  </${c[0]}>`, `  ${c[0]}${s[7]}`, 0, false],
+  [`  <${c[0]} role="group" aria-label="${c[12][1]}">${s[2]}\n  </${c[0]}>`, `  ${c[0]}(role="group", aria-label="${c[12][1]}")${s[3]}`, 0, false],
+  [`  <${c[0]} role="group" aria-label="${c[12][2]}">${s[4]}\n  </${c[0]}>`, `  ${c[0]}(role="group", aria-label="${c[12][2]}")${s[5]}`, 0, false],
+  [`  <${c[0]} role="group" aria-label="${c[12][3]}">${s[8]}\n  </${c[0]}>`, `  ${c[0]}(role="group", aria-label="${c[12][3]}")${s[9]}`, 1, false],
+  [`  <${c[0]} role="group" aria-label="${c[12][3]}">${s[10]}\n  </${c[0]}>`, `  ${c[0]}(role="group", aria-label="${c[12][3]}")${s[11]}`, 1, false],
+  [`  <${c[3]} role="toolbar" aria-label="${c[12][4]}">${s[14]}\n  </${c[3]}>`, `  ${c[3]}(role="toolbar", aria-label="${c[12][4]}")${s[15]}`, 2, false],
+  [
+    `  <${c[3]} className="mb-3" role="toolbar" aria-label="${c[12][4]}">${tbInnerHtml}\n  </${c[3]}>\n  <${c[3]}\n    className="justify-content-between"\n    role="group"\n    aria-label="${c[12][4]}"\n  >${tbInnerHtml}\n  </${c[3]}>`,
+    `  ${c[3]}.mb-3(role="toolbar", aria-label="${c[12][4]}")${tbInnerPug}\n  ${c[3]}.justify-content-between(role="group", aria-label="${c[12][4]}")${tbInnerPug}`,
+    3,
+    true
+  ],
+  [s[18].slice(1), s[19].slice(1), 0, true],
+  [
+    `  <${c[0]} role="group" aria-label="${c[12][5]}">\n    <${c[1]} color="primary">1</${c[1]}>\n    <${c[1]} color="primary">2</${c[1]}>${ddHtml}\n  </${c[0]}>`,
+    `  ${c[0]}(role="group", aria-label="${c[12][5]}")\n    ${c[1]}(color="primary") 1\n    ${c[1]}(color="primary") 2${ddPug}`,
+    4,
+    false
+  ],
+  [`  <${c[0]} vertical role="group" aria-label="${c[12][6]}">${s[22]}\n  </${c[0]}>`, `  ${c[0]}(vertical, role="group", aria-label="${c[12][6]}")${s[23]}`, 0, false],
+  [`  <${c[0]} vertical role="group" aria-label="${c[12][6]}">${s[24]}\n  </${c[0]}>`, `  ${c[0]}(vertical, role="group", aria-label="${c[12][6]}")${s[25]}`, 4, false],
+  [`  <${c[0]} vertical role="group" aria-label="${c[12][6]}">${s[12]}\n  </${c[0]}>`, `  ${c[0]}(vertical, role="group", aria-label="${c[12][6]}")${s[13]}`, 1, false]
+].map(([h, p, i, isFrag]) => [c[18](h, sc[i], isFrag), c[19](p, sc[i])])
+
+// ---- API ----
+const apiItems = [
+  {
+    name: c[0],
+    props: [
+      {
+        name: 'size',
+        type: "'sm' | 'lg'",
+        desc: '按鈕群組尺寸，套用 btn-group-sm／btn-group-lg。'
+      },
+      {
+        name: 'vertical',
+        type: 'boolean',
+        default: 'false',
+        desc: '是否垂直排列（使用 btn-group-vertical）。'
+      }
+    ]
+  },
+  {
+    name: c[3],
+    props: [
+      {
+        name: 'role',
+        type: 'string',
+        default: "'toolbar'",
+        desc: '工具列的 ARIA role 屬性。'
+      }
+    ]
+  }
+]
+
+export function ButtonGroupPage() {
+  return (
+    <>
+      <h2 id="basic-example">Basic example</h2>
+      <TestDocCard htm={ex[0][0]} pug={ex[0][1]}>
+        <ButtonGroup role="group" aria-label={c[12][0]}>
+          {dirs.map((d) => (
+            <Button key={d} color="primary">
+              {d}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h5 id="ensure-the-correct-role-and-provide-a-label">Ensure the correct `role` and provide a label</h5>
+      <TestDocCard htm={ex[1][0]} pug={ex[1][1]}>
+        <ButtonGroup>
+          {links.map((lk, i) => (
+            <Button key={i} href="#" color="primary" active={lk.active}>
+              {lk.label}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h2 id="mixed-styles">Mixed styles</h2>
+      <TestDocCard htm={ex[2][0]} pug={ex[2][1]}>
+        <ButtonGroup role="group" aria-label={c[12][1]}>
+          {dirs.map((d, i) => (
+            <Button key={d} color={mixedColors[i]}>
+              {d}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h2 id="outlined-styles">Outlined styles</h2>
+      <TestDocCard htm={ex[3][0]} pug={ex[3][1]}>
+        <ButtonGroup role="group" aria-label={c[12][2]}>
+          {dirs.map((d) => (
+            <Button key={d} color="primary" variant="outline">
+              {d}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h2 id="checkbox-and-radio-button-groups">Checkbox and radio button groups</h2>
+      <TestDocCard htm={ex[4][0]} pug={ex[4][1]}>
+        <ButtonGroup role="group" aria-label={c[12][3]}>
+          {[1, 2, 3].map((n) => (
+            <FormCheck
+              key={n}
+              id={`btncheck${n}`}
+              button={{ color: 'primary', variant: 'outline' }}
+              autoComplete="off"
+              label={`Checkbox ${n}`}
+            />
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <TestDocCard htm={ex[5][0]} pug={ex[5][1]}>
+        <ButtonGroup role="group" aria-label={c[12][3]}>
+          {[1, 2, 3].map((n) => (
+            <FormCheck
+              key={n}
+              id={`btnradio${n}`}
+              type="radio"
+              button={{ color: 'primary', variant: 'outline' }}
+              name="btnradio"
+              autoComplete="off"
+              label={`Radio ${n}`}
+              defaultChecked={n === 1}
+            />
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h2 id="button-toolbar">Button toolbar</h2>
+      <TestDocCard htm={ex[6][0]} pug={ex[6][1]}>
+        <ButtonToolbar role="toolbar" aria-label={c[12][4]}>
+          {toolbarGroups.map((g) => (
+            <ButtonGroup
+              key={g.label}
+              className="me-2"
+              role="group"
+              aria-label={g.label}
+            >
+              {g.items.map((n) => (
+                <Button key={n} color={g.color}>
+                  {n}
+                </Button>
+              ))}
+            </ButtonGroup>
+          ))}
+        </ButtonToolbar>
+      </TestDocCard>
+
+      <TestDocCard htm={ex[7][0]} pug={ex[7][1]}>
+        {toolbarConfigs.map((tb) => (
+          <ButtonToolbar
+            key={tb.cls}
+            className={tb.cls}
+            role={tb.role}
+            aria-label={c[12][4]}
+          >
+            <ButtonGroup className="me-2" role="group" aria-label={toolbarGroups[0].label}>
+              {[1, 2, 3, 4].map((n) => (
+                <Button key={n} color="secondary" variant="outline">
+                  {n}
+                </Button>
+              ))}
+            </ButtonGroup>
+            <InputGroup>
+              <InputGroupText>@</InputGroupText>
+              <FormInput
+                placeholder={c[13]}
+                aria-label={c[13]}
+                aria-describedby="btnGroupAddon"
+              />
+            </InputGroup>
+          </ButtonToolbar>
+        ))}
+      </TestDocCard>
+
+      <h2 id="sizing">Sizing</h2>
+      <TestDocCard htm={ex[8][0]} pug={ex[8][1]}>
+        {sizeGroups.map((sg, idx) => (
+          <React.Fragment key={sg.label}>
+            {idx > 0 && <br />}
+            <ButtonGroup size={sg.size} role="group" aria-label={sg.label}>
+              {dirs.map((d) => (
+                <Button key={d} color="primary" variant="outline">
+                  {d}
+                </Button>
+              ))}
+            </ButtonGroup>
+          </React.Fragment>
+        ))}
+      </TestDocCard>
+
+      <h2 id="nesting">Nesting</h2>
+      <TestDocCard htm={ex[9][0]} pug={ex[9][1]}>
+        <ButtonGroup role="group" aria-label={c[12][5]}>
+          {[1, 2].map((n) => (
+            <Button key={n} color="primary">
+              {n}
+            </Button>
+          ))}
+          <Dropdown variant="btn-group">
+            <DropdownToggle color="primary">{c[14]}</DropdownToggle>
+            <DropdownMenu>
+              {ddItems.map((item) => (
+                <DropdownItem key={item} href="#">
+                  {item}
+                </DropdownItem>
+              ))}
+              <DropdownDivider />
+              <DropdownItem href="#">{c[15]}</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </ButtonGroup>
+      </TestDocCard>
+
+      <h2 id="vertical-variation">Vertical variation</h2>
+      <TestDocCard htm={ex[10][0]} pug={ex[10][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+            <Button key={n} color="primary">
+              {c[16]}
+            </Button>
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <TestDocCard htm={ex[11][0]} pug={ex[11][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
+          {verticalMix.map((isDd, idx) =>
+            isDd ? (
+              <Dropdown key={idx} variant="btn-group">
+                <DropdownToggle color="primary">{c[14]}</DropdownToggle>
+                <DropdownMenu>
+                  {ddItems.map((item) => (
+                    <DropdownItem key={item} href="#">
+                      {item}
+                    </DropdownItem>
+                  ))}
+                  <DropdownDivider />
+                  <DropdownItem href="#">{c[15]}</DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+            ) : (
+              <Button key={idx} color="primary">
+                {c[16]}
+              </Button>
+            )
+          )}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <TestDocCard htm={ex[12][0]} pug={ex[12][1]}>
+        <ButtonGroup vertical role="group" aria-label={c[12][6]}>
+          {[1, 2, 3].map((n) => (
+            <FormCheck
+              key={n}
+              id={`vbtnradio${n}`}
+              type="radio"
+              button={{ color: 'danger', variant: 'outline' }}
+              name="vbtnradio"
+              autoComplete="off"
+              label={`Radio ${n}`}
+              defaultChecked={n === 1}
+            />
+          ))}
+        </ButtonGroup>
+      </TestDocCard>
+
+      <ApiTable items={apiItems} />
+    </>
+  )
+}
+
+export default ButtonGroupPage

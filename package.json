@@ -7,13 +7,20 @@
     "preview": "vite preview",
     "format": "oxfmt src/",
     "vue": "vite --config vite.vue.config.js",
-    "react": "vite --config vite.react.config.js"
+    "react": "vite --config vite.react.config.js",
+    "vue:build": "vite build --config vite.vue.config.js",
+    "react:build": "vite build --config vite.react.config.js"
   },
   "dependencies": {
     "@coreui/icons": "^3.1.0",
     "@popperjs/core": "^2.11.6",
+    "classnames": "^2.5.1",
+    "date-fns": "^4.4.0",
+    "prop-types": "^15.8.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-router": "^8.5.0",
+    "react-transition-group": "^4.4.5",
     "shiki": "^4.5.0",
     "vue": "rc",
     "vue-router": "^5.3.1"

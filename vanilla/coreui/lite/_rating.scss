@@ -1,0 +1,117 @@
+@use "functions/escape-svg" as *;
+@use "mixins/transition" as *;
+@use "variables" as *;
+
+.rating {
+  display: flex;
+  gap: $rating-gap;
+
+  &.disabled {
+    opacity: 50%;
+  }
+
+  &:not(.disabled):not(.readonly) {
+    .rating-item:hover {
+      transform: $rating-item-scale-transform;
+    }
+
+    .rating-item-icon,
+    .rating-item-label {
+      cursor: pointer;
+    }
+  }
+}
+
+.rating-item {
+  position: relative;
+  line-height: 0;
+  @include transition($rating-transition);
+}
+
+.rating-item-input {
+  position: absolute;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+}
+
+.rating-item-label {
+  font-size: $rating-item-height;
+  line-height: 0;
+  color: $rating-item-color;
+
+  * {
+    pointer-events: none;
+  }
+
+  svg {
+    height: $rating-item-height;
+    pointer-events: none;
+
+    * {
+      pointer-events: none;
+    }
+  }
+
+  &.active {
+    color: $rating-item-active-color;
+    opacity: 1 !important; // stylelint-disable-line declaration-no-important
+
+    .rating-item-icon {
+      background-color: $rating-item-active-color;
+    }
+
+    .rating-item-custom-icon:has(+ .rating-item-custom-icon-active) {
+      display: none;
+    }
+
+    .rating-item-custom-icon-active {
+      display: initial;
+    }
+  }
+}
+
+.rating-item-icon {
+  width: $rating-item-height;
+  height: $rating-item-height;
+  background-color: $rating-item-color;
+  mask: escape-svg($rating-item-icon) center / #{$rating-item-height} no-repeat;
+}
+
+.rating-item-custom-icon-active {
+  display: none;
+}
+
+.rating-sm {
+  .rating-item-label {
+    font-size: $rating-item-height-sm;
+
+    svg {
+      height: $rating-item-height-sm;
+    }
+  }
+
+  .rating-item-icon {
+    width: $rating-item-height-sm;
+    height: $rating-item-height-sm;
+    mask-size: $rating-item-height-sm;
+  }
+}
+
+.rating-lg {
+  .rating-item-label {
+    font-size: $rating-item-height-lg;
+
+    svg {
+      height: $rating-item-height-lg;
+    }
+  }
+
+  .rating-item-icon {
+    width: $rating-item-height-lg;
+    height: $rating-item-height-lg;
+    mask-size: $rating-item-height-lg;
+  }
+}

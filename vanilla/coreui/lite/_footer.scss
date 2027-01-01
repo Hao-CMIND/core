@@ -1,0 +1,21 @@
+@use "mixins/elevation" as *;
+@use "variables" as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap; // allow us to do the line break for collapsing content
+  align-items: center;
+  justify-content: space-between;
+  min-height: $footer-min-height;
+  padding: $footer-padding-y $footer-padding-x;
+  color: $footer-color;
+  background: $footer-bg;
+  border-top: $footer-border-width solid $footer-border-color;
+}
+
+.footer-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: $zindex-fixed;
+  @include elevation(2, "top");
+}

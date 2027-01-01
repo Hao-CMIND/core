@@ -1,0 +1,284 @@
+@use '../functions/color-translucent' as *;
+@use "sass:map";
+// stylelint-disable function-disallowed-list
+@use '../functions/escape-svg' as *;
+@use '../mixins/backdrop' as *;
+@use '../mixins/border-radius' as *;
+@use '../mixins/breakpoints' as *;
+@use '../mixins/elevation' as *;
+@use '../mixins/ltr-rtl' as *;
+@use '../mixins/transition' as *;
+@use '../variables' as *;
+@use '../variables-dark' as *;
+
+.sidebar {
+  --#{$prefix}body-color: #{map.get($root, "body-color")};
+  --#{$prefix}body-bg: #{map.get($root, "body-bg")};
+  --#{$prefix}emphasis-color: #{map.get($root, "emphasis-color")};
+  --#{$prefix}secondary-color: #{map.get($root, "secondary-color")};
+  --#{$prefix}secondary-bg: #{map.get($root, "secondary-bg")};
+  --#{$prefix}tertiary-color: #{map.get($root, "tertiary-color")};
+  --#{$prefix}tertiary-bg: #{map.get($root, "tertiary-bg")};
+  --#{$prefix}tertiary-bg-translucent: #{color-translucent(map.get($root, "tertiary-bg"))};
+  --#{$prefix}border-color: #{map.get($root, "border-color")};
+
+  position: relative;
+  display: flex;
+  flex: 0 0 $sidebar-width;
+  flex-direction: column;
+  // put the nav on the left
+  order: -1;
+  width: $sidebar-width;
+  color: $sidebar-color;
+  background: $sidebar-bg;
+  box-shadow: none;
+  @include transition($sidebar-transition);
+
+  &:not(.sidebar-end) {
+    margin-inline-start: 0;
+  }
+
+  &.sidebar-end {
+    order: 99;
+    margin-inline-end: 0;
+  }
+
+  @include media-breakpoint-up($mobile-breakpoint) {
+    &:not(.hide):not(.sidebar-narrow):not(.sidebar-narrow-unfoldable):not(.sidebar-overlaid) {
+      &:not(.sidebar-end) ~ * {
+        --#{$prefix}sidebar-occupy-start: #{$sidebar-width};
+      }
+      &.sidebar-end ~ * {
+        --#{$prefix}sidebar-occupy-end: #{$sidebar-width};
+      }
+    }
+
+    &.hide {
+      &:not(.sidebar-end) {
+        margin-inline-start: -$sidebar-width;
+      }
+      &.sidebar-end {
+        margin-inline-end: -$sidebar-width;
+      }
+    }
+  }
+
+  @include media-breakpoint-down($mobile-breakpoint) {
+    // Some of our components use this property to detect if the sidebar has mobile behavior.
+    --#{$prefix}is-mobile: true;
+
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: $zindex-sidebar;
+
+    &:not(.sidebar-end) {
+      inset-inline-start: 0;
+
+      &:not(.show) {
+        margin-inline-start: -$sidebar-width;
+      }
+    }
+
+    &.sidebar-end {
+      inset-inline-end: 0;
+
+      &:not(.show) {
+        margin-inline-end: -$sidebar-width;
+      }
+    }
+  }
+}
+
+.sidebar-fixed {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: $zindex-sidebar;
+  @include elevation(2);
+
+  &:not(.sidebar-end) {
+    inset-inline-start: 0;
+  }
+
+  &.sidebar-end {
+    inset-inline-end: 0;
+  }
+}
+
+.sidebar-overlaid {
+  @extend .sidebar-fixed;
+
+  &:not(.sidebar-end) {
+    margin-inline-start: -$sidebar-width;
+  }
+
+  &.sidebar-end {
+    margin-inline-end: -$sidebar-width;
+  }
+
+  &.show {
+    box-shadow: $sidebar-overlaid-box-shadow;
+    @include elevation(3);
+
+    &:not(.sidebar-end) {
+      margin-inline-start: 0;
+    }
+
+    &.sidebar-end {
+      margin-inline-end: 0;
+    }
+  }
+}
+
+@each $width, $value in $sidebar-widths {
+  .sidebar-#{$width} {
+    flex: 0 0 $value;
+    width: $value;
+
+    @include media-breakpoint-up($mobile-breakpoint) {
+      &:not(.hide):not(.sidebar-narrow):not(.sidebar-narrow-unfoldable):not(.sidebar-overlaid) {
+        &:not(.sidebar-end) ~ * {
+          --#{$prefix}sidebar-occupy-start: #{$value};
+        }
+        &.sidebar-end ~ * {
+          --#{$prefix}sidebar-occupy-end: #{$value};
+        }
+      }
+
+      &.hide {
+        &:not(.sidebar-end) {
+          margin-inline-start: -$value;
+        }
+        &.sidebar-end {
+          margin-inline-end: -$value;
+        }
+      }
+    }
+
+    &.sidebar-overlaid {
+      &:not(.sidebar-end) {
+        margin-inline-start: -$value;
+      }
+      &.sidebar-end {
+        margin-inline-end: -$value;
+      }
+    }
+
+    @include media-breakpoint-down($mobile-breakpoint) {
+      &:not(.sidebar-end):not(.show) {
+        margin-inline-start: -$value;
+      }
+      &.sidebar-end:not(.show) {
+        margin-inline-end: -$value;
+      }
+    }
+  }
+}
+
+.sidebar-brand {
+  color: $sidebar-brand-color;
+  white-space: nowrap;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sidebar-padding-y $sidebar-padding-x;
+
+  .btn-close {
+    padding: calc(#{$sidebar-padding-y} * 0.5)
+      calc(#{$sidebar-padding-x} * 0.5);
+    margin-inline-end: calc(-0.5 * #{$sidebar-padding-x});
+    margin-top: calc(-0.5 * #{$sidebar-padding-y});
+    margin-bottom: calc(-0.5 * #{$sidebar-padding-y});
+  }
+}
+
+.sidebar-body {
+  padding: $sidebar-padding-y $sidebar-padding-x;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sidebar-padding-y $sidebar-padding-x;
+}
+
+.sidebar-toggler {
+  position: relative;
+  box-sizing: content-box;
+  width: $sidebar-toggler-width;
+  height: $sidebar-toggler-height;
+  padding: $sidebar-toggler-padding-y $sidebar-toggler-padding-x;
+  background-color: $sidebar-toggler-bg;
+  border: 0;
+  @include border-radius();
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: '';
+    background-color: $sidebar-toggler-color;
+    mask: escape-svg($sidebar-toggler-icon) no-repeat center;
+    @include transition($sidebar-toggler-transition);
+    @include rtl() {
+      transform: rotate(-180deg);
+    }
+  }
+
+  // Override <a>'s hover style
+  &:hover {
+    text-decoration: none;
+    &::before {
+      background-color: $sidebar-toggler-hover-color;
+    }
+  }
+
+  &:focus {
+    outline: 0;
+    box-shadow: $sidebar-toggler-focus-shadow;
+
+    &::before {
+      background-color: $sidebar-toggler-focus-color;
+    }
+  }
+
+  @include media-breakpoint-down($mobile-breakpoint) {
+    display: none;
+  }
+} // Backdrop background
+
+.sidebar-backdrop {
+  @include media-breakpoint-down($mobile-breakpoint) {
+    @include overlay-backdrop(
+      $zindex-sidebar-backdrop,
+      $sidebar-backdrop-bg,
+      $sidebar-backdrop-opacity
+    );
+  }
+}
+
+.sidebar-dark {
+  --#{$prefix}body-color: #{$body-color-dark};
+  --#{$prefix}body-bg: #{$body-bg-dark};
+
+  --#{$prefix}emphasis-color: #{$body-emphasis-color-dark};
+
+  --#{$prefix}secondary-color: #{$body-secondary-color-dark};
+  --#{$prefix}secondary-bg: #{$body-secondary-bg-dark};
+
+  --#{$prefix}tertiary-color: #{$body-tertiary-color-dark};
+  --#{$prefix}tertiary-bg: #{$body-tertiary-bg-dark};
+
+  --#{$prefix}border-color: #{$border-color-dark};
+
+  .sidebar-toggler {
+    filter: var(--#{$prefix}sidebar-toggler-white-filter);
+  }
+}

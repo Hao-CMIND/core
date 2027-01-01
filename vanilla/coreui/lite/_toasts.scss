@@ -1,0 +1,56 @@
+@use "mixins/border-radius" as *;
+@use "vendor/rfs" as *;
+@use "variables" as *;
+
+.toast {
+  width: $toast-max-width;
+  max-width: 100%;
+  @include font-size($toast-font-size);
+  color: $toast-color;
+  pointer-events: auto;
+  background-color: $toast-background-color;
+  background-clip: padding-box;
+  border: $toast-border-width solid $toast-border-color;
+  box-shadow: $toast-box-shadow;
+  @include border-radius($toast-border-radius);
+
+  &.showing {
+    opacity: 0;
+  }
+
+  &:not(.show) {
+    display: none;
+  }
+}
+
+.toast-container {
+  position: absolute;
+  z-index: $zindex-toast;
+  width: max-content;
+  max-width: 100%;
+  pointer-events: none;
+
+  > :not(:last-child) {
+    margin-bottom: $toast-spacing;
+  }
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  padding: $toast-padding-y $toast-padding-x;
+  color: $toast-header-color;
+  background-color: $toast-header-background-color;
+  background-clip: padding-box;
+  border-bottom: $toast-border-width solid $toast-header-border-color;
+  @include border-top-radius(calc(#{$toast-border-radius} - #{$toast-border-width}));
+
+  .btn-close {
+    margin-inline: $toast-padding-x calc(-.5 * #{$toast-padding-x}); // stylelint-disable-line function-disallowed-list
+  }
+}
+
+.toast-body {
+  padding: $toast-padding-x;
+  word-wrap: break-word;
+}

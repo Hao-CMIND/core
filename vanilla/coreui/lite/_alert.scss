@@ -1,0 +1,62 @@
+@use "sass:map";
+@use "mixins/border-radius" as *;
+@use "maps" as *;
+@use "variables" as *;
+
+//
+// Base styles
+//
+
+.alert {
+  position: relative;
+  padding: $alert-padding-y $alert-padding-x;
+  margin-bottom: $alert-margin-bottom;
+  // color: inherit;
+  background-color: transparent;
+  border: $alert-border-width solid transparent;
+  @include border-radius($alert-border-radius);
+}
+
+// Headings for larger alerts
+.alert-heading {
+  // Specified to prevent conflicts of changing $headings-color
+  // color: inherit;
+}
+
+// Provide class for links that match alerts
+.alert-link {
+  font-weight: $alert-link-font-weight;
+  // color: inherit;
+}
+
+// Dismissible alerts
+//
+// Expand the right padding and account for the close button's positioning.
+
+.alert-dismissible {
+  padding-inline-end: $alert-dismissible-padding-r;
+
+  // Adjust close link position
+  .btn-close {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    z-index: $stretched-link-z-index + 1;
+    padding: $alert-padding-y * 1.25 $alert-padding-x;
+  }
+}
+
+// scss-docs-start alert-modifiers
+// Generate contextual modifier classes for colorizing the alert.
+@each $state in map.keys($theme-colors) {
+  .alert-#{$state} {
+    color: map.get($theme-colors-text, $state);
+    background-color: map.get($theme-colors-bg-subtle, $state);
+    border-color: map.get($theme-colors-border-subtle, $state);
+
+    .alert-link {
+      color: map.get($theme-colors-text, $state);
+    }
+  }
+}
+// scss-docs-end alert-modifiers

@@ -15,7 +15,7 @@ coverage
 *.local
 
 # Editor directories and files
-.vscode/*
+
 !.vscode/extensions.json
 .idea
 *.suo
@@ -38,5 +38,10 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 
-
+.agents
 .ai-handoff
+filetree.md
+react_dist
+vue_dist
+fetch
+/vanilla/coreui/scss

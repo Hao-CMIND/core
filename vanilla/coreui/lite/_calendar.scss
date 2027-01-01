@@ -1,0 +1,300 @@
+// stylelint-disable selector-max-class
+@use "functions/escape-svg" as *;
+@use "mixins/breakpoints" as *;
+@use "mixins/border-radius" as *;
+@use "mixins/box-shadow" as *;
+@use "mixins/ltr-rtl" as *;
+@use "mixins/transition" as *;
+@use "vendor/rfs" as *;
+@use "variables" as *;
+
+.calendar {
+  
+  font-weight: initial;
+
+  table {
+    width: calc(#{$calendar-table-cell-size} * 7); // stylelint-disable-line function-disallowed-list
+    margin: $calendar-table-margin;
+
+    th,
+    td {
+      width: $calendar-table-cell-size;
+    }
+  }
+
+  &.months ~ .time-picker,
+  &.years ~ .time-picker {
+    display: none;
+  }
+
+  @include media-breakpoint-down(sm) {
+    &:not(:first-child) .calendar-nav {
+      border-top: $calendar-nav-border-width solid $calendar-nav-border-color;
+    }
+  }
+}
+
+.show-week-numbers table {
+  width: calc(#{$calendar-table-cell-size} * 8); // stylelint-disable-line function-disallowed-list
+}
+
+.calendars {
+  display: flex;
+  flex-basis: min-content;
+
+  @include media-breakpoint-down(sm) {
+    flex-wrap: wrap;
+  }
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: baseline;
+  padding: $calendar-nav-padding;
+  border-bottom: $calendar-nav-border-width solid $calendar-nav-border-color;
+}
+
+.calendar-nav-btn {
+  display: inline-block;
+  padding: $calendar-nav-btn-padding-y $calendar-nav-btn-padding-x;
+  @include font-size($calendar-nav-btn-font-size);
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+  background-color: $calendar-nav-btn-bg;
+  border: $calendar-nav-btn-border-width solid $calendar-nav-btn-border-color;
+  @include border-radius($calendar-nav-btn-border-radius);
+  @include transition($btn-transition);
+
+  &:hover {
+    background-color: $calendar-nav-btn-hover-bg;
+    border-color: $calendar-nav-btn-hover-border-color;
+  }
+
+  &:focus-visible {
+    border-color: $calendar-nav-btn-focus-border-color;
+    outline: 0;
+    box-shadow: $calendar-nav-btn-focus-box-shadow;
+  }
+}
+
+.calendar-nav-date {
+  flex: 1;
+  text-align: center;
+
+  .calendar-nav-btn,
+  // TODO: remove .btn class when no longer needed in v6
+  .btn {
+    font-weight: $calendar-nav-date-font-weight;
+    color: $calendar-nav-date-color;
+
+    &:hover {
+      color: $calendar-nav-date-hover-color;
+    }
+  }
+}
+
+.calendar-nav-icon {
+  display: block;
+  width: $calendar-nav-icon-width;
+  height: $calendar-nav-icon-height;
+  background-color: $calendar-nav-icon-color;
+  @include transition(background-image .15s ease-in-out);
+
+  &:hover {
+    background-color: $calendar-nav-icon-hover-color;
+  }
+}
+
+.calendar-nav-icon-double-next {
+  @include ltr-rtl-value-only("mask", escape-svg($calendar-nav-icon-double-next) no-repeat center, escape-svg($calendar-nav-icon-double-prev) no-repeat center);
+}
+
+.calendar-nav-icon-double-prev {
+  @include ltr-rtl-value-only("mask", escape-svg($calendar-nav-icon-double-prev) no-repeat center, escape-svg($calendar-nav-icon-double-next) no-repeat center);
+}
+
+.calendar-nav-icon-next {
+  @include ltr-rtl-value-only("mask", escape-svg($calendar-nav-icon-next) no-repeat center, escape-svg($calendar-nav-icon-prev) no-repeat center);
+}
+
+.calendar-nav-icon-prev {
+  @include ltr-rtl-value-only("mask", escape-svg($calendar-nav-icon-prev) no-repeat center, escape-svg($calendar-nav-icon-next) no-repeat center);
+}
+
+.calendar-header-cell-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $calendar-table-cell-size;
+  font-weight: $calendar-cell-header-inner-font-weight;
+  color: $calendar-cell-header-inner-color;
+}
+
+.calendar-cell-week-number {
+  font-weight: $calendar-cell-week-number-font-weight;
+  color: $calendar-cell-week-number-color;
+}
+
+.calendar-cell-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: $calendar-table-cell-size;
+}
+
+.calendar-row,
+.calendar-cell {
+  text-align: center;
+
+  &.disabled .calendar-cell-inner,
+  &.next .calendar-cell-inner,
+  &.previous .calendar-cell-inner {
+    color: $calendar-cell-disabled-color;
+    cursor: not-allowed;
+  }
+
+  &.range .calendar-cell-inner {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background: $calendar-cell-range-bg;
+    }
+  }
+
+  &.range-hover .calendar-cell-inner {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      content: "";
+      border-top: 1px dashed $calendar-cell-selected-bg;
+      border-bottom: 1px dashed $calendar-cell-selected-bg;
+      @include border-radius(0);
+    }
+  }
+
+  &.selected:not(th, .next, .previous) .calendar-cell-inner {
+    color: $calendar-cell-selected-color;
+    background-color: $calendar-cell-selected-bg;
+  }
+
+  &.today .calendar-cell-inner {
+    color: $calendar-cell-today-color;
+  }
+}
+
+.calendar-cell {
+  padding: 1px 0;
+
+  .calendars:not(.select-week) &:not(.disabled, .next, .previous):hover,
+  .calendars:not(.select-week) &.clickable:hover {
+    .calendar-cell-inner {
+      color: $calendar-cell-hover-color;
+      cursor: pointer;
+      background-color: $calendar-cell-hover-bg;
+      @include border-radius($border-radius);
+    }
+  }
+
+  .calendars:not(.select-week) &.range:not(.range ~ *) .calendar-cell-inner::after {
+    @include border-start-radius($border-radius);
+  }
+
+  .calendars:not(.select-week) &.range:not(:has(~ .range)) .calendar-cell-inner::after {
+    @include border-end-radius($border-radius);
+  }
+
+  &.range-hover:first-of-type,
+  &:not(.range-hover) + &.range-hover {
+    .calendar-cell-inner::before {
+      border-inline-start: 1px dashed $calendar-cell-selected-bg;
+      @include border-start-radius($border-radius);
+    }
+  }
+
+  &.range-hover:not(:has(~ .range-hover)) .calendar-cell-inner::before {
+    border-inline-end: 1px dashed $calendar-cell-selected-bg;
+    @include border-end-radius($border-radius);
+  }
+
+  // stylelint-disable-next-line at-rule-no-vendor-prefix
+  @-moz-document url-prefix() {
+    .calendars:not(.select-week) &:nth-last-child(1 of .range),
+    .calendars:not(.select-week) &:nth-last-child(1 of .available) {
+      .calendar-cell-inner::after {
+        @include border-end-radius($border-radius);
+      }
+    }
+
+    &:nth-last-child(1 of .range-hover) .calendar-cell-inner::before {
+      border-inline-end: 1px dashed $calendar-cell-selected-bg;
+      @include border-end-radius($border-radius);
+    }
+  }
+
+  &.selected:not(th) .calendar-cell-inner {
+    @include border-radius($border-radius);
+  }
+
+  .calendars:not(.select-week) &:focus-visible {
+    outline: 0;
+
+    .calendar-cell-inner {
+      box-shadow: $calendar-cell-focus-box-shadow;
+      @include border-radius($border-radius);
+    }
+  }
+}
+
+.calendar-row {
+  .calendars.select-week &:not(.disabled):hover,
+  .calendars.select-week &.clickable:hover {
+    .calendar-cell-inner {
+      color: $calendar-cell-hover-color;
+      cursor: pointer;
+      background-color: $calendar-cell-hover-bg;
+    }
+  }
+
+  .selected:not(th) .calendar-cell-inner {
+    @include border-radius($border-radius);
+  }
+
+  .calendar-cell:first-of-type .calendar-cell-inner {
+    @include border-start-radius($border-radius);
+    &::before,
+    &::after {
+      @include border-start-radius($border-radius);
+    }
+  }
+
+  .calendar-cell:last-of-type .calendar-cell-inner {
+    @include border-end-radius($border-radius);
+    &::before,
+    &::after {
+      @include border-end-radius($border-radius);
+    }
+  }
+
+  &.range-hover .calendar-cell:first-of-type .calendar-cell-inner::before {
+    border-inline-start: 1px dashed $calendar-cell-selected-bg;
+  }
+
+  &.range-hover .calendar-cell:last-of-type .calendar-cell-inner::before {
+    border-inline-end: 1px dashed $calendar-cell-selected-bg;
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: $calendar-cell-focus-box-shadow;
+    @include border-radius($border-radius);
+  }
+}

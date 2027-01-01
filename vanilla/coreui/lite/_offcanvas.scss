@@ -1,0 +1,129 @@
+// stylelint-disable function-disallowed-list
+@use "sass:map";
+@use "mixins/backdrop" as *;
+@use "mixins/box-shadow" as *;
+@use "mixins/breakpoints" as *;
+@use "mixins/ltr-rtl" as *;
+@use "mixins/transition" as *;
+@use "variables" as *;
+
+
+
+@each $breakpoint in map.keys($grid-breakpoints) {
+  $next: breakpoint-next($breakpoint, $grid-breakpoints);
+  $infix: breakpoint-infix($next, $grid-breakpoints);
+
+  .offcanvas#{$infix} {
+    @include media-breakpoint-down($next) {
+      position: fixed;
+      bottom: 0;
+      z-index: $zindex-offcanvas;
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+      color: $offcanvas-color;
+      visibility: hidden;
+      background-color: $offcanvas-bg-color;
+      background-clip: padding-box;
+      outline: 0;
+      @include box-shadow($offcanvas-box-shadow);
+      @include transition(transform $offcanvas-transition-duration ease-in-out);
+
+      &.offcanvas-start {
+        inset-inline-start: 0;
+        top: 0;
+        width: $offcanvas-horizontal-width;
+        border-inline-end: $offcanvas-border-width solid $offcanvas-border-color;
+        @include ltr-rtl-value-only("transform", translateX(-100%), translateX(100%));
+      }
+
+      &.offcanvas-end {
+        inset-inline-end: 0;
+        top: 0;
+        width: $offcanvas-horizontal-width;
+        border-inline-start: $offcanvas-border-width solid $offcanvas-border-color;
+        transform: translateX(100%);
+      }
+
+      &.offcanvas-top {
+        top: 0;
+        right: 0;
+        left: 0;
+        height: $offcanvas-vertical-height;
+        max-height: 100%;
+        border-bottom: $offcanvas-border-width solid $offcanvas-border-color;
+        transform: translateY(-100%);
+      }
+
+      &.offcanvas-bottom {
+        right: 0;
+        left: 0;
+        height: $offcanvas-vertical-height;
+        max-height: 100%;
+        border-top: $offcanvas-border-width solid $offcanvas-border-color;
+        transform: translateY(100%);
+      }
+
+      &.showing,
+      &.show:not(.hiding) {
+        transform: none !important; // stylelint-disable-line declaration-no-important
+      }
+
+      &.showing,
+      &.hiding,
+      &.show {
+        visibility: visible;
+      }
+    }
+
+    @if not ($infix == "") {
+      @include media-breakpoint-up($next) {
+        height: auto;
+        border: 0;
+        background-color: transparent !important; // stylelint-disable-line declaration-no-important
+
+        .offcanvas-header {
+          display: none;
+        }
+
+        .offcanvas-body {
+          display: flex;
+          flex-grow: 0;
+          padding: 0;
+          overflow-y: visible;
+          // Reset `background-color` in case `.bg-*` classes are used in offcanvas
+          background-color: transparent !important; // stylelint-disable-line declaration-no-important
+        }
+      }
+    }
+  }
+}
+
+.offcanvas-backdrop {
+  @include overlay-backdrop($zindex-offcanvas-backdrop, $offcanvas-backdrop-bg, $offcanvas-backdrop-opacity);
+}
+
+.offcanvas-header {
+  display: flex;
+  align-items: center;
+  padding: $offcanvas-padding-y $offcanvas-padding-x;
+
+  .btn-close {
+    padding: calc(#{$offcanvas-padding-y} * .5) calc(#{$offcanvas-padding-x} * .5);
+    margin-inline-start: auto;
+    margin-inline-end: calc(-.5 * #{$offcanvas-padding-x});
+    margin-top: calc(-.5 * #{$offcanvas-padding-y});
+    margin-bottom: calc(-.5 * #{$offcanvas-padding-y});
+  }
+}
+
+.offcanvas-title {
+  margin-bottom: 0;
+  line-height: $offcanvas-title-line-height;
+}
+
+.offcanvas-body {
+  flex-grow: 1;
+  padding: $offcanvas-padding-y $offcanvas-padding-x;
+  overflow-y: auto;
+}
