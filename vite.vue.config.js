@@ -7,7 +7,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 export default defineConfig({
   root: fileURLToPath(new URL('./vue', import.meta.url)),
   plugins: [vue(), vueDevTools()],
-  base: '/test/core/vue/',
+  base: process.env.VITE_BASE_PATH || '/test/core/vue/',
   css: {
     devSourcemap: true
   },
